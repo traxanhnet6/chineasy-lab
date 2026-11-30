@@ -126,6 +126,7 @@ export default function App() {
   const [levelTestId, setLevelTestId] = useState(null);
   const [showPremium, setShowPremium] = useState(false);
   const [flashWords, setFlashWords] = useState(null);
+  const [quizWords, setQuizWords] = useState(null); // trắc nghiệm theo nhóm từ đang lọc (theo cấp HSK)
   const [accounts, setAccounts] = useState([]);
   const [account, setAccount] = useState(null); // bản ghi tài khoản đang đăng nhập (null = khách)
   const [showAccount, setShowAccount] = useState(false);
@@ -532,7 +533,7 @@ export default function App() {
         <View style={styles.headerRow}>
           <View style={styles.headerTitles}>
             <Text style={styles.appName}>Chineasy Lab</Text>
-            <Text style={styles.appSub}>{t(lang, 'subtitle')} · v1.18</Text>
+            <Text style={styles.appSub}>{t(lang, 'subtitle')} · v1.19</Text>
           </View>
           <TouchableOpacity style={styles.accountBtn} onPress={() => setShowAccount(true)}>
             <Text style={styles.accountBtnText}>
@@ -563,6 +564,16 @@ export default function App() {
             onDeleteAccount={handleDeleteAccount}
             onClose={() => setShowAccount(false)}
           />
+        ) : quizWords ? (
+          <QuizScreen
+            words={quizWords}
+            onFinish={handleQuizFinish}
+            onReviewWords={(ws) => { setQuizWords(null); setFlashWords(ws); }}
+            onAnswer={handleAnswer}
+            lang={lang}
+            script={script}
+            onClose={() => setQuizWords(null)}
+          />
         ) : flashWords ? (
           <FlashcardScreen
             words={flashWords}
@@ -581,6 +592,7 @@ export default function App() {
             onSaveNote={handleSaveNote}
             onToggleLearned={toggleLearned}
             onOpenFlashcards={setFlashWords}
+            onOpenQuiz={setQuizWords}
           />
         ) : tab === 'learn' ? (
           learnView === 'path' ? (
@@ -836,7 +848,7 @@ export default function App() {
           />
         )}
       </View>
-      {!flashWords && !showAccount && !showPremium && (
+      {!flashWords && !quizWords && !showAccount && !showPremium && (
         <View style={styles.tabbar}>
           {tabs.map((tb) => (
             <TouchableOpacity

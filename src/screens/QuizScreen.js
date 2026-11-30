@@ -20,10 +20,11 @@ const MODE_KEYS = {
 const wordById = {};
 VOCAB.forEach((w) => { wordById[w.id] = w; });
 
-export default function QuizScreen({ onFinish, onReviewWords, onAnswer, lang, script }) {
+export default function QuizScreen({ onFinish, onReviewWords, onAnswer, lang, script, words, onClose }) {
+  const pool = words && words.length >= 4 ? words : VOCAB;
   const [mode, setMode] = useState('hanzi2vi');
   const [round, setRound] = useState(0);
-  const questions = useMemo(() => makeQuiz(VOCAB, QUIZ_SIZE), [round]);
+  const questions = useMemo(() => makeQuiz(pool, QUIZ_SIZE), [round, pool]);
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState([]);
   const [picked, setPicked] = useState(null);
@@ -76,6 +77,14 @@ export default function QuizScreen({ onFinish, onReviewWords, onAnswer, lang, sc
     setDone(false);
   };
 
+  const head = onClose ? (
+    <View style={styles.headRow}>
+      <TouchableOpacity style={styles.backBtn} onPress={onClose}>
+        <Text style={styles.backText}>‹ {t(lang, 'back')}</Text>
+      </TouchableOpacity>
+    </View>
+  ) : null;
+
   const modeBar = (
     <View style={styles.modeBar}>
       {MODE_IDS.map((id) => (
@@ -97,6 +106,7 @@ export default function QuizScreen({ onFinish, onReviewWords, onAnswer, lang, sc
     const wrongWords = wrongWordIds(questions, answers).map((id) => wordById[id]).filter(Boolean);
     return (
       <ScrollView style={styles.wrap} contentContainerStyle={styles.content}>
+        {head}
         {modeBar}
         <Text style={styles.bigTitle}>{t(lang, 'result')}</Text>
         <Text style={styles.score}>{t(lang, 'scoreLine', { correct: s.correct, total: s.total })}</Text>
@@ -142,6 +152,7 @@ export default function QuizScreen({ onFinish, onReviewWords, onAnswer, lang, sc
 
   return (
     <ScrollView style={styles.wrap} contentContainerStyle={styles.content}>
+      {head}
       {modeBar}
       <Text style={styles.counter}>{t(lang, 'questionCounter', { i: index + 1, n: questions.length })}</Text>
       <View style={styles.card}>
@@ -207,6 +218,9 @@ export default function QuizScreen({ onFinish, onReviewWords, onAnswer, lang, sc
 const styles = StyleSheet.create({
   wrap: { flex: 1, backgroundColor: COLORS.bg },
   content: { padding: 16 },
+  headRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 10 },
+  backBtn: { paddingVertical: 6, paddingRight: 12 },
+  backText: { fontSize: 16, color: COLORS.brown, fontWeight: 'bold' },
   modeBar: { flexDirection: 'row', gap: 8, marginBottom: 12 },
   modeChip: {
     flex: 1, backgroundColor: COLORS.card, borderRadius: 999, borderWidth: 1,

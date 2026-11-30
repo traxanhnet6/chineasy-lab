@@ -581,12 +581,12 @@ check('bộ thẻ văn bản: đoạn mẫu tách được từ, chữ lạ đư
     return r.deck.length >= 5 && r2.unknownChars.includes('龘');
   })());
 
-check('HSK: mọi từ có cấp 1-3, 3 cấp đều có từ, tiến độ tính đúng',
+check('HSK: mọi từ có cấp 1-5, 5 cấp đều có từ, tiến độ tính đúng',
   (() => {
     const prog = hsk.hskProgress(VOCAB, { 'ni-hao': true, 'wo': true });
     const total = prog.reduce((a, p) => a + p.total, 0);
     return total === VOCAB.length && prog.every((p) => p.total > 0)
-      && prog[0].learned === 2 && VOCAB.every((w) => [1, 2, 3].includes(hsk.hskOf(w)));
+      && prog[0].learned === 2 && VOCAB.every((w) => hsk.HSK_LEVEL_LIST.includes(hsk.hskOf(w)));
   })());
 check('HSK: học đủ 80% cấp 1 thì cấp hiện tại = 1',
   (() => {
@@ -1375,6 +1375,42 @@ check('chuỗi giao diện v1.18 đủ 5 tiếng + Hướng dẫn 15 đủ 5 ti�
     && i18n.guideSections(l).some((sec) => sec && typeof sec.title === 'string' && sec.title.startsWith('15.')))
   && ['longdict', 'news', 'grammarnote', 'sentencerace', 'writing', 'weeklytest', 'nbflash', 'speakstats', 'family']
     .every((v) => !premium.PREMIUM_FEATURES.includes(v)));
+
+// ---------- v1.19: chia từ vựng theo cấp HSK 1–5 ----------
+check('HSK v1.19: đủ 230 từ được gắn cấp rõ ràng, phân bổ 79/31/66/35/19, không khóa thừa',
+  (() => {
+    const ids = new Set(VOCAB.map((w) => w.id));
+    const counts = hsk.HSK_LEVEL_LIST.map((l) => hsk.wordsByHsk(VOCAB, l).length);
+    return VOCAB.every((w) => w.id in hsk.HSK_LEVELS)
+      && Object.keys(hsk.HSK_LEVELS).every((id) => ids.has(id))
+      && counts.join(',') === '79,31,66,35,19'
+      && counts.reduce((a, b) => a + b, 0) === 230;
+  })());
+check('HSK v1.19: lọc theo cấp cho màn Từ vựng + tiến độ riêng từng cấp',
+  (() => {
+    const all = hsk.filterByHsk(VOCAB, 'all');
+    const l4 = hsk.filterByHsk(VOCAB, 4);
+    const l5 = hsk.filterByHsk(VOCAB, 5);
+    const prog = hsk.hskProgress(VOCAB, { 'he-tong': true, 'pu-bu': true, 'ni-hao': true });
+    return all.length === 230 && l4.length === 35 && l5.length === 19
+      && l4.every((w) => hsk.hskOf(w) === 4) && l5.every((w) => hsk.hskOf(w) === 5)
+      && prog.length === 5 && prog[0].learned === 1 && prog[3].learned === 1 && prog[4].learned === 1
+      && prog[3].pct === Math.round((1 / 35) * 100);
+  })());
+check('HSK v1.19: bài kiểm tra + lộ trình chạy được ở cấp 4 và 5',
+  (() => {
+    const t4 = hsk.makeHskTest(VOCAB, 4, hsk.HSK_TEST_QUESTIONS, rand);
+    const t5 = hsk.makeHskTest(VOCAB, 5, hsk.HSK_TEST_QUESTIONS, rand);
+    const path5 = hsk.hskPathProgress(VOCAB, {}, {});
+    return t4.length === hsk.HSK_TEST_QUESTIONS && t4.every((q) => hsk.HSK_LEVELS[q.wordId] === 4)
+      && t5.length === hsk.HSK_TEST_QUESTIONS && t5.every((q) => hsk.HSK_LEVELS[q.wordId] === 5)
+      && path5.length === 5 && path5[4].unlocked === false;
+  })());
+check('chuỗi giao diện v1.19 đủ 5 tiếng + Hướng dẫn 16 đủ 5 tiếng',
+  ['vi', 'en', 'zh', 'ko', 'ja'].every((l) => [
+    'hskFilterAll', 'hskProgressLine', 'hskQuizLevel', 'hskLevelLabel',
+  ].every((k) => typeof i18n.t(l, k) === 'string' && i18n.t(l, k).length > 0)
+    && i18n.guideSections(l).some((sec) => sec && typeof sec.title === 'string' && sec.title.startsWith('16.'))));
 
 console.log(`\nKết quả: ${pass} PASS / ${fail} FAIL`);
 if (fail > 0) process.exit(1);

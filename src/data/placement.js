@@ -4,11 +4,14 @@
 // rồi gợi ý: cấp HSK nên học tiếp + cấp lộ trình nên bắt đầu.
 
 import { makeQuestion } from './quiz';
-import { wordsByHsk, HSK_LEVEL_LIST } from './hsk';
+import { wordsByHsk } from './hsk';
 import { LEVELS, levelWords } from './path';
 
 export const PLACEMENT_PER_BAND = 5;
 export const PLACEMENT_PASS_PCT = 70; // đạt ≥70% một băng = đã vững băng đó
+// Xếp lớp chỉ đo 3 băng đầu (HSK 1–3) để gợi ý điểm bắt đầu; từ vựng đã có tới HSK 5
+// nhưng người mới xếp lớp chỉ cần biết nên bắt đầu ở băng cơ bản nào.
+export const PLACEMENT_BANDS = [1, 2, 3];
 
 function shuffle(arr, rand) {
   const a = arr.slice();
@@ -26,7 +29,7 @@ function shuffle(arr, rand) {
 export function makePlacementTest(words, perBand, rand) {
   const n = perBand || PLACEMENT_PER_BAND;
   const questions = [];
-  HSK_LEVEL_LIST.forEach((band) => {
+  PLACEMENT_BANDS.forEach((band) => {
     const bandWords = shuffle(wordsByHsk(words, band), rand).slice(0, n);
     bandWords.forEach((w) => {
       const q = makeQuestion(w, words, rand);
@@ -42,7 +45,7 @@ export function makePlacementTest(words, perBand, rand) {
 //   ước lượng bằng tỉ lệ từ của cấp thuộc băng chưa đạt.
 export function gradePlacement(questions, answers, words) {
   const bands = {};
-  HSK_LEVEL_LIST.forEach((b) => { bands[b] = { correct: 0, total: 0, pct: 0 }; });
+  PLACEMENT_BANDS.forEach((b) => { bands[b] = { correct: 0, total: 0, pct: 0 }; });
   let correct = 0;
   (questions || []).forEach((q, i) => {
     const band = bands[q.band] || (bands[q.band] = { correct: 0, total: 0, pct: 0 });
@@ -52,13 +55,13 @@ export function gradePlacement(questions, answers, words) {
       correct += 1;
     }
   });
-  HSK_LEVEL_LIST.forEach((b) => {
+  PLACEMENT_BANDS.forEach((b) => {
     const band = bands[b];
     band.pct = band.total > 0 ? Math.round((band.correct / band.total) * 100) : 0;
   });
 
-  let hskStart = HSK_LEVEL_LIST[HSK_LEVEL_LIST.length - 1];
-  for (const b of HSK_LEVEL_LIST) {
+  let hskStart = PLACEMENT_BANDS[PLACEMENT_BANDS.length - 1];
+  for (const b of PLACEMENT_BANDS) {
     if (bands[b].total > 0 && bands[b].pct < PLACEMENT_PASS_PCT) {
       hskStart = b;
       break;

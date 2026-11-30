@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { FlatList, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
-import { filterByLearned, searchWords, TOPICS, wordsByTopic } from '../data/vocab';
+import { filterByLearned, searchWords, TOPICS, VOCAB, wordsByTopic } from '../data/vocab';
+import { filterByHsk, hskOf, hskProgress } from '../data/hsk';
 import { getNote } from '../data/notes';
 import { COLORS } from '../theme';
 import Illustration from '../components/Illustration';
@@ -14,8 +15,9 @@ const LEARNED_FILTERS = [
   { id: 'learned', key: 'filterLearned' },
 ];
 
-export default function WordListScreen({ learned, lang, script, notes, onSaveNote, onToggleLearned, onOpenFlashcards }) {
+export default function WordListScreen({ learned, lang, script, notes, onSaveNote, onToggleLearned, onOpenFlashcards, onOpenQuiz }) {
   const [topic, setTopic] = useState('all');
+  const [hskFilter, setHskFilter] = useState('all');
   const [query, setQuery] = useState('');
   const [learnedFilter, setLearnedFilter] = useState('all');
   const [noteEditId, setNoteEditId] = useState(null);
@@ -28,8 +30,12 @@ export default function WordListScreen({ learned, lang, script, notes, onSaveNot
       const ids = new Set(base.map((w) => w.id));
       found = searchWords(query).filter((w) => ids.has(w.id));
     }
-    return filterByLearned(found, learned, learnedFilter);
-  }, [topic, query, learned, learnedFilter]);
+    return filterByLearned(filterByHsk(found, hskFilter), learned, learnedFilter);
+  }, [topic, query, learned, learnedFilter, hskFilter]);
+
+  // Tiến độ riêng từng cấp HSK (toàn bộ từ vựng, không phụ thuộc bộ lọc chủ đề/tìm kiếm).
+  const hskProg = useMemo(() => hskProgress(VOCAB, learned), [learned]);
+  const selProg = hskFilter === 'all' ? null : hskProg.find((p) => p.level === hskFilter);
 
   return (
     <View style={styles.wrap}>
@@ -57,6 +63,36 @@ export default function WordListScreen({ learned, lang, script, notes, onSaveNot
           </TouchableOpacity>
         )}
       />
+      <FlatList
+        horizontal
+        data={[{ id: 'all', label: t(lang, 'hskFilterAll') }].concat(
+          hskProg.map((p) => ({
+            id: p.level,
+            label: t(lang, 'hskLevelLabel', { n: p.level }) + ' · ' + p.learned + '/' + p.total,
+          })),
+        )}
+        keyExtractor={(it) => 'hsk-' + it.id}
+        showsHorizontalScrollIndicator={false}
+        style={styles.chips}
+        renderItem={({ item }) => (
+          <TouchableOpacity
+            style={[styles.chip, hskFilter === item.id && styles.chipOn]}
+            onPress={() => setHskFilter(item.id)}
+          >
+            <Text style={[styles.chipText, hskFilter === item.id && styles.chipTextOn]}>{item.label}</Text>
+          </TouchableOpacity>
+        )}
+      />
+      {selProg ? (
+        <View style={styles.hskProgBox}>
+          <Text style={styles.hskProgText}>
+            {t(lang, 'hskProgressLine', { n: selProg.level, done: selProg.learned, total: selProg.total, pct: selProg.pct })}
+          </Text>
+          <View style={styles.hskBarTrack}>
+            <View style={[styles.hskBarFill, { width: selProg.pct + '%' }]} />
+          </View>
+        </View>
+      ) : null}
       <View style={styles.filterRow}>
         {LEARNED_FILTERS.map((f) => (
           <TouchableOpacity
@@ -74,6 +110,11 @@ export default function WordListScreen({ learned, lang, script, notes, onSaveNot
       <TouchableOpacity style={styles.flashBtn} onPress={() => onOpenFlashcards(words)}>
         <Text style={styles.flashBtnText}>{t(lang, 'learnGroup', { n: words.length })}</Text>
       </TouchableOpacity>
+      {!!onOpenQuiz && words.length >= 4 ? (
+        <TouchableOpacity style={styles.quizBtn} onPress={() => onOpenQuiz(words)}>
+          <Text style={styles.quizBtnText}>{t(lang, 'hskQuizLevel', { n: words.length })}</Text>
+        </TouchableOpacity>
+      ) : null}
       <FlatList
         data={words}
         keyExtractor={(w) => w.id}
@@ -86,7 +127,7 @@ export default function WordListScreen({ learned, lang, script, notes, onSaveNot
             <Illustration icon={item.icon} size={56} />
             <View style={styles.cardMid}>
               <Text style={styles.hanzi}>{displayHanzi(item.hanzi, script)}</Text>
-              <Text style={styles.pinyin}>{item.pinyin}</Text>
+              <Text style={styles.pinyin}>{item.pinyin} · {t(lang, 'hskLevelLabel', { n: hskOf(item) })}</Text>
               <Text style={styles.meaning}>{meaningOf(item, lang)}</Text>
               {!!item.example && !!item.example.zh && (
                 <Text style={styles.example}>
@@ -168,6 +209,17 @@ const styles = StyleSheet.create({
     alignItems: 'center', marginBottom: 12,
   },
   flashBtnText: { color: '#FFFFFF', fontSize: 16, fontWeight: 'bold' },
+  quizBtn: {
+    backgroundColor: COLORS.brown, borderRadius: 14, paddingVertical: 12,
+    alignItems: 'center', marginBottom: 12,
+  },
+  quizBtnText: { color: '#FFFFFF', fontSize: 16, fontWeight: 'bold' },
+  hskProgBox: { marginBottom: 10 },
+  hskProgText: { fontSize: 14, color: COLORS.brown, fontWeight: 'bold', marginBottom: 6 },
+  hskBarTrack: {
+    height: 10, borderRadius: 5, backgroundColor: COLORS.accentSoft, overflow: 'hidden',
+  },
+  hskBarFill: { height: 10, borderRadius: 5, backgroundColor: COLORS.accent },
   empty: { textAlign: 'center', color: COLORS.muted, fontSize: 15, marginTop: 32 },
   card: {
     flexDirection: 'row', alignItems: 'center', backgroundColor: COLORS.card, borderRadius: 16,

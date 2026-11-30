@@ -11,7 +11,7 @@ import { speakHanzi } from '../speech';
 import { t, meaningOf } from '../i18n';
 import { displayHanzi } from '../data/script';
 
-// Bộ thẻ theo cấp HSK + lộ trình HSK 1 → 3: xem tiến độ từng cấp, mở danh sách từ
+// Bộ thẻ theo cấp HSK + lộ trình HSK 1 → 5: xem tiến độ từng cấp, mở danh sách từ
 // của cấp và học thẻ ngay; mỗi cấp có bài kiểm tra riêng — qua bài kiểm tra (hoặc học
 // đủ 80% từ của cấp) thì mở cấp tiếp theo trên lộ trình.
 export default function HskScreen({ lang, script, learned, hskTests, onRecordHskTest, onAnswer, onSession, onBack, onStudyDeck }) {

@@ -1,4 +1,4 @@
-# Chineasy Lab v1.18
+# Chineasy Lab v1.19
 
 Ứng dụng Android học tiếng Trung qua hình ảnh — React Native + Expo.
 **Đường học chính Việt → Trung dành cho người Việt** (có thêm tiếng Anh, Trung, Hàn, Nhật).
@@ -26,6 +26,21 @@ phục vụ vòng **học → ôn ngắt quãng**. Phương pháp đầy đủ:
 
 Mọi bài học đều đi theo vòng: **xem hình/câu chuyện → nghe → tự nhớ → luyện →
 kiểm tra → ôn lại theo lịch**. (Trong ứng dụng: Hướng dẫn mục 12, đủ 5 tiếng.)
+
+## Tính năng mới v1.19 (chia từ vựng theo cấp HSK 1–5 — đều miễn phí)
+
+- **Gắn cấp HSK cho toàn bộ 230 từ** theo danh sách HSK 2.0 (tự đối chiếu):
+  HSK 1 có 79 từ, HSK 2 có 31 từ, HSK 3 có 66 từ, HSK 4 có 35 từ, HSK 5 có
+  19 từ. Từ chuyên ngành (du lịch, kinh doanh, y tế, công nghệ) nằm ở HSK 3–5;
+  vài từ ngoài danh sách HSK 2.0 (tên riêng, từ ghép, từ HSK 6) được gom về cấp
+  gần nhất trong ứng dụng.
+- **Màn Từ vựng lọc theo cấp HSK**: hàng chip HSK 1–5 (kèm số đã học/tổng của
+  từng cấp), thanh tiến độ riêng cho cấp đang chọn; nút học thẻ và nút trắc
+  nghiệm chạy ngay trên nhóm từ đang lọc (theo cấp HSK + chủ đề + tìm kiếm).
+  Mỗi thẻ từ hiện cấp HSK của từ.
+- **Lộ trình HSK mở rộng 1 → 5** (mục Học thêm → Bộ thẻ HSK): bài kiểm tra từng
+  cấp chạy được ở cả HSK 4 và HSK 5; bài kiểm tra xếp lớp giữ nguyên 3 băng
+  HSK 1–3 để gợi ý điểm bắt đầu.
 
 ## Tính năng mới v1.18 (12 tính năng vòng 4 — đều miễn phí)
 
