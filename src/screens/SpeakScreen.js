@@ -19,7 +19,7 @@ VOCAB.forEach((w) => { wordById[w.id] = w; });
 // → nghe mẫu → đọc theo (ghi âm) → chấm điểm trên máy + tô màu âm tiết yếu + sóng âm.
 // GIỚI HẠN: máy không nhận diện giọng nói thật — điểm dựa trên thời lượng + âm lượng
 // từng âm tiết so với mẫu ước lượng, chỉ để tham khảo khi tự luyện.
-export default function SpeakScreen({ lang, script, learned, mistakes, onAnswer, onSession, onBack }) {
+export default function SpeakScreen({ lang, script, learned, mistakes, onAnswer, onSession, onRecordSpeaking, onBack }) {
   const [mode, setMode] = useState('dialog'); // 'dialog' | 'word'
   const [dialogIdx, setDialogIdx] = useState(0);
   const [lineIdx, setLineIdx] = useState(0);
@@ -145,6 +145,20 @@ export default function SpeakScreen({ lang, script, learned, mistakes, onAnswer,
       setScores((prev) => prev.concat([base.score]));
       const ok = base.score >= 50;
       target.wordIds.forEach((id) => { if (onAnswer) onAnswer(id, ok); });
+      // Ghi thống kê phát âm theo âm tiết (v1.18): mỗi từ trong câu một bản ghi.
+      if (onRecordSpeaking) {
+        const today = new Date().toISOString().slice(0, 10);
+        target.wordIds.forEach((id) => {
+          const w = wordById[id];
+          if (!w) return;
+          const wSyllables = wordSyllables(w);
+          const wPer = wSyllables.map((syl) => {
+            const found = perSyllable.find((p) => p.text === syl.text && p.tone === syl.tone);
+            return { text: syl.text, tone: syl.tone, score: found ? found.score : base.score };
+          });
+          onRecordSpeaking({ wordId: id, hanzi: w.hanzi, pinyin: w.pinyin, score: base.score, syllables: wPer, date: today });
+        });
+      }
       if (uri) {
         const { sound: snd } = await Audio.Sound.createAsync({ uri });
         setSound(snd);

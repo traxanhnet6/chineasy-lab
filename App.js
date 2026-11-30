@@ -40,6 +40,15 @@ import RadicalScreen from './src/screens/RadicalScreen';
 import ReportScreen from './src/screens/ReportScreen';
 import KidsScreen from './src/screens/KidsScreen';
 import ConfusableScreen from './src/screens/ConfusableScreen';
+import LongDictScreen from './src/screens/LongDictScreen';
+import NewsScreen from './src/screens/NewsScreen';
+import GrammarNoteScreen from './src/screens/GrammarNoteScreen';
+import SentenceRaceScreen from './src/screens/SentenceRaceScreen';
+import WritingScreen from './src/screens/WritingScreen';
+import WeeklyTestScreen from './src/screens/WeeklyTestScreen';
+import NbFlashScreen from './src/screens/NbFlashScreen';
+import SpeakStatsScreen from './src/screens/SpeakStatsScreen';
+import FamilyScreen from './src/screens/FamilyScreen';
 import PremiumScreen from './src/screens/PremiumScreen';
 import QuizScreen from './src/screens/QuizScreen';
 import ProgressScreen from './src/screens/ProgressScreen';
@@ -56,6 +65,13 @@ import {
   loadLevelTests, saveLevelTests,
   loadNotes, saveNotes,
   loadDueReminder, saveDueReminder,
+  loadGrammarNotebook, saveGrammarNotebook,
+  loadWriting, saveWriting,
+  loadWeeklyTest, saveWeeklyTest,
+  loadHskTests, saveHskTests,
+  loadSpeakStats, saveSpeakStats,
+  loadSmartReminder, saveSmartReminder,
+  loadProfileSummaries,
   loadReminder, saveReminder,
   loadSound, saveSound,
   loadAccounts, saveAccounts, loadSession, saveSession, deleteAccountData,
@@ -68,6 +84,11 @@ import { normalizeReminder, applyReminder } from './src/data/reminder';
 import { gradeAnki } from './src/data/anki';
 import { setNote } from './src/data/notes';
 import { normalizeDueReminder, applyDueReminder, dueCountOn } from './src/data/duereminder';
+import { normalizeSmartReminder, applySmartReminder } from './src/data/smarthour';
+import { recordHskTest } from './src/data/hsk';
+import { recordSpeakingAttempt } from './src/data/speakstats';
+import { weekScore } from './src/data/weekly';
+import { currentStreak, activityTotals } from './src/data/activity';
 import { checkForUpdate, downloadAndApplyUpdate } from './src/updates';
 import { setSoundEnabled, playCorrect, playWrong } from './src/sound';
 import {
@@ -93,6 +114,13 @@ export default function App() {
   const [levelTests, setLevelTests] = useState({});
   const [notes, setNotes] = useState({});
   const [dueReminder, setDueReminder] = useState(normalizeDueReminder(null));
+  const [smartReminder, setSmartReminder] = useState(normalizeSmartReminder(null));
+  const [grammarNotebook, setGrammarNotebook] = useState([]);
+  const [writing, setWriting] = useState({});
+  const [weeklyTest, setWeeklyTest] = useState(null);
+  const [hskTests, setHskTests] = useState({});
+  const [speakStats, setSpeakStats] = useState([]);
+  const [familyProfiles, setFamilyProfiles] = useState([]);
   const [reminder, setReminder] = useState(normalizeReminder(null));
   const [soundOn, setSoundOn] = useState(true);
   const [levelTestId, setLevelTestId] = useState(null);
@@ -116,6 +144,11 @@ export default function App() {
     setNotebook(await loadNotebook(id));
     setLevelTests(await loadLevelTests(id));
     setNotes(await loadNotes(id));
+    setGrammarNotebook(await loadGrammarNotebook(id));
+    setWriting(await loadWriting(id));
+    setWeeklyTest(await loadWeeklyTest(id));
+    setHskTests(await loadHskTests(id));
+    setSpeakStats(await loadSpeakStats(id));
     const savedScript = await loadScript(id);
     setScript(isSupportedScript(savedScript) ? savedScript : DEFAULT_SCRIPT);
     return { learned: freshLearned, srs: freshSrs };
@@ -141,6 +174,11 @@ export default function App() {
         t(initLang, 'dueReminderTitle'),
         t(initLang, 'dueReminderBody', { n: dueCountOn(VOCAB, fresh.srs, fresh.learned, todayStr()) }),
       );
+      // Nhắc ôn thông minh: đặt lại theo giờ học quen thuộc của tài khoản hiện tại.
+      const savedSmart = normalizeSmartReminder(await loadSmartReminder());
+      setSmartReminder(savedSmart);
+      const freshActivity = await loadActivity(current ? current.id : null);
+      applySmartReminder(savedSmart, freshActivity, t(initLang, 'smartReminderTitle'), t(initLang, 'dueReminderBody', { n: dueCountOn(VOCAB, fresh.srs, fresh.learned, todayStr()) }));
       const savedSound = await loadSound();
       setSoundOn(savedSound);
       setSoundEnabled(savedSound);
@@ -196,7 +234,7 @@ export default function App() {
 
   const bumpActivity = (patch) => {
     setActivity((prev) => {
-      const next = recordActivity(prev, todayStr(), patch);
+      const next = recordActivity(prev, todayStr(), Object.assign({}, patch, { hour: new Date().getHours() }));
       saveActivity(next, accountId);
       return next;
     });
@@ -287,6 +325,74 @@ export default function App() {
     });
   };
 
+  // ---------- Tính năng vòng 4 (v1.18) ----------
+
+  const handleSaveGrammarNotebook = (list) => {
+    setGrammarNotebook(list);
+    saveGrammarNotebook(list, accountId);
+  };
+
+  const handleSaveWriting = (promptId, draft) => {
+    setWriting((prev) => {
+      const next = Object.assign({}, prev, { [promptId]: draft });
+      saveWriting(next, accountId);
+      return next;
+    });
+  };
+
+  const handleSaveWeeklyTest = (state) => {
+    setWeeklyTest(state);
+    saveWeeklyTest(state, accountId);
+  };
+
+  const handleRecordHskTest = (level, result) => {
+    setHskTests((prev) => {
+      const next = recordHskTest(prev, level, result);
+      saveHskTests(next, accountId);
+      return next;
+    });
+  };
+
+  const handleRecordSpeaking = (attempt) => {
+    setSpeakStats((prev) => {
+      const next = recordSpeakingAttempt(prev, attempt);
+      saveSpeakStats(next, accountId);
+      return next;
+    });
+  };
+
+  // Nhắc ôn thông minh: đặt nhắc vào giờ học quen thuộc (định danh riêng, không đụng nhắc khác).
+  const handleSetSmartReminder = async (nextReminder) => {
+    const normalized = normalizeSmartReminder(nextReminder);
+    setSmartReminder(normalized);
+    await saveSmartReminder(normalized);
+    await applySmartReminder(
+      normalized,
+      activity,
+      t(lang, 'smartReminderTitle'),
+      t(lang, 'dueReminderBody', { n: dueCountOn(VOCAB, srs, learned, todayStr()) }),
+    );
+  };
+
+  // Nạp tóm tắt mọi hồ sơ trên máy cho bảng điểm gia đình (khách + các tài khoản).
+  const loadFamilyProfiles = async () => {
+    const summaries = await loadProfileSummaries(accounts, t(lang, 'familyGuest'));
+    const today = todayStr();
+    const profiles = summaries.map((s) => {
+      const totals = activityTotals(s.activity);
+      return {
+        id: s.id,
+        name: s.name,
+        learnedCount: s.learnedCount,
+        weekScore: weekScore(s.activity, today),
+        streak: currentStreak(s.activity, today),
+        totalAnswers: totals.totalAnswers,
+        totalCorrect: totals.totalCorrect,
+      };
+    });
+    setFamilyProfiles(profiles);
+  };
+
   // ---------- Premium (chưa thu tiền thật — điểm nối CH Play ở data/premium.js) ----------
   const premium = isPremium(account);
 
@@ -298,8 +404,9 @@ export default function App() {
   }).length;
 
   // Học mới: còn mục đến hạn ôn thì nhắc rõ ôn trước (vẫn cho học tiếp nếu người học chọn).
-  const NEW_LEARNING_VIEWS = ['lesson', 'path', 'speak', 'typing', 'story', 'dialog', 'song', 'blocks', 'strokes', 'handwrite', 'grammar', 'tones', 'textdeck', 'hsk', 'notebook', 'quick', 'duel', 'leveltest', 'film', 'dictation', 'sentence', 'radicals', 'kids', 'confusables'];
+  const NEW_LEARNING_VIEWS = ['lesson', 'path', 'speak', 'typing', 'story', 'dialog', 'song', 'blocks', 'strokes', 'handwrite', 'grammar', 'tones', 'textdeck', 'hsk', 'notebook', 'quick', 'duel', 'leveltest', 'film', 'dictation', 'sentence', 'radicals', 'kids', 'confusables', 'longdict', 'news', 'grammarnote', 'sentencerace', 'writing', 'weeklytest', 'nbflash'];
   const openLearn = (view) => {
+    if (view === 'family') loadFamilyProfiles();
     if (featureNeedsPremium(view) && !premium) { setShowPremium(true); return; }
     if (dueReviewCount > 0 && NEW_LEARNING_VIEWS.indexOf(view) >= 0) {
       Alert.alert(t(lang, 'srsDueTitle'), t(lang, 'srsDueBody', { n: dueReviewCount }), [
@@ -336,6 +443,9 @@ export default function App() {
     setMistakes(fresh.mistakes || {});
     setActivity(fresh.activity || emptyActivity());
     setLevelTests(fresh.levelTests || {});
+    setWeeklyTest(fresh.weeklyTest || null);
+    setHskTests(fresh.hskTests || {});
+    setSpeakStats(fresh.speakStats || []);
   };
 
   // Chấm ôn lặp lại một từ: 'again' | 'hard' | 'easy' → cập nhật lịch + lưu theo tài khoản.
@@ -422,7 +532,7 @@ export default function App() {
         <View style={styles.headerRow}>
           <View style={styles.headerTitles}>
             <Text style={styles.appName}>Chineasy Lab</Text>
-            <Text style={styles.appSub}>{t(lang, 'subtitle')} · v1.17</Text>
+            <Text style={styles.appSub}>{t(lang, 'subtitle')} · v1.18</Text>
           </View>
           <TouchableOpacity style={styles.accountBtn} onPress={() => setShowAccount(true)}>
             <Text style={styles.accountBtnText}>
@@ -514,6 +624,7 @@ export default function App() {
               mistakes={mistakes}
               onAnswer={handleAnswer}
               onSession={handleSession}
+              onRecordSpeaking={handleRecordSpeaking}
               onBack={() => setLearnView(null)}
             />
           ) : learnView === 'typing' ? (
@@ -588,7 +699,17 @@ export default function App() {
           ) : learnView === 'textdeck' ? (
             <TextDeckScreen lang={lang} script={script} onBack={() => setLearnView(null)} onStudyDeck={setFlashWords} />
           ) : learnView === 'hsk' ? (
-            <HskScreen lang={lang} script={script} learned={learned} onBack={() => setLearnView(null)} onStudyDeck={setFlashWords} />
+            <HskScreen
+              lang={lang}
+              script={script}
+              learned={learned}
+              hskTests={hskTests}
+              onRecordHskTest={handleRecordHskTest}
+              onAnswer={handleAnswer}
+              onSession={handleSession}
+              onBack={() => setLearnView(null)}
+              onStudyDeck={setFlashWords}
+            />
           ) : learnView === 'pinyin' ? (
             <PinyinScreen lang={lang} onSession={handleSession} onBack={() => setLearnView(null)} />
           ) : learnView === 'placement' ? (
@@ -628,6 +749,55 @@ export default function App() {
             <KidsScreen lang={lang} script={script} onAnswer={handleAnswer} onSession={handleSession} onBack={() => setLearnView(null)} />
           ) : learnView === 'confusables' ? (
             <ConfusableScreen lang={lang} script={script} onAnswer={handleAnswer} onSession={handleSession} onBack={() => setLearnView(null)} />
+          ) : learnView === 'longdict' ? (
+            <LongDictScreen lang={lang} script={script} onAnswer={handleAnswer} onSession={handleSession} onBack={() => setLearnView(null)} />
+          ) : learnView === 'news' ? (
+            <NewsScreen lang={lang} script={script} onSession={handleSession} onScheduleWords={handleScheduleWords} onBack={() => setLearnView(null)} />
+          ) : learnView === 'grammarnote' ? (
+            <GrammarNoteScreen
+              lang={lang}
+              script={script}
+              grammarNotebook={grammarNotebook}
+              onSaveGrammarNotebook={handleSaveGrammarNotebook}
+              onSession={handleSession}
+              onBack={() => setLearnView(null)}
+            />
+          ) : learnView === 'sentencerace' ? (
+            <SentenceRaceScreen lang={lang} script={script} onAnswer={handleAnswer} onSession={handleSession} onBack={() => setLearnView(null)} />
+          ) : learnView === 'writing' ? (
+            <WritingScreen
+              lang={lang}
+              script={script}
+              writing={writing}
+              onSaveWriting={handleSaveWriting}
+              onSession={handleSession}
+              onBack={() => setLearnView(null)}
+            />
+          ) : learnView === 'weeklytest' ? (
+            <WeeklyTestScreen
+              lang={lang}
+              script={script}
+              learned={learned}
+              mistakes={mistakes}
+              weeklyTest={weeklyTest}
+              onSaveWeeklyTest={handleSaveWeeklyTest}
+              onRecordSpeaking={handleRecordSpeaking}
+              onAnswer={handleAnswer}
+              onSession={handleSession}
+              onBack={() => setLearnView(null)}
+            />
+          ) : learnView === 'nbflash' ? (
+            <NbFlashScreen lang={lang} script={script} notebook={notebook} onSession={handleSession} onBack={() => setLearnView(null)} />
+          ) : learnView === 'speakstats' ? (
+            <SpeakStatsScreen lang={lang} script={script} speakStats={speakStats} onStudyDeck={setFlashWords} onBack={() => setLearnView(null)} />
+          ) : learnView === 'family' ? (
+            <FamilyScreen
+              lang={lang}
+              profiles={familyProfiles}
+              currentAccountId={accountId}
+              onOpenAccount={() => setShowAccount(true)}
+              onBack={() => setLearnView(null)}
+            />
           ) : (
             <LearnHubScreen lang={lang} script={script} dueCount={dueCount} dueReview={dueReviewCount} premium={premium} activity={activity} onOpen={openLearn} />
           )
@@ -653,12 +823,14 @@ export default function App() {
             levelTests={levelTests}
             account={publicProfile(account)}
             dueReminder={dueReminder}
+            smartReminder={smartReminder}
             onOpenPremium={() => setShowPremium(true)}
             onResetProgress={handleResetProgress}
             onSetGoal={handleSetGoal}
             onSetReminder={handleSetReminder}
             onSetSound={handleSetSound}
             onSetDueReminder={handleSetDueReminder}
+            onSetSmartReminder={handleSetSmartReminder}
             onPickLang={pickLang}
             onPickScript={pickScript}
           />

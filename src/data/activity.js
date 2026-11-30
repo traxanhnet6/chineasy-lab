@@ -15,10 +15,13 @@ export function emptyActivity() {
 
 function dayOf(activity, dateStr) {
   const days = (activity && activity.days) || {};
-  return Object.assign({ words: 0, answers: 0, correct: 0, sessions: 0 }, days[dateStr] || {});
+  const d = Object.assign({ words: 0, answers: 0, correct: 0, sessions: 0 }, days[dateStr] || {});
+  d.hours = Object.assign({}, d.hours || {});
+  return d;
 }
 
-// Ghi thêm hoạt động cho một ngày. patch: {words, answers, correct, sessions} (cộng dồn).
+// Ghi thêm hoạt động cho một ngày. patch: {words, answers, correct, sessions} (cộng dồn),
+// patch.hour (0–23) ghi giờ học để nhắc ôn thông minh đoán giờ học quen thuộc (v1.18).
 // Trả bản sao mới, không sửa bản cũ.
 export function recordActivity(activity, dateStr, patch) {
   const base = activity && typeof activity === 'object' ? activity : emptyActivity();
@@ -29,6 +32,9 @@ export function recordActivity(activity, dateStr, patch) {
   cur.answers += p.answers || 0;
   cur.correct += p.correct || 0;
   cur.sessions += p.sessions || 0;
+  if (typeof p.hour === 'number' && p.hour >= 0 && p.hour <= 23) {
+    cur.hours[p.hour] = (cur.hours[p.hour] || 0) + 1;
+  }
   days[dateStr] = cur;
   return Object.assign({}, base, { days });
 }

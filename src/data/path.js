@@ -1,4 +1,4 @@
-// Lộ trình học theo cấp độ: 10 cấp, mỗi cấp gồm 1–2 nhóm chủ đề (10–20 từ).
+// Lộ trình học theo cấp độ: 12 cấp, mỗi cấp gồm 1–2 nhóm chủ đề (10–20 từ).
 // Cấp sau mở khóa khi cấp trước đã học đủ ngưỡng (mặc định 80% số từ của cấp trước).
 // Logic thuần JS, kiểm thử offline được bằng node. Tên cấp đủ 5 thứ tiếng.
 
@@ -15,6 +15,8 @@ export const LEVELS = [
   { id: 'level-8', topics: ['nha-o', 'quan-ao'] },
   { id: 'level-9', topics: ['mua-sam', 'du-lich'] },
   { id: 'level-10', topics: ['cong-viec'] },
+  { id: 'level-11', topics: ['tham-quan', 'kinh-doanh'] },
+  { id: 'level-12', topics: ['y-te', 'cong-nghe'] },
 ];
 
 export const LEVEL_NAMES = {
@@ -26,6 +28,8 @@ export const LEVEL_NAMES = {
     'level-8': 'Cấp 8 · Nhà ở & quần áo',
     'level-9': 'Cấp 9 · Mua sắm & du lịch',
     'level-10': 'Cấp 10 · Công việc',
+    'level-11': 'Cấp 11 · Tham quan & kinh doanh',
+    'level-12': 'Cấp 12 · Y tế & công nghệ',
   },
   en: {
     'level-1': 'Level 1 · First Steps', 'level-2': 'Level 2 · Family & Body',
@@ -35,6 +39,8 @@ export const LEVEL_NAMES = {
     'level-8': 'Level 8 · Home & Clothes',
     'level-9': 'Level 9 · Shopping & Travel',
     'level-10': 'Level 10 · Work',
+    'level-11': 'Level 11 · Sightseeing & Business',
+    'level-12': 'Level 12 · Health & Technology',
   },
   zh: {
     'level-1': '第1级 · 入门', 'level-2': '第2级 · 家庭与身体',
@@ -44,6 +50,8 @@ export const LEVEL_NAMES = {
     'level-8': '第8级 · 房屋与衣服',
     'level-9': '第9级 · 购物与旅行',
     'level-10': '第10级 · 工作',
+    'level-11': '第11级 · 观光与商务',
+    'level-12': '第12级 · 医疗与科技',
   },
   ko: {
     'level-1': '1단계 · 첫걸음', 'level-2': '2단계 · 가족과 몸',
@@ -53,6 +61,8 @@ export const LEVEL_NAMES = {
     'level-8': '8단계 · 집과 옷',
     'level-9': '9단계 · 쇼핑과 여행',
     'level-10': '10단계 · 일',
+    'level-11': '11단계 · 관광과 비즈니스',
+    'level-12': '12단계 · 의료와 기술',
   },
   ja: {
     'level-1': 'レベル1 · はじめの一歩', 'level-2': 'レベル2 · 家族と体',
@@ -62,6 +72,8 @@ export const LEVEL_NAMES = {
     'level-8': 'レベル8 · 家と服',
     'level-9': 'レベル9 · 買い物と旅行',
     'level-10': 'レベル10 · 仕事',
+    'level-11': 'レベル11 · 観光とビジネス',
+    'level-12': 'レベル12 · 医療とテクノロジー',
   },
 };
 

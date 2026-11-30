@@ -1,7 +1,9 @@
 // Bộ thẻ theo cấp HSK — logic thuần JS, kiểm thử offline được.
 // Kiểu Laoshi: từ vựng gắn cấp HSK để học đúng lộ trình thi. Bảng cấp dưới đây
 // tự đối chiếu theo danh sách từ HSK 2.0 thông dụng (sự kiện tham chiếu công khai),
-// áp cho 190 từ của ứng dụng. Từ chưa có trong bảng mặc định cấp 3.
+// áp cho 230 từ của ứng dụng. Từ chưa có trong bảng mặc định cấp 3.
+
+import { makeQuestion, shuffleWords } from './quiz';
 
 // Cấp HSK theo id từ (1 = cơ bản nhất).
 export const HSK_LEVELS = {
@@ -46,6 +48,15 @@ export const HSK_LEVELS = {
   'xin-yong-ka': 3,
   'lv-xing': 3, 'fei-ji-piao': 3, 'jiu-dian': 3, 'di-tu': 3, 'hu-zhao': 3, 'xing-li': 3, 'zhao-pian': 3, 'hai-bian': 3, 'cheng-shi': 3, 'can-guan': 3,
   'gong-si': 3, 'lao-ban': 3, 'tong-shi': 3, 'hui-yi': 3, 'ban-gong-shi': 3, 'xiu-xi': 3, 'gong-zi': 3, 'shang-ban': 3,
+  // Từ ngành nghề v1.18
+  'ji-chang': 3, 'huo-che-zhan': 3, 'dao-you': 3, 'men-piao': 3, 'jing-dian': 3,
+  'ji-nian-pin': 3, 'xiang-ji': 3, 'sha-tan': 3, 'pu-bu': 3, 'bo-wu-guan': 3,
+  'he-tong': 3, 'ke-hu': 3, 'ding-dan': 3, 'jia-ge': 2, 'yin-hang': 3,
+  'jing-li': 3, 'chan-pin': 3, 'guang-gao': 3, 'tan-pan': 3, 'zhuan-qian': 3,
+  'yi-yuan': 2, 'gan-mao': 2, 'fa-shao': 3, 'yao': 3, 'da-zhen': 3,
+  'ti-jian': 3, 'ya-yi': 3, 'sheng-bing': 2, 'tou-teng': 3, 'jian-kang': 2,
+  'shou-ji': 2, 'wang-luo': 3, 'ruan-jian': 3, 'mi-ma': 3, 'you-jian': 3,
+  'wang-zhan': 3, 'cheng-xu': 3, 'shu-ju': 3, 'chong-dian': 3, 'xia-zai': 3,
 };
 
 export const HSK_LEVEL_LIST = [1, 2, 3];
@@ -81,4 +92,70 @@ export function currentHskLevel(words, learned) {
     if (p.total > 0 && p.pct >= 80) current = p.level;
   });
   return current;
+}
+
+// ---------- Lộ trình HSK 1→3 + bài kiểm tra từng cấp (mới v1.18) ----------
+
+export const HSK_TEST_QUESTIONS = 10;
+export const HSK_TEST_PASS = 80; // đạt ≥80% là qua cấp
+export const HSK_UNLOCK_PCT = 80; // học ≥80% cấp trước (hoặc qua bài kiểm tra) thì mở cấp sau
+
+// Đề kiểm tra một cấp HSK: count câu chọn nghĩa, từ lấy từ đúng cấp đó,
+// đáp án nhiễu lấy từ toàn bộ từ vựng. Trả [] nếu cấp không đủ từ.
+export function makeHskTest(words, level, count, rand) {
+  const inLevel = wordsByHsk(words, level);
+  if (inLevel.length < 4 || (words || []).length < 4) return [];
+  const n = Math.min(count || HSK_TEST_QUESTIONS, inLevel.length);
+  return shuffleWords(inLevel, rand).slice(0, n).map((w) => makeQuestion(w, words, rand));
+}
+
+// Chấm bài kiểm tra HSK: {correct, total, pct, passed, wrongIds}.
+export function gradeHskTest(questions, answers) {
+  let correct = 0;
+  const wrongIds = [];
+  (questions || []).forEach((q, i) => {
+    if ((answers || [])[i] === q.answerId) correct += 1;
+    else wrongIds.push(q.wordId);
+  });
+  const total = (questions || []).length;
+  const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+  return { correct, total, pct, passed: total > 0 && pct >= HSK_TEST_PASS, wrongIds };
+}
+
+// Ghi kết quả kiểm tra vào map {1: {best, passed, plays}} — giữ điểm cao nhất.
+// Trả map MỚI, không sửa map cũ.
+export function recordHskTest(hskTests, level, result) {
+  const map = Object.assign({}, hskTests || {});
+  const prev = map[level] || { best: 0, passed: false, plays: 0 };
+  map[level] = {
+    best: Math.max(prev.best || 0, (result && result.pct) || 0),
+    passed: !!(prev.passed || (result && result.passed)),
+    plays: (prev.plays || 0) + 1,
+  };
+  return map;
+}
+
+export function hskTestPassed(hskTests, level) {
+  const rec = (hskTests || {})[level];
+  return !!(rec && rec.passed);
+}
+
+// Lộ trình HSK 1→3: tiến độ học + kết quả kiểm tra + trạng thái mở khóa từng cấp.
+// Cấp 1 luôn mở; cấp sau mở khi cấp trước học ≥80% hoặc đã qua bài kiểm tra cấp trước.
+export function hskPathProgress(words, learned, hskTests) {
+  const prog = hskProgress(words, learned);
+  return prog.map((p, i) => {
+    const rec = (hskTests || {})[p.level] || null;
+    let unlocked = true;
+    if (i > 0) {
+      const prev = prog[i - 1];
+      unlocked = prev.pct >= HSK_UNLOCK_PCT || hskTestPassed(hskTests, prev.level);
+    }
+    return Object.assign({}, p, {
+      best: rec ? rec.best : null,
+      plays: rec ? rec.plays : 0,
+      passed: !!(rec && rec.passed),
+      unlocked,
+    });
+  });
 }

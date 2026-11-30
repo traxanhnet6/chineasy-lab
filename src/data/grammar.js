@@ -5,7 +5,7 @@
 
 export const GRAMMAR_POINTS = [
   {
-    id: 'shi', pattern: 'A 是 B',
+    id: 'shi', level: 1, pattern: 'A 是 B',
     title: { vi: 'Động từ 是 (là)', en: 'The verb 是 (to be)', zh: '动词“是”', ko: '동사 是 (이다)', ja: '動詞「是」（〜である）' },
     explain: {
       vi: '是 nối hai danh từ để nói "A là B" (nghề nghiệp, quốc tịch, quan hệ). Không dùng 是 trước tính từ: nói 我很高, không nói 我是高。',
@@ -29,7 +29,7 @@ export const GRAMMAR_POINTS = [
     },
   },
   {
-    id: 'bu', pattern: '不 + động từ / tính từ',
+    id: 'bu', level: 1, pattern: '不 + động từ / tính từ',
     title: { vi: 'Phủ định 不', en: 'Negation with 不', zh: '否定词“不”', ko: '부정 不', ja: '否定の「不」' },
     explain: {
       vi: '不 đặt trước động từ hoặc tính từ để phủ định ở hiện tại/tương lai và thói quen: 我不去 (tôi không đi). Phủ định của 是 là 不是。',
@@ -53,7 +53,7 @@ export const GRAMMAR_POINTS = [
     },
   },
   {
-    id: 'you', pattern: 'A 有 B',
+    id: 'you', level: 1, pattern: 'A 有 B',
     title: { vi: 'Động từ 有 (có)', en: 'The verb 有 (to have)', zh: '动词“有”', ko: '동사 有 (있다)', ja: '動詞「有」（持っている）' },
     explain: {
       vi: '有 nghĩa là "có" (sở hữu hoặc tồn tại): 我有书 (tôi có sách), 桌子上有书 (trên bàn có sách). Phủ định của 有 là 没有, không dùng 不有。',
@@ -77,7 +77,7 @@ export const GRAMMAR_POINTS = [
     },
   },
   {
-    id: 'de', pattern: 'A 的 B',
+    id: 'de', level: 1, pattern: 'A 的 B',
     title: { vi: 'Trợ từ 的 (của)', en: 'The particle 的 (possession)', zh: '助词“的”', ko: '조사 的 (의)', ja: '助詞「的」（〜の）' },
     explain: {
       vi: '的 nối người sở hữu với vật: 我的书 (sách của tôi), 老师的电脑 (máy tính của giáo viên). Với quan hệ thân thiết (gia đình) có thể bỏ 的: 我妈妈。',
@@ -101,7 +101,7 @@ export const GRAMMAR_POINTS = [
     },
   },
   {
-    id: 'ma', pattern: 'Câu khẳng định + 吗？',
+    id: 'ma', level: 1, pattern: 'Câu khẳng định + 吗？',
     title: { vi: 'Câu hỏi 吗', en: 'Yes/no questions with 吗', zh: '疑问词“吗”', ko: '의문 吗', ja: '疑問の「吗」' },
     explain: {
       vi: 'Thêm 吗 vào cuối câu khẳng định để thành câu hỏi có/không, thứ tự từ không đổi: 你是学生吗？ (Bạn là học sinh phải không?)',
@@ -125,7 +125,7 @@ export const GRAMMAR_POINTS = [
     },
   },
   {
-    id: 'ne', pattern: 'A 呢？',
+    id: 'ne', level: 1, pattern: 'A 呢？',
     title: { vi: 'Câu hỏi 呢 (còn... thì sao?)', en: 'Follow-up questions with 呢', zh: '疑问词“呢”', ko: '의문 呢 (…는요?)', ja: '疑問の「呢」（〜は？）' },
     explain: {
       vi: '呢 dùng để hỏi tiếp cùng một ý cho người/vật khác: 我是学生，你呢？ (Tôi là học sinh, còn bạn?). 也 dùng hỏi "đang ở đâu" ngắn gọn: 我的书呢？',
@@ -149,7 +149,7 @@ export const GRAMMAR_POINTS = [
     },
   },
   {
-    id: 'zai', pattern: 'A 在 + nơi chốn',
+    id: 'zai', level: 1, pattern: 'A 在 + nơi chốn',
     title: { vi: 'Ở tại 在', en: 'Location with 在', zh: '介词“在”', ko: '장소 在', ja: '場所の「在」' },
     explain: {
       vi: '在 chỉ vị trí "ở": 我在家 (tôi ở nhà), 书在桌子上 (sách ở trên bàn). 在 cũng đặt trước động từ để chỉ hành động đang diễn ra: 我在吃饭。',
@@ -173,7 +173,7 @@ export const GRAMMAR_POINTS = [
     },
   },
   {
-    id: 'xiang-yao', pattern: '想 / 要 + động từ',
+    id: 'xiang-yao', level: 1, pattern: '想 / 要 + động từ',
     title: { vi: 'Muốn: 想 và 要', en: 'Wanting: 想 and 要', zh: '“想”和“要”', ko: '想와 要 (원하다)', ja: '「想」と「要」（〜したい）' },
     explain: {
       vi: '想 = muốn (mong muốn, nhẹ nhàng): 我想喝水. 要 = muốn/cần (quyết tâm hơn, cũng dùng khi gọi món): 我要一杯茶. Phủ định: 不想 / 不要 (不要 còn nghĩa "đừng").',
@@ -197,7 +197,7 @@ export const GRAMMAR_POINTS = [
     },
   },
   {
-    id: 'hui-neng', pattern: '会 / 能 / 可以 + động từ',
+    id: 'hui-neng', level: 2, pattern: '会 / 能 / 可以 + động từ',
     title: { vi: 'Có thể: 会, 能, 可以', en: 'Ability & permission: 会, 能, 可以', zh: '“会”“能”“可以”', ko: '会·能·可以 (할 수 있다)', ja: '「会」「能」「可以」（できる）' },
     explain: {
       vi: '会 = biết làm nhờ học (会说汉语 biết nói tiếng Trung). 能 = có khả năng/điều kiện làm được. 可以 = được phép, có thể (xin phép: 可以进来吗？).',
@@ -221,7 +221,7 @@ export const GRAMMAR_POINTS = [
     },
   },
   {
-    id: 'xihuan', pattern: '喜欢 + danh từ / động từ',
+    id: 'xihuan', level: 1, pattern: '喜欢 + danh từ / động từ',
     title: { vi: 'Thích 喜欢', en: 'Liking: 喜欢', zh: '动词“喜欢”', ko: '동사 喜欢 (좋아하다)', ja: '動詞「喜欢」（好き）' },
     explain: {
       vi: '喜欢 đứng trước danh từ (喜欢猫 thích mèo) hoặc động từ (喜欢看书 thích đọc sách). Phủ định: 不喜欢. Hỏi: 你喜欢什么？',
@@ -245,7 +245,7 @@ export const GRAMMAR_POINTS = [
     },
   },
   {
-    id: 'qu-lai', pattern: '去 / 来 + nơi chốn',
+    id: 'qu-lai', level: 1, pattern: '去 / 来 + nơi chốn',
     title: { vi: 'Đi và đến: 去, 来', en: 'Going and coming: 去, 来', zh: '“去”和“来”', ko: '去와 来 (가다/오다)', ja: '「去」と「来」（行く・来る）' },
     explain: {
       vi: '去 = đi (rời khỏi chỗ người nói): 我去学校. 来 = đến (về phía người nói): 他来我家. Có thể thêm mục đích sau nơi chốn: 去学校学汉语 (đi học tiếng Trung ở trường).',
@@ -269,7 +269,7 @@ export const GRAMMAR_POINTS = [
     },
   },
   {
-    id: 'he', pattern: 'A 和 B',
+    id: 'he', level: 1, pattern: 'A 和 B',
     title: { vi: 'Liên từ 和 (và)', en: 'The conjunction 和 (and)', zh: '连词“和”', ko: '접속사 和 (와/과)', ja: '接続詞「和」（と）' },
     explain: {
       vi: '和 nối hai danh từ: 爸爸和妈妈 (bố và mẹ), 书和笔 (sách và bút). Không dùng 和 nối hai câu — khi đó dùng 也 hoặc bỏ trống.',
@@ -293,7 +293,7 @@ export const GRAMMAR_POINTS = [
     },
   },
   {
-    id: 'ye-dou', pattern: '也 / 都 + động từ',
+    id: 'ye-dou', level: 2, pattern: '也 / 都 + động từ',
     title: { vi: 'Cũng và đều: 也, 都', en: 'Also and all: 也, 都', zh: '副词“也”和“都”', ko: '부사 也와 都', ja: '副詞「也」と「都」' },
     explain: {
       vi: '也 = cũng (thêm một trường hợp giống vậy): 我也去 (tôi cũng đi). 都 = đều/tất cả (nhóm cùng làm một việc): 我们都去 (chúng tôi đều đi). Cả hai đứng trước động từ, sau chủ ngữ.',
@@ -317,7 +317,7 @@ export const GRAMMAR_POINTS = [
     },
   },
   {
-    id: 'hen', pattern: '很 + tính từ',
+    id: 'hen', level: 1, pattern: '很 + tính từ',
     title: { vi: 'Rất 很 trước tính từ', en: '很 before adjectives', zh: '副词“很”', ko: '부사 很 (매우)', ja: '副詞「很」（とても）' },
     explain: {
       vi: 'Câu có tính từ làm vị ngữ thường cần 很 ở giữa (nghĩa nhẹ, gần như không dịch): 我很好 (tôi khỏe), 今天很冷. Thiếu 很, câu nghe như đang so sánh.',
@@ -341,7 +341,7 @@ export const GRAMMAR_POINTS = [
     },
   },
   {
-    id: 'tai-le', pattern: '太 + tính từ + 了',
+    id: 'tai-le', level: 2, pattern: '太 + tính từ + 了',
     title: { vi: 'Quá... 太...了', en: 'Too much: 太...了', zh: '“太……了”', ko: '太…了 (너무)', ja: '「太〜了」（〜すぎる）' },
     explain: {
       vi: '太...了 = quá... (mức độ cao, thường kèm cảm xúc): 太贵了！ (đắt quá!), 太好了！ (tuyệt quá!). Tính từ kẹp giữa 太 và 了。',
@@ -365,7 +365,7 @@ export const GRAMMAR_POINTS = [
     },
   },
   {
-    id: 'bi', pattern: 'A 比 B + tính từ',
+    id: 'bi', level: 2, pattern: 'A 比 B + tính từ',
     title: { vi: 'So sánh hơn 比', en: 'Comparisons with 比', zh: '比较句“比”', ko: '비교 比', ja: '比較の「比」' },
     explain: {
       vi: 'A 比 B + tính từ = A hơn B: 我比他高 (tôi cao hơn anh ấy). Không dùng 很 trong câu 比: nói 我比他高, không nói 我比他很高。',
@@ -389,7 +389,7 @@ export const GRAMMAR_POINTS = [
     },
   },
   {
-    id: 'le', pattern: 'động từ + 了',
+    id: 'le', level: 2, pattern: 'động từ + 了',
     title: { vi: 'Đã làm xong 了', en: 'Completed actions with 了', zh: '助词“了”', ko: '조사 了 (완료)', ja: '助詞「了」（完了）' },
     explain: {
       vi: '了 sau động từ chỉ việc đã hoàn thành: 我吃了 (tôi ăn rồi), 他去了学校 (anh ấy đã đi học). Phủ định dùng 没 + động từ, bỏ 了: 我没吃。',
@@ -413,7 +413,7 @@ export const GRAMMAR_POINTS = [
     },
   },
   {
-    id: 'guo', pattern: 'động từ + 过',
+    id: 'guo', level: 3, pattern: 'động từ + 过',
     title: { vi: 'Từng trải nghiệm 过', en: 'Past experience with 过', zh: '助词“过”', ko: '조사 过 (경험)', ja: '助詞「过」（経験）' },
     explain: {
       vi: '过 sau động từ chỉ việc đã từng làm ít nhất một lần: 我去过中国 (tôi đã từng đi Trung Quốc). Phủ định: 没去过. Khác 了: 了 nhấn việc vừa xong, 过 nhấn kinh nghiệm.',
@@ -437,7 +437,7 @@ export const GRAMMAR_POINTS = [
     },
   },
   {
-    id: 'zhengzai', pattern: '正在 / 在 + động từ',
+    id: 'zhengzai', level: 3, pattern: '正在 / 在 + động từ',
     title: { vi: 'Đang làm 正在', en: 'Actions in progress: 正在', zh: '“正在”', ko: '正在 (진행 중)', ja: '「正在」（進行中）' },
     explain: {
       vi: '正在 (hoặc 在) trước động từ chỉ việc đang diễn ra lúc này: 我正在吃饭 (tôi đang ăn cơm). Có thể thêm 呢 ở cuối câu: 他在睡觉呢。',
@@ -461,7 +461,7 @@ export const GRAMMAR_POINTS = [
     },
   },
   {
-    id: 'gei', pattern: '给 + người + vật',
+    id: 'gei', level: 2, pattern: '给 + người + vật',
     title: { vi: 'Cho / đưa 给', en: 'Giving with 给', zh: '动词“给”', ko: '동사 给 (주다)', ja: '動詞「给」（あげる）' },
     explain: {
       vi: '给 = cho/đưa: 我给妈妈花 (tôi tặng mẹ hoa). 给 cũng làm giới từ "cho, vì": 给我一杯水 (cho tôi một cốc nước). Thứ tự: người nhận đứng trước vật.',
@@ -485,7 +485,7 @@ export const GRAMMAR_POINTS = [
     },
   },
   {
-    id: 'shenme', pattern: '什么 / 谁 / 哪儿 / 多少',
+    id: 'shenme', level: 2, pattern: '什么 / 谁 / 哪儿 / 多少',
     title: { vi: 'Từ để hỏi', en: 'Question words', zh: '疑问词', ko: '의문사', ja: '疑問詞' },
     explain: {
       vi: 'Từ để hỏi đứng đúng vị trí của thông tin cần hỏi, thứ tự câu không đổi: 你吃什么？ (Bạn ăn gì?), 这是谁？ (Đây là ai?), 你去哪儿？ (Bạn đi đâu?), 多少钱？ (Bao nhiêu tiền?)',
@@ -509,7 +509,7 @@ export const GRAMMAR_POINTS = [
     },
   },
   {
-    id: 'measure', pattern: 'số + lượng từ + danh từ',
+    id: 'measure', level: 2, pattern: 'số + lượng từ + danh từ',
     title: { vi: 'Lượng từ (个, 只, 本...)', en: 'Measure words (个, 只, 本...)', zh: '量词', ko: '양사 (个·只·本…)', ja: '量詞（个・只・本…）' },
     explain: {
       vi: 'Giữa số đếm và danh từ phải có lượng từ: 一个人 (một người), 一只猫 (một con mèo), 一本书 (một quyển sách), 一杯茶 (một tách trà). 个 dùng được cho nhiều vật khi chưa biết lượng từ riêng.',
@@ -533,7 +533,7 @@ export const GRAMMAR_POINTS = [
     },
   },
   {
-    id: 'time-order', pattern: 'thời gian + chủ ngữ + động từ',
+    id: 'time-order', level: 2, pattern: 'thời gian + chủ ngữ + động từ',
     title: { vi: 'Thứ tự thời gian trong câu', en: 'Time words in sentences', zh: '时间词的位置', ko: '시간 표현의 위치', ja: '時間表現の位置' },
     explain: {
       vi: 'Từ chỉ thời gian (今天, 明天, 早上) đứng đầu câu hoặc ngay sau chủ ngữ, trước động từ: 我明天去学校. Không đặt thời gian ở cuối câu như tiếng Việt.',
@@ -557,7 +557,7 @@ export const GRAMMAR_POINTS = [
     },
   },
   {
-    id: 'ba-sentence', pattern: '把 + vật + động từ',
+    id: 'ba-sentence', level: 3, pattern: '把 + vật + động từ',
     title: { vi: 'Câu chữ 把', en: 'The 把 construction', zh: '“把”字句', ko: '把 구문', ja: '「把」構文' },
     explain: {
       vi: '把 đưa tân ngữ lên trước động từ để nhấn việc xử lý vật đó: 把书放在桌子上 (đặt sách lên bàn), 把门关上 (đóng cửa lại). Sau động từ thường có thêm thành phần chỉ kết quả/vị trí.',
@@ -606,4 +606,61 @@ export function grammarExampleText(example, lang) {
 // Kiểm tra đáp án bài tập ngữ pháp.
 export function checkGrammarAnswer(point, pickedIndex) {
   return !!point && pickedIndex === point.quiz.answerIndex;
+}
+
+// ---------- Bài tập ngữ pháp theo cấp (mới v1.18) ----------
+
+export const GRAMMAR_LEVELS = [1, 2, 3];
+export const GRAMMAR_EXERCISE_QUESTIONS = 8;
+
+function shuffleArr(arr, rand) {
+  const a = arr.slice();
+  const r = rand || Math.random;
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(r() * (i + 1));
+    const t = a[i];
+    a[i] = a[j];
+    a[j] = t;
+  }
+  return a;
+}
+
+// Các điểm ngữ pháp thuộc một cấp (1 = cơ bản, 2 = trung bình, 3 = nâng cao).
+export function grammarByLevel(level) {
+  return GRAMMAR_POINTS.filter((g) => (g.level || 1) === level);
+}
+
+// Số điểm ngữ pháp của từng cấp: [{level, total}].
+export function grammarLevelCounts() {
+  return GRAMMAR_LEVELS.map((level) => ({ level, total: grammarByLevel(level).length }));
+}
+
+// Một lượt bài tập ngữ pháp theo cấp: trộn câu hỏi "chọn câu đúng" của các điểm
+// thuộc cấp đó (mỗi điểm một câu, không trùng điểm). Mỗi câu:
+// {pointId, pattern, options (đã xáo), answerIndex}.
+export function makeGrammarExercise(level, count, rand) {
+  const points = shuffleArr(grammarByLevel(level), rand);
+  const n = Math.min(count || GRAMMAR_EXERCISE_QUESTIONS, points.length);
+  return points.slice(0, n).map((g) => {
+    const opts = g.quiz.options.map((o, i) => ({ zh: o.zh, pinyin: o.pinyin, isAnswer: i === g.quiz.answerIndex }));
+    const shuffled = shuffleArr(opts, rand);
+    return {
+      pointId: g.id,
+      pattern: g.pattern,
+      options: shuffled.map((o) => ({ zh: o.zh, pinyin: o.pinyin })),
+      answerIndex: shuffled.findIndex((o) => o.isAnswer),
+    };
+  });
+}
+
+// Chấm một lượt bài tập ngữ pháp: answers là mảng chỉ số đã chọn theo thứ tự câu.
+export function scoreGrammarExercise(questions, answers) {
+  let correct = 0;
+  const wrongIds = [];
+  (questions || []).forEach((q, i) => {
+    if ((answers || [])[i] === q.answerIndex) correct += 1;
+    else wrongIds.push(q.pointId);
+  });
+  const total = (questions || []).length;
+  return { correct, total, pct: total > 0 ? Math.round((correct / total) * 100) : 0, wrongIds };
 }

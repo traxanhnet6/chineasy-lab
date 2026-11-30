@@ -1,5 +1,47 @@
 # Chineasy Lab — tiến độ
 
+## 2026-11-30 — bản 1.18: đủ 12 tính năng vòng 4 (210 test PASS, đã đóng zip + push GitHub)
+
+Theo lệnh Bui chốt thẻ chọn 15:49 ngày 2026-11-30 "đủ 12 tính năng vòng 4"
+(cả 12 đều miễn phí, nội dung tự soạn nguyên bản, giao diện + Hướng dẫn đủ
+5 tiếng; riêng bài kiểm tra HSK từng cấp nằm trong màn HSK vốn là Premium):
+
+- **Chính tả câu dài & điền từ hội thoại** (longdict.js + LongDictScreen): câu
+  ví dụ ≥8 chữ Hán, chấm theo % ký tự đúng (đạt 80% qua — số tạm); điền từ còn
+  thiếu vào câu thoại, 4 lựa chọn ưu tiên cùng nhóm.
+- **Học qua tin ngắn tự soạn** (news.js + NewsScreen): 6 bài tin × 5 câu + 3 câu
+  hỏi đọc hiểu; chạm từ (tokenizeLine) tra nghĩa + nghe, nghe từng câu.
+- **Sổ tay ngữ pháp + bài tập theo cấp** (grammarnotebook.js + GrammarNoteScreen;
+  grammar.js thêm trường level 1–3 cho 24 điểm + makeGrammarExercise): tab bài
+  tập theo cấp + tab sổ tay CRUD (tối đa 200 mục — số tạm), lưu điểm sai vào sổ.
+- **Ghép câu tốc độ theo chủ đề** (sentencerace.js + SentenceRaceScreen): 10 chủ
+  đề đời sống, 60 giây (số tạm), điểm gốc 10 + thưởng tốc độ ≤10 (số tạm).
+- **Luyện viết đoạn văn ngắn** (writing.js + WritingScreen): 6 đề, từ gợi ý chạm
+  nghe/chèn, câu mở đầu mẫu, chấm tham khảo 60 điểm từ gợi ý + 40 điểm độ dài
+  (40 chữ Hán trọn điểm — số tạm); nháp lưu theo đề.
+- **Kiểm tra định kỳ cuối tuần** (weeklytest.js + WeeklyTestScreen): nghe 5 +
+  đọc 10 + viết 5 + nói 3 (số tạm), kỳ hạn 7 ngày (số tạm), điểm từng kỹ năng.
+- **Lộ trình HSK 1→3 + bài kiểm tra từng cấp** (hsk.js mở rộng + HskScreen):
+  10 câu/cấp, đạt 80% qua (số tạm), mở cấp khi học ≥80% cấp trước hoặc qua
+  kiểm tra (số tạm).
+- **Từ vựng theo ngành nghề**: +40 từ (Du lịch & tham quan, Kinh doanh, Y tế &
+  sức khỏe, Công nghệ & internet) đủ 5 tiếng + 40 hình SVG mới + bảng giản→phồn
+  mở rộng; tổng 230 từ / 23 nhóm / lộ trình 12 cấp.
+- **Thẻ học hai mặt từ sổ tay** (nbflash.js + NbFlashScreen): lật thẻ tự chấm +
+  đố nghĩa (cần ≥4 mục sổ tay).
+- **Nhắc ôn thông minh** (smarthour.js + thẻ ở Tiến độ; activity.js ghi giờ học):
+  đoán giờ quen thuộc (tối thiểu 3 mẫu — số tạm), mặc định 19:00, định danh
+  thông báo riêng không đụng nhắc khác.
+- **Thống kê phát âm theo âm tiết** (speakstats.js + SpeakStatsScreen; SpeakScreen
+  + WeeklyTestScreen ghi mỗi lần nói): giữ 200 lần gần nhất (số tạm), âm yếu
+  dưới 60 điểm (số tạm).
+- **Học nhóm gia đình** (family.js + FamilyScreen; storage.loadProfileSummaries):
+  bảng điểm mọi hồ sơ trên máy, đổi hồ sơ qua màn tài khoản (không bỏ mật khẩu).
+- i18n: +132 khóa × 5 tiếng, Hướng dẫn mục 15 × 5 tiếng; version 1.18.0.
+- Kiểm chứng: `node test/run-tests.mjs` **210 PASS / 0 FAIL**; parse JSX sạch
+  toàn bộ file mới; kiểm lại trên bản giải nén sạch từ zip. CHƯA dựng APK
+  (chờ lệnh riêng của Bui), chưa chạy máy thật.
+
 ## 2026-11-30 — bản 1.17: đủ 12 tính năng vòng 3 (đã viết xong mã, CHƯA chạy test)
 
 Theo lệnh Bui 15:08 ngày 2026-11-30 "Làm đủ 12 tính năng vòng 3" (cả 12 đều

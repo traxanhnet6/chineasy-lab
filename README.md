@@ -1,4 +1,4 @@
-# Chineasy Lab v1.17
+# Chineasy Lab v1.18
 
 Ứng dụng Android học tiếng Trung qua hình ảnh — React Native + Expo.
 **Đường học chính Việt → Trung dành cho người Việt** (có thêm tiếng Anh, Trung, Hàn, Nhật).
@@ -26,6 +26,41 @@ phục vụ vòng **học → ôn ngắt quãng**. Phương pháp đầy đủ:
 
 Mọi bài học đều đi theo vòng: **xem hình/câu chuyện → nghe → tự nhớ → luyện →
 kiểm tra → ôn lại theo lịch**. (Trong ứng dụng: Hướng dẫn mục 12, đủ 5 tiếng.)
+
+## Tính năng mới v1.18 (12 tính năng vòng 4 — đều miễn phí)
+
+- **Chính tả câu dài & điền từ hội thoại**: nghe câu dài (tối thiểu 8 chữ Hán)
+  gõ lại, chấm theo % ký tự đúng (đạt 80% là qua — *số tạm*); điền từ còn thiếu
+  vào câu thoại trong hội thoại mẫu (4 lựa chọn).
+- **Học qua tin ngắn tự soạn**: 6 bài tin (thời tiết, trường học, thành phố,
+  công nghệ, sức khỏe, du lịch) — chạm từ tra nghĩa + nghe, cuối bài 3 câu hỏi
+  đọc hiểu.
+- **Sổ tay ngữ pháp cá nhân + bài tập theo cấp**: 24 điểm ngữ pháp gắn cấp 1–3,
+  bài tập chọn câu đúng theo cấp; sổ tay riêng lưu điểm cần nhớ + ghi chú +
+  ví dụ tự đặt (tối đa 200 mục — *số tạm*).
+- **Ghép câu tốc độ theo chủ đề đời sống**: chọn 1 trong 10 chủ đề, 60 giây ghép
+  câu (*số tạm*), điểm gốc 10 + thưởng tốc độ tối đa 10 (*số tạm*).
+- **Luyện viết đoạn văn ngắn**: 6 đề viết với từ gợi ý + câu mở đầu mẫu; chấm
+  tham khảo theo số từ gợi ý đã dùng (60 điểm) + độ dài bài (40 điểm, đạt
+  40 chữ Hán trọn điểm — *số tạm*).
+- **Kiểm tra định kỳ cuối tuần**: bài kiểm tra tổng hợp nghe (5 câu) – đọc
+  (10 câu) – viết (5 câu) – nói (3 câu) mỗi 7 ngày (*số tạm*), điểm từng kỹ
+  năng + điểm chung.
+- **Lộ trình HSK 1 → 3 + bài kiểm tra từng cấp**: 10 câu/cấp, đạt 80% là qua
+  (*số tạm*); mở cấp sau khi học đủ 80% từ cấp trước hoặc qua bài kiểm tra.
+- **Từ vựng theo ngành nghề**: thêm 4 nhóm mới — Du lịch & tham quan, Kinh
+  doanh, Y tế & sức khỏe, Công nghệ & internet (40 từ mới, đủ 5 tiếng, 40 hình
+  minh họa mới). Tổng: **230 từ, 23 nhóm, lộ trình 12 cấp**.
+- **Thẻ học hai mặt từ sổ tay**: thẻ tự tạo từ sổ tay từ vựng (lật thẻ tự chấm
+  nhớ/chưa nhớ + đố nghĩa trắc nghiệm).
+- **Nhắc ôn thông minh**: nhật ký hoạt động ghi thêm giờ học; ứng dụng đoán giờ
+  học quen thuộc nhất (cần tối thiểu 3 lượt có ghi giờ — *số tạm*) và nhắc đúng
+  giờ đó (mặc định 19:00 khi chưa đủ dữ liệu).
+- **Thống kê phát âm theo âm tiết**: ghi lại từng lần luyện nói (giữ 200 lần gần
+  nhất — *số tạm*), hiện âm tiết + thanh điệu hay sai nhất và các từ chứa âm yếu
+  để học lại.
+- **Học nhóm gia đình**: bảng điểm chung của mọi hồ sơ trên máy (khách + các tài
+  khoản) theo điểm tuần; đổi hồ sơ vẫn phải đăng nhập.
 
 ## Tính năng mới v1.17 (12 tính năng vòng 3 — đều miễn phí)
 

@@ -5,6 +5,7 @@ import { answerStats, weakestWords } from '../data/mistakes';
 import { GOAL_OPTIONS, currentStreak, bestStreak, last7Days, activityTotals, todayGoalProgress } from '../data/activity';
 import { BADGES, badgesEarned, countGoalDays, countSessions } from '../data/weekly';
 import { REMINDER_HOURS } from '../data/reminder';
+import { habitualHour, smartReminderTime } from '../data/smarthour';
 import { todayStr } from '../data/srs';
 import { buildExport, serializeExport, exportSummary, exportFileName } from '../data/export';
 import { checkForUpdate, downloadAndApplyUpdate } from '../updates';
@@ -24,8 +25,8 @@ const BADGE_KEY = {
 export default function ProgressScreen({
   learned, quizStats, premium, premiumDays, lang, script,
   activity, mistakes, reminder, soundOn,
-  srs, notebook, notes, levelTests, account, dueReminder,
-  onOpenPremium, onResetProgress, onSetGoal, onSetReminder, onSetSound, onSetDueReminder,
+  srs, notebook, notes, levelTests, account, dueReminder, smartReminder,
+  onOpenPremium, onResetProgress, onSetGoal, onSetReminder, onSetSound, onSetDueReminder, onSetSmartReminder,
   onPickLang, onPickScript,
 }) {
   const [updateMsg, setUpdateMsg] = useState('');
@@ -79,11 +80,14 @@ export default function ProgressScreen({
   const reminderHour = reminder ? reminder.hour : 19;
   const dueOn = !!(dueReminder && dueReminder.enabled);
   const dueHour = dueReminder ? dueReminder.hour : 19;
+  const smartOn = !!(smartReminder && smartReminder.enabled);
+  const smartHour = smartReminderTime(activity);
+  const hasHabit = habitualHour(activity) !== null;
 
   // Xuất tiến độ: gom toàn bộ tiến độ của tài khoản hiện tại thành JSON rồi chia sẻ.
   const handleExport = async () => {
     const exportObj = buildExport({
-      appVersion: '1.17.0',
+      appVersion: '1.18.0',
       account: account ? { username: account.username, displayName: account.displayName } : null,
       lang,
       script,
@@ -308,6 +312,23 @@ export default function ProgressScreen({
           <Text style={styles.premiumBtnText}>{dueOn ? t(lang, 'reminderOff') : t(lang, 'reminderOn')}</Text>
         </TouchableOpacity>
         <Text style={styles.note}>{t(lang, 'dueReminderNote')}</Text>
+      </View>
+
+      <View style={styles.card}>
+        <Text style={styles.title}>{t(lang, 'smartReminderTitle')}</Text>
+        <Text style={styles.line}>{t(lang, 'smartReminderDesc')}</Text>
+        <Text style={styles.line}>{smartOn ? t(lang, 'reminderOn') : t(lang, 'reminderOff')}</Text>
+        <Text style={styles.line}>
+          {hasHabit
+            ? t(lang, 'smartReminderAt', { h: smartHour })
+            : t(lang, 'smartReminderDefault', { h: smartHour })}
+        </Text>
+        <TouchableOpacity
+          style={[styles.premiumBtn, smartOn && styles.offBtn]}
+          onPress={() => onSetSmartReminder && onSetSmartReminder({ enabled: !smartOn })}
+        >
+          <Text style={styles.premiumBtnText}>{smartOn ? t(lang, 'reminderOff') : t(lang, 'reminderOn')}</Text>
+        </TouchableOpacity>
       </View>
 
       <View style={styles.card}>

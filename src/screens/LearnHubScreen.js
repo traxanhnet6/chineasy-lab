@@ -53,6 +53,15 @@ const ITEMS = [
   { view: 'report', title: 'learnReport', desc: 'learnReportDesc' },
   { view: 'kids', title: 'learnKids', desc: 'learnKidsDesc' },
   { view: 'confusables', title: 'learnConfusable', desc: 'learnConfusableDesc' },
+  { view: 'longdict', title: 'learnLongDict', desc: 'learnLongDictDesc' },
+  { view: 'news', title: 'learnNews', desc: 'learnNewsDesc' },
+  { view: 'grammarnote', title: 'learnGrammarNote', desc: 'learnGrammarNoteDesc' },
+  { view: 'sentencerace', title: 'learnSentenceRace', desc: 'learnSentenceRaceDesc' },
+  { view: 'writing', title: 'learnWriting', desc: 'learnWritingDesc' },
+  { view: 'weeklytest', title: 'learnWeeklyTest', desc: 'learnWeeklyTestDesc' },
+  { view: 'nbflash', title: 'learnNbFlash', desc: 'learnNbFlashDesc' },
+  { view: 'speakstats', title: 'learnSpeakStats', desc: 'learnSpeakStatsDesc' },
+  { view: 'family', title: 'learnFamily', desc: 'learnFamilyDesc' },
 ];
 
 export default function LearnHubScreen({ lang, script, dueCount, dueReview, premium, activity, onOpen }) {
