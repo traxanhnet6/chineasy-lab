@@ -120,3 +120,111 @@ export function scorePinyin(questions, answers) {
   });
   return { correct, total: qs.length, pct: qs.length > 0 ? Math.round((correct / qs.length) * 100) : 0 };
 }
+
+// ---------- Hoạt hình miệng/lưỡi: nhóm vị trí lưỡi + bật hơi + mô tả 5 tiếng ----------
+
+export const TONGUE_BY_INITIAL = {
+  b: 'labial', p: 'labial', m: 'labial', f: 'labial', w: 'labial',
+  d: 'alveolar', t: 'alveolar', n: 'alveolar', l: 'alveolar',
+  g: 'velar', k: 'velar', h: 'velar',
+  j: 'palatal', q: 'palatal', x: 'palatal', y: 'palatal',
+  zh: 'retroflex', ch: 'retroflex', sh: 'retroflex', r: 'retroflex',
+  z: 'dental', c: 'dental', s: 'dental',
+};
+
+export const ASPIRATED = ['p', 't', 'k', 'q', 'ch', 'c'];
+
+export function tongueOf(letter) {
+  return TONGUE_BY_INITIAL[letter] || 'vowel';
+}
+
+export function isAspirated(letter) {
+  return ASPIRATED.indexOf(letter) >= 0;
+}
+
+export const TONGUE_DESC = {
+  labial: {
+    vi: 'Hai môi khép lại rồi bật ra. b = không bật hơi, p = bật hơi mạnh (đặt tờ giấy trước miệng sẽ rung), m = âm mũi (hơi qua mũi), f = răng trên chạm môi dưới.',
+    en: 'Close both lips, then release. b = no puff of air, p = strong puff (a paper in front of your mouth will flutter), m = nasal (air through the nose), f = upper teeth on the lower lip.',
+    zh: '双唇先闭合再放开。b 不送气，p 送气强（嘴前放纸会动），m 是鼻音（气从鼻子出），f 是上牙碰下唇。',
+    ko: '두 입술을 닫았다가 열어요. b는 바람이 없고, p는 바람이 세요(입 앞 종이가 흔들려요), m은 콧소리, f는 윗니가 아랫입술에 닿아요.',
+    ja: '両唇を閉じてから開きます。b は息を吹かず、p は強く息を吹きます（口の前の紙が揺れます）、m は鼻音、f は上の歯が下唇に触れます。',
+  },
+  alveolar: {
+    vi: 'Đầu lưỡi chạm lợi trên (ngay sau răng trên) rồi bật ra. d = không bật hơi, t = bật hơi mạnh, n = âm mũi, l = hơi thoát hai bên lưỡi.',
+    en: 'Touch the tip of your tongue to the upper gum ridge (right behind the upper teeth), then release. d = no puff, t = strong puff, n = nasal, l = air escapes around the sides of the tongue.',
+    zh: '舌尖碰上牙龈（上牙后面）再放开。d 不送气，t 送气强，n 是鼻音，l 是气从舌头两边出。',
+    ko: '혀끝을 윗잇몸(윗니 바로 뒤)에 댔다가 떼어요. d는 바람 없음, t는 바람 세게, n은 콧소리, l은 혀 양쪽으로 바람이 빠져요.',
+    ja: '舌先を上の歯茎（上の歯のすぐ後ろ）に触れてから離します。d は息なし、t は強い息、n は鼻音、l は舌の両側から息が抜けます。',
+  },
+  velar: {
+    vi: 'Cuống lưỡi (phần sau lưỡi) nâng lên chạm vòm mềm phía sau. g = không bật hơi, k = bật hơi mạnh, h = hơi xát qua cổ họng.',
+    en: 'Raise the back of your tongue to the soft palate at the back. g = no puff, k = strong puff, h = friction in the throat.',
+    zh: '舌根抬起碰后面的软腭。g 不送气，k 送气强，h 是喉咙摩擦音。',
+    ko: '혀의 뒷부분을 뒤쪽 연구개에 대요. g는 바람 없음, k는 바람 세게, h는 목구멍 마찰음이에요.',
+    ja: '舌の奥を後ろの軟口蓋に触れます。g は息なし、k は強い息、h は喉の摩擦音です。',
+  },
+  palatal: {
+    vi: 'Mặt lưỡi nâng sát vòm cứng phía trước, miệng hơi dẹt như cười. j = không bật hơi, q = bật hơi mạnh, x = hơi xát nhẹ.',
+    en: 'Raise the front of your tongue close to the hard palate, mouth slightly flat like a smile. j = no puff, q = strong puff, x = light friction.',
+    zh: '舌面前部抬起贴近硬腭，嘴角微平像微笑。j 不送气，q 送气强，x 是轻摩擦音。',
+    ko: '혀 앞부분을 경구개에 가깝게 올리고 입은 살짝 웃는 모양이에요. j는 바람 없음, q는 바람 세게, x는 가벼운 마찰음이에요.',
+    ja: '舌の前部を硬口蓋に近づけ、口は少し笑う形にします。j は息なし、q は強い息、x は軽い摩擦音です。',
+  },
+  retroflex: {
+    vi: 'UỐN LƯỠI: đầu lưỡi cong ngược lên chạm vòm cứng phía sau. zh = không bật hơi, ch = bật hơi mạnh, sh = hơi xát, r = rung nhẹ. Đây là nhóm âm đặc trưng nhất của tiếng Trung!',
+    en: 'CURL YOUR TONGUE: curl the tip of your tongue back to touch the hard palate. zh = no puff, ch = strong puff, sh = friction, r = light vibration. This is the most distinctive sound group in Chinese!',
+    zh: '【卷舌】舌尖向后卷起碰硬腭。zh 不送气，ch 送气强，sh 是摩擦音，r 轻微振动。这是中文最有特色的音！',
+    ko: '【혀 말기】혀끝을 뒤로 말아 경구개에 대요. zh는 바람 없음, ch는 바람 세게, sh는 마찰음, r은 가벼운 떨림이에요. 중국어에서 가장 특징적인 소리예요!',
+    ja: '【舌を巻く】舌先を後ろに巻いて硬口蓋に触れます。zh は息なし、ch は強い息、sh は摩擦音、r は軽い振動です。中国語で最も特徴的な音です！',
+  },
+  dental: {
+    vi: 'Đầu lưỡi chạm mặt sau răng trên, không uốn. z = không bật hơi, c = bật hơi mạnh, s = hơi xát (như tiếng "xì").',
+    en: 'Touch the tip of your tongue to the back of the upper teeth, no curling. z = no puff, c = strong puff, s = friction (like a hiss).',
+    zh: '舌尖碰上牙背面，不卷舌。z 不送气，c 送气强，s 是摩擦音（像嘶嘶声）。',
+    ko: '혀끝을 윗니 뒤에 대고 말지 않아요. z는 바람 없음, c는 바람 세게, s는 마찰음(쉬 소리)이에요.',
+    ja: '舌先を上の歯の裏に触れ、巻きません。z は息なし、c は強い息、s は摩擦音（シューという音）です。',
+  },
+  vowel: {
+    vi: 'Vận mẫu là âm chính của âm tiết: a mở miệng to, o môi tròn, e miệng dẹt hơi mở, i môi dẹt như cười, u môi tròn nhỏ, ü môi tròn như u nhưng lưỡi như i.',
+    en: 'Finals are the main sound of a syllable: a = mouth wide open, o = round lips, e = mouth slightly flat and open, i = lips flat like a smile, u = small round lips, ü = round lips like u but tongue like i.',
+    zh: '韵母是音节的主要声音：a 张大嘴，o 圆唇，e 嘴微扁微开，i 嘴扁像微笑，u 小圆唇，ü 圆唇像 u 但舌头像 i。',
+    ko: '운모는 음절의 중심 소리예요: a는 입 크게, o는 입술 둥글게, e는 입 살짝 납작하게, i는 웃는 입, u는 작고 둥근 입술, ü는 u 같은 입술에 i 같은 혀예요.',
+    ja: '韻母は音節の中心の音です：a は口を大きく、o は唇を丸く、e は口を少し平たく、i は笑う口、u は小さく丸い唇、ü は u の唇で i の舌です。',
+  },
+};
+
+export function tongueDesc(type, lang) {
+  const d = TONGUE_DESC[type] || TONGUE_DESC.vowel;
+  return d[lang] || d.vi;
+}
+
+// Ngân hàng thanh điệu cho bài tập nghe chọn thanh.
+export const TONE_BANK = [
+  { pinyin: 'mā', hanzi: '妈', tone: 1 }, { pinyin: 'má', hanzi: '麻', tone: 2 },
+  { pinyin: 'mǎ', hanzi: '马', tone: 3 }, { pinyin: 'mà', hanzi: '骂', tone: 4 },
+  { pinyin: 'ma', hanzi: '吗', tone: 0 },
+  { pinyin: 'bā', hanzi: '八', tone: 1 }, { pinyin: 'bá', hanzi: '拔', tone: 2 },
+  { pinyin: 'bǎ', hanzi: '把', tone: 3 }, { pinyin: 'bà', hanzi: '爸', tone: 4 },
+  { pinyin: 'shī', hanzi: '师', tone: 1 }, { pinyin: 'shí', hanzi: '十', tone: 2 },
+  { pinyin: 'shǐ', hanzi: '史', tone: 3 }, { pinyin: 'shì', hanzi: '是', tone: 4 },
+  { pinyin: 'yī', hanzi: '一', tone: 1 }, { pinyin: 'yí', hanzi: '姨', tone: 2 },
+  { pinyin: 'yǐ', hanzi: '椅', tone: 3 }, { pinyin: 'yì', hanzi: '亿', tone: 4 },
+];
+
+// Bài tập nghe chọn thanh điệu: nghe chữ ví dụ, chọn thanh 1–4/nhẹ.
+export function makeToneQuiz(count, rand) {
+  const r = rand || Math.random;
+  const out = [];
+  const n = count || 10;
+  for (let i = 0; i < n; i++) {
+    const item = TONE_BANK[Math.floor(r() * TONE_BANK.length)];
+    out.push({
+      hanzi: item.hanzi,
+      pinyin: item.pinyin,
+      answer: item.tone,
+      options: shuffle([0, 1, 2, 3, 4], r),
+    });
+  }
+  return out;
+}

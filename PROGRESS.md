@@ -27,11 +27,14 @@ Theo phán Bui 13:01 ngày 2026-11-30 "Tính năng học còn khá sơ xài" + c
   nhật" ở Tiến độ; cập nhật nội dung/giao diện qua server không cần cài lại APK,
   đổi thư viện gốc vẫn cần dựng APK mới. Thư viện mới: expo-av (ghi âm),
   expo-notifications (nhắc học), expo-updates (OTA).
-- Test offline 169 PASS / 0 FAIL; Babel parse 81 tệp OK. **Đã dựng, chờ Bui thử trên máy thật.**
-- **Chốt bổ sung 13:23–13:24**: cốt lõi = lặp lại ngắt quãng (mọi từ đã học vào
+- Test offline 171 PASS / 0 FAIL; Babel parse 82 tệp OK. **Đã dựng, chờ Bui thử trên máy thật.**
+- **Chốt bổ sung 13:23–13:26**: cốt lõi = lặp lại ngắt quãng (mọi từ đã học vào
   lịch ôn SRS; Học thêm hiện số mục đến hạn hôm nay; học mới có cổng nhắc ôn
   trước); âm thanh đúng (chuông vui) / sai (tiếng trầm nhẹ) tự tổng hợp WAV phát
-  ở mọi bài tập qua điểm ghi nhận trả lời chung, có nút bật/tắt ở Tiến độ.
+  ở mọi bài tập qua điểm ghi nhận trả lời chung, có nút bật/tắt ở Tiến độ;
+  **khóa Pinyin chặng 0** đầu lộ trình: hoạt hình miệng/lưỡi SVG theo từng âm
+  (uốn lưỡi zh/ch/sh/r, bật hơi p/t/k/q/ch, âm môi b/p/m/f...), mô tả vị trí
+  lưỡi đủ 5 tiếng, âm mẫu từng âm, bài tập nghe chọn âm + nghe chọn thanh.
 
 ## 2026-11-30 — bản 1.15: chọn dạng chữ giản thể / phồn thể (chờ Bui thử)
 

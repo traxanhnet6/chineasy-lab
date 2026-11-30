@@ -444,6 +444,7 @@ export default function App() {
               onOpenPremium={() => setShowPremium(true)}
               onOpenFlashcards={setFlashWords}
               onOpenLevelTest={(id) => { setLevelTestId(id); setLearnView('leveltest'); }}
+              onOpenPinyin={() => setLearnView('pinyin')}
               onBack={() => setLearnView(null)}
             />
           ) : learnView === 'leveltest' ? (
@@ -551,7 +552,7 @@ export default function App() {
           ) : learnView === 'hsk' ? (
             <HskScreen lang={lang} script={script} learned={learned} onBack={() => setLearnView(null)} onStudyDeck={setFlashWords} />
           ) : learnView === 'pinyin' ? (
-            <PinyinScreen lang={lang} onBack={() => setLearnView(null)} />
+            <PinyinScreen lang={lang} onSession={handleSession} onBack={() => setLearnView(null)} />
           ) : learnView === 'placement' ? (
             <PlacementScreen lang={lang} script={script} onBack={() => setLearnView(null)} />
           ) : learnView === 'culture' ? (

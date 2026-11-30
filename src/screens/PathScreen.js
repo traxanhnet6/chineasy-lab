@@ -10,7 +10,7 @@ import { levelNeedsPremium } from '../data/premium';
 // Lộ trình học theo cấp độ: mỗi cấp 2 nhóm chủ đề (20 từ).
 // Cấp sau mở khóa khi cấp trước đã học đủ 80% VÀ đã qua kiểm tra cuối cấp trước (đạt 80%).
 // Cấp 4–8 là nội dung Premium: bản miễn phí thấy khóa Premium, chạm vào mở màn hình gói.
-export default function PathScreen({ lang, learned, premium, levelTests, onOpenPremium, onOpenFlashcards, onOpenLevelTest, onBack }) {
+export default function PathScreen({ lang, learned, premium, levelTests, onOpenPremium, onOpenFlashcards, onOpenLevelTest, onOpenPinyin, onBack }) {
   const current = currentLevelIndex(VOCAB, learned);
   return (
     <ScrollView style={styles.wrap} contentContainerStyle={styles.content}>
@@ -20,6 +20,10 @@ export default function PathScreen({ lang, learned, premium, levelTests, onOpenP
         </TouchableOpacity>
         <Text style={styles.title}>{t(lang, 'pathTitle')}</Text>
       </View>
+      <TouchableOpacity style={styles.stage0Card} onPress={onOpenPinyin}>
+        <Text style={styles.stage0Title}>🎯 {t(lang, 'pinyinStage0')}</Text>
+        <Text style={styles.stage0Desc}>{t(lang, 'pinyinStage0Desc')}</Text>
+      </TouchableOpacity>
       {LEVELS.map((lv, i) => {
         const prog = levelProgress(lv, VOCAB, learned);
         const premLocked = levelNeedsPremium(i) && !premium;
@@ -89,6 +93,12 @@ const styles = StyleSheet.create({
   backBtn: { paddingVertical: 6, paddingRight: 12 },
   backText: { fontSize: 16, color: COLORS.brown, fontWeight: 'bold' },
   title: { fontSize: 24, color: COLORS.brownDark, fontWeight: 'bold' },
+  stage0Card: {
+    backgroundColor: COLORS.accentSoft, borderRadius: 18, borderWidth: 2, borderColor: COLORS.brown,
+    padding: 16, marginBottom: 14,
+  },
+  stage0Title: { fontSize: 19, color: COLORS.brownDark, fontWeight: 'bold' },
+  stage0Desc: { fontSize: 14, color: COLORS.text, marginTop: 5, lineHeight: 20 },
   card: {
     backgroundColor: COLORS.card, borderRadius: 18, borderWidth: 1, borderColor: COLORS.border,
     padding: 16, marginBottom: 12,

@@ -863,6 +863,18 @@ check('âm thanh đúng/sai: chuỗi bật/tắt đủ 5 tiếng + tệp WAV t�
     ['soundTitle', 'soundOn', 'soundOff'].every((k) => typeof i18n.t(l, k) === 'string' && i18n.t(l, k).length > 0))
   && readFileSync(join(root, 'assets/sounds/correct.wav')).length > 1000
   && readFileSync(join(root, 'assets/sounds/wrong.wav')).length > 1000);
+check('khóa Pinyin chặng 0: mọi thanh mẫu có nhóm lưỡi + mô tả vị trí đủ 5 tiếng + bật hơi đúng',
+  pinyinMod.INITIALS.every((it) => pinyinMod.TONGUE_BY_INITIAL[it.pinyin]
+    && ['vi', 'en', 'zh', 'ko', 'ja'].every((l) => pinyinMod.tongueDesc(pinyinMod.tongueOf(it.pinyin), l).length > 20))
+  && pinyinMod.tongueOf('zh') === 'retroflex' && pinyinMod.tongueOf('ch') === 'retroflex'
+  && pinyinMod.tongueOf('p') === 'labial' && pinyinMod.tongueOf('k') === 'velar'
+  && pinyinMod.isAspirated('p') && pinyinMod.isAspirated('ch') && !pinyinMod.isAspirated('b'));
+check('khóa Pinyin: bài tập nghe chọn thanh có đáp án + 5 lựa chọn 0-4',
+  (() => {
+    const qs = pinyinMod.makeToneQuiz(10, () => 0.42);
+    return qs.length === 10 && qs.every((q) => q.hanzi && q.options.length === 5
+      && q.options.includes(q.answer) && q.answer >= 0 && q.answer <= 4);
+  })());
 
 console.log(`\nKết quả: ${pass} PASS / ${fail} FAIL`);
 if (fail > 0) process.exit(1);

@@ -1,16 +1,23 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { INITIALS, FINALS, TONE_CHART, makePinyinSession, scorePinyin } from '../data/pinyin';
+import {
+  INITIALS, FINALS, TONE_CHART, makePinyinSession, scorePinyin,
+  tongueOf, isAspirated, tongueDesc, makeToneQuiz,
+} from '../data/pinyin';
+import PinyinMouth from '../components/PinyinMouth';
+import { playCorrect, playWrong } from '../sound';
 import { COLORS } from '../theme';
 import { speakHanzi, speakSlow } from '../speech';
 import { t } from '../i18n';
 
-// Khóa Pinyin kiểu SuperChinese: bảng thanh mẫu + vận mẫu + thanh điệu (chạm để nghe),
-// rồi bài tập nghe âm tiết → chọn Pinyin đúng.
-export default function PinyinScreen({ lang, onBack }) {
-  const [tab, setTab] = useState('chart'); // 'chart' | 'quiz'
+// Khóa Pinyin (chặng 0 của lộ trình): bảng thanh mẫu + vận mẫu + thanh điệu (chạm để nghe),
+// hoạt hình miệng/lưỡi theo từng âm (uốn lưỡi zh/ch/sh/r, bật hơi p/t/k/q/ch...),
+// bài tập nghe âm tiết → chọn Pinyin, nghe → chọn thanh điệu.
+export default function PinyinScreen({ lang, onSession, onBack }) {
+  const [tab, setTab] = useState('chart'); // 'chart' | 'mouth' | 'quiz' | 'tone'
+  const [selected, setSelected] = useState(INITIALS[14]); // zh — âm uốn lưỡi đặc trưng
   const [round, setRound] = useState(0);
-  const questions = useMemo(() => makePinyinSession(10), [round]);
+  const questions = useMemo(() => (tab === 'tone' ? makeToneQuiz(10) : makePinyinSession(10)), [round, tab]);
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState([]);
   const [picked, setPicked] = useState(null);
@@ -19,12 +26,13 @@ export default function PinyinScreen({ lang, onBack }) {
   const q = questions[index];
   const qHanzi = q && q.hanzi;
   useEffect(() => {
-    if (tab === 'quiz' && qHanzi && !picked && !done) speakHanzi(qHanzi);
+    if ((tab === 'quiz' || tab === 'tone') && qHanzi && !picked && !done) speakHanzi(qHanzi);
   }, [tab, index, round, qHanzi, picked, done]);
 
   const pick = (value) => {
-    if (picked) return;
+    if (picked !== null && picked !== undefined) return;
     setPicked(value);
+    if (q) { if (value === q.answer) playCorrect(); else playWrong(); }
   };
 
   const next = () => {
@@ -32,6 +40,7 @@ export default function PinyinScreen({ lang, onBack }) {
     if (index + 1 >= questions.length) {
       setAnswers(all);
       setDone(true);
+      if (onSession) onSession();
     } else {
       setAnswers(all);
       setIndex(index + 1);
@@ -63,14 +72,60 @@ export default function PinyinScreen({ lang, onBack }) {
           <Text style={[styles.modeText, tab === 'chart' && styles.modeTextOn]}>{t(lang, 'pinyinTabChart')}</Text>
         </TouchableOpacity>
         <TouchableOpacity
+          style={[styles.modeChip, tab === 'mouth' && styles.modeChipOn]}
+          onPress={() => setTab('mouth')}
+        >
+          <Text style={[styles.modeText, tab === 'mouth' && styles.modeTextOn]}>{t(lang, 'pinyinTabMouth')}</Text>
+        </TouchableOpacity>
+        <TouchableOpacity
           style={[styles.modeChip, tab === 'quiz' && styles.modeChipOn]}
-          onPress={() => setTab('quiz')}
+          onPress={() => { setTab('quiz'); restart(); }}
         >
           <Text style={[styles.modeText, tab === 'quiz' && styles.modeTextOn]}>{t(lang, 'pinyinTabQuiz')}</Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={[styles.modeChip, tab === 'tone' && styles.modeChipOn]}
+          onPress={() => { setTab('tone'); restart(); }}
+        >
+          <Text style={[styles.modeText, tab === 'tone' && styles.modeTextOn]}>{t(lang, 'pinyinTabTone')}</Text>
         </TouchableOpacity>
       </View>
     </View>
   );
+
+  if (tab === 'mouth') {
+    const tongue = tongueOf(selected.pinyin);
+    const aspirated = isAspirated(selected.pinyin);
+    const chip = (it) => (
+      <TouchableOpacity
+        key={it.pinyin}
+        style={[styles.soundChip, selected.pinyin === it.pinyin && styles.soundChipOn]}
+        onPress={() => { setSelected(it); speakHanzi(it.hanzi); }}
+      >
+        <Text style={[styles.soundChipText, selected.pinyin === it.pinyin && styles.soundChipTextOn]}>{it.pinyin}</Text>
+      </TouchableOpacity>
+    );
+    return (
+      <ScrollView style={styles.wrap} contentContainerStyle={styles.content}>
+        {header}
+        <Text style={styles.intro}>{t(lang, 'pinyinMouthHint')}</Text>
+        <View style={styles.mouthCard}>
+          <PinyinMouth tongue={tongue} aspirated={aspirated} />
+          <Text style={styles.mouthLetter}>{selected.pinyin} · {selected.example} · {selected.hanzi}</Text>
+          <Text style={styles.mouthAsp}>{aspirated ? t(lang, 'pinyinAspirated') : t(lang, 'pinyinNotAspirated')}</Text>
+          <Text style={styles.mouthDesc}>{tongueDesc(tongue, lang)}</Text>
+          <Text style={styles.mouthDesc}>{lang === 'en' ? selected.en : selected.vi}</Text>
+          <TouchableOpacity style={[styles.btn, styles.btnMain]} onPress={() => speakHanzi(selected.hanzi)}>
+            <Text style={styles.btnText}>{t(lang, 'listenPronunciation')}</Text>
+          </TouchableOpacity>
+        </View>
+        <Text style={styles.sectionTitle}>{t(lang, 'pinyinInitials')}</Text>
+        <View style={styles.chipWrap}>{INITIALS.map(chip)}</View>
+        <Text style={styles.sectionTitle}>{t(lang, 'pinyinFinals')}</Text>
+        <View style={styles.chipWrap}>{FINALS.map(chip)}</View>
+      </ScrollView>
+    );
+  }
 
   if (tab === 'chart') {
     return (
@@ -137,13 +192,13 @@ export default function PinyinScreen({ lang, onBack }) {
     );
   }
 
-  const answered = !!picked;
+  const answered = picked !== null && picked !== undefined;
   return (
     <ScrollView style={styles.wrap} contentContainerStyle={styles.content}>
       {header}
       <Text style={styles.counter}>{t(lang, 'questionCounter', { i: index + 1, n: questions.length })}</Text>
       <View style={styles.questionCard}>
-        <Text style={styles.ask}>{t(lang, 'pinyinAsk')}</Text>
+        <Text style={styles.ask}>{tab === 'tone' ? t(lang, 'pinyinToneAsk') : t(lang, 'pinyinAsk')}</Text>
         <View style={styles.listenRow}>
           <TouchableOpacity style={styles.listenBtn} onPress={() => speakHanzi(q.hanzi)}>
             <Text style={styles.listenText}>{t(lang, 'listenPronunciation')}</Text>
@@ -156,11 +211,11 @@ export default function PinyinScreen({ lang, onBack }) {
       </View>
       {q.options.map((opt) => (
         <TouchableOpacity
-          key={opt}
+          key={String(opt)}
           style={[styles.optBtn, answered && opt === q.answer && styles.optRight, answered && picked === opt && opt !== q.answer && styles.optWrong]}
           onPress={() => pick(opt)}
         >
-          <Text style={styles.optText}>{opt}</Text>
+          <Text style={styles.optText}>{tab === 'tone' ? (opt === 0 ? t(lang, 'pinyinToneLight') : String(opt)) : opt}</Text>
         </TouchableOpacity>
       ))}
       {answered ? (
@@ -242,4 +297,19 @@ const styles = StyleSheet.create({
   },
   btnMain: { backgroundColor: COLORS.brown, borderColor: COLORS.brown, paddingHorizontal: 18 },
   btnText: { color: '#FFFFFF', fontSize: 16, fontWeight: 'bold' },
+  mouthCard: {
+    backgroundColor: COLORS.card, borderRadius: 18, borderWidth: 1, borderColor: COLORS.border,
+    alignItems: 'center', padding: 16, marginBottom: 14,
+  },
+  mouthLetter: { fontSize: 24, color: COLORS.brownDark, fontWeight: 'bold', marginTop: 8 },
+  mouthAsp: { fontSize: 15, color: COLORS.accent, fontWeight: 'bold', marginTop: 4 },
+  mouthDesc: { fontSize: 14, color: COLORS.text, lineHeight: 21, textAlign: 'center', marginTop: 8 },
+  chipWrap: { flexDirection: 'row', flexWrap: 'wrap' },
+  soundChip: {
+    backgroundColor: COLORS.card, borderRadius: 12, borderWidth: 1, borderColor: COLORS.border,
+    paddingHorizontal: 13, paddingVertical: 8, marginRight: 8, marginBottom: 8,
+  },
+  soundChipOn: { backgroundColor: COLORS.accentSoft, borderColor: COLORS.brown },
+  soundChipText: { fontSize: 16, color: COLORS.text, fontWeight: 'bold' },
+  soundChipTextOn: { color: COLORS.brown },
 });
