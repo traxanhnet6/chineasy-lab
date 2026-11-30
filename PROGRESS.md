@@ -225,3 +225,31 @@ chưa chạy thử trên điện thoại thật (phát âm zh-CN phụ thuộc g
 - Đường học chính Việt → Trung: mở app lần đầu là giao diện + nghĩa + gợi nhớ tiếng Việt. Chọn English thì giao diện + nghĩa + gợi nhớ + câu ví dụ chuyển sang tiếng Anh để học tiếng Trung; zh/ko/ja có giao diện + nghĩa + câu ví dụ (gợi nhớ tạm hiện tiếng Việt, phát triển sau). Chữ Hán + Pinyin + phát âm zh-CN luôn giữ nguyên.
 - Nút chọn ngôn ngữ ở đầu màn hình (lưu lựa chọn trên máy). Trắc nghiệm đáp án theo tiếng đang chọn. Tìm kiếm tìm được bằng nghĩa mọi tiếng (gõ "cat" hay "고양이" đều ra 猫).
 - Version 1.10.0; test offline 35 PASS / 0 FAIL (thêm 7 kiểm tra i18n); esbuild parse JSX toàn bộ file OK. Gói mã nguồn: chineasy-lab-v1.10-source-2026-11-30.zip. Đã dựng, chờ Bui thử trên máy thật (Expo Go / EAS Build như các bản trước).
+
+## 2026-11-30 — Bản 1.11: hoàn thiện chức năng + tài khoản người dùng
+- Theo lệnh Bui 10:49 ngày 2026-11-30 "Ok các chức năng có trong app và bắt đầu làm"
+  + lệnh 10:51 "có data để lưu trữ tài khoản người dùng": rà toàn bộ chức năng,
+  hoàn thiện phần còn thiếu và thêm tài khoản.
+- Hoàn thiện chức năng:
+  - Từ vựng: lọc theo trạng thái Tất cả / Chưa học / Đã học (filterByLearned) +
+    hiện số từ + thông báo khi không có kết quả.
+  - Thẻ học: nút Trộn thẻ (shuffleWords), nút Nghe chậm (tốc độ 0.5), hiện số từ
+    đã học trong bộ thẻ đang xem.
+  - Trắc nghiệm: màn kết quả liệt kê các từ sai (chữ Hán + Pinyin + nghĩa + nút nghe)
+    và nút "Ôn các từ sai bằng thẻ học"; đúng hết hiện lời khen. Sửa deps của
+    useEffect phát âm chế độ Nghe.
+  - Tiến độ: nút Xóa tiến độ học (có hộp xác nhận) — xóa từ đã học + điểm trắc nghiệm
+    của tài khoản hiện tại.
+- Tài khoản người dùng (src/data/accounts.js + src/screens/AccountScreen.js):
+  đăng ký/đăng nhập/đăng xuất/xóa tài khoản; mật khẩu lưu dạng băm SHA-256 kèm salt
+  riêng từng tài khoản (không lưu chữ rõ); tiến độ học lưu theo khóa riêng từng
+  tài khoản trong AsyncStorage, khách (chưa đăng nhập) giữ khóa cũ tương thích bản trước.
+  Nút tài khoản ở đầu màn hình; hồ sơ hiện tên, ngày tham gia, tiến độ của tài khoản.
+  Chuỗi giao diện tài khoản đủ 5 thứ tiếng + mục Hướng dẫn "6. Tài khoản" cả 5 tiếng.
+- ĐIỂM CHỜ MÁY CHỦ: tài khoản + tiến độ hiện lưu ngay trên máy. Muốn đồng bộ nhiều
+  thiết bị / đăng nhập qua mạng cần dịch vụ máy chủ (ví dụ Supabase/Firebase) bằng
+  tài khoản dịch vụ của Bui — khi có, chỉ thay tầng lưu trữ ở src/storage.js bằng
+  lời gọi API, cấu trúc bản ghi tài khoản giữ nguyên.
+- Version 1.11.0; test offline 60 PASS / 0 FAIL (thêm 16 kiểm tra lọc/trộn/từ sai/
+  tài khoản/SHA-256 + khóa giao diện mới đủ 5 tiếng); esbuild parse JSX toàn bộ OK;
+  render lại 118 hình ra PNG soi 4 tờ — đạt. Đã dựng, chờ Bui thử trên máy thật.

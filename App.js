@@ -5,10 +5,16 @@ import FlashcardScreen from './src/screens/FlashcardScreen';
 import QuizScreen from './src/screens/QuizScreen';
 import ProgressScreen from './src/screens/ProgressScreen';
 import GuideScreen from './src/screens/GuideScreen';
+import AccountScreen from './src/screens/AccountScreen';
 import {
   loadLearned, saveLearned, loadQuizStats, recordQuiz, loadPremiumDemo, savePremiumDemo,
   loadLang, saveLang, resetProgress,
+  loadAccounts, saveAccounts, loadSession, saveSession, deleteAccountData,
 } from './src/storage';
+import {
+  validateRegistration, createAccountRecord, findAccount, verifyPassword, publicProfile,
+} from './src/data/accounts';
+import { VOCAB } from './src/data/vocab';
 import { LANGUAGES, DEFAULT_LANG, isSupportedLang, t } from './src/i18n';
 import { COLORS } from './src/theme';
 
@@ -19,14 +25,28 @@ export default function App() {
   const [quizStats, setQuizStats] = useState({ plays: 0, correct: 0, total: 0, best: 0 });
   const [premiumDemo, setPremiumDemo] = useState(false);
   const [flashWords, setFlashWords] = useState(null);
+  const [accounts, setAccounts] = useState([]);
+  const [account, setAccount] = useState(null); // bản ghi tài khoản đang đăng nhập (null = khách)
+  const [showAccount, setShowAccount] = useState(false);
+
+  const accountId = account ? account.id : null;
+
+  const loadProgressFor = async (id) => {
+    setLearned(await loadLearned(id));
+    setQuizStats(await loadQuizStats(id));
+  };
 
   useEffect(() => {
     (async () => {
-      setLearned(await loadLearned());
-      setQuizStats(await loadQuizStats());
       setPremiumDemo(await loadPremiumDemo());
       const saved = await loadLang();
       if (isSupportedLang(saved)) setLang(saved);
+      const list = await loadAccounts();
+      setAccounts(list);
+      const sessionId = await loadSession();
+      const current = list.find((a) => a.id === sessionId) || null;
+      setAccount(current);
+      await loadProgressFor(current ? current.id : null);
     })();
   }, []);
 
@@ -38,7 +58,7 @@ export default function App() {
   const toggleLearned = (id) => {
     setLearned((prev) => {
       const next = Object.assign({}, prev, { [id]: !prev[id] });
-      saveLearned(next);
+      saveLearned(next, accountId);
       return next;
     });
   };
@@ -49,14 +69,58 @@ export default function App() {
   };
 
   const handleQuizFinish = async (correct, total) => {
-    const s = await recordQuiz(correct, total);
+    const s = await recordQuiz(correct, total, accountId);
     setQuizStats(s);
   };
 
   const handleResetProgress = async () => {
-    const fresh = await resetProgress();
+    const fresh = await resetProgress(accountId);
     setLearned(fresh.learned);
     setQuizStats(fresh.quizStats);
+  };
+
+  // ---------- Tài khoản ----------
+  const handleLogin = async (username, password) => {
+    const found = findAccount(accounts, username);
+    if (!found || !verifyPassword(found, password)) return 'errWrongLogin';
+    setAccount(found);
+    await saveSession(found.id);
+    await loadProgressFor(found.id);
+    setShowAccount(false);
+    return null;
+  };
+
+  const handleRegister = async (username, password, confirm, displayName) => {
+    const err = validateRegistration(username, password, confirm, accounts);
+    if (err) return err;
+    const record = createAccountRecord(username, password, displayName);
+    const next = accounts.concat([record]);
+    setAccounts(next);
+    await saveAccounts(next);
+    setAccount(record);
+    await saveSession(record.id);
+    await loadProgressFor(record.id);
+    setShowAccount(false);
+    return null;
+  };
+
+  const handleLogout = async () => {
+    setAccount(null);
+    await saveSession(null);
+    await loadProgressFor(null);
+    setShowAccount(false);
+  };
+
+  const handleDeleteAccount = async () => {
+    if (!account) return;
+    const next = accounts.filter((a) => a.id !== account.id);
+    setAccounts(next);
+    await saveAccounts(next);
+    await deleteAccountData(account.id);
+    setAccount(null);
+    await saveSession(null);
+    await loadProgressFor(null);
+    setShowAccount(false);
   };
 
   const tabs = [
@@ -66,12 +130,23 @@ export default function App() {
     { id: 'guide', name: t(lang, 'tabGuide') },
   ];
 
+  const learnedCount = VOCAB.filter((w) => learned[w.id]).length;
+
   return (
     <View style={styles.root}>
       <StatusBar barStyle="dark-content" />
       <View style={styles.header}>
-        <Text style={styles.appName}>Chineasy Lab</Text>
-        <Text style={styles.appSub}>{t(lang, 'subtitle')} · v1.11</Text>
+        <View style={styles.headerRow}>
+          <View style={styles.headerTitles}>
+            <Text style={styles.appName}>Chineasy Lab</Text>
+            <Text style={styles.appSub}>{t(lang, 'subtitle')} · v1.11</Text>
+          </View>
+          <TouchableOpacity style={styles.accountBtn} onPress={() => setShowAccount(true)}>
+            <Text style={styles.accountBtnText}>
+              {account ? '👤 ' + account.displayName : t(lang, 'login')}
+            </Text>
+          </TouchableOpacity>
+        </View>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.langRow}>
           <Text style={styles.langLabel}>{t(lang, 'language')}:</Text>
           {LANGUAGES.map((l) => (
@@ -88,7 +163,20 @@ export default function App() {
         </ScrollView>
       </View>
       <View style={styles.body}>
-        {flashWords ? (
+        {showAccount ? (
+          <AccountScreen
+            lang={lang}
+            account={publicProfile(account)}
+            learnedCount={learnedCount}
+            totalWords={VOCAB.length}
+            quizStats={quizStats}
+            onLogin={handleLogin}
+            onRegister={handleRegister}
+            onLogout={handleLogout}
+            onDeleteAccount={handleDeleteAccount}
+            onClose={() => setShowAccount(false)}
+          />
+        ) : flashWords ? (
           <FlashcardScreen
             words={flashWords}
             learned={learned}
@@ -118,7 +206,7 @@ export default function App() {
           />
         )}
       </View>
-      {!flashWords && (
+      {!flashWords && !showAccount && (
         <View style={styles.tabbar}>
           {tabs.map((tb) => (
             <TouchableOpacity
@@ -138,8 +226,15 @@ export default function App() {
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: COLORS.bg },
   header: { paddingTop: 48, paddingHorizontal: 16, paddingBottom: 8 },
+  headerRow: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between' },
+  headerTitles: { flex: 1 },
   appName: { fontSize: 28, color: COLORS.brownDark, fontWeight: 'bold' },
   appSub: { fontSize: 14, color: COLORS.muted, marginTop: 2 },
+  accountBtn: {
+    backgroundColor: COLORS.brown, borderRadius: 999,
+    paddingHorizontal: 14, paddingVertical: 8, marginTop: 6, maxWidth: 160,
+  },
+  accountBtnText: { color: '#FFFFFF', fontSize: 13, fontWeight: 'bold' },
   langRow: { marginTop: 8 },
   langLabel: { fontSize: 13, color: COLORS.muted, alignSelf: 'center', marginRight: 6 },
   langChip: {

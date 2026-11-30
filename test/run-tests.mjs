@@ -34,6 +34,7 @@ const i18n = await loadAsEsm('src/i18n/index.js', 'i18n.mjs', [
   ["from './meanings'", "from './meanings.mjs'"],
 ]);
 const quiz = await loadAsEsm('src/data/quiz.js', 'quiz.mjs');
+const accounts = await loadAsEsm('src/data/accounts.js', 'accounts.mjs');
 const { VOCAB, TOPICS, wordsByTopic, searchWords, filterByLearned } = vocab;
 
 check('đủ 120 từ', VOCAB.length === 120);
@@ -100,6 +101,40 @@ const halfWrong = q10.map((q, i) => (i % 2 === 0 ? q.answerId : 'sai'));
 check('wrongWordIds ra đúng 5 từ sai', quiz.wrongWordIds(q10, halfWrong).length === 5);
 check('wrongWordIds đúng hết = rỗng', quiz.wrongWordIds(q10, q10.map((q) => q.answerId)).length === 0);
 
+// Tài khoản người dùng (mới v1.11): băm mật khẩu + kiểm tra đăng ký
+check('SHA-256 đúng vector chuẩn "abc"',
+  accounts.sha256Hex('abc') === 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad');
+check('SHA-256 chuỗi rỗng đúng vector chuẩn',
+  accounts.sha256Hex('') === 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855');
+let aseed = 7;
+const arand = () => { aseed = (aseed * 1103515245 + 12345) % 2147483648; return aseed / 2147483648; };
+const acc1 = accounts.createAccountRecord(' Bui123 ', 'matkhau1', 'Bùi', arand);
+check('tên đăng nhập được chuẩn hóa (bỏ khoảng trắng, chữ thường)', acc1.username === 'bui123');
+check('bản ghi tài khoản không chứa mật khẩu chữ rõ',
+  !JSON.stringify(acc1).includes('matkhau1') && acc1.passHash.length === 64 && acc1.salt.length === 16);
+check('đăng nhập đúng mật khẩu thì qua', accounts.verifyPassword(acc1, 'matkhau1') === true);
+check('đăng nhập sai mật khẩu thì chặn', accounts.verifyPassword(acc1, 'sai-roi') === false);
+const acc2 = accounts.createAccountRecord('bui123', 'matkhau1', '', arand);
+check('cùng mật khẩu nhưng salt khác → hash khác', acc2.passHash !== acc1.passHash);
+check('đăng ký thiếu ô → errFillAll', accounts.validateRegistration('', '', '', []) === 'errFillAll');
+check('tên đăng nhập ngắn → errUsernameShort',
+  accounts.validateRegistration('ab', 'matkhau1', 'matkhau1', []) === 'errUsernameShort');
+check('tên đăng nhập có ký tự lạ → errUsernameChars',
+  accounts.validateRegistration('bui@123', 'matkhau1', 'matkhau1', []) === 'errUsernameChars');
+check('mật khẩu ngắn → errPasswordShort',
+  accounts.validateRegistration('bui123', '123', '123', []) === 'errPasswordShort');
+check('mật khẩu nhập lại không khớp → errPasswordMismatch',
+  accounts.validateRegistration('bui123', 'matkhau1', 'matkhau2', []) === 'errPasswordMismatch');
+check('tên đăng nhập trùng → errUsernameTaken',
+  accounts.validateRegistration('BUI123', 'matkhau1', 'matkhau1', [acc1]) === 'errUsernameTaken');
+check('đăng ký hợp lệ → không lỗi',
+  accounts.validateRegistration('nguoi2', 'matkhau1', 'matkhau1', [acc1]) === null);
+check('tìm tài khoản theo tên không phân biệt hoa thường',
+  accounts.findAccount([acc1], 'Bui123') === acc1 && accounts.findAccount([acc1], 'khongco') === null);
+const pub = accounts.publicProfile(acc1);
+check('hồ sơ công khai không lộ salt/hash',
+  pub.username === 'bui123' && pub.passHash === undefined && pub.salt === undefined);
+
 // Gợi nhớ tượng hình + đối chiếu icon với Illustration.js
 check(
   'mọi từ đều có câu gợi nhớ tượng hình',
@@ -164,7 +199,12 @@ check(
     'playsLine', 'correctLine', 'bestLine', 'premiumName', 'premiumNote',
     'filterAll', 'filterUnlearned', 'filterLearned', 'resultCount', 'noResults',
     'shuffle', 'listenSlow', 'deckLearned', 'wrongTitle', 'reviewWrong', 'allCorrect',
-    'resetProgress', 'resetTitle', 'resetBody', 'resetConfirm', 'cancel'].every((k) =>
+    'resetProgress', 'resetTitle', 'resetBody', 'resetConfirm', 'cancel',
+    'account', 'login', 'register', 'logout', 'username', 'password', 'confirmPassword',
+    'displayName', 'usernamePlaceholder', 'passwordPlaceholder', 'displayNamePlaceholder',
+    'guestMode', 'accountNote', 'memberSince', 'deleteAccount', 'deleteAccountTitle',
+    'deleteAccountBody', 'deleteConfirm', 'errFillAll', 'errUsernameShort', 'errUsernameChars',
+    'errPasswordShort', 'errPasswordMismatch', 'errUsernameTaken', 'errWrongLogin'].every((k) =>
     LANGUAGES.every((l) => typeof t(l.code, k) === 'string' && t(l.code, k).length > 0))
 );
 check(
