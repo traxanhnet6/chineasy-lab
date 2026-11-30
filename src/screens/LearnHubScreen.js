@@ -16,7 +16,7 @@ import { displayHanzi } from '../data/script';
 //               | 'dialog' | 'song' | 'notebook' | 'quick' | 'duel' | 'story' | 'blocks'
 //               | 'game' | 'review' | 'strokes' | 'speed' | 'listen' | 'exam'
 //               | 'grammar' | 'tones' | 'textdeck' | 'hsk'
-//               | 'anki' | 'film' | 'dictation' | 'sentence' | 'dictionary'
+//               | 'anki' | 'film' | 'video' | 'dictation' | 'sentence' | 'dictionary'
 //               | 'radicals' | 'report' | 'kids' | 'confusables'
 // dueCount: số từ đến hạn ôn lặp lại hôm nay (hiện huy hiệu ở mục Ôn lặp lại).
 const ITEMS = [
@@ -46,6 +46,7 @@ const ITEMS = [
   { view: 'hsk', title: 'learnHsk', desc: 'learnHskDesc' },
   { view: 'anki', title: 'learnAnki', desc: 'learnAnkiDesc' },
   { view: 'film', title: 'learnFilm', desc: 'learnFilmDesc' },
+  { view: 'video', title: 'learnVideo', desc: 'learnVideoDesc' },
   { view: 'dictation', title: 'learnDictation', desc: 'learnDictationDesc' },
   { view: 'sentence', title: 'learnSentence', desc: 'learnSentenceDesc' },
   { view: 'dictionary', title: 'learnDictionary', desc: 'learnDictionaryDesc' },

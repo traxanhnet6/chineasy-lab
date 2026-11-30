@@ -685,6 +685,7 @@ const ankiMod = await loadAsEsm('src/data/anki.js', 'anki.mjs', [
   ["from './srs'", "from './srs.mjs'"],
 ]);
 const filmsMod = await loadAsEsm('src/data/films.js', 'films.mjs');
+const videosMod = await loadAsEsm('src/data/videos.js', 'videos.mjs');
 const dictationMod = await loadAsEsm('src/data/dictation.js', 'dictation.mjs', [
   ["from './typing'", "from './typing.mjs'"],
 ]);
@@ -949,6 +950,52 @@ check('phim ngắn: tách phụ đề ghép lại đúng nguyên văn, từ tron
     const line = filmsMod.filmLines(f)[0].line.zh;
     const joined = filmsMod.tokenizeLine(line, VOCAB).map((tk) => tk.text).join('');
     return joined === line && filmsMod.FILMS.every((x) => filmsMod.filmWordIds(x).every((id) => ids.has(id)));
+  })());
+
+// 2b) Video bài học dựng bằng mã (Pinyin / HSK / truyện, nhân vật sprite diễn)
+check('video: có 8 video (3 Pinyin + 3 HSK + 2 truyện), tệp mp4 + ảnh bìa đều có trên đĩa',
+  (() => {
+    const hasFile = (rel) => { try { return readFileSync(join(root, rel)).length > 1000; } catch (e) { return false; } };
+    return videosMod.VIDEOS.length === 8
+      && videosMod.videosByCategory('pinyin').length === 3
+      && videosMod.videosByCategory('hsk').length === 3
+      && videosMod.videosByCategory('story').length === 2
+      && videosMod.VIDEOS.every((v) => hasFile('assets/videos/' + v.id + '.mp4') && hasFile('assets/videos/' + v.id + '.jpg'));
+  })());
+check('video: mốc phụ đề tăng dần, không chồng nhau, nằm trong thời lượng; từ gắn kèm đều có trong từ vựng',
+  (() => {
+    const ids = new Set(VOCAB.map((w) => w.id));
+    return videosMod.VIDEOS.every((v) => v.titleVi && v.titleEn && v.durationMs > 0
+      && v.segments.length >= 4
+      && v.segments.every((s, i) => s.startMs < s.endMs && s.endMs <= v.durationMs + 2000
+        && (i === 0 || s.startMs >= v.segments[i - 1].endMs - 1)
+        && (s.zh || s.vi))
+      && v.segments.every((s) => s.wordIds.every((id) => ids.has(id))));
+  })());
+check('video: segmentAt đúng mốc, ngoài khoảng thì null; formatDuration đúng',
+  (() => {
+    const v = videosMod.videoById('truyen-di-hoc');
+    const s0 = v.segments[0];
+    return videosMod.segmentAt(v, s0.startMs + 1) === s0
+      && videosMod.segmentAt(v, v.durationMs + 60000) === null
+      && videosMod.segmentAt(null, 0) === null
+      && videosMod.formatDuration(75400) === '1:15'
+      && videosMod.formatDuration(3723000) === '1:02:03'
+      && videosMod.formatDuration(0) === '0:00';
+  })());
+check('video: tiến độ xem — xem dở thì xem tiếp đúng chỗ, >=90% là đã xem xong, không sửa map cũ',
+  (() => {
+    const m0 = videosMod.emptyVideoProgress();
+    const m1 = videosMod.recordVideoProgress(m0, 'hsk-1', 30000, 120000);
+    const m2 = videosMod.recordVideoProgress(m1, 'hsk-1', 115000, 120000);
+    const m3 = videosMod.recordVideoProgress(m2, 'hsk-1', 5000, 120000);
+    return Object.keys(m0).length === 0
+      && videosMod.videoProgressOf(m1, 'hsk-1').pct === 25
+      && videosMod.resumePositionMs(m1, 'hsk-1') === 30000
+      && videosMod.videoProgressOf(m2, 'hsk-1').watched === true
+      && videosMod.resumePositionMs(m2, 'hsk-1') === 0
+      && videosMod.videoProgressOf(m3, 'hsk-1').watched === true
+      && videosMod.recordVideoProgress(m0, 'hsk-2', 999999, 100000)['hsk-2'].posMs === 100000;
   })());
 
 // 3) Nghe chép chính tả

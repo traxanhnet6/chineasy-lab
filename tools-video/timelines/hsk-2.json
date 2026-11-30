@@ -1,0 +1,126 @@
+{
+ "id": "hsk-2",
+ "titleVi": "HSK 2: Từ vựng hằng ngày",
+ "titleEn": "HSK 2: Everyday Words",
+ "category": "hsk",
+ "durationMs": 55800,
+ "chars": "Thầy giáo (thu-sinh bang 1 o5) + học sinh (thu-sinh bang 1 o1)",
+ "segments": [
+  {
+   "startMs": 0,
+   "endMs": 4200,
+   "kind": "title",
+   "zh": "",
+   "pinyin": "",
+   "vi": "Chào bạn! HSK hai mở rộng vốn từ hằng ngày: cơ thể, màu sắc, đồ ăn, đồ vật và đi lại. Cùng học tám từ tiêu biểu nhé!",
+   "en": "",
+   "wordIds": []
+  },
+  {
+   "startMs": 4200,
+   "endMs": 10200,
+   "kind": "word",
+   "zh": "眼睛",
+   "pinyin": "yǎn jing",
+   "vi": "Mắt",
+   "en": "",
+   "wordIds": [
+    "yan-jing"
+   ]
+  },
+  {
+   "startMs": 10200,
+   "endMs": 16200,
+   "kind": "word",
+   "zh": "红色",
+   "pinyin": "hóng sè",
+   "vi": "Màu đỏ",
+   "en": "",
+   "wordIds": [
+    "hong-se"
+   ]
+  },
+  {
+   "startMs": 16200,
+   "endMs": 22200,
+   "kind": "word",
+   "zh": "牛奶",
+   "pinyin": "niú nǎi",
+   "vi": "Sữa bò",
+   "en": "",
+   "wordIds": [
+    "niu-nai"
+   ]
+  },
+  {
+   "startMs": 22200,
+   "endMs": 28200,
+   "kind": "word",
+   "zh": "鱼",
+   "pinyin": "yú",
+   "vi": "Cá",
+   "en": "",
+   "wordIds": [
+    "yu"
+   ]
+  },
+  {
+   "startMs": 28200,
+   "endMs": 34200,
+   "kind": "word",
+   "zh": "雪",
+   "pinyin": "xuě",
+   "vi": "Tuyết",
+   "en": "",
+   "wordIds": [
+    "xue"
+   ]
+  },
+  {
+   "startMs": 34200,
+   "endMs": 40200,
+   "kind": "word",
+   "zh": "自行车",
+   "pinyin": "zì xíng chē",
+   "vi": "Xe đạp",
+   "en": "",
+   "wordIds": [
+    "zi-xing-che"
+   ]
+  },
+  {
+   "startMs": 40200,
+   "endMs": 46200,
+   "kind": "word",
+   "zh": "房间",
+   "pinyin": "fáng jiān",
+   "vi": "Phòng",
+   "en": "",
+   "wordIds": [
+    "fang-jian"
+   ]
+  },
+  {
+   "startMs": 46200,
+   "endMs": 52200,
+   "kind": "word",
+   "zh": "手机",
+   "pinyin": "shǒu jī",
+   "vi": "Điện thoại di động",
+   "en": "",
+   "wordIds": [
+    "shou-ji"
+   ]
+  },
+  {
+   "startMs": 52200,
+   "endMs": 55800,
+   "kind": "closing",
+   "zh": "",
+   "pinyin": "",
+   "vi": "Học tiếp các từ HSK 2 trong app nhé!",
+   "en": "",
+   "wordIds": []
+  }
+ ]
+}

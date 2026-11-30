@@ -29,6 +29,7 @@ const KEY_WEEKLYTEST = 'chineasylab.weeklytest.v1';
 const KEY_HSKTEST = 'chineasylab.hsktest.v1';
 const KEY_SPEAKSTATS = 'chineasylab.speakstats.v1';
 const KEY_SMARTREMINDER = 'chineasylab.smartreminder.v1';
+const KEY_VIDEOPROGRESS = 'chineasylab.videoprogress.v1';
 
 const EMPTY_QUIZ = { plays: 0, correct: 0, total: 0, best: 0 };
 
@@ -88,6 +89,10 @@ function speakStatsKey(accountId) {
   return accountId ? KEY_SPEAKSTATS + '.' + accountId : KEY_SPEAKSTATS;
 }
 
+function videoProgressKey(accountId) {
+  return accountId ? KEY_VIDEOPROGRESS + '.' + accountId : KEY_VIDEOPROGRESS;
+}
+
 // ---------- Tiến độ học (theo tài khoản) ----------
 
 export async function loadLearned(accountId) {
@@ -134,7 +139,7 @@ export async function recordQuiz(correct, total, accountId) {
 // đó là nội dung người dùng tự viết như ghi chú/sổ tay từ vựng).
 export async function resetProgress(accountId) {
   try {
-    await AsyncStorage.multiRemove([learnedKey(accountId), quizKey(accountId), srsKey(accountId), mistakesKey(accountId), activityKey(accountId), levelTestKey(accountId), weeklyTestKey(accountId), hskTestKey(accountId), speakStatsKey(accountId)]);
+    await AsyncStorage.multiRemove([learnedKey(accountId), quizKey(accountId), srsKey(accountId), mistakesKey(accountId), activityKey(accountId), levelTestKey(accountId), weeklyTestKey(accountId), hskTestKey(accountId), speakStatsKey(accountId), videoProgressKey(accountId)]);
   } catch (e) {}
   return { learned: {}, quizStats: Object.assign({}, EMPTY_QUIZ), srs: {}, mistakes: {}, activity: null, levelTests: {}, weeklyTest: null, hskTests: {}, speakStats: [] };
 }
@@ -344,6 +349,25 @@ export async function saveSpeakStats(list, accountId) {
   } catch (e) {}
 }
 
+// ---------- Tiến độ xem video bài học (theo tài khoản) ----------
+// Map {videoId: {posMs, durMs, watched}} — vị trí xem dở + đã xem xong hay chưa.
+
+export async function loadVideoProgress(accountId) {
+  try {
+    const raw = await AsyncStorage.getItem(videoProgressKey(accountId));
+    const map = raw ? JSON.parse(raw) : {};
+    return map && typeof map === 'object' && !Array.isArray(map) ? map : {};
+  } catch (e) {
+    return {};
+  }
+}
+
+export async function saveVideoProgress(map, accountId) {
+  try {
+    await AsyncStorage.setItem(videoProgressKey(accountId), JSON.stringify(map || {}));
+  } catch (e) {}
+}
+
 // ---------- Nhắc ôn thông minh theo giờ học quen thuộc (cài đặt chung) ----------
 
 export async function loadSmartReminder() {
@@ -513,6 +537,6 @@ export async function saveSession(accountId) {
 // Xóa hẳn một tài khoản: bản ghi tài khoản + tiến độ riêng của tài khoản đó.
 export async function deleteAccountData(accountId) {
   try {
-    await AsyncStorage.multiRemove([learnedKey(accountId), quizKey(accountId), srsKey(accountId), scriptKey(accountId), mistakesKey(accountId), activityKey(accountId), notebookKey(accountId), levelTestKey(accountId), notesKey(accountId), grammarNotebookKey(accountId), writingKey(accountId), weeklyTestKey(accountId), hskTestKey(accountId), speakStatsKey(accountId)]);
+    await AsyncStorage.multiRemove([learnedKey(accountId), quizKey(accountId), srsKey(accountId), scriptKey(accountId), mistakesKey(accountId), activityKey(accountId), notebookKey(accountId), levelTestKey(accountId), notesKey(accountId), grammarNotebookKey(accountId), writingKey(accountId), weeklyTestKey(accountId), hskTestKey(accountId), speakStatsKey(accountId), videoProgressKey(accountId)]);
   } catch (e) {}
 }

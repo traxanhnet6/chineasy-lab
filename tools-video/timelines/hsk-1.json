@@ -1,0 +1,126 @@
+{
+ "id": "hsk-1",
+ "titleVi": "HSK 1: Từ vựng cơ bản",
+ "titleEn": "HSK 1: Basic Words",
+ "category": "hsk",
+ "durationMs": 55800,
+ "chars": "Thầy giáo (thu-sinh bang 1 o5) + học sinh (thu-sinh bang 1 o1)",
+ "segments": [
+  {
+   "startMs": 0,
+   "endMs": 4200,
+   "kind": "title",
+   "zh": "",
+   "pinyin": "",
+   "vi": "Chào bạn! Đây là HSK một — cấp cơ bản nhất. Hôm nay học tám từ tiêu biểu: chào hỏi, cảm ơn, nước, mèo, thầy cô và trường học.",
+   "en": "",
+   "wordIds": []
+  },
+  {
+   "startMs": 4200,
+   "endMs": 10200,
+   "kind": "word",
+   "zh": "你好",
+   "pinyin": "nǐ hǎo",
+   "vi": "Xin chào",
+   "en": "",
+   "wordIds": [
+    "ni-hao"
+   ]
+  },
+  {
+   "startMs": 10200,
+   "endMs": 16200,
+   "kind": "word",
+   "zh": "谢谢",
+   "pinyin": "xiè xie",
+   "vi": "Cảm ơn",
+   "en": "",
+   "wordIds": [
+    "xie-xie"
+   ]
+  },
+  {
+   "startMs": 16200,
+   "endMs": 22200,
+   "kind": "word",
+   "zh": "我",
+   "pinyin": "wǒ",
+   "vi": "Tôi",
+   "en": "",
+   "wordIds": [
+    "wo"
+   ]
+  },
+  {
+   "startMs": 22200,
+   "endMs": 28200,
+   "kind": "word",
+   "zh": "水",
+   "pinyin": "shuǐ",
+   "vi": "Nước",
+   "en": "",
+   "wordIds": [
+    "shui"
+   ]
+  },
+  {
+   "startMs": 28200,
+   "endMs": 34200,
+   "kind": "word",
+   "zh": "猫",
+   "pinyin": "māo",
+   "vi": "Mèo",
+   "en": "",
+   "wordIds": [
+    "mao"
+   ]
+  },
+  {
+   "startMs": 34200,
+   "endMs": 40200,
+   "kind": "word",
+   "zh": "老师",
+   "pinyin": "lǎo shī",
+   "vi": "Giáo viên",
+   "en": "",
+   "wordIds": [
+    "lao-shi"
+   ]
+  },
+  {
+   "startMs": 40200,
+   "endMs": 46200,
+   "kind": "word",
+   "zh": "学校",
+   "pinyin": "xué xiào",
+   "vi": "Trường học",
+   "en": "",
+   "wordIds": [
+    "xue-xiao"
+   ]
+  },
+  {
+   "startMs": 46200,
+   "endMs": 52200,
+   "kind": "word",
+   "zh": "中国",
+   "pinyin": "zhōng guó",
+   "vi": "Trung Quốc",
+   "en": "",
+   "wordIds": [
+    "zhong-guo"
+   ]
+  },
+  {
+   "startMs": 52200,
+   "endMs": 55800,
+   "kind": "closing",
+   "zh": "",
+   "pinyin": "",
+   "vi": "Học tiếp các từ HSK 1 trong app nhé!",
+   "en": "",
+   "wordIds": []
+  }
+ ]
+}

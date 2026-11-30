@@ -1,0 +1,114 @@
+{
+ "id": "truyen-di-cho",
+ "titleVi": "Truyện: Đi chợ mua táo",
+ "titleEn": "Story: Buying Apples at the Market",
+ "category": "story",
+ "durationMs": 27000,
+ "chars": "Người mua cầm ô (dan-gian bang 2 o2) + nữ chủ tiệm cầm bàn tính (nu-nhan bang 1 o6) + bà gánh rau (dan-gian bang 2 o6) + người gánh đậu phụ (dan-gian bang 2 o1) làm nền chợ",
+ "segments": [
+  {
+   "startMs": 0,
+   "endMs": 4200,
+   "kind": "title",
+   "zh": "",
+   "pinyin": "",
+   "vi": "Cùng xem truyện ngắn: Đi chợ mua táo. Nghe và đọc theo phụ đề nhé!",
+   "en": "",
+   "wordIds": []
+  },
+  {
+   "startMs": 4200,
+   "endMs": 7400,
+   "kind": "story",
+   "zh": "今天我去市场。",
+   "pinyin": "Jīntiān wǒ qù shìchǎng.",
+   "vi": "Hôm nay tôi đi chợ.",
+   "en": "Today I go to the market.",
+   "wordIds": [
+    "jin-tian",
+    "wo",
+    "shi-chang"
+   ]
+  },
+  {
+   "startMs": 7400,
+   "endMs": 10600,
+   "kind": "story",
+   "zh": "我想买苹果。",
+   "pinyin": "Wǒ xiǎng mǎi píngguǒ.",
+   "vi": "Tôi muốn mua táo.",
+   "en": "I want to buy apples.",
+   "wordIds": [
+    "wo",
+    "mai-buy",
+    "ping-guo"
+   ]
+  },
+  {
+   "startMs": 10600,
+   "endMs": 13800,
+   "kind": "story",
+   "zh": "苹果多少钱？",
+   "pinyin": "Píngguǒ duōshao qián?",
+   "vi": "Táo bao nhiêu tiền?",
+   "en": "How much are the apples?",
+   "wordIds": [
+    "ping-guo",
+    "duo-shao",
+    "qian"
+   ]
+  },
+  {
+   "startMs": 13800,
+   "endMs": 17000,
+   "kind": "story",
+   "zh": "不贵，很便宜。",
+   "pinyin": "Bú guì, hěn piányi.",
+   "vi": "Không đắt, rất rẻ.",
+   "en": "Not expensive, very cheap.",
+   "wordIds": [
+    "bu",
+    "gui",
+    "pian-yi"
+   ]
+  },
+  {
+   "startMs": 17000,
+   "endMs": 20400,
+   "kind": "story",
+   "zh": "我买三个苹果。",
+   "pinyin": "Wǒ mǎi sān gè píngguǒ.",
+   "vi": "Tôi mua ba quả táo.",
+   "en": "I buy three apples.",
+   "wordIds": [
+    "wo",
+    "mai-buy",
+    "san",
+    "ping-guo"
+   ]
+  },
+  {
+   "startMs": 20400,
+   "endMs": 23400,
+   "kind": "story",
+   "zh": "谢谢，再见！",
+   "pinyin": "Xièxie, zàijiàn!",
+   "vi": "Cảm ơn, tạm biệt!",
+   "en": "Thank you, goodbye!",
+   "wordIds": [
+    "xie-xie",
+    "zai-jian"
+   ]
+  },
+  {
+   "startMs": 23400,
+   "endMs": 27000,
+   "kind": "closing",
+   "zh": "",
+   "pinyin": "",
+   "vi": "Chạm vào từ trong phụ đề để xem nghĩa và nghe phát âm nhé!",
+   "en": "",
+   "wordIds": []
+  }
+ ]
+}

@@ -1,0 +1,126 @@
+{
+ "id": "hsk-3",
+ "titleVi": "HSK 3: Từ vựng mở rộng",
+ "titleEn": "HSK 3: Expanding Words",
+ "category": "hsk",
+ "durationMs": 55800,
+ "chars": "Thầy giáo (thu-sinh bang 1 o5) + học sinh (thu-sinh bang 1 o1)",
+ "segments": [
+  {
+   "startMs": 0,
+   "endMs": 4200,
+   "kind": "title",
+   "zh": "",
+   "pinyin": "",
+   "vi": "Chào bạn! Ở HSK ba, bạn bắt đầu nói được nhiều tình huống hơn: gia đình, thiên nhiên, học tập, du lịch và sức khỏe.",
+   "en": "",
+   "wordIds": []
+  },
+  {
+   "startMs": 4200,
+   "endMs": 10200,
+   "kind": "word",
+   "zh": "爷爷",
+   "pinyin": "yé ye",
+   "vi": "Ông nội",
+   "en": "",
+   "wordIds": [
+    "ye-ye"
+   ]
+  },
+  {
+   "startMs": 10200,
+   "endMs": 16200,
+   "kind": "word",
+   "zh": "太阳",
+   "pinyin": "tài yáng",
+   "vi": "Mặt trời",
+   "en": "",
+   "wordIds": [
+    "tai-yang"
+   ]
+  },
+  {
+   "startMs": 16200,
+   "endMs": 22200,
+   "kind": "word",
+   "zh": "熊猫",
+   "pinyin": "xióng māo",
+   "vi": "Gấu trúc",
+   "en": "",
+   "wordIds": [
+    "xiong-mao"
+   ]
+  },
+  {
+   "startMs": 22200,
+   "endMs": 28200,
+   "kind": "word",
+   "zh": "考试",
+   "pinyin": "kǎo shì",
+   "vi": "Kỳ thi",
+   "en": "",
+   "wordIds": [
+    "kao-shi"
+   ]
+  },
+  {
+   "startMs": 28200,
+   "endMs": 34200,
+   "kind": "word",
+   "zh": "旅行",
+   "pinyin": "lǚ xíng",
+   "vi": "Du lịch",
+   "en": "",
+   "wordIds": [
+    "lv-xing"
+   ]
+  },
+  {
+   "startMs": 34200,
+   "endMs": 40200,
+   "kind": "word",
+   "zh": "酒店",
+   "pinyin": "jiǔ diàn",
+   "vi": "Khách sạn",
+   "en": "",
+   "wordIds": [
+    "jiu-dian"
+   ]
+  },
+  {
+   "startMs": 40200,
+   "endMs": 46200,
+   "kind": "word",
+   "zh": "健康",
+   "pinyin": "jiàn kāng",
+   "vi": "Sức khỏe / khỏe mạnh",
+   "en": "",
+   "wordIds": [
+    "jian-kang"
+   ]
+  },
+  {
+   "startMs": 46200,
+   "endMs": 52200,
+   "kind": "word",
+   "zh": "市场",
+   "pinyin": "shì chǎng",
+   "vi": "Chợ",
+   "en": "",
+   "wordIds": [
+    "shi-chang"
+   ]
+  },
+  {
+   "startMs": 52200,
+   "endMs": 55800,
+   "kind": "closing",
+   "zh": "",
+   "pinyin": "",
+   "vi": "Học tiếp các từ HSK 3 trong app nhé!",
+   "en": "",
+   "wordIds": []
+  }
+ ]
+}

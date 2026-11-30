@@ -1,0 +1,170 @@
+{
+ "id": "pinyin-3-thanh-dieu",
+ "titleVi": "Pinyin 3: Thanh điệu",
+ "titleEn": "Pinyin 3: Tones",
+ "category": "pinyin",
+ "durationMs": 59727,
+ "chars": "Thầy giáo (thu-sinh bang 1 o5) + học sinh (thu-sinh bang 1 o1)",
+ "segments": [
+  {
+   "startMs": 0,
+   "endMs": 4200,
+   "kind": "title",
+   "zh": "",
+   "pinyin": "",
+   "vi": "Chào bạn! Tiếng Trung có bốn thanh điệu và một thanh nhẹ. Cùng một âm ma, đổi thanh là đổi nghĩa!",
+   "en": "",
+   "wordIds": []
+  },
+  {
+   "startMs": 4200,
+   "endMs": 9400,
+   "kind": "tone",
+   "zh": "妈",
+   "pinyin": "mā",
+   "vi": "Thanh một: cao và bằng, giữ giọng cao đều như đang hát một nốt cao.",
+   "en": "mother",
+   "wordIds": []
+  },
+  {
+   "startMs": 9400,
+   "endMs": 14727,
+   "kind": "tone",
+   "zh": "麻",
+   "pinyin": "má",
+   "vi": "Thanh hai: đi lên, như khi hỏi lại ai đó — hả, thật không?",
+   "en": "hemp",
+   "wordIds": []
+  },
+  {
+   "startMs": 14727,
+   "endMs": 19927,
+   "kind": "tone",
+   "zh": "马",
+   "pinyin": "mǎ",
+   "vi": "Thanh ba: xuống thấp rồi đi lên, như gật đầu chào.",
+   "en": "horse",
+   "wordIds": []
+  },
+  {
+   "startMs": 19927,
+   "endMs": 25127,
+   "kind": "tone",
+   "zh": "骂",
+   "pinyin": "mà",
+   "vi": "Thanh bốn: đi xuống dứt khoát, như ra lệnh ngắn gọn.",
+   "en": "to scold",
+   "wordIds": []
+  },
+  {
+   "startMs": 25127,
+   "endMs": 30327,
+   "kind": "tone",
+   "zh": "吗",
+   "pinyin": "ma",
+   "vi": "Thanh nhẹ: ngắn và nhẹ, không nhấn giọng.",
+   "en": "question particle",
+   "wordIds": []
+  },
+  {
+   "startMs": 30327,
+   "endMs": 33727,
+   "kind": "group",
+   "zh": "",
+   "pinyin": "",
+   "vi": "Bây giờ nghe và đọc theo tám âm luyện tập nhé!",
+   "en": "",
+   "wordIds": []
+  },
+  {
+   "startMs": 33727,
+   "endMs": 36527,
+   "kind": "tone",
+   "zh": "八",
+   "pinyin": "bā",
+   "vi": "Thanh 1",
+   "en": "",
+   "wordIds": []
+  },
+  {
+   "startMs": 36527,
+   "endMs": 39327,
+   "kind": "tone",
+   "zh": "拔",
+   "pinyin": "bá",
+   "vi": "Thanh 2",
+   "en": "",
+   "wordIds": []
+  },
+  {
+   "startMs": 39327,
+   "endMs": 42127,
+   "kind": "tone",
+   "zh": "把",
+   "pinyin": "bǎ",
+   "vi": "Thanh 3",
+   "en": "",
+   "wordIds": []
+  },
+  {
+   "startMs": 42127,
+   "endMs": 44927,
+   "kind": "tone",
+   "zh": "爸",
+   "pinyin": "bà",
+   "vi": "Thanh 4",
+   "en": "",
+   "wordIds": []
+  },
+  {
+   "startMs": 44927,
+   "endMs": 47727,
+   "kind": "tone",
+   "zh": "师",
+   "pinyin": "shī",
+   "vi": "Thanh 1",
+   "en": "",
+   "wordIds": []
+  },
+  {
+   "startMs": 47727,
+   "endMs": 50527,
+   "kind": "tone",
+   "zh": "十",
+   "pinyin": "shí",
+   "vi": "Thanh 2",
+   "en": "",
+   "wordIds": []
+  },
+  {
+   "startMs": 50527,
+   "endMs": 53327,
+   "kind": "tone",
+   "zh": "史",
+   "pinyin": "shǐ",
+   "vi": "Thanh 3",
+   "en": "",
+   "wordIds": []
+  },
+  {
+   "startMs": 53327,
+   "endMs": 56127,
+   "kind": "tone",
+   "zh": "是",
+   "pinyin": "shì",
+   "vi": "Thanh 4",
+   "en": "",
+   "wordIds": []
+  },
+  {
+   "startMs": 56127,
+   "endMs": 59727,
+   "kind": "closing",
+   "zh": "",
+   "pinyin": "",
+   "vi": "Làm bài tập chọn thanh điệu trong app để kiểm tra nhé!",
+   "en": "",
+   "wordIds": []
+  }
+ ]
+}

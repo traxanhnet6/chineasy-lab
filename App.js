@@ -33,6 +33,7 @@ import PlacementScreen from './src/screens/PlacementScreen';
 import CultureScreen from './src/screens/CultureScreen';
 import AnkiScreen from './src/screens/AnkiScreen';
 import FilmScreen from './src/screens/FilmScreen';
+import VideoScreen from './src/screens/VideoScreen';
 import DictationScreen from './src/screens/DictationScreen';
 import SentenceScreen from './src/screens/SentenceScreen';
 import DictionaryScreen from './src/screens/DictionaryScreen';
@@ -740,6 +741,8 @@ export default function App() {
             />
           ) : learnView === 'film' ? (
             <FilmScreen lang={lang} script={script} onSession={handleSession} onScheduleWords={handleScheduleWords} onBack={() => setLearnView(null)} />
+          ) : learnView === 'video' ? (
+            <VideoScreen lang={lang} script={script} accountId={accountId} onSession={handleSession} onBack={() => setLearnView(null)} />
           ) : learnView === 'dictation' ? (
             <DictationScreen lang={lang} script={script} onAnswer={handleAnswer} onSession={handleSession} onBack={() => setLearnView(null)} />
           ) : learnView === 'sentence' ? (

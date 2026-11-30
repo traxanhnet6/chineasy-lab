@@ -1,0 +1,117 @@
+{
+ "id": "truyen-di-hoc",
+ "titleVi": "Truyện: Buổi sáng đi học",
+ "titleEn": "Story: Going to School in the Morning",
+ "category": "story",
+ "durationMs": 27400,
+ "chars": "Học sinh đeo hòm sách (thu-sinh bang 2 o5) + thầy giáo (thu-sinh bang 1 o5)",
+ "segments": [
+  {
+   "startMs": 0,
+   "endMs": 4200,
+   "kind": "title",
+   "zh": "",
+   "pinyin": "",
+   "vi": "Cùng xem truyện ngắn: Buổi sáng đi học. Nghe và đọc theo phụ đề nhé!",
+   "en": "",
+   "wordIds": []
+  },
+  {
+   "startMs": 4200,
+   "endMs": 7400,
+   "kind": "story",
+   "zh": "早上，太阳出来了。",
+   "pinyin": "Zǎoshang, tàiyáng chūlái le.",
+   "vi": "Buổi sáng, mặt trời đã mọc.",
+   "en": "In the morning, the sun came out.",
+   "wordIds": [
+    "zao-shang",
+    "tai-yang"
+   ]
+  },
+  {
+   "startMs": 7400,
+   "endMs": 10800,
+   "kind": "story",
+   "zh": "我喝牛奶，吃面包。",
+   "pinyin": "Wǒ hē niúnǎi, chī miànbāo.",
+   "vi": "Tôi uống sữa bò, ăn bánh mì.",
+   "en": "I drink milk and eat bread.",
+   "wordIds": [
+    "wo",
+    "he",
+    "niu-nai",
+    "chi",
+    "mian-bao"
+   ]
+  },
+  {
+   "startMs": 10800,
+   "endMs": 14000,
+   "kind": "story",
+   "zh": "八点，我去学校。",
+   "pinyin": "Bā diǎn, wǒ qù xuéxiào.",
+   "vi": "Tám giờ, tôi đi đến trường.",
+   "en": "At eight o’clock, I go to school.",
+   "wordIds": [
+    "ba",
+    "dian",
+    "wo",
+    "xue-xiao"
+   ]
+  },
+  {
+   "startMs": 14000,
+   "endMs": 17200,
+   "kind": "story",
+   "zh": "老师说：“你好！”",
+   "pinyin": "Lǎoshī shuō: “Nǐ hǎo!”",
+   "vi": "Giáo viên nói: “Xin chào!”",
+   "en": "The teacher said: “Hello!”",
+   "wordIds": [
+    "lao-shi",
+    "shuo",
+    "ni-hao"
+   ]
+  },
+  {
+   "startMs": 17200,
+   "endMs": 20600,
+   "kind": "story",
+   "zh": "我学汉语，读课文。",
+   "pinyin": "Wǒ xué Hànyǔ, dú kèwén.",
+   "vi": "Tôi học tiếng Hán, đọc bài khóa.",
+   "en": "I study Chinese and read the text.",
+   "wordIds": [
+    "wo",
+    "han-yu",
+    "du",
+    "ke"
+   ]
+  },
+  {
+   "startMs": 20600,
+   "endMs": 23800,
+   "kind": "story",
+   "zh": "今天我很高兴。",
+   "pinyin": "Jīntiān wǒ hěn gāoxìng.",
+   "vi": "Hôm nay tôi rất vui.",
+   "en": "Today I am very happy.",
+   "wordIds": [
+    "jin-tian",
+    "wo",
+    "xin"
+   ]
+  },
+  {
+   "startMs": 23800,
+   "endMs": 27400,
+   "kind": "closing",
+   "zh": "",
+   "pinyin": "",
+   "vi": "Chạm vào từ trong phụ đề để xem nghĩa và nghe phát âm nhé!",
+   "en": "",
+   "wordIds": []
+  }
+ ]
+}

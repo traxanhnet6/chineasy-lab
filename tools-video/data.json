@@ -1,0 +1,3963 @@
+{
+ "initials": [
+  {
+   "pinyin": "b",
+   "example": "bā",
+   "hanzi": "八",
+   "vi": "Như \"b\" trong \"ba\", bật hơi nhẹ.",
+   "en": "Like \"b\" in \"ball\", unaspirated."
+  },
+  {
+   "pinyin": "p",
+   "example": "pā",
+   "hanzi": "趴",
+   "vi": "Như \"p\" trong \"pa\", bật hơi mạnh.",
+   "en": "Like \"p\" in \"park\", strongly aspirated."
+  },
+  {
+   "pinyin": "m",
+   "example": "mā",
+   "hanzi": "妈",
+   "vi": "Như \"m\" trong \"mẹ\".",
+   "en": "Like \"m\" in \"mom\"."
+  },
+  {
+   "pinyin": "f",
+   "example": "fā",
+   "hanzi": "发",
+   "vi": "Như \"ph\" trong \"phố\".",
+   "en": "Like \"f\" in \"fun\"."
+  },
+  {
+   "pinyin": "d",
+   "example": "dā",
+   "hanzi": "搭",
+   "vi": "Như \"đ\" trong \"đi\", bật hơi nhẹ.",
+   "en": "Like \"d\" in \"dog\", unaspirated."
+  },
+  {
+   "pinyin": "t",
+   "example": "tā",
+   "hanzi": "他",
+   "vi": "Như \"th\" trong \"thơ\", bật hơi mạnh.",
+   "en": "Like \"t\" in \"top\", strongly aspirated."
+  },
+  {
+   "pinyin": "n",
+   "example": "nā",
+   "hanzi": "那",
+   "vi": "Như \"n\" trong \"năm\".",
+   "en": "Like \"n\" in \"no\"."
+  },
+  {
+   "pinyin": "l",
+   "example": "lā",
+   "hanzi": "拉",
+   "vi": "Như \"l\" trong \"lá\".",
+   "en": "Like \"l\" in \"love\"."
+  },
+  {
+   "pinyin": "g",
+   "example": "gā",
+   "hanzi": "哥",
+   "vi": "Như \"g\" trong \"gà\", bật hơi nhẹ.",
+   "en": "Like \"g\" in \"go\", unaspirated."
+  },
+  {
+   "pinyin": "k",
+   "example": "kā",
+   "hanzi": "开",
+   "vi": "Như \"kh\" trong \"không\", bật hơi mạnh.",
+   "en": "Like \"k\" in \"kite\", strongly aspirated."
+  },
+  {
+   "pinyin": "h",
+   "example": "hā",
+   "hanzi": "哈",
+   "vi": "Như \"h\" trong \"hoa\", hơi khàn nhẹ ở cổ họng.",
+   "en": "Like \"h\" in \"hello\", slightly throaty."
+  },
+  {
+   "pinyin": "j",
+   "example": "jī",
+   "hanzi": "鸡",
+   "vi": "Như \"ch\" mềm, lưỡi chạm vòm miệng trước.",
+   "en": "Like \"j\" in \"jeep\" but softer, tongue forward."
+  },
+  {
+   "pinyin": "q",
+   "example": "qī",
+   "hanzi": "七",
+   "vi": "Như \"ch\" bật hơi mạnh, lưỡi ở vòm miệng trước.",
+   "en": "Like \"ch\" in \"cheese\", strongly aspirated, tongue forward."
+  },
+  {
+   "pinyin": "x",
+   "example": "xī",
+   "hanzi": "西",
+   "vi": "Như \"x\" mềm, lưỡi gần vòm miệng trước.",
+   "en": "Like \"sh\" in \"she\" but softer and more forward."
+  },
+  {
+   "pinyin": "zh",
+   "example": "zhī",
+   "hanzi": "知",
+   "vi": "Như \"tr\" cong lưỡi, bật hơi nhẹ.",
+   "en": "Like \"j\" in \"jump\" with the tongue curled back, unaspirated."
+  },
+  {
+   "pinyin": "ch",
+   "example": "chī",
+   "hanzi": "吃",
+   "vi": "Như \"tr\" cong lưỡi, bật hơi mạnh.",
+   "en": "Like \"ch\" in \"church\" with the tongue curled back, aspirated."
+  },
+  {
+   "pinyin": "sh",
+   "example": "shī",
+   "hanzi": "师",
+   "vi": "Như \"s\" cong lưỡi (giữa \"s\" và \"sh\").",
+   "en": "Like \"sh\" in \"shoe\" with the tongue curled back."
+  },
+  {
+   "pinyin": "r",
+   "example": "rì",
+   "hanzi": "日",
+   "vi": "Như \"r\" cong lưỡi, rung nhẹ.",
+   "en": "Like a soft \"r\" with the tongue curled back."
+  },
+  {
+   "pinyin": "z",
+   "example": "zī",
+   "hanzi": "资",
+   "vi": "Như \"ch\" đầu lưỡi, bật hơi nhẹ.",
+   "en": "Like \"ds\" in \"kids\", unaspirated."
+  },
+  {
+   "pinyin": "c",
+   "example": "cī",
+   "hanzi": "次",
+   "vi": "Như \"ch\" đầu lưỡi, bật hơi mạnh.",
+   "en": "Like \"ts\" in \"cats\", strongly aspirated."
+  },
+  {
+   "pinyin": "s",
+   "example": "sī",
+   "hanzi": "四",
+   "vi": "Như \"x\" trong \"xe\".",
+   "en": "Like \"s\" in \"see\"."
+  },
+  {
+   "pinyin": "y",
+   "example": "yī",
+   "hanzi": "一",
+   "vi": "Như \"d\" trong \"dê\" (miền Nam) hoặc \"gi\".",
+   "en": "Like \"y\" in \"yes\"."
+  },
+  {
+   "pinyin": "w",
+   "example": "wǔ",
+   "hanzi": "五",
+   "vi": "Như \"v\" trong \"về\" nhưng tròn môi.",
+   "en": "Like \"w\" in \"we\"."
+  }
+ ],
+ "finals": [
+  {
+   "pinyin": "a",
+   "example": "bā",
+   "hanzi": "八",
+   "vi": "Như \"a\" trong \"ba\".",
+   "en": "Like \"a\" in \"father\"."
+  },
+  {
+   "pinyin": "o",
+   "example": "bō",
+   "hanzi": "波",
+   "vi": "Như \"ô\" tròn môi.",
+   "en": "Like \"o\" in \"more\", lips rounded."
+  },
+  {
+   "pinyin": "e",
+   "example": "gē",
+   "hanzi": "哥",
+   "vi": "Như \"ơ\" trong \"cơm\".",
+   "en": "Like \"uh\" in \"duh\"."
+  },
+  {
+   "pinyin": "i",
+   "example": "bǐ",
+   "hanzi": "笔",
+   "vi": "Như \"i\" trong \"bi\". Sau zh/ch/sh/r/z/c/s thì đọc như \"ư\" ngắn.",
+   "en": "Like \"ee\" in \"bee\". After zh/ch/sh/r/z/c/s it sounds like a short buzz."
+  },
+  {
+   "pinyin": "u",
+   "example": "bù",
+   "hanzi": "不",
+   "vi": "Như \"u\" trong \"bu\".",
+   "en": "Like \"oo\" in \"boot\"."
+  },
+  {
+   "pinyin": "ü",
+   "example": "lǜ",
+   "hanzi": "绿",
+   "vi": "Đọc \"i\" nhưng tròn môi như \"u\".",
+   "en": "Say \"ee\" with lips rounded like \"oo\"."
+  },
+  {
+   "pinyin": "ai",
+   "example": "bái",
+   "hanzi": "白",
+   "vi": "Như \"ai\" trong \"hai\".",
+   "en": "Like \"ai\" in \"aisle\"."
+  },
+  {
+   "pinyin": "ei",
+   "example": "běi",
+   "hanzi": "北",
+   "vi": "Như \"ây\" trong \"cây\".",
+   "en": "Like \"ay\" in \"say\"."
+  },
+  {
+   "pinyin": "ui",
+   "example": "shuǐ",
+   "hanzi": "水",
+   "vi": "Như \"uây\" đọc nhanh.",
+   "en": "Like \"way\" said quickly."
+  },
+  {
+   "pinyin": "ao",
+   "example": "bāo",
+   "hanzi": "包",
+   "vi": "Như \"ao\" trong \"sao\".",
+   "en": "Like \"ow\" in \"cow\"."
+  },
+  {
+   "pinyin": "ou",
+   "example": "gǒu",
+   "hanzi": "狗",
+   "vi": "Như \"âu\" trong \"câu\".",
+   "en": "Like \"o\" in \"go\"."
+  },
+  {
+   "pinyin": "iu",
+   "example": "liù",
+   "hanzi": "六",
+   "vi": "Như \"iu\" trong \"kêu\" đọc nhanh.",
+   "en": "Like \"yo\" in \"yoga\" said quickly."
+  },
+  {
+   "pinyin": "ie",
+   "example": "xiè",
+   "hanzi": "谢",
+   "vi": "Như \"iê\" trong \"tiên\".",
+   "en": "Like \"ye\" in \"yes\"."
+  },
+  {
+   "pinyin": "üe",
+   "example": "yuè",
+   "hanzi": "月",
+   "vi": "Như \"uyê\" tròn môi.",
+   "en": "Like \"ü\" + \"e\" with rounded lips."
+  },
+  {
+   "pinyin": "er",
+   "example": "èr",
+   "hanzi": "二",
+   "vi": "Như \"ơ\" cong lưỡi.",
+   "en": "Like \"er\" in \"her\" with tongue curled."
+  },
+  {
+   "pinyin": "an",
+   "example": "sān",
+   "hanzi": "三",
+   "vi": "Như \"an\" trong \"bàn\".",
+   "en": "Like \"an\" in \"pan\"."
+  },
+  {
+   "pinyin": "en",
+   "example": "mén",
+   "hanzi": "门",
+   "vi": "Như \"ân\" trong \"cân\".",
+   "en": "Like \"un\" in \"fun\"."
+  },
+  {
+   "pinyin": "in",
+   "example": "jīn",
+   "hanzi": "金",
+   "vi": "Như \"in\" trong \"tin\".",
+   "en": "Like \"in\" in \"pin\"."
+  },
+  {
+   "pinyin": "un",
+   "example": "lún",
+   "hanzi": "轮",
+   "vi": "Như \"uân\" đọc nhanh.",
+   "en": "Like \"wun\" said quickly."
+  },
+  {
+   "pinyin": "ün",
+   "example": "yún",
+   "hanzi": "云",
+   "vi": "Như \"uyn\" tròn môi.",
+   "en": "Like \"ün\" with rounded lips."
+  },
+  {
+   "pinyin": "ang",
+   "example": "máng",
+   "hanzi": "忙",
+   "vi": "Như \"ang\" trong \"vàng\".",
+   "en": "Like \"ang\" in \"sang\"."
+  },
+  {
+   "pinyin": "eng",
+   "example": "péng",
+   "hanzi": "朋",
+   "vi": "Như \"âng\" trong \"câng\".",
+   "en": "Like \"ung\" in \"sung\"."
+  },
+  {
+   "pinyin": "ing",
+   "example": "míng",
+   "hanzi": "明",
+   "vi": "Như \"inh\" trong \"tinh\".",
+   "en": "Like \"ing\" in \"sing\"."
+  },
+  {
+   "pinyin": "ong",
+   "example": "gōng",
+   "hanzi": "工",
+   "vi": "Như \"ông\" trong \"công\".",
+   "en": "Like \"ong\" in \"song\"."
+  }
+ ],
+ "toneChart": [
+  {
+   "tone": 1,
+   "pinyin": "mā",
+   "hanzi": "妈",
+   "vi": "mẹ",
+   "en": "mother",
+   "mark": "¯"
+  },
+  {
+   "tone": 2,
+   "pinyin": "má",
+   "hanzi": "麻",
+   "vi": "cây gai dầu",
+   "en": "hemp",
+   "mark": "´"
+  },
+  {
+   "tone": 3,
+   "pinyin": "mǎ",
+   "hanzi": "马",
+   "vi": "ngựa",
+   "en": "horse",
+   "mark": "ˇ"
+  },
+  {
+   "tone": 4,
+   "pinyin": "mà",
+   "hanzi": "骂",
+   "vi": "mắng",
+   "en": "to scold",
+   "mark": "`"
+  },
+  {
+   "tone": 0,
+   "pinyin": "ma",
+   "hanzi": "吗",
+   "vi": "trợ từ hỏi",
+   "en": "question particle",
+   "mark": "·"
+  }
+ ],
+ "toneBank": [
+  {
+   "pinyin": "mā",
+   "hanzi": "妈",
+   "tone": 1
+  },
+  {
+   "pinyin": "má",
+   "hanzi": "麻",
+   "tone": 2
+  },
+  {
+   "pinyin": "mǎ",
+   "hanzi": "马",
+   "tone": 3
+  },
+  {
+   "pinyin": "mà",
+   "hanzi": "骂",
+   "tone": 4
+  },
+  {
+   "pinyin": "ma",
+   "hanzi": "吗",
+   "tone": 0
+  },
+  {
+   "pinyin": "bā",
+   "hanzi": "八",
+   "tone": 1
+  },
+  {
+   "pinyin": "bá",
+   "hanzi": "拔",
+   "tone": 2
+  },
+  {
+   "pinyin": "bǎ",
+   "hanzi": "把",
+   "tone": 3
+  },
+  {
+   "pinyin": "bà",
+   "hanzi": "爸",
+   "tone": 4
+  },
+  {
+   "pinyin": "shī",
+   "hanzi": "师",
+   "tone": 1
+  },
+  {
+   "pinyin": "shí",
+   "hanzi": "十",
+   "tone": 2
+  },
+  {
+   "pinyin": "shǐ",
+   "hanzi": "史",
+   "tone": 3
+  },
+  {
+   "pinyin": "shì",
+   "hanzi": "是",
+   "tone": 4
+  },
+  {
+   "pinyin": "yī",
+   "hanzi": "一",
+   "tone": 1
+  },
+  {
+   "pinyin": "yí",
+   "hanzi": "姨",
+   "tone": 2
+  },
+  {
+   "pinyin": "yǐ",
+   "hanzi": "椅",
+   "tone": 3
+  },
+  {
+   "pinyin": "yì",
+   "hanzi": "亿",
+   "tone": 4
+  }
+ ],
+ "tongueByInitial": {
+  "b": "labial",
+  "p": "labial",
+  "m": "labial",
+  "f": "labial",
+  "w": "labial",
+  "d": "alveolar",
+  "t": "alveolar",
+  "n": "alveolar",
+  "l": "alveolar",
+  "g": "velar",
+  "k": "velar",
+  "h": "velar",
+  "j": "palatal",
+  "q": "palatal",
+  "x": "palatal",
+  "y": "palatal",
+  "zh": "retroflex",
+  "ch": "retroflex",
+  "sh": "retroflex",
+  "r": "retroflex",
+  "z": "dental",
+  "c": "dental",
+  "s": "dental"
+ },
+ "aspirated": [
+  "p",
+  "t",
+  "k",
+  "q",
+  "ch",
+  "c"
+ ],
+ "tongueDesc": {
+  "labial": {
+   "vi": "Hai môi khép lại rồi bật ra. b = không bật hơi, p = bật hơi mạnh (đặt tờ giấy trước miệng sẽ rung), m = âm mũi (hơi qua mũi), f = răng trên chạm môi dưới.",
+   "en": "Close both lips, then release. b = no puff of air, p = strong puff (a paper in front of your mouth will flutter), m = nasal (air through the nose), f = upper teeth on the lower lip.",
+   "zh": "双唇先闭合再放开。b 不送气，p 送气强（嘴前放纸会动），m 是鼻音（气从鼻子出），f 是上牙碰下唇。",
+   "ko": "두 입술을 닫았다가 열어요. b는 바람이 없고, p는 바람이 세요(입 앞 종이가 흔들려요), m은 콧소리, f는 윗니가 아랫입술에 닿아요.",
+   "ja": "両唇を閉じてから開きます。b は息を吹かず、p は強く息を吹きます（口の前の紙が揺れます）、m は鼻音、f は上の歯が下唇に触れます。"
+  },
+  "alveolar": {
+   "vi": "Đầu lưỡi chạm lợi trên (ngay sau răng trên) rồi bật ra. d = không bật hơi, t = bật hơi mạnh, n = âm mũi, l = hơi thoát hai bên lưỡi.",
+   "en": "Touch the tip of your tongue to the upper gum ridge (right behind the upper teeth), then release. d = no puff, t = strong puff, n = nasal, l = air escapes around the sides of the tongue.",
+   "zh": "舌尖碰上牙龈（上牙后面）再放开。d 不送气，t 送气强，n 是鼻音，l 是气从舌头两边出。",
+   "ko": "혀끝을 윗잇몸(윗니 바로 뒤)에 댔다가 떼어요. d는 바람 없음, t는 바람 세게, n은 콧소리, l은 혀 양쪽으로 바람이 빠져요.",
+   "ja": "舌先を上の歯茎（上の歯のすぐ後ろ）に触れてから離します。d は息なし、t は強い息、n は鼻音、l は舌の両側から息が抜けます。"
+  },
+  "velar": {
+   "vi": "Cuống lưỡi (phần sau lưỡi) nâng lên chạm vòm mềm phía sau. g = không bật hơi, k = bật hơi mạnh, h = hơi xát qua cổ họng.",
+   "en": "Raise the back of your tongue to the soft palate at the back. g = no puff, k = strong puff, h = friction in the throat.",
+   "zh": "舌根抬起碰后面的软腭。g 不送气，k 送气强，h 是喉咙摩擦音。",
+   "ko": "혀의 뒷부분을 뒤쪽 연구개에 대요. g는 바람 없음, k는 바람 세게, h는 목구멍 마찰음이에요.",
+   "ja": "舌の奥を後ろの軟口蓋に触れます。g は息なし、k は強い息、h は喉の摩擦音です。"
+  },
+  "palatal": {
+   "vi": "Mặt lưỡi nâng sát vòm cứng phía trước, miệng hơi dẹt như cười. j = không bật hơi, q = bật hơi mạnh, x = hơi xát nhẹ.",
+   "en": "Raise the front of your tongue close to the hard palate, mouth slightly flat like a smile. j = no puff, q = strong puff, x = light friction.",
+   "zh": "舌面前部抬起贴近硬腭，嘴角微平像微笑。j 不送气，q 送气强，x 是轻摩擦音。",
+   "ko": "혀 앞부분을 경구개에 가깝게 올리고 입은 살짝 웃는 모양이에요. j는 바람 없음, q는 바람 세게, x는 가벼운 마찰음이에요.",
+   "ja": "舌の前部を硬口蓋に近づけ、口は少し笑う形にします。j は息なし、q は強い息、x は軽い摩擦音です。"
+  },
+  "retroflex": {
+   "vi": "UỐN LƯỠI: đầu lưỡi cong ngược lên chạm vòm cứng phía sau. zh = không bật hơi, ch = bật hơi mạnh, sh = hơi xát, r = rung nhẹ. Đây là nhóm âm đặc trưng nhất của tiếng Trung!",
+   "en": "CURL YOUR TONGUE: curl the tip of your tongue back to touch the hard palate. zh = no puff, ch = strong puff, sh = friction, r = light vibration. This is the most distinctive sound group in Chinese!",
+   "zh": "【卷舌】舌尖向后卷起碰硬腭。zh 不送气，ch 送气强，sh 是摩擦音，r 轻微振动。这是中文最有特色的音！",
+   "ko": "【혀 말기】혀끝을 뒤로 말아 경구개에 대요. zh는 바람 없음, ch는 바람 세게, sh는 마찰음, r은 가벼운 떨림이에요. 중국어에서 가장 특징적인 소리예요!",
+   "ja": "【舌を巻く】舌先を後ろに巻いて硬口蓋に触れます。zh は息なし、ch は強い息、sh は摩擦音、r は軽い振動です。中国語で最も特徴的な音です！"
+  },
+  "dental": {
+   "vi": "Đầu lưỡi chạm mặt sau răng trên, không uốn. z = không bật hơi, c = bật hơi mạnh, s = hơi xát (như tiếng \"xì\").",
+   "en": "Touch the tip of your tongue to the back of the upper teeth, no curling. z = no puff, c = strong puff, s = friction (like a hiss).",
+   "zh": "舌尖碰上牙背面，不卷舌。z 不送气，c 送气强，s 是摩擦音（像嘶嘶声）。",
+   "ko": "혀끝을 윗니 뒤에 대고 말지 않아요. z는 바람 없음, c는 바람 세게, s는 마찰음(쉬 소리)이에요.",
+   "ja": "舌先を上の歯の裏に触れ、巻きません。z は息なし、c は強い息、s は摩擦音（シューという音）です。"
+  },
+  "vowel": {
+   "vi": "Vận mẫu là âm chính của âm tiết: a mở miệng to, o môi tròn, e miệng dẹt hơi mở, i môi dẹt như cười, u môi tròn nhỏ, ü môi tròn như u nhưng lưỡi như i.",
+   "en": "Finals are the main sound of a syllable: a = mouth wide open, o = round lips, e = mouth slightly flat and open, i = lips flat like a smile, u = small round lips, ü = round lips like u but tongue like i.",
+   "zh": "韵母是音节的主要声音：a 张大嘴，o 圆唇，e 嘴微扁微开，i 嘴扁像微笑，u 小圆唇，ü 圆唇像 u 但舌头像 i。",
+   "ko": "운모는 음절의 중심 소리예요: a는 입 크게, o는 입술 둥글게, e는 입 살짝 납작하게, i는 웃는 입, u는 작고 둥근 입술, ü는 u 같은 입술에 i 같은 혀예요.",
+   "ja": "韻母は音節の中心の音です：a は口を大きく、o は唇を丸く、e は口を少し平たく、i は笑う口、u は小さく丸い唇、ü は u の唇で i の舌です。"
+  }
+ },
+ "words": [
+  {
+   "id": "ni-hao",
+   "hanzi": "你好",
+   "pinyin": "nǐ hǎo",
+   "meaning": "Xin chào",
+   "topic": "chao-hoi",
+   "icon": "wave",
+   "hsk": 1,
+   "example": {
+    "zh": "你好！我是小明。",
+    "pinyin": "Nǐ hǎo! Wǒ shì Xiǎo Míng.",
+    "vi": "Xin chào! Tôi là Tiểu Minh."
+   }
+  },
+  {
+   "id": "xie-xie",
+   "hanzi": "谢谢",
+   "pinyin": "xiè xie",
+   "meaning": "Cảm ơn",
+   "topic": "chao-hoi",
+   "icon": "thanks",
+   "hsk": 1,
+   "example": {
+    "zh": "谢谢你的帮助。",
+    "pinyin": "Xièxie nǐ de bāngzhù.",
+    "vi": "Cảm ơn sự giúp đỡ của bạn."
+   }
+  },
+  {
+   "id": "zai-jian",
+   "hanzi": "再见",
+   "pinyin": "zài jiàn",
+   "meaning": "Tạm biệt",
+   "topic": "chao-hoi",
+   "icon": "wave",
+   "hsk": 1,
+   "example": {
+    "zh": "再见，明天见！",
+    "pinyin": "Zàijiàn, míngtiān jiàn!",
+    "vi": "Tạm biệt, hẹn gặp ngày mai!"
+   }
+  },
+  {
+   "id": "qing",
+   "hanzi": "请",
+   "pinyin": "qǐng",
+   "meaning": "Xin mời / làm ơn",
+   "topic": "chao-hoi",
+   "icon": "hand",
+   "hsk": 1,
+   "example": {
+    "zh": "请坐。",
+    "pinyin": "Qǐng zuò.",
+    "vi": "Xin mời ngồi."
+   }
+  },
+  {
+   "id": "dui-bu-qi",
+   "hanzi": "对不起",
+   "pinyin": "duì bu qǐ",
+   "meaning": "Xin lỗi",
+   "topic": "chao-hoi",
+   "icon": "bow",
+   "hsk": 1,
+   "example": {
+    "zh": "对不起，我来晚了。",
+    "pinyin": "Duìbuqǐ, wǒ lái wǎn le.",
+    "vi": "Xin lỗi, tôi đến muộn rồi."
+   }
+  },
+  {
+   "id": "mei-guan-xi",
+   "hanzi": "没关系",
+   "pinyin": "méi guān xi",
+   "meaning": "Không sao đâu",
+   "topic": "chao-hoi",
+   "icon": "smile",
+   "hsk": 1,
+   "example": {
+    "zh": "没关系，不用担心。",
+    "pinyin": "Méi guānxi, búyòng dānxīn.",
+    "vi": "Không sao đâu, đừng lo."
+   }
+  },
+  {
+   "id": "shi",
+   "hanzi": "是",
+   "pinyin": "shì",
+   "meaning": "Là / đúng",
+   "topic": "chao-hoi",
+   "icon": "check",
+   "hsk": 1,
+   "example": {
+    "zh": "他是我的老师。",
+    "pinyin": "Tā shì wǒ de lǎoshī.",
+    "vi": "Anh ấy là giáo viên của tôi."
+   }
+  },
+  {
+   "id": "bu",
+   "hanzi": "不",
+   "pinyin": "bù",
+   "meaning": "Không",
+   "topic": "chao-hoi",
+   "icon": "cross",
+   "hsk": 1,
+   "example": {
+    "zh": "我不喝咖啡。",
+    "pinyin": "Wǒ bù hē kāfēi.",
+    "vi": "Tôi không uống cà phê."
+   }
+  },
+  {
+   "id": "wo",
+   "hanzi": "我",
+   "pinyin": "wǒ",
+   "meaning": "Tôi",
+   "topic": "chao-hoi",
+   "icon": "person",
+   "hsk": 1,
+   "example": {
+    "zh": "我是越南人。",
+    "pinyin": "Wǒ shì Yuènán rén.",
+    "vi": "Tôi là người Việt Nam."
+   }
+  },
+  {
+   "id": "ni",
+   "hanzi": "你",
+   "pinyin": "nǐ",
+   "meaning": "Bạn",
+   "topic": "chao-hoi",
+   "icon": "person2",
+   "hsk": 1,
+   "example": {
+    "zh": "你好吗？",
+    "pinyin": "Nǐ hǎo ma?",
+    "vi": "Bạn khỏe không?"
+   }
+  },
+  {
+   "id": "yi",
+   "hanzi": "一",
+   "pinyin": "yī",
+   "meaning": "Một (1)",
+   "topic": "so-dem",
+   "icon": "num1",
+   "hsk": 1,
+   "example": {
+    "zh": "我有一个苹果。",
+    "pinyin": "Wǒ yǒu yí gè píngguǒ.",
+    "vi": "Tôi có một quả táo."
+   }
+  },
+  {
+   "id": "er",
+   "hanzi": "二",
+   "pinyin": "èr",
+   "meaning": "Hai (2)",
+   "topic": "so-dem",
+   "icon": "num2",
+   "hsk": 1,
+   "example": {
+    "zh": "这是第二课。",
+    "pinyin": "Zhè shì dì èr kè.",
+    "vi": "Đây là bài học thứ hai."
+   }
+  },
+  {
+   "id": "san",
+   "hanzi": "三",
+   "pinyin": "sān",
+   "meaning": "Ba (3)",
+   "topic": "so-dem",
+   "icon": "num3",
+   "hsk": 1,
+   "example": {
+    "zh": "我家有三口人。",
+    "pinyin": "Wǒ jiā yǒu sān kǒu rén.",
+    "vi": "Nhà tôi có ba người."
+   }
+  },
+  {
+   "id": "si",
+   "hanzi": "四",
+   "pinyin": "sì",
+   "meaning": "Bốn (4)",
+   "topic": "so-dem",
+   "icon": "num4",
+   "hsk": 1,
+   "example": {
+    "zh": "四个学生来了。",
+    "pinyin": "Sì gè xuésheng lái le.",
+    "vi": "Bốn học sinh đã đến."
+   }
+  },
+  {
+   "id": "wu",
+   "hanzi": "五",
+   "pinyin": "wǔ",
+   "meaning": "Năm (5)",
+   "topic": "so-dem",
+   "icon": "num5",
+   "hsk": 1,
+   "example": {
+    "zh": "我五点起床。",
+    "pinyin": "Wǒ wǔ diǎn qǐchuáng.",
+    "vi": "Tôi dậy lúc năm giờ."
+   }
+  },
+  {
+   "id": "liu",
+   "hanzi": "六",
+   "pinyin": "liù",
+   "meaning": "Sáu (6)",
+   "topic": "so-dem",
+   "icon": "num6",
+   "hsk": 1,
+   "example": {
+    "zh": "今天星期六。",
+    "pinyin": "Jīntiān xīngqī liù.",
+    "vi": "Hôm nay là thứ Bảy."
+   }
+  },
+  {
+   "id": "qi",
+   "hanzi": "七",
+   "pinyin": "qī",
+   "meaning": "Bảy (7)",
+   "topic": "so-dem",
+   "icon": "num7",
+   "hsk": 1,
+   "example": {
+    "zh": "一星期有七天。",
+    "pinyin": "Yí xīngqī yǒu qī tiān.",
+    "vi": "Một tuần có bảy ngày."
+   }
+  },
+  {
+   "id": "ba",
+   "hanzi": "八",
+   "pinyin": "bā",
+   "meaning": "Tám (8)",
+   "topic": "so-dem",
+   "icon": "num8",
+   "hsk": 1,
+   "example": {
+    "zh": "我八点上课。",
+    "pinyin": "Wǒ bā diǎn shàngkè.",
+    "vi": "Tôi vào học lúc tám giờ."
+   }
+  },
+  {
+   "id": "jiu",
+   "hanzi": "九",
+   "pinyin": "jiǔ",
+   "meaning": "Chín (9)",
+   "topic": "so-dem",
+   "icon": "num9",
+   "hsk": 1,
+   "example": {
+    "zh": "九月开学。",
+    "pinyin": "Jiǔ yuè kāixué.",
+    "vi": "Tháng chín khai giảng."
+   }
+  },
+  {
+   "id": "shi10",
+   "hanzi": "十",
+   "pinyin": "shí",
+   "meaning": "Mười (10)",
+   "topic": "so-dem",
+   "icon": "num10",
+   "hsk": 1,
+   "example": {
+    "zh": "十个朋友一起吃饭。",
+    "pinyin": "Shí gè péngyou yìqǐ chīfàn.",
+    "vi": "Mười người bạn cùng ăn cơm."
+   }
+  },
+  {
+   "id": "ba-ba",
+   "hanzi": "爸爸",
+   "pinyin": "bà ba",
+   "meaning": "Bố",
+   "topic": "gia-dinh",
+   "icon": "father",
+   "hsk": 1,
+   "example": {
+    "zh": "爸爸在看书。",
+    "pinyin": "Bàba zài kàn shū.",
+    "vi": "Bố đang đọc sách."
+   }
+  },
+  {
+   "id": "ma-ma",
+   "hanzi": "妈妈",
+   "pinyin": "mā ma",
+   "meaning": "Mẹ",
+   "topic": "gia-dinh",
+   "icon": "mother",
+   "hsk": 1,
+   "example": {
+    "zh": "妈妈做饭很好吃。",
+    "pinyin": "Māma zuò fàn hěn hǎochī.",
+    "vi": "Mẹ nấu cơm rất ngon."
+   }
+  },
+  {
+   "id": "ge-ge",
+   "hanzi": "哥哥",
+   "pinyin": "gē ge",
+   "meaning": "Anh trai",
+   "topic": "gia-dinh",
+   "icon": "brother",
+   "hsk": 1,
+   "example": {
+    "zh": "哥哥比我大。",
+    "pinyin": "Gēge bǐ wǒ dà.",
+    "vi": "Anh trai lớn hơn tôi."
+   }
+  },
+  {
+   "id": "jie-jie",
+   "hanzi": "姐姐",
+   "pinyin": "jiě jie",
+   "meaning": "Chị gái",
+   "topic": "gia-dinh",
+   "icon": "sister",
+   "hsk": 1,
+   "example": {
+    "zh": "姐姐很漂亮。",
+    "pinyin": "Jiějie hěn piàoliang.",
+    "vi": "Chị gái rất xinh đẹp."
+   }
+  },
+  {
+   "id": "di-di",
+   "hanzi": "弟弟",
+   "pinyin": "dì di",
+   "meaning": "Em trai",
+   "topic": "gia-dinh",
+   "icon": "boy",
+   "hsk": 1,
+   "example": {
+    "zh": "弟弟喜欢踢足球。",
+    "pinyin": "Dìdi xǐhuan tī zúqiú.",
+    "vi": "Em trai thích đá bóng."
+   }
+  },
+  {
+   "id": "mei-mei",
+   "hanzi": "妹妹",
+   "pinyin": "mèi mei",
+   "meaning": "Em gái",
+   "topic": "gia-dinh",
+   "icon": "girl",
+   "hsk": 1,
+   "example": {
+    "zh": "妹妹在唱歌。",
+    "pinyin": "Mèimei zài chànggē.",
+    "vi": "Em gái đang hát."
+   }
+  },
+  {
+   "id": "ye-ye",
+   "hanzi": "爷爷",
+   "pinyin": "yé ye",
+   "meaning": "Ông nội",
+   "topic": "gia-dinh",
+   "icon": "grandpa",
+   "hsk": 3,
+   "example": {
+    "zh": "爷爷喜欢喝茶。",
+    "pinyin": "Yéye xǐhuan hē chá.",
+    "vi": "Ông nội thích uống trà."
+   }
+  },
+  {
+   "id": "nai-nai",
+   "hanzi": "奶奶",
+   "pinyin": "nǎi nai",
+   "meaning": "Bà nội",
+   "topic": "gia-dinh",
+   "icon": "grandma",
+   "hsk": 3,
+   "example": {
+    "zh": "奶奶身体很好。",
+    "pinyin": "Nǎinai shēntǐ hěn hǎo.",
+    "vi": "Bà nội sức khỏe rất tốt."
+   }
+  },
+  {
+   "id": "peng-you",
+   "hanzi": "朋友",
+   "pinyin": "péng you",
+   "meaning": "Bạn bè",
+   "topic": "gia-dinh",
+   "icon": "friends",
+   "hsk": 1,
+   "example": {
+    "zh": "他是我的好朋友。",
+    "pinyin": "Tā shì wǒ de hǎo péngyou.",
+    "vi": "Cậu ấy là bạn tốt của tôi."
+   }
+  },
+  {
+   "id": "jia",
+   "hanzi": "家",
+   "pinyin": "jiā",
+   "meaning": "Nhà / gia đình",
+   "topic": "gia-dinh",
+   "icon": "house",
+   "hsk": 1,
+   "example": {
+    "zh": "我家在河内。",
+    "pinyin": "Wǒ jiā zài Hénèi.",
+    "vi": "Nhà tôi ở Hà Nội."
+   }
+  },
+  {
+   "id": "tou",
+   "hanzi": "头",
+   "pinyin": "tóu",
+   "meaning": "Đầu",
+   "topic": "co-the",
+   "icon": "head",
+   "hsk": 3,
+   "example": {
+    "zh": "我的头有点儿疼。",
+    "pinyin": "Wǒ de tóu yǒudiǎnr téng.",
+    "vi": "Đầu tôi hơi đau."
+   }
+  },
+  {
+   "id": "yan-jing",
+   "hanzi": "眼睛",
+   "pinyin": "yǎn jing",
+   "meaning": "Mắt",
+   "topic": "co-the",
+   "icon": "eye",
+   "hsk": 2,
+   "example": {
+    "zh": "她的眼睛很大。",
+    "pinyin": "Tā de yǎnjing hěn dà.",
+    "vi": "Mắt của cô ấy rất to."
+   }
+  },
+  {
+   "id": "er-duo",
+   "hanzi": "耳朵",
+   "pinyin": "ěr duo",
+   "meaning": "Tai",
+   "topic": "co-the",
+   "icon": "ear",
+   "hsk": 3,
+   "example": {
+    "zh": "兔子的耳朵很长。",
+    "pinyin": "Tùzi de ěrduo hěn cháng.",
+    "vi": "Tai của thỏ rất dài."
+   }
+  },
+  {
+   "id": "bi-zi",
+   "hanzi": "鼻子",
+   "pinyin": "bí zi",
+   "meaning": "Mũi",
+   "topic": "co-the",
+   "icon": "nose",
+   "hsk": 3,
+   "example": {
+    "zh": "小狗的鼻子很灵。",
+    "pinyin": "Xiǎogǒu de bízi hěn líng.",
+    "vi": "Mũi của chó con rất thính."
+   }
+  },
+  {
+   "id": "zui",
+   "hanzi": "嘴",
+   "pinyin": "zuǐ",
+   "meaning": "Miệng",
+   "topic": "co-the",
+   "icon": "mouth",
+   "hsk": 3,
+   "example": {
+    "zh": "他张开嘴说话。",
+    "pinyin": "Tā zhāngkāi zuǐ shuōhuà.",
+    "vi": "Anh ấy mở miệng nói chuyện."
+   }
+  },
+  {
+   "id": "shou",
+   "hanzi": "手",
+   "pinyin": "shǒu",
+   "meaning": "Tay",
+   "topic": "co-the",
+   "icon": "hand",
+   "hsk": 3,
+   "example": {
+    "zh": "请洗手。",
+    "pinyin": "Qǐng xǐ shǒu.",
+    "vi": "Xin hãy rửa tay."
+   }
+  },
+  {
+   "id": "jiao",
+   "hanzi": "脚",
+   "pinyin": "jiǎo",
+   "meaning": "Chân (bàn chân)",
+   "topic": "co-the",
+   "icon": "foot",
+   "hsk": 3,
+   "example": {
+    "zh": "我的脚很累。",
+    "pinyin": "Wǒ de jiǎo hěn lèi.",
+    "vi": "Chân tôi rất mệt."
+   }
+  },
+  {
+   "id": "tou-fa",
+   "hanzi": "头发",
+   "pinyin": "tóu fa",
+   "meaning": "Tóc",
+   "topic": "co-the",
+   "icon": "hair",
+   "hsk": 3,
+   "example": {
+    "zh": "妈妈的头发很长。",
+    "pinyin": "Māma de tóufa hěn cháng.",
+    "vi": "Tóc của mẹ rất dài."
+   }
+  },
+  {
+   "id": "xin",
+   "hanzi": "心",
+   "pinyin": "xīn",
+   "meaning": "Tim / lòng",
+   "topic": "co-the",
+   "icon": "heart",
+   "hsk": 3,
+   "example": {
+    "zh": "我心里很高兴。",
+    "pinyin": "Wǒ xīnli hěn gāoxìng.",
+    "vi": "Trong lòng tôi rất vui."
+   }
+  },
+  {
+   "id": "shen-ti",
+   "hanzi": "身体",
+   "pinyin": "shēn tǐ",
+   "meaning": "Cơ thể",
+   "topic": "co-the",
+   "icon": "body",
+   "hsk": 2,
+   "example": {
+    "zh": "运动对身体好。",
+    "pinyin": "Yùndòng duì shēntǐ hǎo.",
+    "vi": "Vận động tốt cho cơ thể."
+   }
+  },
+  {
+   "id": "hong-se",
+   "hanzi": "红色",
+   "pinyin": "hóng sè",
+   "meaning": "Màu đỏ",
+   "topic": "mau-sac",
+   "icon": "colorRed",
+   "hsk": 2,
+   "example": {
+    "zh": "我喜欢红色。",
+    "pinyin": "Wǒ xǐhuan hóngsè.",
+    "vi": "Tôi thích màu đỏ."
+   }
+  },
+  {
+   "id": "lan-se",
+   "hanzi": "蓝色",
+   "pinyin": "lán sè",
+   "meaning": "Màu xanh dương",
+   "topic": "mau-sac",
+   "icon": "colorBlue",
+   "hsk": 2,
+   "example": {
+    "zh": "天空是蓝色的。",
+    "pinyin": "Tiānkōng shì lánsè de.",
+    "vi": "Bầu trời màu xanh dương."
+   }
+  },
+  {
+   "id": "lv-se",
+   "hanzi": "绿色",
+   "pinyin": "lǜ sè",
+   "meaning": "Màu xanh lá",
+   "topic": "mau-sac",
+   "icon": "colorGreen",
+   "hsk": 2,
+   "example": {
+    "zh": "树叶是绿色的。",
+    "pinyin": "Shùyè shì lǜsè de.",
+    "vi": "Lá cây màu xanh lá."
+   }
+  },
+  {
+   "id": "huang-se",
+   "hanzi": "黄色",
+   "pinyin": "huáng sè",
+   "meaning": "Màu vàng",
+   "topic": "mau-sac",
+   "icon": "colorYellow",
+   "hsk": 2,
+   "example": {
+    "zh": "香蕉是黄色的。",
+    "pinyin": "Xiāngjiāo shì huángsè de.",
+    "vi": "Chuối màu vàng."
+   }
+  },
+  {
+   "id": "bai-se",
+   "hanzi": "白色",
+   "pinyin": "bái sè",
+   "meaning": "Màu trắng",
+   "topic": "mau-sac",
+   "icon": "colorWhite",
+   "hsk": 2,
+   "example": {
+    "zh": "雪是白色的。",
+    "pinyin": "Xuě shì báisè de.",
+    "vi": "Tuyết màu trắng."
+   }
+  },
+  {
+   "id": "hei-se",
+   "hanzi": "黑色",
+   "pinyin": "hēi sè",
+   "meaning": "Màu đen",
+   "topic": "mau-sac",
+   "icon": "colorBlack",
+   "hsk": 2,
+   "example": {
+    "zh": "猫是黑色的。",
+    "pinyin": "Māo shì hēisè de.",
+    "vi": "Con mèo màu đen."
+   }
+  },
+  {
+   "id": "fen-se",
+   "hanzi": "粉色",
+   "pinyin": "fěn sè",
+   "meaning": "Màu hồng",
+   "topic": "mau-sac",
+   "icon": "colorPink",
+   "hsk": 4,
+   "example": {
+    "zh": "她穿粉色的衣服。",
+    "pinyin": "Tā chuān fěnsè de yīfu.",
+    "vi": "Cô ấy mặc áo màu hồng."
+   }
+  },
+  {
+   "id": "zi-se",
+   "hanzi": "紫色",
+   "pinyin": "zǐ sè",
+   "meaning": "Màu tím",
+   "topic": "mau-sac",
+   "icon": "colorPurple",
+   "hsk": 4,
+   "example": {
+    "zh": "葡萄是紫色的。",
+    "pinyin": "Pútáo shì zǐsè de.",
+    "vi": "Nho màu tím."
+   }
+  },
+  {
+   "id": "cheng-se",
+   "hanzi": "橙色",
+   "pinyin": "chéng sè",
+   "meaning": "Màu cam",
+   "topic": "mau-sac",
+   "icon": "colorOrange",
+   "hsk": 5,
+   "example": {
+    "zh": "橙子是橙色的。",
+    "pinyin": "Chéngzi shì chéngsè de.",
+    "vi": "Quả cam màu cam."
+   }
+  },
+  {
+   "id": "hui-se",
+   "hanzi": "灰色",
+   "pinyin": "huī sè",
+   "meaning": "Màu xám",
+   "topic": "mau-sac",
+   "icon": "colorGray",
+   "hsk": 4,
+   "example": {
+    "zh": "老鼠是灰色的。",
+    "pinyin": "Lǎoshǔ shì huīsè de.",
+    "vi": "Chuột màu xám."
+   }
+  },
+  {
+   "id": "shui",
+   "hanzi": "水",
+   "pinyin": "shuǐ",
+   "meaning": "Nước",
+   "topic": "do-an",
+   "icon": "water",
+   "hsk": 1,
+   "example": {
+    "zh": "我想喝水。",
+    "pinyin": "Wǒ xiǎng hē shuǐ.",
+    "vi": "Tôi muốn uống nước."
+   }
+  },
+  {
+   "id": "mi-fan",
+   "hanzi": "米饭",
+   "pinyin": "mǐ fàn",
+   "meaning": "Cơm",
+   "topic": "do-an",
+   "icon": "rice",
+   "hsk": 1,
+   "example": {
+    "zh": "我每天吃米饭。",
+    "pinyin": "Wǒ měitiān chī mǐfàn.",
+    "vi": "Tôi ăn cơm mỗi ngày."
+   }
+  },
+  {
+   "id": "mian-bao",
+   "hanzi": "面包",
+   "pinyin": "miàn bāo",
+   "meaning": "Bánh mì",
+   "topic": "do-an",
+   "icon": "bread",
+   "hsk": 3,
+   "example": {
+    "zh": "早上我吃面包。",
+    "pinyin": "Zǎoshang wǒ chī miànbāo.",
+    "vi": "Buổi sáng tôi ăn bánh mì."
+   }
+  },
+  {
+   "id": "niu-nai",
+   "hanzi": "牛奶",
+   "pinyin": "niú nǎi",
+   "meaning": "Sữa bò",
+   "topic": "do-an",
+   "icon": "milk",
+   "hsk": 2,
+   "example": {
+    "zh": "孩子喝牛奶。",
+    "pinyin": "Háizi hē niúnǎi.",
+    "vi": "Trẻ con uống sữa bò."
+   }
+  },
+  {
+   "id": "ping-guo",
+   "hanzi": "苹果",
+   "pinyin": "píng guǒ",
+   "meaning": "Táo",
+   "topic": "do-an",
+   "icon": "apple",
+   "hsk": 1,
+   "example": {
+    "zh": "苹果很好吃。",
+    "pinyin": "Píngguǒ hěn hǎochī.",
+    "vi": "Táo rất ngon."
+   }
+  },
+  {
+   "id": "xiang-jiao",
+   "hanzi": "香蕉",
+   "pinyin": "xiāng jiāo",
+   "meaning": "Chuối",
+   "topic": "do-an",
+   "icon": "banana",
+   "hsk": 3,
+   "example": {
+    "zh": "猴子喜欢吃香蕉。",
+    "pinyin": "Hóuzi xǐhuan chī xiāngjiāo.",
+    "vi": "Khỉ thích ăn chuối."
+   }
+  },
+  {
+   "id": "cha",
+   "hanzi": "茶",
+   "pinyin": "chá",
+   "meaning": "Trà",
+   "topic": "do-an",
+   "icon": "tea",
+   "hsk": 1,
+   "example": {
+    "zh": "爷爷喝茶。",
+    "pinyin": "Yéye hē chá.",
+    "vi": "Ông nội uống trà."
+   }
+  },
+  {
+   "id": "ji-dan",
+   "hanzi": "鸡蛋",
+   "pinyin": "jī dàn",
+   "meaning": "Trứng gà",
+   "topic": "do-an",
+   "icon": "egg",
+   "hsk": 2,
+   "example": {
+    "zh": "我吃了一个鸡蛋。",
+    "pinyin": "Wǒ chī le yí gè jīdàn.",
+    "vi": "Tôi đã ăn một quả trứng gà."
+   }
+  },
+  {
+   "id": "yu",
+   "hanzi": "鱼",
+   "pinyin": "yú",
+   "meaning": "Cá",
+   "topic": "do-an",
+   "icon": "fish",
+   "hsk": 2,
+   "example": {
+    "zh": "猫喜欢吃鱼。",
+    "pinyin": "Māo xǐhuan chī yú.",
+    "vi": "Mèo thích ăn cá."
+   }
+  },
+  {
+   "id": "rou",
+   "hanzi": "肉",
+   "pinyin": "ròu",
+   "meaning": "Thịt",
+   "topic": "do-an",
+   "icon": "meat",
+   "hsk": 2,
+   "example": {
+    "zh": "我不吃肉。",
+    "pinyin": "Wǒ bù chī ròu.",
+    "vi": "Tôi không ăn thịt."
+   }
+  },
+  {
+   "id": "gou",
+   "hanzi": "狗",
+   "pinyin": "gǒu",
+   "meaning": "Chó",
+   "topic": "dong-vat",
+   "icon": "dog",
+   "hsk": 1,
+   "example": {
+    "zh": "小狗很可爱。",
+    "pinyin": "Xiǎogǒu hěn kě'ài.",
+    "vi": "Chó con rất đáng yêu."
+   }
+  },
+  {
+   "id": "mao",
+   "hanzi": "猫",
+   "pinyin": "māo",
+   "meaning": "Mèo",
+   "topic": "dong-vat",
+   "icon": "cat",
+   "hsk": 1,
+   "example": {
+    "zh": "猫在睡觉。",
+    "pinyin": "Māo zài shuìjiào.",
+    "vi": "Mèo đang ngủ."
+   }
+  },
+  {
+   "id": "niao",
+   "hanzi": "鸟",
+   "pinyin": "niǎo",
+   "meaning": "Chim",
+   "topic": "dong-vat",
+   "icon": "bird",
+   "hsk": 3,
+   "example": {
+    "zh": "鸟在天上飞。",
+    "pinyin": "Niǎo zài tiān shàng fēi.",
+    "vi": "Chim bay trên trời."
+   }
+  },
+  {
+   "id": "ma",
+   "hanzi": "马",
+   "pinyin": "mǎ",
+   "meaning": "Ngựa",
+   "topic": "dong-vat",
+   "icon": "horse",
+   "hsk": 3,
+   "example": {
+    "zh": "马跑得很快。",
+    "pinyin": "Mǎ pǎo de hěn kuài.",
+    "vi": "Ngựa chạy rất nhanh."
+   }
+  },
+  {
+   "id": "niu",
+   "hanzi": "牛",
+   "pinyin": "niú",
+   "meaning": "Bò",
+   "topic": "dong-vat",
+   "icon": "cow",
+   "hsk": 3,
+   "example": {
+    "zh": "牛吃草。",
+    "pinyin": "Niú chī cǎo.",
+    "vi": "Bò ăn cỏ."
+   }
+  },
+  {
+   "id": "zhu",
+   "hanzi": "猪",
+   "pinyin": "zhū",
+   "meaning": "Lợn (heo)",
+   "topic": "dong-vat",
+   "icon": "pig",
+   "hsk": 3,
+   "example": {
+    "zh": "猪很胖。",
+    "pinyin": "Zhū hěn pàng.",
+    "vi": "Lợn rất béo."
+   }
+  },
+  {
+   "id": "tu-zi",
+   "hanzi": "兔子",
+   "pinyin": "tù zi",
+   "meaning": "Thỏ",
+   "topic": "dong-vat",
+   "icon": "rabbit",
+   "hsk": 3,
+   "example": {
+    "zh": "兔子吃胡萝卜。",
+    "pinyin": "Tùzi chī húluóbo.",
+    "vi": "Thỏ ăn cà rốt."
+   }
+  },
+  {
+   "id": "lao-hu",
+   "hanzi": "老虎",
+   "pinyin": "lǎo hǔ",
+   "meaning": "Hổ",
+   "topic": "dong-vat",
+   "icon": "tiger",
+   "hsk": 4,
+   "example": {
+    "zh": "老虎是森林之王。",
+    "pinyin": "Lǎohǔ shì sēnlín zhī wáng.",
+    "vi": "Hổ là chúa tể rừng xanh."
+   }
+  },
+  {
+   "id": "xiong-mao",
+   "hanzi": "熊猫",
+   "pinyin": "xióng māo",
+   "meaning": "Gấu trúc",
+   "topic": "dong-vat",
+   "icon": "panda",
+   "hsk": 3,
+   "example": {
+    "zh": "熊猫喜欢吃竹子。",
+    "pinyin": "Xióngmāo xǐhuan chī zhúzi.",
+    "vi": "Gấu trúc thích ăn tre."
+   }
+  },
+  {
+   "id": "hou-zi",
+   "hanzi": "猴子",
+   "pinyin": "hóu zi",
+   "meaning": "Khỉ",
+   "topic": "dong-vat",
+   "icon": "monkey",
+   "hsk": 3,
+   "example": {
+    "zh": "猴子会爬树。",
+    "pinyin": "Hóuzi huì pá shù.",
+    "vi": "Khỉ biết leo cây."
+   }
+  },
+  {
+   "id": "tai-yang",
+   "hanzi": "太阳",
+   "pinyin": "tài yáng",
+   "meaning": "Mặt trời",
+   "topic": "thien-nhien",
+   "icon": "sun",
+   "hsk": 3,
+   "example": {
+    "zh": "太阳出来了。",
+    "pinyin": "Tàiyáng chūlái le.",
+    "vi": "Mặt trời đã mọc rồi."
+   }
+  },
+  {
+   "id": "yue-liang",
+   "hanzi": "月亮",
+   "pinyin": "yuè liang",
+   "meaning": "Mặt trăng",
+   "topic": "thien-nhien",
+   "icon": "moon",
+   "hsk": 3,
+   "example": {
+    "zh": "月亮很圆。",
+    "pinyin": "Yuèliang hěn yuán.",
+    "vi": "Mặt trăng rất tròn."
+   }
+  },
+  {
+   "id": "xing-xing",
+   "hanzi": "星星",
+   "pinyin": "xīng xing",
+   "meaning": "Ngôi sao",
+   "topic": "thien-nhien",
+   "icon": "star",
+   "hsk": 4,
+   "example": {
+    "zh": "天上有星星。",
+    "pinyin": "Tiān shàng yǒu xīngxing.",
+    "vi": "Trên trời có ngôi sao."
+   }
+  },
+  {
+   "id": "yu-rain",
+   "hanzi": "雨",
+   "pinyin": "yǔ",
+   "meaning": "Mưa",
+   "topic": "thien-nhien",
+   "icon": "rain",
+   "hsk": 1,
+   "example": {
+    "zh": "下雨了。",
+    "pinyin": "Xià yǔ le.",
+    "vi": "Trời mưa rồi."
+   }
+  },
+  {
+   "id": "xue",
+   "hanzi": "雪",
+   "pinyin": "xuě",
+   "meaning": "Tuyết",
+   "topic": "thien-nhien",
+   "icon": "snow",
+   "hsk": 2,
+   "example": {
+    "zh": "冬天会下雪。",
+    "pinyin": "Dōngtiān huì xià xuě.",
+    "vi": "Mùa đông sẽ có tuyết rơi."
+   }
+  },
+  {
+   "id": "feng",
+   "hanzi": "风",
+   "pinyin": "fēng",
+   "meaning": "Gió",
+   "topic": "thien-nhien",
+   "icon": "wind",
+   "hsk": 3,
+   "example": {
+    "zh": "今天风很大。",
+    "pinyin": "Jīntiān fēng hěn dà.",
+    "vi": "Hôm nay gió rất to."
+   }
+  },
+  {
+   "id": "yun",
+   "hanzi": "云",
+   "pinyin": "yún",
+   "meaning": "Mây",
+   "topic": "thien-nhien",
+   "icon": "cloud",
+   "hsk": 3,
+   "example": {
+    "zh": "天上有白云。",
+    "pinyin": "Tiān shàng yǒu báiyún.",
+    "vi": "Trên trời có mây trắng."
+   }
+  },
+  {
+   "id": "shu",
+   "hanzi": "树",
+   "pinyin": "shù",
+   "meaning": "Cây",
+   "topic": "thien-nhien",
+   "icon": "tree",
+   "hsk": 3,
+   "example": {
+    "zh": "树下很凉快。",
+    "pinyin": "Shù xià hěn liángkuai.",
+    "vi": "Dưới gốc cây rất mát."
+   }
+  },
+  {
+   "id": "hua",
+   "hanzi": "花",
+   "pinyin": "huā",
+   "meaning": "Hoa",
+   "topic": "thien-nhien",
+   "icon": "flower",
+   "hsk": 3,
+   "example": {
+    "zh": "花很漂亮。",
+    "pinyin": "Huā hěn piàoliang.",
+    "vi": "Hoa rất đẹp."
+   }
+  },
+  {
+   "id": "shan",
+   "hanzi": "山",
+   "pinyin": "shān",
+   "meaning": "Núi",
+   "topic": "thien-nhien",
+   "icon": "mountain",
+   "hsk": 3,
+   "example": {
+    "zh": "山很高。",
+    "pinyin": "Shān hěn gāo.",
+    "vi": "Núi rất cao."
+   }
+  },
+  {
+   "id": "shu-book",
+   "hanzi": "书",
+   "pinyin": "shū",
+   "meaning": "Sách",
+   "topic": "do-vat",
+   "icon": "book",
+   "hsk": 1,
+   "example": {
+    "zh": "这是我的书。",
+    "pinyin": "Zhè shì wǒ de shū.",
+    "vi": "Đây là sách của tôi."
+   }
+  },
+  {
+   "id": "bi",
+   "hanzi": "笔",
+   "pinyin": "bǐ",
+   "meaning": "Bút",
+   "topic": "do-vat",
+   "icon": "pen",
+   "hsk": 2,
+   "example": {
+    "zh": "我用笔写字。",
+    "pinyin": "Wǒ yòng bǐ xiězì.",
+    "vi": "Tôi dùng bút viết chữ."
+   }
+  },
+  {
+   "id": "dian-hua",
+   "hanzi": "电话",
+   "pinyin": "diàn huà",
+   "meaning": "Điện thoại",
+   "topic": "do-vat",
+   "icon": "phone",
+   "hsk": 1,
+   "example": {
+    "zh": "我打电话给妈妈。",
+    "pinyin": "Wǒ dǎ diànhuà gěi māma.",
+    "vi": "Tôi gọi điện cho mẹ."
+   }
+  },
+  {
+   "id": "dian-nao",
+   "hanzi": "电脑",
+   "pinyin": "diàn nǎo",
+   "meaning": "Máy tính",
+   "topic": "do-vat",
+   "icon": "computer",
+   "hsk": 1,
+   "example": {
+    "zh": "他用电脑学习。",
+    "pinyin": "Tā yòng diànnǎo xuéxí.",
+    "vi": "Anh ấy dùng máy tính để học."
+   }
+  },
+  {
+   "id": "zhuo-zi",
+   "hanzi": "桌子",
+   "pinyin": "zhuō zi",
+   "meaning": "Bàn",
+   "topic": "do-vat",
+   "icon": "table",
+   "hsk": 1,
+   "example": {
+    "zh": "书在桌子上。",
+    "pinyin": "Shū zài zhuōzi shàng.",
+    "vi": "Sách ở trên bàn."
+   }
+  },
+  {
+   "id": "yi-zi",
+   "hanzi": "椅子",
+   "pinyin": "yǐ zi",
+   "meaning": "Ghế",
+   "topic": "do-vat",
+   "icon": "chair",
+   "hsk": 1,
+   "example": {
+    "zh": "请坐在椅子上。",
+    "pinyin": "Qǐng zuò zài yǐzi shàng.",
+    "vi": "Xin mời ngồi lên ghế."
+   }
+  },
+  {
+   "id": "men",
+   "hanzi": "门",
+   "pinyin": "mén",
+   "meaning": "Cửa",
+   "topic": "do-vat",
+   "icon": "door",
+   "hsk": 2,
+   "example": {
+    "zh": "请关门。",
+    "pinyin": "Qǐng guān mén.",
+    "vi": "Xin hãy đóng cửa."
+   }
+  },
+  {
+   "id": "chuang-hu",
+   "hanzi": "窗户",
+   "pinyin": "chuāng hu",
+   "meaning": "Cửa sổ",
+   "topic": "do-vat",
+   "icon": "window",
+   "hsk": 4,
+   "example": {
+    "zh": "打开窗户吧。",
+    "pinyin": "Dǎkāi chuānghu ba.",
+    "vi": "Hãy mở cửa sổ ra đi."
+   }
+  },
+  {
+   "id": "yao-shi",
+   "hanzi": "钥匙",
+   "pinyin": "yào shi",
+   "meaning": "Chìa khóa",
+   "topic": "do-vat",
+   "icon": "key",
+   "hsk": 4,
+   "example": {
+    "zh": "我的钥匙在哪儿？",
+    "pinyin": "Wǒ de yàoshi zài nǎr?",
+    "vi": "Chìa khóa của tôi ở đâu?"
+   }
+  },
+  {
+   "id": "yu-san",
+   "hanzi": "雨伞",
+   "pinyin": "yǔ sǎn",
+   "meaning": "Ô (dù)",
+   "topic": "do-vat",
+   "icon": "umbrella",
+   "hsk": 3,
+   "example": {
+    "zh": "下雨要带雨伞。",
+    "pinyin": "Xià yǔ yào dài yǔsǎn.",
+    "vi": "Trời mưa phải mang ô."
+   }
+  },
+  {
+   "id": "chi",
+   "hanzi": "吃",
+   "pinyin": "chī",
+   "meaning": "Ăn",
+   "topic": "hanh-dong",
+   "icon": "eat",
+   "hsk": 1,
+   "example": {
+    "zh": "我们一起吃饭吧。",
+    "pinyin": "Wǒmen yìqǐ chīfàn ba.",
+    "vi": "Chúng ta cùng ăn cơm nhé."
+   }
+  },
+  {
+   "id": "he",
+   "hanzi": "喝",
+   "pinyin": "hē",
+   "meaning": "Uống",
+   "topic": "hanh-dong",
+   "icon": "drink",
+   "hsk": 1,
+   "example": {
+    "zh": "他喝了一杯茶。",
+    "pinyin": "Tā hē le yì bēi chá.",
+    "vi": "Anh ấy đã uống một tách trà."
+   }
+  },
+  {
+   "id": "kan",
+   "hanzi": "看",
+   "pinyin": "kàn",
+   "meaning": "Nhìn / xem",
+   "topic": "hanh-dong",
+   "icon": "look",
+   "hsk": 1,
+   "example": {
+    "zh": "我看电视。",
+    "pinyin": "Wǒ kàn diànshì.",
+    "vi": "Tôi xem ti vi."
+   }
+  },
+  {
+   "id": "ting",
+   "hanzi": "听",
+   "pinyin": "tīng",
+   "meaning": "Nghe",
+   "topic": "hanh-dong",
+   "icon": "listen",
+   "hsk": 1,
+   "example": {
+    "zh": "我听音乐。",
+    "pinyin": "Wǒ tīng yīnyuè.",
+    "vi": "Tôi nghe nhạc."
+   }
+  },
+  {
+   "id": "shuo",
+   "hanzi": "说",
+   "pinyin": "shuō",
+   "meaning": "Nói",
+   "topic": "hanh-dong",
+   "icon": "speak",
+   "hsk": 1,
+   "example": {
+    "zh": "请说汉语。",
+    "pinyin": "Qǐng shuō Hànyǔ.",
+    "vi": "Xin hãy nói tiếng Hán."
+   }
+  },
+  {
+   "id": "xie",
+   "hanzi": "写",
+   "pinyin": "xiě",
+   "meaning": "Viết",
+   "topic": "hanh-dong",
+   "icon": "write",
+   "hsk": 1,
+   "example": {
+    "zh": "我写汉字。",
+    "pinyin": "Wǒ xiě Hànzì.",
+    "vi": "Tôi viết chữ Hán."
+   }
+  },
+  {
+   "id": "du",
+   "hanzi": "读",
+   "pinyin": "dú",
+   "meaning": "Đọc",
+   "topic": "hanh-dong",
+   "icon": "read",
+   "hsk": 1,
+   "example": {
+    "zh": "她读课文。",
+    "pinyin": "Tā dú kèwén.",
+    "vi": "Cô ấy đọc bài khóa."
+   }
+  },
+  {
+   "id": "zou",
+   "hanzi": "走",
+   "pinyin": "zǒu",
+   "meaning": "Đi bộ",
+   "topic": "hanh-dong",
+   "icon": "walk",
+   "hsk": 1,
+   "example": {
+    "zh": "我们走路去学校。",
+    "pinyin": "Wǒmen zǒulù qù xuéxiào.",
+    "vi": "Chúng ta đi bộ đến trường."
+   }
+  },
+  {
+   "id": "pao",
+   "hanzi": "跑",
+   "pinyin": "pǎo",
+   "meaning": "Chạy",
+   "topic": "hanh-dong",
+   "icon": "run",
+   "hsk": 2,
+   "example": {
+    "zh": "他跑得很快。",
+    "pinyin": "Tā pǎo de hěn kuài.",
+    "vi": "Anh ấy chạy rất nhanh."
+   }
+  },
+  {
+   "id": "shui-jiao",
+   "hanzi": "睡觉",
+   "pinyin": "shuì jiào",
+   "meaning": "Ngủ",
+   "topic": "hanh-dong",
+   "icon": "sleep",
+   "hsk": 1,
+   "example": {
+    "zh": "我十点睡觉。",
+    "pinyin": "Wǒ shí diǎn shuìjiào.",
+    "vi": "Tôi ngủ lúc mười giờ."
+   }
+  },
+  {
+   "id": "jin-tian",
+   "hanzi": "今天",
+   "pinyin": "jīn tiān",
+   "meaning": "Hôm nay",
+   "topic": "thoi-gian",
+   "icon": "today",
+   "hsk": 1,
+   "example": {
+    "zh": "今天天气很好。",
+    "pinyin": "Jīntiān tiānqì hěn hǎo.",
+    "vi": "Hôm nay thời tiết rất đẹp."
+   }
+  },
+  {
+   "id": "ming-tian",
+   "hanzi": "明天",
+   "pinyin": "míng tiān",
+   "meaning": "Ngày mai",
+   "topic": "thoi-gian",
+   "icon": "tomorrow",
+   "hsk": 1,
+   "example": {
+    "zh": "明天见！",
+    "pinyin": "Míngtiān jiàn!",
+    "vi": "Hẹn gặp ngày mai!"
+   }
+  },
+  {
+   "id": "zuo-tian",
+   "hanzi": "昨天",
+   "pinyin": "zuó tiān",
+   "meaning": "Hôm qua",
+   "topic": "thoi-gian",
+   "icon": "yesterday",
+   "hsk": 1,
+   "example": {
+    "zh": "昨天我去学校了。",
+    "pinyin": "Zuótiān wǒ qù xuéxiào le.",
+    "vi": "Hôm qua tôi đã đến trường."
+   }
+  },
+  {
+   "id": "zao-shang",
+   "hanzi": "早上",
+   "pinyin": "zǎo shang",
+   "meaning": "Buổi sáng",
+   "topic": "thoi-gian",
+   "icon": "morning",
+   "hsk": 2,
+   "example": {
+    "zh": "早上好！",
+    "pinyin": "Zǎoshang hǎo!",
+    "vi": "Chào buổi sáng!"
+   }
+  },
+  {
+   "id": "wan-shang",
+   "hanzi": "晚上",
+   "pinyin": "wǎn shang",
+   "meaning": "Buổi tối",
+   "topic": "thoi-gian",
+   "icon": "evening",
+   "hsk": 2,
+   "example": {
+    "zh": "晚上我看书。",
+    "pinyin": "Wǎnshang wǒ kàn shū.",
+    "vi": "Buổi tối tôi đọc sách."
+   }
+  },
+  {
+   "id": "xian-zai",
+   "hanzi": "现在",
+   "pinyin": "xiàn zài",
+   "meaning": "Bây giờ",
+   "topic": "thoi-gian",
+   "icon": "nowClock",
+   "hsk": 1,
+   "example": {
+    "zh": "现在几点？",
+    "pinyin": "Xiànzài jǐ diǎn?",
+    "vi": "Bây giờ mấy giờ?"
+   }
+  },
+  {
+   "id": "nian",
+   "hanzi": "年",
+   "pinyin": "nián",
+   "meaning": "Năm",
+   "topic": "thoi-gian",
+   "icon": "yearCal",
+   "hsk": 1,
+   "example": {
+    "zh": "一年有十二个月。",
+    "pinyin": "Yì nián yǒu shí'èr gè yuè.",
+    "vi": "Một năm có mười hai tháng."
+   }
+  },
+  {
+   "id": "yue",
+   "hanzi": "月",
+   "pinyin": "yuè",
+   "meaning": "Tháng",
+   "topic": "thoi-gian",
+   "icon": "monthCal",
+   "hsk": 1,
+   "example": {
+    "zh": "这个月有三十天。",
+    "pinyin": "Zhè gè yuè yǒu sānshí tiān.",
+    "vi": "Tháng này có ba mươi ngày."
+   }
+  },
+  {
+   "id": "xing-qi",
+   "hanzi": "星期",
+   "pinyin": "xīng qī",
+   "meaning": "Tuần / thứ",
+   "topic": "thoi-gian",
+   "icon": "weekCal",
+   "hsk": 1,
+   "example": {
+    "zh": "一个星期有七天。",
+    "pinyin": "Yí gè xīngqī yǒu qī tiān.",
+    "vi": "Một tuần có bảy ngày."
+   }
+  },
+  {
+   "id": "dian",
+   "hanzi": "点",
+   "pinyin": "diǎn",
+   "meaning": "Giờ (chấm giờ)",
+   "topic": "thoi-gian",
+   "icon": "clock",
+   "hsk": 1,
+   "example": {
+    "zh": "现在三点。",
+    "pinyin": "Xiànzài sān diǎn.",
+    "vi": "Bây giờ là ba giờ."
+   }
+  },
+  {
+   "id": "lao-shi",
+   "hanzi": "老师",
+   "pinyin": "lǎo shī",
+   "meaning": "Giáo viên",
+   "topic": "truong-hoc",
+   "icon": "teacher",
+   "hsk": 1,
+   "example": {
+    "zh": "老师教我们汉语。",
+    "pinyin": "Lǎoshī jiāo wǒmen Hànyǔ.",
+    "vi": "Giáo viên dạy chúng tôi tiếng Hán."
+   }
+  },
+  {
+   "id": "xue-sheng",
+   "hanzi": "学生",
+   "pinyin": "xué sheng",
+   "meaning": "Học sinh",
+   "topic": "truong-hoc",
+   "icon": "student",
+   "hsk": 1,
+   "example": {
+    "zh": "我是学生。",
+    "pinyin": "Wǒ shì xuésheng.",
+    "vi": "Tôi là học sinh."
+   }
+  },
+  {
+   "id": "xue-xiao",
+   "hanzi": "学校",
+   "pinyin": "xué xiào",
+   "meaning": "Trường học",
+   "topic": "truong-hoc",
+   "icon": "school",
+   "hsk": 1,
+   "example": {
+    "zh": "学校很大。",
+    "pinyin": "Xuéxiào hěn dà.",
+    "vi": "Trường học rất lớn."
+   }
+  },
+  {
+   "id": "han-yu",
+   "hanzi": "汉语",
+   "pinyin": "hàn yǔ",
+   "meaning": "Tiếng Hán",
+   "topic": "truong-hoc",
+   "icon": "hanyu",
+   "hsk": 1,
+   "example": {
+    "zh": "我学习汉语。",
+    "pinyin": "Wǒ xuéxí Hànyǔ.",
+    "vi": "Tôi học tiếng Hán."
+   }
+  },
+  {
+   "id": "yue-nan",
+   "hanzi": "越南",
+   "pinyin": "yuè nán",
+   "meaning": "Việt Nam",
+   "topic": "truong-hoc",
+   "icon": "vietnam",
+   "hsk": 2,
+   "example": {
+    "zh": "我是越南人。",
+    "pinyin": "Wǒ shì Yuènán rén.",
+    "vi": "Tôi là người Việt Nam."
+   }
+  },
+  {
+   "id": "zhong-guo",
+   "hanzi": "中国",
+   "pinyin": "zhōng guó",
+   "meaning": "Trung Quốc",
+   "topic": "truong-hoc",
+   "icon": "china",
+   "hsk": 1,
+   "example": {
+    "zh": "中国很大。",
+    "pinyin": "Zhōngguó hěn dà.",
+    "vi": "Trung Quốc rất lớn."
+   }
+  },
+  {
+   "id": "ke",
+   "hanzi": "课",
+   "pinyin": "kè",
+   "meaning": "Bài học",
+   "topic": "truong-hoc",
+   "icon": "lesson",
+   "hsk": 1,
+   "example": {
+    "zh": "这是第一课。",
+    "pinyin": "Zhè shì dì yī kè.",
+    "vi": "Đây là bài học thứ nhất."
+   }
+  },
+  {
+   "id": "zuo-ye",
+   "hanzi": "作业",
+   "pinyin": "zuò yè",
+   "meaning": "Bài tập",
+   "topic": "truong-hoc",
+   "icon": "homework",
+   "hsk": 3,
+   "example": {
+    "zh": "我做作业。",
+    "pinyin": "Wǒ zuò zuòyè.",
+    "vi": "Tôi làm bài tập."
+   }
+  },
+  {
+   "id": "wen-ti",
+   "hanzi": "问题",
+   "pinyin": "wèn tí",
+   "meaning": "Câu hỏi / vấn đề",
+   "topic": "truong-hoc",
+   "icon": "question",
+   "hsk": 2,
+   "example": {
+    "zh": "我有一个问题。",
+    "pinyin": "Wǒ yǒu yí gè wèntí.",
+    "vi": "Tôi có một câu hỏi."
+   }
+  },
+  {
+   "id": "kao-shi",
+   "hanzi": "考试",
+   "pinyin": "kǎo shì",
+   "meaning": "Kỳ thi",
+   "topic": "truong-hoc",
+   "icon": "exam",
+   "hsk": 3,
+   "example": {
+    "zh": "明天有考试。",
+    "pinyin": "Míngtiān yǒu kǎoshì.",
+    "vi": "Ngày mai có kỳ thi."
+   }
+  },
+  {
+   "id": "che",
+   "hanzi": "车",
+   "pinyin": "chē",
+   "meaning": "Xe (ô tô)",
+   "topic": "giao-thong",
+   "icon": "car",
+   "hsk": 1,
+   "example": {
+    "zh": "爸爸开车去上班。",
+    "pinyin": "Bàba kāi chē qù shàngbān.",
+    "vi": "Bố lái xe đi làm."
+   }
+  },
+  {
+   "id": "zi-xing-che",
+   "hanzi": "自行车",
+   "pinyin": "zì xíng chē",
+   "meaning": "Xe đạp",
+   "topic": "giao-thong",
+   "icon": "bicycle",
+   "hsk": 2,
+   "example": {
+    "zh": "我骑自行车去学校。",
+    "pinyin": "Wǒ qí zìxíngchē qù xuéxiào.",
+    "vi": "Tôi đạp xe đi học."
+   }
+  },
+  {
+   "id": "gong-gong-qi-che",
+   "hanzi": "公共汽车",
+   "pinyin": "gōng gòng qì chē",
+   "meaning": "Xe buýt",
+   "topic": "giao-thong",
+   "icon": "bus",
+   "hsk": 2,
+   "example": {
+    "zh": "我坐公共汽车回家。",
+    "pinyin": "Wǒ zuò gōnggòng qìchē huí jiā.",
+    "vi": "Tôi đi xe buýt về nhà."
+   }
+  },
+  {
+   "id": "fei-ji",
+   "hanzi": "飞机",
+   "pinyin": "fēi jī",
+   "meaning": "Máy bay",
+   "topic": "giao-thong",
+   "icon": "airplane",
+   "hsk": 1,
+   "example": {
+    "zh": "飞机在天上飞。",
+    "pinyin": "Fēijī zài tiān shàng fēi.",
+    "vi": "Máy bay đang bay trên trời."
+   }
+  },
+  {
+   "id": "huo-che",
+   "hanzi": "火车",
+   "pinyin": "huǒ chē",
+   "meaning": "Tàu hỏa",
+   "topic": "giao-thong",
+   "icon": "train",
+   "hsk": 2,
+   "example": {
+    "zh": "火车很快。",
+    "pinyin": "Huǒchē hěn kuài.",
+    "vi": "Tàu hỏa rất nhanh."
+   }
+  },
+  {
+   "id": "chuan",
+   "hanzi": "船",
+   "pinyin": "chuán",
+   "meaning": "Thuyền",
+   "topic": "giao-thong",
+   "icon": "boat",
+   "hsk": 3,
+   "example": {
+    "zh": "小船在河上。",
+    "pinyin": "Xiǎo chuán zài hé shàng.",
+    "vi": "Thuyền nhỏ ở trên sông."
+   }
+  },
+  {
+   "id": "lu",
+   "hanzi": "路",
+   "pinyin": "lù",
+   "meaning": "Đường",
+   "topic": "giao-thong",
+   "icon": "road",
+   "hsk": 2,
+   "example": {
+    "zh": "这条路很长。",
+    "pinyin": "Zhè tiáo lù hěn cháng.",
+    "vi": "Con đường này rất dài."
+   }
+  },
+  {
+   "id": "qiao",
+   "hanzi": "桥",
+   "pinyin": "qiáo",
+   "meaning": "Cầu",
+   "topic": "giao-thong",
+   "icon": "bridge",
+   "hsk": 3,
+   "example": {
+    "zh": "桥在河上。",
+    "pinyin": "Qiáo zài hé shàng.",
+    "vi": "Cầu ở trên sông."
+   }
+  },
+  {
+   "id": "si-ji",
+   "hanzi": "司机",
+   "pinyin": "sī jī",
+   "meaning": "Tài xế",
+   "topic": "giao-thong",
+   "icon": "driver",
+   "hsk": 3,
+   "example": {
+    "zh": "司机开车很慢。",
+    "pinyin": "Sījī kāi chē hěn màn.",
+    "vi": "Tài xế lái xe rất chậm."
+   }
+  },
+  {
+   "id": "piao",
+   "hanzi": "票",
+   "pinyin": "piào",
+   "meaning": "Vé",
+   "topic": "giao-thong",
+   "icon": "ticket",
+   "hsk": 1,
+   "example": {
+    "zh": "我买了两张票。",
+    "pinyin": "Wǒ mǎi le liǎng zhāng piào.",
+    "vi": "Tôi đã mua hai vé."
+   }
+  },
+  {
+   "id": "yi-sheng",
+   "hanzi": "医生",
+   "pinyin": "yī shēng",
+   "meaning": "Bác sĩ",
+   "topic": "nghe-nghiep",
+   "icon": "doctor",
+   "hsk": 1,
+   "example": {
+    "zh": "医生在医院工作。",
+    "pinyin": "Yīshēng zài yīyuàn gōngzuò.",
+    "vi": "Bác sĩ làm việc ở bệnh viện."
+   }
+  },
+  {
+   "id": "hu-shi",
+   "hanzi": "护士",
+   "pinyin": "hù shi",
+   "meaning": "Y tá",
+   "topic": "nghe-nghiep",
+   "icon": "nurse",
+   "hsk": 4,
+   "example": {
+    "zh": "护士很友好。",
+    "pinyin": "Hùshi hěn yǒuhǎo.",
+    "vi": "Y tá rất thân thiện."
+   }
+  },
+  {
+   "id": "jing-cha",
+   "hanzi": "警察",
+   "pinyin": "jǐng chá",
+   "meaning": "Cảnh sát",
+   "topic": "nghe-nghiep",
+   "icon": "police",
+   "hsk": 3,
+   "example": {
+    "zh": "警察在路上。",
+    "pinyin": "Jǐngchá zài lù shàng.",
+    "vi": "Cảnh sát ở trên đường."
+   }
+  },
+  {
+   "id": "nong-min",
+   "hanzi": "农民",
+   "pinyin": "nóng mín",
+   "meaning": "Nông dân",
+   "topic": "nghe-nghiep",
+   "icon": "farmer",
+   "hsk": 5,
+   "example": {
+    "zh": "农民在种地。",
+    "pinyin": "Nóngmín zài zhòng dì.",
+    "vi": "Nông dân đang trồng trọt."
+   }
+  },
+  {
+   "id": "gong-ren",
+   "hanzi": "工人",
+   "pinyin": "gōng rén",
+   "meaning": "Công nhân",
+   "topic": "nghe-nghiep",
+   "icon": "worker",
+   "hsk": 4,
+   "example": {
+    "zh": "工人在工厂工作。",
+    "pinyin": "Gōngrén zài gōngchǎng gōngzuò.",
+    "vi": "Công nhân làm việc trong nhà máy."
+   }
+  },
+  {
+   "id": "chu-shi",
+   "hanzi": "厨师",
+   "pinyin": "chú shī",
+   "meaning": "Đầu bếp",
+   "topic": "nghe-nghiep",
+   "icon": "cook",
+   "hsk": 5,
+   "example": {
+    "zh": "厨师做饭很好吃。",
+    "pinyin": "Chúshī zuò fàn hěn hǎochī.",
+    "vi": "Đầu bếp nấu ăn rất ngon."
+   }
+  },
+  {
+   "id": "hua-jia",
+   "hanzi": "画家",
+   "pinyin": "huà jiā",
+   "meaning": "Họa sĩ",
+   "topic": "nghe-nghiep",
+   "icon": "painter",
+   "hsk": 5,
+   "example": {
+    "zh": "画家画了一只猫。",
+    "pinyin": "Huàjiā huà le yì zhī māo.",
+    "vi": "Họa sĩ đã vẽ một con mèo."
+   }
+  },
+  {
+   "id": "ge-shou",
+   "hanzi": "歌手",
+   "pinyin": "gē shǒu",
+   "meaning": "Ca sĩ",
+   "topic": "nghe-nghiep",
+   "icon": "singer",
+   "hsk": 4,
+   "example": {
+    "zh": "歌手在唱歌。",
+    "pinyin": "Gēshǒu zài chànggē.",
+    "vi": "Ca sĩ đang hát."
+   }
+  },
+  {
+   "id": "shang-ren",
+   "hanzi": "商人",
+   "pinyin": "shāng rén",
+   "meaning": "Thương nhân",
+   "topic": "nghe-nghiep",
+   "icon": "merchant",
+   "hsk": 5,
+   "example": {
+    "zh": "商人在卖东西。",
+    "pinyin": "Shāngrén zài mài dōngxi.",
+    "vi": "Thương nhân đang bán hàng."
+   }
+  },
+  {
+   "id": "zuo-jia",
+   "hanzi": "作家",
+   "pinyin": "zuò jiā",
+   "meaning": "Nhà văn",
+   "topic": "nghe-nghiep",
+   "icon": "writer",
+   "hsk": 5,
+   "example": {
+    "zh": "作家写了一本书。",
+    "pinyin": "Zuòjiā xiě le yì běn shū.",
+    "vi": "Nhà văn đã viết một cuốn sách."
+   }
+  },
+  {
+   "id": "fang-jian",
+   "hanzi": "房间",
+   "pinyin": "fáng jiān",
+   "meaning": "Phòng",
+   "topic": "nha-o",
+   "icon": "room",
+   "hsk": 2,
+   "example": {
+    "zh": "这是我的房间。",
+    "pinyin": "Zhè shì wǒ de fángjiān.",
+    "vi": "Đây là phòng của tôi."
+   }
+  },
+  {
+   "id": "chu-fang",
+   "hanzi": "厨房",
+   "pinyin": "chú fáng",
+   "meaning": "Nhà bếp",
+   "topic": "nha-o",
+   "icon": "kitchen",
+   "hsk": 3,
+   "example": {
+    "zh": "妈妈在厨房做饭。",
+    "pinyin": "Māma zài chúfáng zuò fàn.",
+    "vi": "Mẹ đang nấu cơm trong bếp."
+   }
+  },
+  {
+   "id": "ke-ting",
+   "hanzi": "客厅",
+   "pinyin": "kè tīng",
+   "meaning": "Phòng khách",
+   "topic": "nha-o",
+   "icon": "livingRoom",
+   "hsk": 5,
+   "example": {
+    "zh": "客厅里有电视。",
+    "pinyin": "Kètīng lǐ yǒu diànshì.",
+    "vi": "Trong phòng khách có ti vi."
+   }
+  },
+  {
+   "id": "wo-shi",
+   "hanzi": "卧室",
+   "pinyin": "wò shì",
+   "meaning": "Phòng ngủ",
+   "topic": "nha-o",
+   "icon": "bedroom",
+   "hsk": 5,
+   "example": {
+    "zh": "我的卧室很小。",
+    "pinyin": "Wǒ de wòshì hěn xiǎo.",
+    "vi": "Phòng ngủ của tôi rất nhỏ."
+   }
+  },
+  {
+   "id": "chuang",
+   "hanzi": "床",
+   "pinyin": "chuáng",
+   "meaning": "Giường",
+   "topic": "nha-o",
+   "icon": "bed",
+   "hsk": 3,
+   "example": {
+    "zh": "床上有一只猫。",
+    "pinyin": "Chuáng shàng yǒu yì zhī māo.",
+    "vi": "Trên giường có một con mèo."
+   }
+  },
+  {
+   "id": "deng",
+   "hanzi": "灯",
+   "pinyin": "dēng",
+   "meaning": "Đèn",
+   "topic": "nha-o",
+   "icon": "lamp",
+   "hsk": 3,
+   "example": {
+    "zh": "请开灯。",
+    "pinyin": "Qǐng kāi dēng.",
+    "vi": "Xin hãy bật đèn."
+   }
+  },
+  {
+   "id": "qiang",
+   "hanzi": "墙",
+   "pinyin": "qiáng",
+   "meaning": "Tường",
+   "topic": "nha-o",
+   "icon": "wall",
+   "hsk": 4,
+   "example": {
+    "zh": "墙上有一幅画。",
+    "pinyin": "Qiáng shàng yǒu yì fú huà.",
+    "vi": "Trên tường có một bức tranh."
+   }
+  },
+  {
+   "id": "lou",
+   "hanzi": "楼",
+   "pinyin": "lóu",
+   "meaning": "Tòa nhà / lầu",
+   "topic": "nha-o",
+   "icon": "building",
+   "hsk": 3,
+   "example": {
+    "zh": "这座楼很高。",
+    "pinyin": "Zhè zuò lóu hěn gāo.",
+    "vi": "Tòa nhà này rất cao."
+   }
+  },
+  {
+   "id": "yuan-zi",
+   "hanzi": "院子",
+   "pinyin": "yuàn zi",
+   "meaning": "Sân",
+   "topic": "nha-o",
+   "icon": "yard",
+   "hsk": 4,
+   "example": {
+    "zh": "院子里有花。",
+    "pinyin": "Yuànzi lǐ yǒu huā.",
+    "vi": "Trong sân có hoa."
+   }
+  },
+  {
+   "id": "wei-sheng-jian",
+   "hanzi": "卫生间",
+   "pinyin": "wèi shēng jiān",
+   "meaning": "Nhà vệ sinh",
+   "topic": "nha-o",
+   "icon": "bathroom",
+   "hsk": 3,
+   "example": {
+    "zh": "卫生间在哪儿？",
+    "pinyin": "Wèishēngjiān zài nǎr?",
+    "vi": "Nhà vệ sinh ở đâu?"
+   }
+  },
+  {
+   "id": "yi-fu",
+   "hanzi": "衣服",
+   "pinyin": "yī fu",
+   "meaning": "Quần áo",
+   "topic": "quan-ao",
+   "icon": "clothes",
+   "hsk": 1,
+   "example": {
+    "zh": "这件衣服很漂亮。",
+    "pinyin": "Zhè jiàn yīfu hěn piàoliang.",
+    "vi": "Bộ quần áo này rất đẹp."
+   }
+  },
+  {
+   "id": "ku-zi",
+   "hanzi": "裤子",
+   "pinyin": "kù zi",
+   "meaning": "Quần",
+   "topic": "quan-ao",
+   "icon": "pants",
+   "hsk": 3,
+   "example": {
+    "zh": "这条裤子太长了。",
+    "pinyin": "Zhè tiáo kùzi tài cháng le.",
+    "vi": "Cái quần này dài quá."
+   }
+  },
+  {
+   "id": "qun-zi",
+   "hanzi": "裙子",
+   "pinyin": "qún zi",
+   "meaning": "Váy",
+   "topic": "quan-ao",
+   "icon": "skirt",
+   "hsk": 3,
+   "example": {
+    "zh": "她穿红裙子。",
+    "pinyin": "Tā chuān hóng qúnzi.",
+    "vi": "Cô ấy mặc váy đỏ."
+   }
+  },
+  {
+   "id": "xie-shoe",
+   "hanzi": "鞋",
+   "pinyin": "xié",
+   "meaning": "Giày",
+   "topic": "quan-ao",
+   "icon": "shoes",
+   "hsk": 3,
+   "example": {
+    "zh": "我的鞋是新的。",
+    "pinyin": "Wǒ de xié shì xīn de.",
+    "vi": "Giày của tôi là giày mới."
+   }
+  },
+  {
+   "id": "mao-zi",
+   "hanzi": "帽子",
+   "pinyin": "mào zi",
+   "meaning": "Mũ",
+   "topic": "quan-ao",
+   "icon": "hat",
+   "hsk": 3,
+   "example": {
+    "zh": "他戴了一顶帽子。",
+    "pinyin": "Tā dài le yì dǐng màozi.",
+    "vi": "Anh ấy đội một chiếc mũ."
+   }
+  },
+  {
+   "id": "wa-zi",
+   "hanzi": "袜子",
+   "pinyin": "wà zi",
+   "meaning": "Tất (vớ)",
+   "topic": "quan-ao",
+   "icon": "socks",
+   "hsk": 4,
+   "example": {
+    "zh": "袜子在床上。",
+    "pinyin": "Wàzi zài chuáng shàng.",
+    "vi": "Tất ở trên giường."
+   }
+  },
+  {
+   "id": "yan-jing-glasses",
+   "hanzi": "眼镜",
+   "pinyin": "yǎn jìng",
+   "meaning": "Kính mắt",
+   "topic": "quan-ao",
+   "icon": "glasses",
+   "hsk": 3,
+   "example": {
+    "zh": "爸爸戴眼镜看书。",
+    "pinyin": "Bàba dài yǎnjìng kàn shū.",
+    "vi": "Bố đeo kính đọc sách."
+   }
+  },
+  {
+   "id": "bao",
+   "hanzi": "包",
+   "pinyin": "bāo",
+   "meaning": "Túi xách",
+   "topic": "quan-ao",
+   "icon": "bag",
+   "hsk": 3,
+   "example": {
+    "zh": "包里有一本书。",
+    "pinyin": "Bāo lǐ yǒu yì běn shū.",
+    "vi": "Trong túi có một cuốn sách."
+   }
+  },
+  {
+   "id": "shou-biao",
+   "hanzi": "手表",
+   "pinyin": "shǒu biǎo",
+   "meaning": "Đồng hồ đeo tay",
+   "topic": "quan-ao",
+   "icon": "watch",
+   "hsk": 2,
+   "example": {
+    "zh": "现在几点？看手表。",
+    "pinyin": "Xiànzài jǐ diǎn? Kàn shǒubiǎo.",
+    "vi": "Bây giờ mấy giờ? Xem đồng hồ đeo tay."
+   }
+  },
+  {
+   "id": "wai-tao",
+   "hanzi": "外套",
+   "pinyin": "wài tào",
+   "meaning": "Áo khoác",
+   "topic": "quan-ao",
+   "icon": "coat",
+   "hsk": 4,
+   "example": {
+    "zh": "天冷，穿外套吧。",
+    "pinyin": "Tiān lěng, chuān wàitào ba.",
+    "vi": "Trời lạnh, mặc áo khoác vào nhé."
+   }
+  },
+  {
+   "id": "mai-buy",
+   "hanzi": "买",
+   "pinyin": "mǎi",
+   "meaning": "Mua",
+   "topic": "mua-sam",
+   "icon": "buyBag",
+   "hsk": 1,
+   "example": {
+    "zh": "我想买一本书。",
+    "pinyin": "Wǒ xiǎng mǎi yì běn shū.",
+    "vi": "Tôi muốn mua một cuốn sách."
+   }
+  },
+  {
+   "id": "mai-sell",
+   "hanzi": "卖",
+   "pinyin": "mài",
+   "meaning": "Bán",
+   "topic": "mua-sam",
+   "icon": "sellStall",
+   "hsk": 1,
+   "example": {
+    "zh": "他在市场卖水果。",
+    "pinyin": "Tā zài shìchǎng mài shuǐguǒ.",
+    "vi": "Anh ấy bán trái cây ở chợ."
+   }
+  },
+  {
+   "id": "qian",
+   "hanzi": "钱",
+   "pinyin": "qián",
+   "meaning": "Tiền",
+   "topic": "mua-sam",
+   "icon": "coin",
+   "hsk": 1,
+   "example": {
+    "zh": "我没有钱了。",
+    "pinyin": "Wǒ méiyǒu qián le.",
+    "vi": "Tôi hết tiền rồi."
+   }
+  },
+  {
+   "id": "gui",
+   "hanzi": "贵",
+   "pinyin": "guì",
+   "meaning": "Đắt (giá cao)",
+   "topic": "mua-sam",
+   "icon": "tagUp",
+   "hsk": 1,
+   "example": {
+    "zh": "这件衣服太贵了。",
+    "pinyin": "Zhè jiàn yīfu tài guì le.",
+    "vi": "Chiếc áo này đắt quá."
+   }
+  },
+  {
+   "id": "pian-yi",
+   "hanzi": "便宜",
+   "pinyin": "pián yi",
+   "meaning": "Rẻ",
+   "topic": "mua-sam",
+   "icon": "tagDown",
+   "hsk": 1,
+   "example": {
+    "zh": "这本书很便宜。",
+    "pinyin": "Zhè běn shū hěn piányi.",
+    "vi": "Cuốn sách này rất rẻ."
+   }
+  },
+  {
+   "id": "shang-dian",
+   "hanzi": "商店",
+   "pinyin": "shāng diàn",
+   "meaning": "Cửa hàng",
+   "topic": "mua-sam",
+   "icon": "shop",
+   "hsk": 1,
+   "example": {
+    "zh": "商店在学校旁边。",
+    "pinyin": "Shāngdiàn zài xuéxiào pángbiān.",
+    "vi": "Cửa hàng ở cạnh trường học."
+   }
+  },
+  {
+   "id": "shi-chang",
+   "hanzi": "市场",
+   "pinyin": "shì chǎng",
+   "meaning": "Chợ",
+   "topic": "mua-sam",
+   "icon": "market",
+   "hsk": 3,
+   "example": {
+    "zh": "妈妈去市场买菜。",
+    "pinyin": "Māma qù shìchǎng mǎi cài.",
+    "vi": "Mẹ đi chợ mua rau."
+   }
+  },
+  {
+   "id": "duo-shao",
+   "hanzi": "多少",
+   "pinyin": "duō shao",
+   "meaning": "Bao nhiêu",
+   "topic": "mua-sam",
+   "icon": "howMuch",
+   "hsk": 1,
+   "example": {
+    "zh": "这个多少钱？",
+    "pinyin": "Zhège duōshao qián?",
+    "vi": "Cái này bao nhiêu tiền?"
+   }
+  },
+  {
+   "id": "jian",
+   "hanzi": "件",
+   "pinyin": "jiàn",
+   "meaning": "Chiếc / cái (lượng từ áo)",
+   "topic": "mua-sam",
+   "icon": "shirtTag",
+   "hsk": 1,
+   "example": {
+    "zh": "我买了一件衣服。",
+    "pinyin": "Wǒ mǎi le yí jiàn yīfu.",
+    "vi": "Tôi đã mua một chiếc áo."
+   }
+  },
+  {
+   "id": "xin-yong-ka",
+   "hanzi": "信用卡",
+   "pinyin": "xìn yòng kǎ",
+   "meaning": "Thẻ tín dụng",
+   "topic": "mua-sam",
+   "icon": "creditCard",
+   "hsk": 3,
+   "example": {
+    "zh": "我用信用卡买东西。",
+    "pinyin": "Wǒ yòng xìnyòngkǎ mǎi dōngxi.",
+    "vi": "Tôi dùng thẻ tín dụng để mua đồ."
+   }
+  },
+  {
+   "id": "lv-xing",
+   "hanzi": "旅行",
+   "pinyin": "lǚ xíng",
+   "meaning": "Du lịch",
+   "topic": "du-lich",
+   "icon": "travel",
+   "hsk": 3,
+   "example": {
+    "zh": "我们夏天去旅行。",
+    "pinyin": "Wǒmen xiàtiān qù lǚxíng.",
+    "vi": "Mùa hè chúng tôi đi du lịch."
+   }
+  },
+  {
+   "id": "fei-ji-piao",
+   "hanzi": "飞机票",
+   "pinyin": "fēi jī piào",
+   "meaning": "Vé máy bay",
+   "topic": "du-lich",
+   "icon": "planeTicket",
+   "hsk": 3,
+   "example": {
+    "zh": "我买了飞机票。",
+    "pinyin": "Wǒ mǎi le fēijīpiào.",
+    "vi": "Tôi đã mua vé máy bay."
+   }
+  },
+  {
+   "id": "jiu-dian",
+   "hanzi": "酒店",
+   "pinyin": "jiǔ diàn",
+   "meaning": "Khách sạn",
+   "topic": "du-lich",
+   "icon": "hotel",
+   "hsk": 3,
+   "example": {
+    "zh": "酒店在海边。",
+    "pinyin": "Jiǔdiàn zài hǎibiān.",
+    "vi": "Khách sạn ở bờ biển."
+   }
+  },
+  {
+   "id": "di-tu",
+   "hanzi": "地图",
+   "pinyin": "dì tú",
+   "meaning": "Bản đồ",
+   "topic": "du-lich",
+   "icon": "map",
+   "hsk": 3,
+   "example": {
+    "zh": "请看地图。",
+    "pinyin": "Qǐng kàn dìtú.",
+    "vi": "Xin hãy xem bản đồ."
+   }
+  },
+  {
+   "id": "hu-zhao",
+   "hanzi": "护照",
+   "pinyin": "hù zhào",
+   "meaning": "Hộ chiếu",
+   "topic": "du-lich",
+   "icon": "passport",
+   "hsk": 3,
+   "example": {
+    "zh": "护照在包里。",
+    "pinyin": "Hùzhào zài bāo lǐ.",
+    "vi": "Hộ chiếu ở trong túi."
+   }
+  },
+  {
+   "id": "xing-li",
+   "hanzi": "行李",
+   "pinyin": "xíng li",
+   "meaning": "Hành lý",
+   "topic": "du-lich",
+   "icon": "luggage",
+   "hsk": 3,
+   "example": {
+    "zh": "我的行李很重。",
+    "pinyin": "Wǒ de xíngli hěn zhòng.",
+    "vi": "Hành lý của tôi rất nặng."
+   }
+  },
+  {
+   "id": "zhao-pian",
+   "hanzi": "照片",
+   "pinyin": "zhào piàn",
+   "meaning": "Ảnh / hình",
+   "topic": "du-lich",
+   "icon": "photo",
+   "hsk": 3,
+   "example": {
+    "zh": "这是我家的照片。",
+    "pinyin": "Zhè shì wǒ jiā de zhàopiàn.",
+    "vi": "Đây là ảnh gia đình tôi."
+   }
+  },
+  {
+   "id": "hai-bian",
+   "hanzi": "海边",
+   "pinyin": "hǎi biān",
+   "meaning": "Bờ biển",
+   "topic": "du-lich",
+   "icon": "seaside",
+   "hsk": 4,
+   "example": {
+    "zh": "我们在海边玩。",
+    "pinyin": "Wǒmen zài hǎibiān wán.",
+    "vi": "Chúng tôi chơi ở bờ biển."
+   }
+  },
+  {
+   "id": "cheng-shi",
+   "hanzi": "城市",
+   "pinyin": "chéng shì",
+   "meaning": "Thành phố",
+   "topic": "du-lich",
+   "icon": "city",
+   "hsk": 3,
+   "example": {
+    "zh": "这个城市很大。",
+    "pinyin": "Zhège chéngshì hěn dà.",
+    "vi": "Thành phố này rất lớn."
+   }
+  },
+  {
+   "id": "can-guan",
+   "hanzi": "参观",
+   "pinyin": "cān guān",
+   "meaning": "Tham quan",
+   "topic": "du-lich",
+   "icon": "visit",
+   "hsk": 4,
+   "example": {
+    "zh": "我们参观学校。",
+    "pinyin": "Wǒmen cānguān xuéxiào.",
+    "vi": "Chúng tôi tham quan trường học."
+   }
+  },
+  {
+   "id": "gong-zuo",
+   "hanzi": "工作",
+   "pinyin": "gōng zuò",
+   "meaning": "Công việc / làm việc",
+   "topic": "cong-viec",
+   "icon": "briefcase",
+   "hsk": 1,
+   "example": {
+    "zh": "爸爸工作很忙。",
+    "pinyin": "Bàba gōngzuò hěn máng.",
+    "vi": "Bố làm việc rất bận."
+   }
+  },
+  {
+   "id": "gong-si",
+   "hanzi": "公司",
+   "pinyin": "gōng sī",
+   "meaning": "Công ty",
+   "topic": "cong-viec",
+   "icon": "company",
+   "hsk": 2,
+   "example": {
+    "zh": "他在公司上班。",
+    "pinyin": "Tā zài gōngsī shàngbān.",
+    "vi": "Anh ấy làm việc ở công ty."
+   }
+  },
+  {
+   "id": "lao-ban",
+   "hanzi": "老板",
+   "pinyin": "lǎo bǎn",
+   "meaning": "Ông chủ / bà chủ",
+   "topic": "cong-viec",
+   "icon": "boss",
+   "hsk": 3,
+   "example": {
+    "zh": "老板今天很高兴。",
+    "pinyin": "Lǎobǎn jīntiān hěn gāoxìng.",
+    "vi": "Ông chủ hôm nay rất vui."
+   }
+  },
+  {
+   "id": "tong-shi",
+   "hanzi": "同事",
+   "pinyin": "tóng shì",
+   "meaning": "Đồng nghiệp",
+   "topic": "cong-viec",
+   "icon": "colleague",
+   "hsk": 3,
+   "example": {
+    "zh": "同事帮我很多。",
+    "pinyin": "Tóngshì bāng wǒ hěn duō.",
+    "vi": "Đồng nghiệp giúp tôi rất nhiều."
+   }
+  },
+  {
+   "id": "hui-yi",
+   "hanzi": "会议",
+   "pinyin": "huì yì",
+   "meaning": "Cuộc họp",
+   "topic": "cong-viec",
+   "icon": "meeting",
+   "hsk": 3,
+   "example": {
+    "zh": "下午有会议。",
+    "pinyin": "Xiàwǔ yǒu huìyì.",
+    "vi": "Buổi chiều có cuộc họp."
+   }
+  },
+  {
+   "id": "ban-gong-shi",
+   "hanzi": "办公室",
+   "pinyin": "bàn gōng shì",
+   "meaning": "Văn phòng",
+   "topic": "cong-viec",
+   "icon": "office",
+   "hsk": 3,
+   "example": {
+    "zh": "办公室里有电脑。",
+    "pinyin": "Bàngōngshì lǐ yǒu diànnǎo.",
+    "vi": "Trong văn phòng có máy tính."
+   }
+  },
+  {
+   "id": "mang",
+   "hanzi": "忙",
+   "pinyin": "máng",
+   "meaning": "Bận",
+   "topic": "cong-viec",
+   "icon": "busy",
+   "hsk": 1,
+   "example": {
+    "zh": "我今天很忙。",
+    "pinyin": "Wǒ jīntiān hěn máng.",
+    "vi": "Hôm nay tôi rất bận."
+   }
+  },
+  {
+   "id": "xiu-xi",
+   "hanzi": "休息",
+   "pinyin": "xiū xi",
+   "meaning": "Nghỉ ngơi",
+   "topic": "cong-viec",
+   "icon": "rest",
+   "hsk": 2,
+   "example": {
+    "zh": "你休息一下吧。",
+    "pinyin": "Nǐ xiūxi yíxià ba.",
+    "vi": "Bạn nghỉ một chút đi."
+   }
+  },
+  {
+   "id": "gong-zi",
+   "hanzi": "工资",
+   "pinyin": "gōng zī",
+   "meaning": "Lương",
+   "topic": "cong-viec",
+   "icon": "salary",
+   "hsk": 4,
+   "example": {
+    "zh": "他每个月有工资。",
+    "pinyin": "Tā měi gè yuè yǒu gōngzī.",
+    "vi": "Anh ấy mỗi tháng có lương."
+   }
+  },
+  {
+   "id": "shang-ban",
+   "hanzi": "上班",
+   "pinyin": "shàng bān",
+   "meaning": "Đi làm",
+   "topic": "cong-viec",
+   "icon": "goWork",
+   "hsk": 2,
+   "example": {
+    "zh": "我八点上班。",
+    "pinyin": "Wǒ bā diǎn shàngbān.",
+    "vi": "Tôi đi làm lúc tám giờ."
+   }
+  },
+  {
+   "id": "ji-chang",
+   "hanzi": "机场",
+   "pinyin": "jī chǎng",
+   "meaning": "Sân bay",
+   "topic": "tham-quan",
+   "icon": "airport",
+   "hsk": 3,
+   "example": {
+    "zh": "机场离我家很远。",
+    "pinyin": "Jīchǎng lí wǒ jiā hěn yuǎn.",
+    "vi": "Sân bay cách nhà tôi rất xa."
+   }
+  },
+  {
+   "id": "huo-che-zhan",
+   "hanzi": "火车站",
+   "pinyin": "huǒ chē zhàn",
+   "meaning": "Ga tàu hỏa",
+   "topic": "tham-quan",
+   "icon": "station",
+   "hsk": 3,
+   "example": {
+    "zh": "我们在火车站见面。",
+    "pinyin": "Wǒmen zài huǒchēzhàn jiànmiàn.",
+    "vi": "Chúng tôi gặp nhau ở ga tàu hỏa."
+   }
+  },
+  {
+   "id": "dao-you",
+   "hanzi": "导游",
+   "pinyin": "dǎo yóu",
+   "meaning": "Hướng dẫn viên du lịch",
+   "topic": "tham-quan",
+   "icon": "guideFlag",
+   "hsk": 4,
+   "example": {
+    "zh": "导游带我们参观城市。",
+    "pinyin": "Dǎoyóu dài wǒmen cānguān chéngshì.",
+    "vi": "Hướng dẫn viên dẫn chúng tôi tham quan thành phố."
+   }
+  },
+  {
+   "id": "men-piao",
+   "hanzi": "门票",
+   "pinyin": "mén piào",
+   "meaning": "Vé vào cổng",
+   "topic": "tham-quan",
+   "icon": "gateTicket",
+   "hsk": 4,
+   "example": {
+    "zh": "门票多少钱一张？",
+    "pinyin": "Ménpiào duōshao qián yì zhāng?",
+    "vi": "Vé vào cổng bao nhiêu tiền một vé?"
+   }
+  },
+  {
+   "id": "jing-dian",
+   "hanzi": "景点",
+   "pinyin": "jǐng diǎn",
+   "meaning": "Điểm tham quan",
+   "topic": "tham-quan",
+   "icon": "scenic",
+   "hsk": 5,
+   "example": {
+    "zh": "这个景点很有名。",
+    "pinyin": "Zhège jǐngdiǎn hěn yǒumíng.",
+    "vi": "Điểm tham quan này rất nổi tiếng."
+   }
+  },
+  {
+   "id": "ji-nian-pin",
+   "hanzi": "纪念品",
+   "pinyin": "jì niàn pǐn",
+   "meaning": "Quà lưu niệm",
+   "topic": "tham-quan",
+   "icon": "souvenir",
+   "hsk": 5,
+   "example": {
+    "zh": "我想买纪念品给朋友。",
+    "pinyin": "Wǒ xiǎng mǎi jìniànpǐn gěi péngyou.",
+    "vi": "Tôi muốn mua quà lưu niệm cho bạn."
+   }
+  },
+  {
+   "id": "xiang-ji",
+   "hanzi": "相机",
+   "pinyin": "xiàng jī",
+   "meaning": "Máy ảnh",
+   "topic": "tham-quan",
+   "icon": "camera",
+   "hsk": 4,
+   "example": {
+    "zh": "他用相机拍照。",
+    "pinyin": "Tā yòng xiàngjī pāizhào.",
+    "vi": "Anh ấy dùng máy ảnh chụp hình."
+   }
+  },
+  {
+   "id": "sha-tan",
+   "hanzi": "沙滩",
+   "pinyin": "shā tān",
+   "meaning": "Bãi cát / bãi biển",
+   "topic": "tham-quan",
+   "icon": "beach",
+   "hsk": 5,
+   "example": {
+    "zh": "孩子们在沙滩上玩。",
+    "pinyin": "Háizimen zài shātān shàng wán.",
+    "vi": "Bọn trẻ chơi trên bãi cát."
+   }
+  },
+  {
+   "id": "pu-bu",
+   "hanzi": "瀑布",
+   "pinyin": "pù bù",
+   "meaning": "Thác nước",
+   "topic": "tham-quan",
+   "icon": "waterfall",
+   "hsk": 5,
+   "example": {
+    "zh": "瀑布的水很凉。",
+    "pinyin": "Pùbù de shuǐ hěn liáng.",
+    "vi": "Nước thác rất mát."
+   }
+  },
+  {
+   "id": "bo-wu-guan",
+   "hanzi": "博物馆",
+   "pinyin": "bó wù guǎn",
+   "meaning": "Bảo tàng",
+   "topic": "tham-quan",
+   "icon": "museum",
+   "hsk": 4,
+   "example": {
+    "zh": "博物馆里有很多老东西。",
+    "pinyin": "Bówùguǎn lǐ yǒu hěn duō lǎo dōngxi.",
+    "vi": "Trong bảo tàng có nhiều đồ cổ."
+   }
+  },
+  {
+   "id": "he-tong",
+   "hanzi": "合同",
+   "pinyin": "hé tóng",
+   "meaning": "Hợp đồng",
+   "topic": "kinh-doanh",
+   "icon": "contract",
+   "hsk": 4,
+   "example": {
+    "zh": "我们明天签合同。",
+    "pinyin": "Wǒmen míngtiān qiān hétóng.",
+    "vi": "Ngày mai chúng tôi ký hợp đồng."
+   }
+  },
+  {
+   "id": "ke-hu",
+   "hanzi": "客户",
+   "pinyin": "kè hù",
+   "meaning": "Khách hàng",
+   "topic": "kinh-doanh",
+   "icon": "client",
+   "hsk": 4,
+   "example": {
+    "zh": "客户对产品很满意。",
+    "pinyin": "Kèhù duì chǎnpǐn hěn mǎnyì.",
+    "vi": "Khách hàng rất hài lòng với sản phẩm."
+   }
+  },
+  {
+   "id": "ding-dan",
+   "hanzi": "订单",
+   "pinyin": "dìng dān",
+   "meaning": "Đơn đặt hàng",
+   "topic": "kinh-doanh",
+   "icon": "order",
+   "hsk": 5,
+   "example": {
+    "zh": "这个订单很大。",
+    "pinyin": "Zhège dìngdān hěn dà.",
+    "vi": "Đơn đặt hàng này rất lớn."
+   }
+  },
+  {
+   "id": "jia-ge",
+   "hanzi": "价格",
+   "pinyin": "jià gé",
+   "meaning": "Giá cả",
+   "topic": "kinh-doanh",
+   "icon": "priceTag",
+   "hsk": 4,
+   "example": {
+    "zh": "价格太贵了。",
+    "pinyin": "Jiàgé tài guì le.",
+    "vi": "Giá cả đắt quá."
+   }
+  },
+  {
+   "id": "yin-hang",
+   "hanzi": "银行",
+   "pinyin": "yín háng",
+   "meaning": "Ngân hàng",
+   "topic": "kinh-doanh",
+   "icon": "bank",
+   "hsk": 3,
+   "example": {
+    "zh": "银行在商店旁边。",
+    "pinyin": "Yínháng zài shāngdiàn pángbiān.",
+    "vi": "Ngân hàng ở cạnh cửa hàng."
+   }
+  },
+  {
+   "id": "jing-li",
+   "hanzi": "经理",
+   "pinyin": "jīng lǐ",
+   "meaning": "Quản lý / giám đốc",
+   "topic": "kinh-doanh",
+   "icon": "manager",
+   "hsk": 4,
+   "example": {
+    "zh": "经理今天很忙。",
+    "pinyin": "Jīnglǐ jīntiān hěn máng.",
+    "vi": "Quản lý hôm nay rất bận."
+   }
+  },
+  {
+   "id": "chan-pin",
+   "hanzi": "产品",
+   "pinyin": "chǎn pǐn",
+   "meaning": "Sản phẩm",
+   "topic": "kinh-doanh",
+   "icon": "product",
+   "hsk": 4,
+   "example": {
+    "zh": "这个产品很好用。",
+    "pinyin": "Zhège chǎnpǐn hěn hǎoyòng.",
+    "vi": "Sản phẩm này rất dễ dùng."
+   }
+  },
+  {
+   "id": "guang-gao",
+   "hanzi": "广告",
+   "pinyin": "guǎng gào",
+   "meaning": "Quảng cáo",
+   "topic": "kinh-doanh",
+   "icon": "ad",
+   "hsk": 4,
+   "example": {
+    "zh": "我看到一个新广告。",
+    "pinyin": "Wǒ kàn dào yí gè xīn guǎnggào.",
+    "vi": "Tôi thấy một quảng cáo mới."
+   }
+  },
+  {
+   "id": "tan-pan",
+   "hanzi": "谈判",
+   "pinyin": "tán pàn",
+   "meaning": "Đàm phán",
+   "topic": "kinh-doanh",
+   "icon": "negotiate",
+   "hsk": 5,
+   "example": {
+    "zh": "他们谈判了两个小时。",
+    "pinyin": "Tāmen tánpàn le liǎng gè xiǎoshí.",
+    "vi": "Họ đã đàm phán hai tiếng đồng hồ."
+   }
+  },
+  {
+   "id": "zhuan-qian",
+   "hanzi": "赚钱",
+   "pinyin": "zhuàn qián",
+   "meaning": "Kiếm tiền",
+   "topic": "kinh-doanh",
+   "icon": "earn",
+   "hsk": 4,
+   "example": {
+    "zh": "他想赚钱买房子。",
+    "pinyin": "Tā xiǎng zhuàn qián mǎi fángzi.",
+    "vi": "Anh ấy muốn kiếm tiền mua nhà."
+   }
+  },
+  {
+   "id": "yi-yuan",
+   "hanzi": "医院",
+   "pinyin": "yī yuàn",
+   "meaning": "Bệnh viện",
+   "topic": "y-te",
+   "icon": "hospital",
+   "hsk": 1,
+   "example": {
+    "zh": "医院离学校不远。",
+    "pinyin": "Yīyuàn lí xuéxiào bù yuǎn.",
+    "vi": "Bệnh viện không xa trường học."
+   }
+  },
+  {
+   "id": "gan-mao",
+   "hanzi": "感冒",
+   "pinyin": "gǎn mào",
+   "meaning": "Cảm cúm",
+   "topic": "y-te",
+   "icon": "cold",
+   "hsk": 3,
+   "example": {
+    "zh": "我感冒了，要休息。",
+    "pinyin": "Wǒ gǎnmào le, yào xiūxi.",
+    "vi": "Tôi bị cảm rồi, cần nghỉ ngơi."
+   }
+  },
+  {
+   "id": "fa-shao",
+   "hanzi": "发烧",
+   "pinyin": "fā shāo",
+   "meaning": "Sốt",
+   "topic": "y-te",
+   "icon": "fever",
+   "hsk": 3,
+   "example": {
+    "zh": "孩子发烧了。",
+    "pinyin": "Háizi fāshāo le.",
+    "vi": "Đứa trẻ bị sốt rồi."
+   }
+  },
+  {
+   "id": "yao",
+   "hanzi": "药",
+   "pinyin": "yào",
+   "meaning": "Thuốc",
+   "topic": "y-te",
+   "icon": "pill",
+   "hsk": 3,
+   "example": {
+    "zh": "请按时吃药。",
+    "pinyin": "Qǐng ànshí chī yào.",
+    "vi": "Xin hãy uống thuốc đúng giờ."
+   }
+  },
+  {
+   "id": "da-zhen",
+   "hanzi": "打针",
+   "pinyin": "dǎ zhēn",
+   "meaning": "Tiêm (chích)",
+   "topic": "y-te",
+   "icon": "syringe",
+   "hsk": 4,
+   "example": {
+    "zh": "护士给我打针。",
+    "pinyin": "Hùshi gěi wǒ dǎ zhēn.",
+    "vi": "Y tá tiêm cho tôi."
+   }
+  },
+  {
+   "id": "ti-jian",
+   "hanzi": "体检",
+   "pinyin": "tǐ jiǎn",
+   "meaning": "Khám sức khỏe",
+   "topic": "y-te",
+   "icon": "checkup",
+   "hsk": 5,
+   "example": {
+    "zh": "我每年去体检。",
+    "pinyin": "Wǒ měinián qù tǐjiǎn.",
+    "vi": "Tôi mỗi năm đi khám sức khỏe."
+   }
+  },
+  {
+   "id": "ya-yi",
+   "hanzi": "牙医",
+   "pinyin": "yá yī",
+   "meaning": "Nha sĩ",
+   "topic": "y-te",
+   "icon": "tooth",
+   "hsk": 5,
+   "example": {
+    "zh": "牙医说我的牙很好。",
+    "pinyin": "Yáyī shuō wǒ de yá hěn hǎo.",
+    "vi": "Nha sĩ nói răng tôi rất tốt."
+   }
+  },
+  {
+   "id": "sheng-bing",
+   "hanzi": "生病",
+   "pinyin": "shēng bìng",
+   "meaning": "Ốm / bị bệnh",
+   "topic": "y-te",
+   "icon": "sick",
+   "hsk": 2,
+   "example": {
+    "zh": "他生病了，不能来。",
+    "pinyin": "Tā shēngbìng le, bù néng lái.",
+    "vi": "Anh ấy ốm rồi, không đến được."
+   }
+  },
+  {
+   "id": "tou-teng",
+   "hanzi": "头疼",
+   "pinyin": "tóu téng",
+   "meaning": "Đau đầu",
+   "topic": "y-te",
+   "icon": "headache",
+   "hsk": 3,
+   "example": {
+    "zh": "我头疼，想睡觉。",
+    "pinyin": "Wǒ tóuténg, xiǎng shuìjiào.",
+    "vi": "Tôi đau đầu, muốn đi ngủ."
+   }
+  },
+  {
+   "id": "jian-kang",
+   "hanzi": "健康",
+   "pinyin": "jiàn kāng",
+   "meaning": "Sức khỏe / khỏe mạnh",
+   "topic": "y-te",
+   "icon": "health",
+   "hsk": 3,
+   "example": {
+    "zh": "运动让身体健康。",
+    "pinyin": "Yùndòng ràng shēntǐ jiànkāng.",
+    "vi": "Vận động giúp cơ thể khỏe mạnh."
+   }
+  },
+  {
+   "id": "shou-ji",
+   "hanzi": "手机",
+   "pinyin": "shǒu jī",
+   "meaning": "Điện thoại di động",
+   "topic": "cong-nghe",
+   "icon": "mobile",
+   "hsk": 2,
+   "example": {
+    "zh": "我的手机没电了。",
+    "pinyin": "Wǒ de shǒujī méi diàn le.",
+    "vi": "Điện thoại di động của tôi hết pin rồi."
+   }
+  },
+  {
+   "id": "wang-luo",
+   "hanzi": "网络",
+   "pinyin": "wǎng luò",
+   "meaning": "Mạng internet",
+   "topic": "cong-nghe",
+   "icon": "wifi",
+   "hsk": 4,
+   "example": {
+    "zh": "这里网络很慢。",
+    "pinyin": "Zhèlǐ wǎngluò hěn màn.",
+    "vi": "Ở đây mạng rất chậm."
+   }
+  },
+  {
+   "id": "ruan-jian",
+   "hanzi": "软件",
+   "pinyin": "ruǎn jiàn",
+   "meaning": "Phần mềm",
+   "topic": "cong-nghe",
+   "icon": "software",
+   "hsk": 5,
+   "example": {
+    "zh": "这个软件很好用。",
+    "pinyin": "Zhège ruǎnjiàn hěn hǎoyòng.",
+    "vi": "Phần mềm này rất dễ dùng."
+   }
+  },
+  {
+   "id": "mi-ma",
+   "hanzi": "密码",
+   "pinyin": "mì mǎ",
+   "meaning": "Mật khẩu",
+   "topic": "cong-nghe",
+   "icon": "password",
+   "hsk": 4,
+   "example": {
+    "zh": "请不要告诉别人你的密码。",
+    "pinyin": "Qǐng búyào gàosu biérén nǐ de mìmǎ.",
+    "vi": "Xin đừng nói mật khẩu của bạn cho người khác."
+   }
+  },
+  {
+   "id": "you-jian",
+   "hanzi": "邮件",
+   "pinyin": "yóu jiàn",
+   "meaning": "Thư điện tử / bưu kiện",
+   "topic": "cong-nghe",
+   "icon": "email",
+   "hsk": 4,
+   "example": {
+    "zh": "我给你发了邮件。",
+    "pinyin": "Wǒ gěi nǐ fā le yóujiàn.",
+    "vi": "Tôi đã gửi thư điện tử cho bạn."
+   }
+  },
+  {
+   "id": "wang-zhan",
+   "hanzi": "网站",
+   "pinyin": "wǎng zhàn",
+   "meaning": "Trang web",
+   "topic": "cong-nghe",
+   "icon": "website",
+   "hsk": 4,
+   "example": {
+    "zh": "这个网站有很多照片。",
+    "pinyin": "Zhège wǎngzhàn yǒu hěn duō zhàopiàn.",
+    "vi": "Trang web này có nhiều ảnh."
+   }
+  },
+  {
+   "id": "cheng-xu",
+   "hanzi": "程序",
+   "pinyin": "chéng xù",
+   "meaning": "Chương trình (máy tính)",
+   "topic": "cong-nghe",
+   "icon": "code",
+   "hsk": 5,
+   "example": {
+    "zh": "他会写程序。",
+    "pinyin": "Tā huì xiě chéngxù.",
+    "vi": "Anh ấy biết viết chương trình."
+   }
+  },
+  {
+   "id": "shu-ju",
+   "hanzi": "数据",
+   "pinyin": "shù jù",
+   "meaning": "Dữ liệu",
+   "topic": "cong-nghe",
+   "icon": "data",
+   "hsk": 5,
+   "example": {
+    "zh": "电脑里有很多数据。",
+    "pinyin": "Diànnǎo lǐ yǒu hěn duō shùjù.",
+    "vi": "Trong máy tính có nhiều dữ liệu."
+   }
+  },
+  {
+   "id": "chong-dian",
+   "hanzi": "充电",
+   "pinyin": "chōng diàn",
+   "meaning": "Sạc pin",
+   "topic": "cong-nghe",
+   "icon": "charge",
+   "hsk": 4,
+   "example": {
+    "zh": "手机在充电。",
+    "pinyin": "Shǒujī zài chōngdiàn.",
+    "vi": "Điện thoại đang sạc pin."
+   }
+  },
+  {
+   "id": "xia-zai",
+   "hanzi": "下载",
+   "pinyin": "xià zǎi",
+   "meaning": "Tải xuống",
+   "topic": "cong-nghe",
+   "icon": "download",
+   "hsk": 4,
+   "example": {
+    "zh": "我想下载这个软件。",
+    "pinyin": "Wǒ xiǎng xiàzǎi zhège ruǎnjiàn.",
+    "vi": "Tôi muốn tải xuống phần mềm này."
+   }
+  }
+ ],
+ "films": [
+  {
+   "id": "di-hoc",
+   "titleVi": "Buổi sáng đi học",
+   "titleEn": "Going to School in the Morning",
+   "scenes": [
+    {
+     "icon": "morning",
+     "lines": [
+      {
+       "zh": "早上，太阳出来了。",
+       "pinyin": "Zǎoshang, tàiyáng chūlái le.",
+       "vi": "Buổi sáng, mặt trời đã mọc.",
+       "en": "In the morning, the sun came out.",
+       "wordIds": [
+        "zao-shang",
+        "tai-yang"
+       ],
+       "durMs": 3200
+      },
+      {
+       "zh": "我喝牛奶，吃面包。",
+       "pinyin": "Wǒ hē niúnǎi, chī miànbāo.",
+       "vi": "Tôi uống sữa bò, ăn bánh mì.",
+       "en": "I drink milk and eat bread.",
+       "wordIds": [
+        "wo",
+        "he",
+        "niu-nai",
+        "chi",
+        "mian-bao"
+       ],
+       "durMs": 3400
+      }
+     ]
+    },
+    {
+     "icon": "school",
+     "lines": [
+      {
+       "zh": "八点，我去学校。",
+       "pinyin": "Bā diǎn, wǒ qù xuéxiào.",
+       "vi": "Tám giờ, tôi đi đến trường.",
+       "en": "At eight o’clock, I go to school.",
+       "wordIds": [
+        "ba",
+        "dian",
+        "wo",
+        "xue-xiao"
+       ],
+       "durMs": 3200
+      },
+      {
+       "zh": "老师说：“你好！”",
+       "pinyin": "Lǎoshī shuō: “Nǐ hǎo!”",
+       "vi": "Giáo viên nói: “Xin chào!”",
+       "en": "The teacher said: “Hello!”",
+       "wordIds": [
+        "lao-shi",
+        "shuo",
+        "ni-hao"
+       ],
+       "durMs": 3200
+      }
+     ]
+    },
+    {
+     "icon": "student",
+     "lines": [
+      {
+       "zh": "我学汉语，读课文。",
+       "pinyin": "Wǒ xué Hànyǔ, dú kèwén.",
+       "vi": "Tôi học tiếng Hán, đọc bài khóa.",
+       "en": "I study Chinese and read the text.",
+       "wordIds": [
+        "wo",
+        "han-yu",
+        "du",
+        "ke"
+       ],
+       "durMs": 3400
+      },
+      {
+       "zh": "今天我很高兴。",
+       "pinyin": "Jīntiān wǒ hěn gāoxìng.",
+       "vi": "Hôm nay tôi rất vui.",
+       "en": "Today I am very happy.",
+       "wordIds": [
+        "jin-tian",
+        "wo",
+        "xin"
+       ],
+       "durMs": 3200
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "di-cho",
+   "titleVi": "Đi chợ mua táo",
+   "titleEn": "Buying Apples at the Market",
+   "scenes": [
+    {
+     "icon": "market",
+     "lines": [
+      {
+       "zh": "今天我去市场。",
+       "pinyin": "Jīntiān wǒ qù shìchǎng.",
+       "vi": "Hôm nay tôi đi chợ.",
+       "en": "Today I go to the market.",
+       "wordIds": [
+        "jin-tian",
+        "wo",
+        "shi-chang"
+       ],
+       "durMs": 3200
+      },
+      {
+       "zh": "我想买苹果。",
+       "pinyin": "Wǒ xiǎng mǎi píngguǒ.",
+       "vi": "Tôi muốn mua táo.",
+       "en": "I want to buy apples.",
+       "wordIds": [
+        "wo",
+        "mai-buy",
+        "ping-guo"
+       ],
+       "durMs": 3200
+      }
+     ]
+    },
+    {
+     "icon": "apple",
+     "lines": [
+      {
+       "zh": "苹果多少钱？",
+       "pinyin": "Píngguǒ duōshao qián?",
+       "vi": "Táo bao nhiêu tiền?",
+       "en": "How much are the apples?",
+       "wordIds": [
+        "ping-guo",
+        "duo-shao",
+        "qian"
+       ],
+       "durMs": 3200
+      },
+      {
+       "zh": "不贵，很便宜。",
+       "pinyin": "Bú guì, hěn piányi.",
+       "vi": "Không đắt, rất rẻ.",
+       "en": "Not expensive, very cheap.",
+       "wordIds": [
+        "bu",
+        "gui",
+        "pian-yi"
+       ],
+       "durMs": 3200
+      }
+     ]
+    },
+    {
+     "icon": "thanks",
+     "lines": [
+      {
+       "zh": "我买三个苹果。",
+       "pinyin": "Wǒ mǎi sān gè píngguǒ.",
+       "vi": "Tôi mua ba quả táo.",
+       "en": "I buy three apples.",
+       "wordIds": [
+        "wo",
+        "mai-buy",
+        "san",
+        "ping-guo"
+       ],
+       "durMs": 3400
+      },
+      {
+       "zh": "谢谢，再见！",
+       "pinyin": "Xièxie, zàijiàn!",
+       "vi": "Cảm ơn, tạm biệt!",
+       "en": "Thank you, goodbye!",
+       "wordIds": [
+        "xie-xie",
+        "zai-jian"
+       ],
+       "durMs": 3000
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

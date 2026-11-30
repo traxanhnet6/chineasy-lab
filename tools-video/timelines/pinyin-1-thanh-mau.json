@@ -1,0 +1,300 @@
+{
+ "id": "pinyin-1-thanh-mau",
+ "titleVi": "Pinyin 1: Thanh mẫu",
+ "titleEn": "Pinyin 1: Initials",
+ "category": "pinyin",
+ "durationMs": 117958,
+ "chars": "Thầy giáo (thu-sinh bang 1 o5) + học sinh (thu-sinh bang 1 o1)",
+ "segments": [
+  {
+   "startMs": 0,
+   "endMs": 4200,
+   "kind": "title",
+   "zh": "",
+   "pinyin": "",
+   "vi": "Chào bạn! Hôm nay chúng ta học thanh mẫu Pinyin — âm đầu của mỗi âm tiết tiếng Trung.",
+   "en": "",
+   "wordIds": []
+  },
+  {
+   "startMs": 4200,
+   "endMs": 9914,
+   "kind": "group",
+   "zh": "",
+   "pinyin": "",
+   "vi": "Nhóm âm môi: hai môi khép lại rồi bật ra. Chữ p bật hơi mạnh, đặt tờ giấy trước miệng sẽ rung.",
+   "en": "",
+   "wordIds": []
+  },
+  {
+   "startMs": 9914,
+   "endMs": 13314,
+   "kind": "sound",
+   "zh": "八",
+   "pinyin": "bā",
+   "vi": "Như \"b\" trong \"ba\", bật hơi nhẹ.",
+   "en": "Like \"b\" in \"ball\", unaspirated.",
+   "wordIds": []
+  },
+  {
+   "startMs": 13314,
+   "endMs": 16714,
+   "kind": "sound",
+   "zh": "趴",
+   "pinyin": "pā",
+   "vi": "Như \"p\" trong \"pa\", bật hơi mạnh.",
+   "en": "Like \"p\" in \"park\", strongly aspirated.",
+   "wordIds": []
+  },
+  {
+   "startMs": 16714,
+   "endMs": 20114,
+   "kind": "sound",
+   "zh": "妈",
+   "pinyin": "mā",
+   "vi": "Như \"m\" trong \"mẹ\".",
+   "en": "Like \"m\" in \"mom\".",
+   "wordIds": []
+  },
+  {
+   "startMs": 20114,
+   "endMs": 23514,
+   "kind": "sound",
+   "zh": "发",
+   "pinyin": "fā",
+   "vi": "Như \"ph\" trong \"phố\".",
+   "en": "Like \"f\" in \"fun\".",
+   "wordIds": []
+  },
+  {
+   "startMs": 23514,
+   "endMs": 29309,
+   "kind": "group",
+   "zh": "",
+   "pinyin": "",
+   "vi": "Nhóm đầu lưỡi: đầu lưỡi chạm lợi trên, ngay sau răng trên, rồi bật ra. Chữ t bật hơi mạnh.",
+   "en": "",
+   "wordIds": []
+  },
+  {
+   "startMs": 29309,
+   "endMs": 32759,
+   "kind": "sound",
+   "zh": "搭",
+   "pinyin": "dā",
+   "vi": "Như \"đ\" trong \"đi\", bật hơi nhẹ.",
+   "en": "Like \"d\" in \"dog\", unaspirated.",
+   "wordIds": []
+  },
+  {
+   "startMs": 32759,
+   "endMs": 36349,
+   "kind": "sound",
+   "zh": "他",
+   "pinyin": "tā",
+   "vi": "Như \"th\" trong \"thơ\", bật hơi mạnh.",
+   "en": "Like \"t\" in \"top\", strongly aspirated.",
+   "wordIds": []
+  },
+  {
+   "startMs": 36349,
+   "endMs": 39749,
+   "kind": "sound",
+   "zh": "那",
+   "pinyin": "nā",
+   "vi": "Như \"n\" trong \"năm\".",
+   "en": "Like \"n\" in \"no\".",
+   "wordIds": []
+  },
+  {
+   "startMs": 39749,
+   "endMs": 43149,
+   "kind": "sound",
+   "zh": "拉",
+   "pinyin": "lā",
+   "vi": "Như \"l\" trong \"lá\".",
+   "en": "Like \"l\" in \"love\".",
+   "wordIds": []
+  },
+  {
+   "startMs": 43149,
+   "endMs": 48712,
+   "kind": "group",
+   "zh": "",
+   "pinyin": "",
+   "vi": "Nhóm cuống lưỡi: phần sau của lưỡi nâng lên chạm vòm mềm phía sau. Chữ k bật hơi mạnh.",
+   "en": "",
+   "wordIds": []
+  },
+  {
+   "startMs": 48712,
+   "endMs": 52127,
+   "kind": "sound",
+   "zh": "哥",
+   "pinyin": "gā",
+   "vi": "Như \"g\" trong \"gà\", bật hơi nhẹ.",
+   "en": "Like \"g\" in \"go\", unaspirated.",
+   "wordIds": []
+  },
+  {
+   "startMs": 52127,
+   "endMs": 55543,
+   "kind": "sound",
+   "zh": "开",
+   "pinyin": "kā",
+   "vi": "Như \"kh\" trong \"không\", bật hơi mạnh.",
+   "en": "Like \"k\" in \"kite\", strongly aspirated.",
+   "wordIds": []
+  },
+  {
+   "startMs": 55543,
+   "endMs": 59643,
+   "kind": "sound",
+   "zh": "哈",
+   "pinyin": "hā",
+   "vi": "Như \"h\" trong \"hoa\", hơi khàn nhẹ ở cổ họng.",
+   "en": "Like \"h\" in \"hello\", slightly throaty.",
+   "wordIds": []
+  },
+  {
+   "startMs": 59643,
+   "endMs": 65856,
+   "kind": "group",
+   "zh": "",
+   "pinyin": "",
+   "vi": "Nhóm mặt lưỡi: mặt lưỡi nâng sát vòm cứng phía trước, miệng hơi dẹt như đang cười. Chữ q bật hơi mạnh.",
+   "en": "",
+   "wordIds": []
+  },
+  {
+   "startMs": 65856,
+   "endMs": 69609,
+   "kind": "sound",
+   "zh": "鸡",
+   "pinyin": "jī",
+   "vi": "Như \"ch\" mềm, lưỡi chạm vòm miệng trước.",
+   "en": "Like \"j\" in \"jeep\" but softer, tongue forward.",
+   "wordIds": []
+  },
+  {
+   "startMs": 69609,
+   "endMs": 73895,
+   "kind": "sound",
+   "zh": "七",
+   "pinyin": "qī",
+   "vi": "Như \"ch\" bật hơi mạnh, lưỡi ở vòm miệng trước.",
+   "en": "Like \"ch\" in \"cheese\", strongly aspirated, tongue forward.",
+   "wordIds": []
+  },
+  {
+   "startMs": 73895,
+   "endMs": 77589,
+   "kind": "sound",
+   "zh": "西",
+   "pinyin": "xī",
+   "vi": "Như \"x\" mềm, lưỡi gần vòm miệng trước.",
+   "en": "Like \"sh\" in \"she\" but softer and more forward.",
+   "wordIds": []
+  },
+  {
+   "startMs": 77589,
+   "endMs": 84058,
+   "kind": "group",
+   "zh": "",
+   "pinyin": "",
+   "vi": "Nhóm uốn lưỡi — đặc trưng nhất của tiếng Trung: đầu lưỡi cong ngược lên chạm vòm cứng phía sau. Chữ ch bật hơi mạnh.",
+   "en": "",
+   "wordIds": []
+  },
+  {
+   "startMs": 84058,
+   "endMs": 87706,
+   "kind": "sound",
+   "zh": "知",
+   "pinyin": "zhī",
+   "vi": "Như \"tr\" cong lưỡi, bật hơi nhẹ.",
+   "en": "Like \"j\" in \"jump\" with the tongue curled back, unaspirated.",
+   "wordIds": []
+  },
+  {
+   "startMs": 87706,
+   "endMs": 91272,
+   "kind": "sound",
+   "zh": "吃",
+   "pinyin": "chī",
+   "vi": "Như \"tr\" cong lưỡi, bật hơi mạnh.",
+   "en": "Like \"ch\" in \"church\" with the tongue curled back, aspirated.",
+   "wordIds": []
+  },
+  {
+   "startMs": 91272,
+   "endMs": 94955,
+   "kind": "sound",
+   "zh": "师",
+   "pinyin": "shī",
+   "vi": "Như \"s\" cong lưỡi (giữa \"s\" và \"sh\").",
+   "en": "Like \"sh\" in \"shoe\" with the tongue curled back.",
+   "wordIds": []
+  },
+  {
+   "startMs": 94955,
+   "endMs": 98355,
+   "kind": "sound",
+   "zh": "日",
+   "pinyin": "rì",
+   "vi": "Như \"r\" cong lưỡi, rung nhẹ.",
+   "en": "Like a soft \"r\" with the tongue curled back.",
+   "wordIds": []
+  },
+  {
+   "startMs": 98355,
+   "endMs": 103616,
+   "kind": "group",
+   "zh": "",
+   "pinyin": "",
+   "vi": "Nhóm âm răng: đầu lưỡi chạm mặt sau răng trên, không uốn lưỡi. Chữ c bật hơi mạnh.",
+   "en": "",
+   "wordIds": []
+  },
+  {
+   "startMs": 103616,
+   "endMs": 107194,
+   "kind": "sound",
+   "zh": "资",
+   "pinyin": "zī",
+   "vi": "Như \"ch\" đầu lưỡi, bật hơi nhẹ.",
+   "en": "Like \"ds\" in \"kids\", unaspirated.",
+   "wordIds": []
+  },
+  {
+   "startMs": 107194,
+   "endMs": 110958,
+   "kind": "sound",
+   "zh": "次",
+   "pinyin": "cī",
+   "vi": "Như \"ch\" đầu lưỡi, bật hơi mạnh.",
+   "en": "Like \"ts\" in \"cats\", strongly aspirated.",
+   "wordIds": []
+  },
+  {
+   "startMs": 110958,
+   "endMs": 114358,
+   "kind": "sound",
+   "zh": "四",
+   "pinyin": "sī",
+   "vi": "Như \"x\" trong \"xe\".",
+   "en": "Like \"s\" in \"see\".",
+   "wordIds": []
+  },
+  {
+   "startMs": 114358,
+   "endMs": 117958,
+   "kind": "closing",
+   "zh": "",
+   "pinyin": "",
+   "vi": "Luyện tập thêm trong mục Khóa Pinyin của app nhé!",
+   "en": "",
+   "wordIds": []
+  }
+ ]
+}

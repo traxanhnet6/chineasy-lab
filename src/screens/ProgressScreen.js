@@ -87,7 +87,7 @@ export default function ProgressScreen({
   // Xuất tiến độ: gom toàn bộ tiến độ của tài khoản hiện tại thành JSON rồi chia sẻ.
   const handleExport = async () => {
     const exportObj = buildExport({
-      appVersion: '1.19.0',
+      appVersion: '1.21.0',
       account: account ? { username: account.username, displayName: account.displayName } : null,
       lang,
       script,

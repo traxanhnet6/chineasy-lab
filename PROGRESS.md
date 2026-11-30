@@ -1,5 +1,31 @@
 # Chineasy Lab — tiến độ
 
+## 2026-11-30 — bản 1.21: Video bài học (8 video dựng bằng mã, 218 test PASS)
+
+Theo lệnh Bui 16:39 ngày 2026-11-30 "Làm cả 3" + 16:40 "Thì ghép vô làm video"
+(ghép nhân vật bộ sprite 7000 vào video). Sinh video AI bị chặn khu vực (403)
+nên video dựng bằng mã: `tools-video/render.py` (PIL vẽ hình + nhân vật sprite
+diễn + Piper TTS offline tiếng Trung/tiếng Việt + ffmpeg xuất MP4 720p).
+Màn "Video bài học" (VideoScreen, expo-av) trong Học thêm: danh sách 3 mục,
+trình phát phát/tạm dừng + thanh tua + ±10 giây + hiện/ẩn phụ đề, phụ đề theo
+mốc thời gian chạm từ tra nghĩa, tiến độ xem lưu theo tài khoản.
+
+- **Pinyin 1: Thanh mẫu** (118s, 2,59 MB) — 23 thanh mẫu theo 6 nhóm + sơ đồ
+  miệng/lưỡi; nhân vật: thầy giáo + học sinh.
+- **Pinyin 2: Vận mẫu** (107s, 1,89 MB) — 24 vận mẫu 3 nhóm + sơ đồ miệng.
+- **Pinyin 3: Thanh điệu** (60s, 1,08 MB) — bảng ma 4 thanh + thanh nhẹ, đường
+  cong thanh điệu, 8 âm luyện (ba/shi).
+- **HSK 1** (56s, 1,44 MB) — 你好， 谢谢， 我， 水， 猫， 老师， 学校， 中国 + ví dụ.
+- **HSK 2** (56s, 1,44 MB) — 眼睛， 红色， 牛奶， 鱼， 雪， 自行车， 房间， 手机.
+- **HSK 3** (56s, 1,54 MB) — 爷爷， 太阳， 熊猫， 考试， 旅行， 酒店， 健康， 市场.
+- **Truyện: Buổi sáng đi học** (27s, 0,82 MB) — học sinh đeo hòm sách đi học,
+  gặp thầy giáo.
+- **Truyện: Đi chợ mua táo** (27s, 0,97 MB) — người mua cầm ô hỏi giá, người
+  bán cầm bàn tính sau quầy táo, nền chợ gánh rau/gánh đậu phụ.
+- Tổng 8 video ≈ 11,8 MB. Đợt sau: HSK 4–5, thêm truyện, thêm bài Pinyin.
+- Lưu ý: đợt bổ sung đủ từ HSK 1–3 (giữ v1.20) chạy song song, chưa commit tại
+  thời điểm đóng v1.21 — commit v1.21 nằm trực tiếp trên v1.19.
+
 ## 2026-11-30 — bản 1.18: đủ 12 tính năng vòng 4 (210 test PASS, đã đóng zip + push GitHub)
 
 Theo lệnh Bui chốt thẻ chọn 15:49 ngày 2026-11-30 "đủ 12 tính năng vòng 4"

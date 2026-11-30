@@ -1,4 +1,4 @@
-# Chineasy Lab v1.19
+# Chineasy Lab v1.21
 
 Ứng dụng Android học tiếng Trung qua hình ảnh — React Native + Expo.
 **Đường học chính Việt → Trung dành cho người Việt** (có thêm tiếng Anh, Trung, Hàn, Nhật).
@@ -26,6 +26,26 @@ phục vụ vòng **học → ôn ngắt quãng**. Phương pháp đầy đủ:
 
 Mọi bài học đều đi theo vòng: **xem hình/câu chuyện → nghe → tự nhớ → luyện →
 kiểm tra → ôn lại theo lịch**. (Trong ứng dụng: Hướng dẫn mục 12, đủ 5 tiếng.)
+
+## Tính năng mới v1.21 (Video bài học — đều miễn phí)
+
+Mục **"Video bài học"** trong Học thêm: 8 video MP4 720p dựng bằng mã
+(`tools-video/render.py`: hình vẽ PIL + nhân vật sprite cổ đại diễn + giọng đọc
+tổng hợp Piper TTS tiếng Trung/tiếng Việt + ffmpeg), phụ đề chạy theo giọng đọc,
+chạm từ trong phụ đề để xem nghĩa + nghe phát âm. Trình phát (expo-av) có
+phát/tạm dừng, thanh tua, tua ±10 giây, hiện/ẩn phụ đề; tiến độ xem lưu theo
+tài khoản (xem dở xem tiếp đúng chỗ, ≥90% tính đã xem xong).
+
+- **Video Pinyin (3 bài):** thanh mẫu (uốn lưỡi zh/ch/sh/r, bật hơi p/t/k/q/ch),
+  vận mẫu, thanh điệu — sơ đồ miệng/lưỡi + âm mẫu từng âm.
+- **Video theo cấp HSK (3 bài):** HSK 1, 2, 3 — giới thiệu cấp + 8 từ tiêu biểu
+  kèm câu ví dụ.
+- **Video truyện ngắn (2 truyện):** Buổi sáng đi học, Đi chợ mua táo — nhân vật
+  diễn theo truyện (đi học, gặp thầy, đi chợ hỏi giá, mua táo).
+- Nhân vật từ bộ sprite cổ đại tự trích: thầy giáo (thư sinh cầm thước + sách),
+  học sinh đọc sách, học sinh đeo hòm sách cầm bút, người mua cầm ô, người bán
+  cầm bàn tính, nền chợ gánh rau/gánh đậu phụ.
+- Đợt sau: video HSK 4–5, thêm truyện ngắn, thêm bài Pinyin luyện nghe.
 
 ## Tính năng mới v1.19 (chia từ vựng theo cấp HSK 1–5 — đều miễn phí)
 
