@@ -1,0 +1,227 @@
+# Chineasy Lab — tiến độ
+
+## 2026-11-30 — bản 1.2 dựng xong (chờ Bui thử)
+
+Theo lệnh Bui 08:16 ngày 2026-11-30 "Ok làm đy", tiếp nhận dự án từ tài liệu bàn giao ChatGPT
+("Chineasy Lab"). Dựng mới toàn bộ cây dự án tại ~/workspace/chineasy-lab/ bằng mã nguồn tự viết,
+dữ liệu tự soạn, minh họa vector tự vẽ — không dùng tài sản của Chineasy, không lấy mã từ gói ZIP 1.1
+(gói đó không có trên máy này).
+
+Đã làm:
+- 100 từ vựng / 10 nhóm chủ đề (src/data/vocab.js): chữ Hán, Pinyin, nghĩa tiếng Việt, khóa icon.
+- Tìm kiếm (chữ Hán/Pinyin/nghĩa) + lọc theo nhóm (WordListScreen).
+- Flashcard lật thẻ + đánh dấu đã học (FlashcardScreen).
+- Quiz 4 lựa chọn 10 câu/lượt + chấm điểm + thống kê lưu AsyncStorage (QuizScreen + src/data/quiz.js).
+- Phát âm Expo Speech zh-CN (src/speech.js).
+- Tiến độ theo nhóm + Premium Demo mô phỏng (ProgressScreen).
+- 97 minh họa vector tự vẽ bằng SVG hình học (src/components/Illustration.js).
+- Cấu hình Expo/EAS: package.json, app.json, eas.json, babel.config.js.
+
+Kiểm tra trên máy này:
+- node test/run-tests.mjs: 20 PASS / 0 FAIL.
+- node --check: vocab/quiz/storage/theme/speech/babel đều OK; JSON config hợp lệ.
+- esbuild parse JSX: App.js + 5 file màn hình/component OK.
+- Đối chiếu icon: 97 icon dùng trong dữ liệu đều có trong Illustration.js.
+
+Chưa làm được trên máy này: build APK thật (cần tài khoản Expo của Bui + EAS Build),
+chưa chạy thử trên điện thoại thật (phát âm zh-CN phụ thuộc giọng TTS của máy).
+Đã đóng gói mã nguồn ZIP kèm README hướng dẫn build.
+
+## 2026-11-30 — bản 1.3: minh họa tượng hình (chờ Bui thử)
+
+Theo lệnh Bui 08:20 ngày 2026-11-30 "Tạo các ảnh tương tự nó": nâng minh họa lên kiểu tượng hình
+(chữ Hán gắn với hình vật dễ nhớ) nhưng tự vẽ nguyên bản toàn bộ, không chép hình của Chineasy.
+
+Đã làm:
+- Vẽ lại toàn bộ 97 minh họa (src/components/Illustration.js): cảnh đầy đủ trên nền kem + mặt đất;
+  động vật toàn thân (chó/mèo/chim/ngựa/bò/lợn/thỏ/hổ/gấu trúc/khỉ), người có thân + tay chân làm
+  đúng hành động (ăn/uống/nhìn/nghe/nói/đọc/đi/chạy/ngủ), gia đình phân biệt bằng tóc/kính/râu/gậy.
+- Chữ tượng hình cổ điển vẽ gợi lại nét chữ: 山 ba đỉnh núi, 水 dòng nước + tia bắn, 木 cây có cành rễ,
+  人/大 người dang tay, 看 tay che trên mắt, 家 mái nhà + con lợn, 日 mặt trời chấm giữa, 月 trăng khuyết,
+  雨 mây + giọt mưa, 口 miệng mở, 目 mắt, 一二三 nét ngang trên bảng gỗ, 十 nét chéo, số 4–9 kèm chấm đếm.
+- Thêm câu gợi nhớ tượng hình cho đủ 100 từ (trường `hint` trong src/data/vocab.js),
+  hiện ở mặt sau flashcard (FlashcardScreen).
+- Test bổ sung: mọi từ có hint + mọi icon đều có hình trong Illustration.js.
+- Nâng version 1.3.0 (package.json + app.json).
+
+Kiểm tra trên máy này:
+- node test/run-tests.mjs: 23 PASS / 0 FAIL.
+- esbuild parse JSX: Illustration.js + FlashcardScreen.js OK.
+- Render thử toàn bộ hình ra PNG (stub react-native-svg + cairosvg) và soi bằng mắt:
+  đã sửa 3 chỗ sau khi soi — bow (dáng cúi người), cow (đầu nối thân, chân đậm hơn),
+  chấm đếm số (nằm gọn trong khung bảng).
+
+Chưa làm được trên máy này: build APK thật (cần tài khoản Expo của Bui + EAS Build),
+chưa chạy thử trên điện thoại thật.
+
+## 2026-11-30 — bản 1.4: vẽ lại minh họa đẹp hơn (chờ Bui thử)
+
+Theo phán Bui 08:26 ngày 2026-11-30 "Không vẽ đẹp hơn được à": vẽ lại toàn bộ 97 minh họa
+(src/components/Illustration.js) theo phong cách "chibi mềm", vẫn tự vẽ nguyên bản,
+không chép hình của Chineasy.
+
+Đã làm:
+- Khung cảnh mới: nền bo góc gradient trời kem→đào (bản xanh cho thời tiết/nước, bản đêm
+  xanh chàm cho trăng/sao/ngủ), mây trắng, sao lấp lánh, đồi cỏ xanh gradient có cỏ + hoa,
+  bóng đổ mềm dưới nhân vật/vật.
+- Nhân vật chibi: đầu to tròn, mắt long lanh có điểm sáng, má hồng, tóc có vệt sáng,
+  áo/quần/giày rõ ràng, tay màu da đậm hơn cho nổi trên nền kem; gia đình phân biệt bằng
+  tóc búi/kính/râu/gậy/mũ lưỡi trai/nơ.
+- Động vật đầu to: chó có vòng cổ + chuông, mèo cam có vằn + ria, bò đốm có chuông,
+  hổ có vằn, gấu trúc ôm tre, khỉ cầm chuối, thỏ có cà rốt...
+- Đồ vật/vật thể dùng gradient (mặt trời, tim, táo, bảng số gỗ), điểm sáng trắng,
+  viền nâu mảnh hơn (2,2–2,6) cho nét mềm.
+- walk/run vẽ lại dáng chibi (thân áo + chân bước/chạy) thay người que.
+- Nâng version 1.4.0 (package.json + app.json).
+
+Kiểm tra trên máy này:
+- node test/run-tests.mjs: 23 PASS / 0 FAIL.
+- esbuild parse JSX Illustration.js OK.
+- Render thử toàn bộ 97 hình ra PNG (stub react-native-svg + esbuild + cairosvg) và soi
+  bằng mắt 2 tờ: đã sửa sau khi soi — tay person2 bị tóc che trông rời (bỏ vòng tròn bàn
+  tay), chân walk dạng đứng tấn, chấm đếm số tràn mép bảng, bầu vú bò, đầu bow, mũi thêm
+  nền da, xương thịt thêm viền, màu tay đậm hơn toàn cục.
+
+Chưa làm được trên máy này: build APK thật (cần tài khoản Expo của Bui + EAS Build),
+chưa chạy thử trên điện thoại thật.
+
+## 2026-11-30 — bản 1.5: sửa màu sắc + dấu ấn riêng (chờ Bui thử)
+
+Theo lệnh Bui 08:47 ngày 2026-11-30 "Sửa màu sắc" và 08:49 "thêm chi tiết riêng của mình
+vào minh họa": chỉnh bảng màu tươi sáng, hài hòa, đồng nhất + thêm dấu ấn riêng cho từng
+hình, vẫn tự vẽ nguyên bản, không chép hình/dữ liệu của Chineasy.
+
+Đã làm:
+- Bảng màu mới trong src/components/Illustration.js (thay 229 lượt xuất hiện màu theo
+  84 ánh xạ): hằng số chính tươi hơn (AMB #FFAB2E, RED #FF6B57, BLUE #4FB3F5,
+  GREEN #4FD06E, SKIN #FFE7CC, WOOD #D69A58...), gradient nền sáng sạch hơn
+  (trời #FFFDF8/#FFF4DB/#FFE8BD, đất cỏ #D9F7B2/#84DE82, trời xanh/đêm sáng hơn),
+  màu cứng rải rác gom về họ màu chung (tay #F6C48F gần màu da mặt, quần #5E8FD8,
+  áo bố #33608F...), núi đổi sang xanh xám tươi (#A9BFD4, bóng #8CA6BE).
+- Đồng bộ src/theme.js: accent #FFAB2E, ok #2FA84F.
+- Dấu ấn riêng (70 chi tiết chèn mới, hàm star5/sigStar + khăn quàng nhân vật chính):
+  - Nhân vật chính (wave/body/person/eat/drink/look/speak/walk/run) quàng khăn cam
+    có đuôi + tua + huy hiệu sao vàng — dấu ấn nhận diện xuyên suốt bộ hình.
+  - Sao dấu ấn trên bảng số gỗ, vệt màu, sách, bút, điện thoại, máy tính, cửa sổ,
+    bảng viết, bong bóng nói, nhẫn tay, lắc chân, kẹp tóc, bông tai, huy hiệu áo cúi chào.
+  - Động vật: chó thẻ sao ở vòng cổ, mèo vòng cổ đỏ + thẻ cá, chim nốt nhạc, ngựa sao
+    trên yên, bò/lợn hoa cài tai, thỏ kẹp sao trên tai, hổ lá trên đầu, gấu trúc mầm tre
+    trên đầu, khỉ mũ lá, cá bong bóng trái tim.
+  - Đồ ăn: táo có sâu xanh nhỏ, chuối dán sao, bánh mì hạt mè, sữa dán sao, cơm hoa
+    cà rốt, trà lát chanh, trứng lá thơm, thịt lá thơm, nước có cá nhảy.
+  - Thiên nhiên: mặt trời/mây có chim bay, trăng mũ ngủ tím, sao ruy băng hồng, mưa
+    cầu vồng nhỏ, tuyết người tuyết nhỏ, gió diều đỏ, cây nhà chim, hoa bọ rùa, núi
+    cờ đỏ + nhà nhỏ dưới chân, nhà có ống khói.
+  - Đồ vật: ghế đệm hồng, cửa vòng hoa, bàn lọ hoa, chìa khóa móc trái tim, ô chấm bi,
+    ngủ có gấu bông.
+- Nâng version 1.5.0 (package.json + app.json).
+
+Kiểm tra trên máy này:
+- node test/run-tests.mjs: 23 PASS / 0 FAIL.
+- esbuild parse JSX: toàn bộ src + App.js OK.
+- Render thử toàn bộ 97 hình ra PNG (stub react-native-svg + esbuild + cairosvg) và soi
+  bằng mắt 2 tờ + zoom 8 hình: đã sửa sau khi soi — khăn quàng ban đầu trông giống yếm
+  (làm mỏng + đuôi khăn + tua rõ hơn), nốt nhạc icon "mouth" sát mép phải (dời lên trên),
+  sao bảng số chèn nhầm vào biểu thức điều kiện (đã sửa vị trí).
+
+Chưa làm được trên máy này: build APK thật (cần tài khoản Expo của Bui + EAS Build),
+chưa chạy thử trên điện thoại thật.
+
+## 2026-11-30 — bản 1.6: hình trực quan gợi cấu tạo chữ (chờ Bui thử)
+
+Theo lệnh Bui 09:06 ngày 2026-11-30 "Hình ảnh trực quan dễ liên tưởng đến chữ viết":
+thêm khung nét chữ vào toàn bộ 97 minh họa, giữ phong cách chibi mềm + bảng màu tươi
++ dấu ấn khăn cam sao vàng của bản 1.5, vẫn tự vẽ nguyên bản, không chép hình Chineasy.
+
+Đã làm:
+- Hệ thống khung nét chữ (hàm glyphTrace trong src/components/Illustration.js): phía sau
+  vật chính của mỗi hình là bộ xương nét giản lược của chữ Hán (bộ thủ + nét chính, nét mềm
+  có viền sáng trắng), cộng một lớp nét mờ phủ trên vật chính như giấy can để hình nào vật
+  chính che kín khung nét phía sau vẫn đọc được cấu tạo chữ. Nền đêm dùng nét sáng vàng nhạt.
+- 87 icon có khung nét riêng (hằng số GLYPH_*): chữ tượng hình vật chính tự là nét chữ
+  (山 ba đỉnh, 水 dòng giữa + tia bắn, 木 thân + cành + rễ, 日 khung + nét giữa, 月 trăng khuyết
+  hai nét ngang, 雨 khung + bốn chấm mưa, 口 miệng vuông, 目 mắt khung hai nét ngang, 耳 khung tai,
+  心 tim cong ba chấm, 大 người dang tay, 门 cánh cửa, 看 tay trên mắt, 家 mái nhà + lợn...);
+  chữ ghép hiện bộ thủ chính (女/亻/犭/纟/艹/木/口/言/足/钅...) kèm phần còn lại giản lược.
+- Số 4–9 trên bảng gỗ: thay số Ả Rập bằng nét chữ Hán trắng (四/五/六/七/八/九) kèm chấm đếm.
+- Viết lại toàn bộ 100 câu gợi nhớ (trường hint trong src/data/vocab.js) theo cấu tạo chữ:
+  mỗi câu chỉ rõ bộ thủ/nét chính trong hình nối với chữ Hán.
+- Nâng version 1.6.0 (package.json + app.json).
+
+Kiểm tra trên máy này:
+- node test/run-tests.mjs: 23 PASS / 0 FAIL.
+- esbuild parse JSX: App.js + Illustration.js + 4 file màn hình OK.
+- Render thử toàn bộ 97 hình ra PNG (stub react-native-svg + esbuild + cairosvg) và soi
+  bằng mắt 2 tờ + zoom 10 hình: đã sửa sau khi soi — tăng độ đậm khung nét phía sau
+  (0,38 → 0,45) và thêm lớp nét mờ phủ trên vật cho ~16 hình vật chính che kín khung nét
+  (check/cross/smile/cloud/book/bread/computer/phone/egg/hair/head/milk/friends/rabbit/write/foot).
+
+Chưa làm được trên máy này: build APK thật (cần tài khoản Expo của Bui + EAS Build),
+chưa chạy thử trên điện thoại thật.
+
+## Bản 1.7 (2026-11-30) — bỏ khung nét chữ gây rối mắt
+
+Theo phán Bui 09:58 ngày 2026-11-30 "Làm lại rối mắt": bỏ hẳn hệ thống khung nét chữ
+của bản 1.6 (hàm glyphTrace + 87 hằng số GLYPH_* + lớp nét mờ phủ trên vật chính).
+Liên tưởng chữ giờ do vật chính tự gợi cấu tạo chữ một cách sạch sẽ, không chồng nét
+lên vật (山 ba đỉnh núi, 水 dòng nước, 木 cây, 日 mặt trời, 月 trăng khuyết, 雨 mưa,
+口 miệng, 目 mắt, 心 tim, 门 cửa, 看 tay che mắt, 家 mái nhà, 大 người dang tay...),
+bố cục thoáng, ít chi tiết thừa. Giữ phong cách chibi mềm + bảng màu tươi + dấu ấn
+khăn cam sao vàng của bản 1.5, vẫn tự vẽ nguyên bản, không chép hình Chineasy.
+11 câu gợi nhớ nhắc "khung nét phía sau" đã viết lại theo vật chính. Nâng version 1.7.0.
+
+Kiểm tra trên máy này:
+- node test/run-tests.mjs: xem kết quả chạy kèm bản 1.7.
+- Render thử toàn bộ 97 hình ra PNG và soi bằng mắt 2 tờ: không còn nét phủ rối,
+  vật chính rõ, thoáng.
+
+Chưa làm được trên máy này: build APK thật (cần tài khoản Expo của Bui + EAS Build),
+chưa chạy thử trên điện thoại thật.
+
+## 2026-11-30 — bản 1.8: song ngữ tiếng Việt đầy đủ + mở rộng nội dung (chờ Bui thử)
+
+Theo lệnh Bui 10:04 ngày 2026-11-30 "Tạo song ngữ cả tiếng việt vì tôi là người việt"
+và "Tiếp tục tạo tiếp": Việt hóa toàn bộ giao diện + mở rộng nội dung/tính năng trong
+cùng bản dựng, giữ minh họa bản 1.7.
+
+Đã làm:
+- Việt hóa giao diện: tab "Quiz" → "Trắc nghiệm", "Premium Demo (mô phỏng)" →
+  "Bản cao cấp (mô phỏng)", nút "Học flashcard nhóm này" → "Học thẻ nhóm này",
+  phụ đề đầu app "Song ngữ Trung – Việt · v1.8".
+- Thêm tab Hướng dẫn (src/screens/GuideScreen.js): hướng dẫn tiếng Việt cách dùng
+  từng mục (Từ vựng/Thẻ học/Trắc nghiệm/Tiến độ) + mẹo học + lưu ý phát âm zh-CN.
+- Câu ví dụ song ngữ cho đủ 120 từ (trường `example` {zh, pinyin, vi} trong
+  src/data/vocab.js): hiện ở thẻ từ trong danh sách, mặt sau thẻ học (kèm nút nghe
+  câu ví dụ) và phần phản hồi sau mỗi câu trắc nghiệm.
+- Thêm 2 nhóm chủ đề mới (20 từ + 20 câu gợi nhớ + 20 câu ví dụ + 20 minh họa mới):
+  Thời gian (今天/明天/昨天/早上/晚上/现在/年/月/星期/点 — lịch, đồng hồ, mặt trời mọc/lặn)
+  và Trường học (老师/学生/学校/汉语/越南/中国/课/作业/问题/考试 — thầy trò, trường,
+  cờ Việt Nam + Trung Quốc, bài học/bài tập/câu hỏi/kỳ thi). Tổng: 120 từ, 117 hình.
+- Bài tập trắc nghiệm 3 chế độ (QuizScreen + src/data/quiz.js): Chữ Hán → Nghĩa,
+  Nghĩa → Chữ Hán, Nghe → Nghĩa (tự phát âm khi câu hiện ra, chữ Hán hiện sau khi trả lời);
+  đáp án mang đủ chữ Hán + Pinyin + nghĩa; phản hồi đúng/sai kèm câu ví dụ.
+- Tìm kiếm bỏ dấu: gõ Pinyin không dấu thanh ("lao shi" ra 老师, "lv" ra lǜ) và
+  nghĩa không dấu ("meo" ra 猫) vẫn tìm được.
+- Nâng version 1.8.0 (package.json + app.json); README cập nhật theo v1.8.
+
+Kiểm tra trên máy này:
+- node test/run-tests.mjs: 28 PASS / 0 FAIL (thêm kiểm tra: 120 từ/12 nhóm,
+  mọi từ có câu ví dụ song ngữ + câu ví dụ chứa chữ Hán của từ, đáp án quiz đủ
+  chữ Hán/Pinyin/nghĩa, tìm kiếm không dấu).
+- esbuild parse JSX: App.js + Illustration.js + 5 file màn hình + dữ liệu OK.
+
+Chưa làm được trên máy này: build APK thật (cần tài khoản Expo của Bui + EAS Build),
+chưa chạy thử trên điện thoại thật (phát âm zh-CN phụ thuộc giọng TTS của máy).
+
+## 2026-11-30 — Bản 1.9: rà hình theo nghĩa tiếng Việt
+- Theo phán Bui 10:22 ngày 2026-11-30 "Tạo hình phải giống nghĩa nhìn hiểu ngay": render toàn bộ 117 hình ra PNG, soi từng tờ đối chiếu nghĩa tiếng Việt của từng từ.
+- Vẽ lại 22 hình chưa rõ nghĩa (vẫn tự vẽ nguyên bản, giữ chibi mềm + khăn cam sao vàng): cơ thể (dang tay + tim trên ngực + vòng nét đứt), xin lỗi (chắp tay + giọt mồ hôi), không sao (giơ ngón cái), tôi (chỉ vào ngực) / bạn (chỉ về phía trước), mẹ (bế em bé), anh trai/chị gái (đứng cạnh em nhỏ), bạn bè (đập tay thay trái tim), nhà (lợn nhỏ rõ ràng cạnh cửa), tóc (tóc buông dài + lược), bánh mì (baguette), sữa bò (mặt bò có tai + sừng), máy tính (thêm bàn phím + chuột), ghế (tựa lưng 2 thanh ngang), 10 màu (vệt sơn nhỏ giọt, bỏ cọ giống bom), bông tuyết 6 cánh, nhìn (che tay trên mắt), viết (tay cầm bút), hôm qua (lịch + mũi tên ngược + mặt trời lặn), chữ 汉 vẽ bằng nét thay SvgText (không còn ô vuông khi thiếu font).
+- Thêm icon mới "thanks" (cảm ơn: chắp tay + trái tim) cho 谢谢, tách khỏi icon tim của 心. Tổng 118 hình / 120 từ.
+- Version 1.9.0; test offline 28 PASS / 0 FAIL; render thử soi lại 2 tờ + zoom 22 hình đã sửa — đạt.
+
+## 2026-11-30 — Bản 1.10: 5 thứ tiếng, ưu tiên Việt → Trung
+- Theo lệnh Bui 10:25 (5 thứ tiếng gồm tiếng Việt) + 10:26 (ưu tiên người Việt học tiếng Trung; có bản tiếng Anh học tiếng Trung): chọn 5 tiếng **Việt (vi, mặc định), Anh (en), Trung (zh), Hàn (ko), Nhật (ja)**.
+- Kiến trúc i18n mới ở `src/i18n/`: `languages.js` (danh sách tiếng + mặc định vi — thêm tiếng mới chỉ cần khai báo ở đây), `ui.js` (chuỗi giao diện + tên 12 nhóm chủ đề + Hướng dẫn 8 mục × 5 tiếng), `meanings.js` (nghĩa 120 từ × en/zh/ko/ja, bản dịch câu ví dụ en/ko/ja — tiếng Trung dùng chính câu chữ Hán, gợi nhớ tiếng Anh đủ 120 từ), `index.js` (t/meaningOf/exampleOf/hintOf/topicName — thiếu khóa tự rơi về tiếng Việt).
+- Đường học chính Việt → Trung: mở app lần đầu là giao diện + nghĩa + gợi nhớ tiếng Việt. Chọn English thì giao diện + nghĩa + gợi nhớ + câu ví dụ chuyển sang tiếng Anh để học tiếng Trung; zh/ko/ja có giao diện + nghĩa + câu ví dụ (gợi nhớ tạm hiện tiếng Việt, phát triển sau). Chữ Hán + Pinyin + phát âm zh-CN luôn giữ nguyên.
+- Nút chọn ngôn ngữ ở đầu màn hình (lưu lựa chọn trên máy). Trắc nghiệm đáp án theo tiếng đang chọn. Tìm kiếm tìm được bằng nghĩa mọi tiếng (gõ "cat" hay "고양이" đều ra 猫).
+- Version 1.10.0; test offline 35 PASS / 0 FAIL (thêm 7 kiểm tra i18n); esbuild parse JSX toàn bộ file OK. Gói mã nguồn: chineasy-lab-v1.10-source-2026-11-30.zip. Đã dựng, chờ Bui thử trên máy thật (Expo Go / EAS Build như các bản trước).

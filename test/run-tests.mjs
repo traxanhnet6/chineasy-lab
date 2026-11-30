@@ -1,0 +1,181 @@
+// Kiểm thử offline: dữ liệu 120 từ + logic quiz. Chạy: node test/run-tests.mjs
+import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const tmp = mkdtempSync(join(tmpdir(), 'chineasylab-test-'));
+
+function loadAsEsm(rel, name, rewrites) {
+  let src = readFileSync(join(root, rel), 'utf8');
+  if (rewrites) for (const [from, to] of rewrites) src = src.split(from).join(to);
+  const p = join(tmp, name);
+  writeFileSync(p, src);
+  return import('file://' + p);
+}
+
+let pass = 0;
+let fail = 0;
+function check(name, cond) {
+  if (cond) { pass += 1; console.log('PASS', name); }
+  else { fail += 1; console.log('FAIL', name); }
+}
+
+await loadAsEsm('src/i18n/meanings.js', 'meanings.mjs');
+await loadAsEsm('src/i18n/ui.js', 'ui.mjs');
+await loadAsEsm('src/i18n/languages.js', 'languages.mjs');
+const vocab = await loadAsEsm('src/data/vocab.js', 'vocab.mjs', [
+  ["from '../i18n/meanings'", "from './meanings.mjs'"],
+]);
+const i18n = await loadAsEsm('src/i18n/index.js', 'i18n.mjs', [
+  ["from './languages'", "from './languages.mjs'"],
+  ["from './ui'", "from './ui.mjs'"],
+  ["from './meanings'", "from './meanings.mjs'"],
+]);
+const quiz = await loadAsEsm('src/data/quiz.js', 'quiz.mjs');
+const { VOCAB, TOPICS, wordsByTopic, searchWords, filterByLearned } = vocab;
+
+check('đủ 120 từ', VOCAB.length === 120);
+check('đủ 12 nhóm chủ đề', TOPICS.length === 12);
+check('mỗi nhóm đúng 10 từ', TOPICS.every((t) => wordsByTopic(t.id).length === 10));
+check('id không trùng', new Set(VOCAB.map((w) => w.id)).size === 120);
+check('chữ Hán không trùng', new Set(VOCAB.map((w) => w.hanzi)).size === 120);
+check(
+  'mọi từ đủ chữ Hán + Pinyin + nghĩa + icon',
+  VOCAB.every((w) => w.hanzi && w.pinyin && w.meaning && w.icon && w.topic)
+);
+check(
+  'mọi topic của từ đều có trong TOPICS',
+  VOCAB.every((w) => TOPICS.some((t) => t.id === w.topic))
+);
+check('tìm theo nghĩa "mèo" ra 猫', searchWords('mèo').some((w) => w.hanzi === '猫'));
+check('tìm theo Pinyin "xie" ra 谢谢', searchWords('xie').some((w) => w.hanzi === '谢谢'));
+check('tìm theo chữ Hán "水" ra nước', searchWords('水').some((w) => w.meaning === 'Nước'));
+check('tìm rỗng trả đủ 120', searchWords('').length === 120);
+check('wordsByTopic all = 120', wordsByTopic('all').length === 120);
+check('tìm theo nghĩa "Việt Nam" ra 越南', searchWords('Việt Nam').some((w) => w.hanzi === '越南'));
+check('tìm theo Pinyin "lao shi" ra 老师', searchWords('lao shi').some((w) => w.hanzi === '老师'));
+
+// Quiz: dùng rand cố định cho ổn định
+let seed = 42;
+const rand = () => {
+  seed = (seed * 1103515245 + 12345) % 2147483648;
+  return seed / 2147483648;
+};
+const q10 = quiz.makeQuiz(VOCAB, 10, rand);
+check('quiz có 10 câu', q10.length === 10);
+check('mỗi câu đúng 4 đáp án', q10.every((q) => q.options.length === 4));
+check(
+  'đáp án đúng nằm trong 4 lựa chọn',
+  q10.every((q) => q.options.some((o) => o.id === q.answerId))
+);
+check(
+  '4 đáp án trong một câu không trùng id',
+  q10.every((q) => new Set(q.options.map((o) => o.id)).size === 4)
+);
+check('10 câu không trùng từ', new Set(q10.map((q) => q.wordId)).size === 10);
+const allRight = quiz.scoreQuiz(q10, q10.map((q) => q.answerId));
+check('chấm điểm: đúng hết = 10/10', allRight.correct === 10 && allRight.total === 10);
+const allWrong = quiz.scoreQuiz(q10, q10.map(() => 'khong-ton-tai'));
+check('chấm điểm: sai hết = 0/10', allWrong.correct === 0);
+const qSmall = quiz.makeQuiz(wordsByTopic('so-dem'), 50, rand);
+check('quiz nhóm nhỏ tự kẹp số câu = 10', qSmall.length === 10);
+
+// Lọc theo trạng thái đã học (mới v1.11)
+const fakeLearned = { mao: true, gou: true, shui: true };
+check('lọc "đã học" ra đúng 3 từ', filterByLearned(VOCAB, fakeLearned, 'learned').length === 3);
+check('lọc "chưa học" ra 117 từ', filterByLearned(VOCAB, fakeLearned, 'unlearned').length === 117);
+check('lọc "tất cả" ra 120 từ', filterByLearned(VOCAB, fakeLearned, 'all').length === 120);
+check('lọc với learned rỗng không vỡ', filterByLearned(VOCAB, {}, 'learned').length === 0
+  && filterByLearned(VOCAB, null, 'unlearned').length === 120);
+check('lọc không sửa mảng gốc', VOCAB.length === 120);
+
+// Trộn thẻ + danh sách từ sai (mới v1.11)
+const shuffled = quiz.shuffleWords(VOCAB, rand);
+check('trộn thẻ giữ đủ 120 từ, không trùng',
+  shuffled.length === 120 && new Set(shuffled.map((w) => w.id)).size === 120);
+check('trộn thẻ không sửa mảng gốc', VOCAB[0].id === 'ni-hao');
+const halfWrong = q10.map((q, i) => (i % 2 === 0 ? q.answerId : 'sai'));
+check('wrongWordIds ra đúng 5 từ sai', quiz.wrongWordIds(q10, halfWrong).length === 5);
+check('wrongWordIds đúng hết = rỗng', quiz.wrongWordIds(q10, q10.map((q) => q.answerId)).length === 0);
+
+// Gợi nhớ tượng hình + đối chiếu icon với Illustration.js
+check(
+  'mọi từ đều có câu gợi nhớ tượng hình',
+  VOCAB.every((w) => typeof w.hint === 'string' && w.hint.trim().length > 0)
+);
+const illuSrc = readFileSync(join(root, 'src/components/Illustration.js'), 'utf8');
+const iconKeys = new Set([...illuSrc.matchAll(/^ {2}([A-Za-z][A-Za-z0-9]*):/gm)].map((m) => m[1]));
+check(
+  'mọi icon của từ đều có hình trong Illustration.js',
+  VOCAB.every((w) => iconKeys.has(w.icon))
+);
+check('Illustration.js có ít nhất 117 khóa hình', iconKeys.size >= 117);
+
+// Câu ví dụ song ngữ: mọi từ đều có câu ví dụ chữ Hán + Pinyin + dịch tiếng Việt,
+// và câu ví dụ phải chứa chính chữ Hán của từ đó.
+check(
+  'mọi từ đều có câu ví dụ song ngữ (zh + pinyin + vi)',
+  VOCAB.every(
+    (w) =>
+      w.example &&
+      typeof w.example.zh === 'string' && w.example.zh.trim().length > 0 &&
+      typeof w.example.pinyin === 'string' && w.example.pinyin.trim().length > 0 &&
+      typeof w.example.vi === 'string' && w.example.vi.trim().length > 0
+  )
+);
+check(
+  'câu ví dụ chứa chữ Hán của từ',
+  VOCAB.every((w) => w.example.zh.includes(w.hanzi))
+);
+check(
+  'mọi đáp án quiz đủ chữ Hán + Pinyin + nghĩa (cho 3 chế độ bài tập)',
+  q10.every((q) => q.options.every((o) => o.hanzi && o.pinyin && o.meaning))
+);
+
+// --- i18n: 5 thứ tiếng (Việt mặc định + Anh/Trung/Hàn/Nhật) ---
+const { LANGUAGES, DEFAULT_LANG, t, meaningOf, exampleOf, hintOf, topicName, guideSections } = i18n;
+check('đủ 5 ngôn ngữ, mặc định tiếng Việt', LANGUAGES.length === 5 && DEFAULT_LANG === 'vi');
+check(
+  'mọi từ có nghĩa đủ 4 tiếng còn lại (en/zh/ko/ja)',
+  VOCAB.every((w) => ['en', 'zh', 'ko', 'ja'].every((l) => {
+    const m = meaningOf(w, l);
+    return typeof m === 'string' && m.trim().length > 0;
+  }))
+);
+check(
+  'mọi từ có bản dịch câu ví dụ đủ en/ko/ja, zh = chính câu chữ Hán',
+  VOCAB.every((w) => ['en', 'ko', 'ja'].every((l) => exampleOf(w, l).text.trim().length > 0)
+    && exampleOf(w, 'zh').text === w.example.zh)
+);
+check(
+  'mọi từ có gợi nhớ tiếng Anh, gợi nhớ mặc định là tiếng Việt',
+  VOCAB.every((w) => hintOf(w, 'en').trim().length > 0 && hintOf(w, 'vi') === w.hint)
+);
+check(
+  'chuỗi giao diện đủ mọi khóa ở cả 5 tiếng',
+  ['subtitle', 'tabWords', 'tabQuiz', 'tabProgress', 'tabGuide', 'language', 'searchPlaceholder',
+    'allTopics', 'learnGroup', 'emptyGroup', 'back', 'tapToSee', 'exampleLabel', 'prev', 'next',
+    'listen', 'listenExample', 'learned', 'markLearned', 'close', 'quizModeH2M', 'quizModeM2H',
+    'quizModeListen', 'quizAskH2M', 'quizAskM2H', 'quizAskListen', 'result', 'scoreLine', 'retry',
+    'questionCounter', 'listeningHint', 'listenPronunciation', 'correct', 'wrong', 'examplePrefix',
+    'seeResult', 'nextQuestion', 'progressTitle', 'learnedLine', 'byTopic', 'quizStatsTitle',
+    'playsLine', 'correctLine', 'bestLine', 'premiumName', 'premiumNote',
+    'filterAll', 'filterUnlearned', 'filterLearned', 'resultCount', 'noResults',
+    'shuffle', 'listenSlow', 'deckLearned', 'wrongTitle', 'reviewWrong', 'allCorrect',
+    'resetProgress', 'resetTitle', 'resetBody', 'resetConfirm', 'cancel'].every((k) =>
+    LANGUAGES.every((l) => typeof t(l.code, k) === 'string' && t(l.code, k).length > 0))
+);
+check(
+  'tên 12 nhóm chủ đề đủ cả 5 tiếng + Hướng dẫn có mục ở cả 5 tiếng',
+  TOPICS.every((tp) => LANGUAGES.every((l) => topicName(tp.id, l.code).length > 0))
+    && LANGUAGES.every((l) => guideSections(l.code).length >= 7)
+);
+check(
+  'tìm kiếm được bằng nghĩa tiếng Anh và tiếng Hàn',
+  searchWords('cat').some((w) => w.id === 'mao') && searchWords('고양이').some((w) => w.id === 'mao')
+);
+
+console.log(`\nKết quả: ${pass} PASS / ${fail} FAIL`);
+process.exit(fail > 0 ? 1 : 0);

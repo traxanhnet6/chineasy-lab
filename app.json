@@ -1,0 +1,26 @@
+{
+  "expo": {
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#FFF8EC"
+      },
+      "package": "com.chineasylab.app"
+    },
+    "extra": {
+      "note": "Ứng dụng học tiếng Trung độc lập. Mã nguồn, hình minh họa và dữ liệu từ vựng đều tự làm, không dùng tài sản bản quyền của Chineasy."
+    },
+    "ios": {
+      "bundleIdentifier": "com.chineasylab.app",
+      "supportsTablet": false
+    },
+    "name": "Chineasy Lab",
+    "orientation": "portrait",
+    "scheme": "chineasylab",
+    "slug": "chineasy-lab",
+    "splash": {
+      "backgroundColor": "#FFF8EC"
+    },
+    "userInterfaceStyle": "light",
+    "version": "1.11.0"
+  }
+}

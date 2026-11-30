@@ -1,0 +1,2151 @@
+import React from 'react';
+import Svg, {
+  Circle, Defs, Ellipse, G, Line, LinearGradient, Path, Polygon,
+  RadialGradient, Rect, Stop, Text as SvgText,
+} from 'react-native-svg';
+
+// Minh họa TƯỢNG HÌNH tự vẽ nguyên bản bằng SVG (không dùng hình ảnh của Chineasy).
+// Bản 1.9 — rà toàn bộ 117 hình theo nghĩa tiếng Việt của từng từ (phán Bui 2026-11-30
+// "tạo hình phải giống nghĩa nhìn hiểu ngay"): vẽ lại các hình chưa rõ nghĩa —
+// cơ thể dang tay có tim trên ngực, xin lỗi chắp tay + giọt mồ hôi, không sao giơ ngón cái,
+// tôi chỉ vào ngực / bạn chỉ về phía trước, mẹ bế em bé, anh/chị đứng cạnh em nhỏ,
+// bạn bè đập tay, nhà có lợn rõ ràng, tóc buông dài + lược, bánh mì baguette,
+// mặt bò trên chai sữa, máy tính có bàn phím + chuột, ghế tựa rõ ràng, bông tuyết 6 cánh,
+// nhìn che tay trên mắt, viết tay cầm bút, hôm qua lịch lật ngược + mặt trời lặn,
+// chữ 汉 vẽ bằng nét (không phụ thuộc font), thêm icon "cảm ơn" chắp tay + tim.
+// Giữ phong cách "chibi mềm" + bảng màu tươi sáng của bản 1.5/1.7.
+// Với các chữ tượng hình cổ điển, vật chính tự nó là nét chữ (山 ba đỉnh núi, 水 dòng nước,
+// 木 cái cây, 人/大 người dang tay, 看 tay che mắt, 家 mái nhà + con lợn, 日 mặt trời có nét giữa,
+// 月 trăng khuyết, 雨 mây + giọt mưa, 口 miệng vuông, 目 mắt hai nét ngang, 一二三 nét ngang, 十 nét chéo...).
+// Dấu ấn riêng giữ nguyên: nhân vật chính quàng khăn cam có huy hiệu sao vàng.
+// Khung vẽ 100×100. Bảng màu: nền kem, nâu chủ đạo, vàng cam điểm nhấn.
+
+const INK = '#6B4226';   // viền nâu
+const INKD = '#4A2C17';  // nâu đậm
+const AMB = '#FFAB2E';   // vàng cam
+const AMBD = '#E88F00';
+const SKIN = '#FFE7CC';
+const BLUSH = '#FFAE9A';
+const RED = '#FF6B57';
+const REDD = '#E14B38';
+const BLUE = '#4FB3F5';
+const BLUED = '#2E94D8';
+const GREEN = '#4FD06E';
+const GREEND = '#2FA84F';
+const YEL = '#FFDC66';
+const PINK = '#FFA3C2';
+const PINKD = '#F76FA8';
+const PURPLE = '#B294F0';
+const ORANGE = '#FF9E45';
+const WOOD = '#D69A58';
+const WOODD = '#A86E36';
+const HAIR = '#4A2C17';
+const GRAY = '#D3D8DE';
+
+// ---------- Gradient dùng chung (định nghĩa giống nhau ở mọi icon) ----------
+function defs() {
+  return (
+    <Defs>
+      <RadialGradient id="sky" cx="50%" cy="36%" r="78%">
+        <Stop offset="0%" stopColor="#FFFDF8" />
+        <Stop offset="62%" stopColor="#FFF4DB" />
+        <Stop offset="100%" stopColor="#FFE8BD" />
+      </RadialGradient>
+      <RadialGradient id="skyBlue" cx="50%" cy="34%" r="80%">
+        <Stop offset="0%" stopColor="#EFFBFF" />
+        <Stop offset="100%" stopColor="#A8DEFF" />
+      </RadialGradient>
+      <RadialGradient id="skyNight" cx="50%" cy="32%" r="82%">
+        <Stop offset="0%" stopColor="#647AC4" />
+        <Stop offset="100%" stopColor="#33478A" />
+      </RadialGradient>
+      <LinearGradient id="gnd" x1="0" y1="0" x2="0" y2="1">
+        <Stop offset="0%" stopColor="#D9F7B2" />
+        <Stop offset="100%" stopColor="#84DE82" />
+      </LinearGradient>
+      <LinearGradient id="gndNight" x1="0" y1="0" x2="0" y2="1">
+        <Stop offset="0%" stopColor="#557A63" />
+        <Stop offset="100%" stopColor="#3A5446" />
+      </LinearGradient>
+      <LinearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+        <Stop offset="0%" stopColor="#ECB978" />
+        <Stop offset="100%" stopColor="#C08A48" />
+      </LinearGradient>
+      <LinearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+        <Stop offset="0%" stopColor="#FFD46B" />
+        <Stop offset="100%" stopColor="#FAA821" />
+      </LinearGradient>
+      <RadialGradient id="sunG" cx="42%" cy="38%" r="72%">
+        <Stop offset="0%" stopColor="#FFF3B8" />
+        <Stop offset="100%" stopColor="#FFBC33" />
+      </RadialGradient>
+      <RadialGradient id="heartG" cx="38%" cy="30%" r="80%">
+        <Stop offset="0%" stopColor="#FF9580" />
+        <Stop offset="100%" stopColor="#F0503C" />
+      </RadialGradient>
+      <RadialGradient id="appleG" cx="36%" cy="28%" r="82%">
+        <Stop offset="0%" stopColor="#FF9580" />
+        <Stop offset="100%" stopColor="#E84536" />
+      </RadialGradient>
+    </Defs>
+  );
+}
+
+// ---------- Chi tiết trang trí ----------
+function spark(x, y, s, color) {
+  const c = color || AMB;
+  return (
+    <Path
+      d={`M${x} ${y - s} Q${x + s * 0.18} ${y - s * 0.18} ${x + s} ${y} Q${x + s * 0.18} ${y + s * 0.18} ${x} ${y + s} Q${x - s * 0.18} ${y + s * 0.18} ${x - s} ${y} Q${x - s * 0.18} ${y - s * 0.18} ${x} ${y - s} Z`}
+      fill={c} opacity="0.85"
+    />
+  );
+}
+
+function cloud(x, y, s, opacity) {
+  return (
+    <G opacity={opacity || 0.95}>
+      <Ellipse cx={x} cy={y} rx={11 * s} ry={6.5 * s} fill="#FFFFFF" />
+      <Ellipse cx={x - 8 * s} cy={y + 2 * s} rx={8 * s} ry={5 * s} fill="#FFFFFF" />
+      <Ellipse cx={x + 8 * s} cy={y + 2 * s} rx={8 * s} ry={5 * s} fill="#FFFFFF" />
+    </G>
+  );
+}
+
+function tuft(x, y, c) {
+  return (
+    <Path
+      d={`M${x} ${y} Q${x - 3} ${y - 6} ${x - 5} ${y - 7} M${x + 2} ${y} Q${x + 2} ${y - 7} ${x + 3} ${y - 9} M${x + 4} ${y} Q${x + 7} ${y - 5} ${x + 9} ${y - 6}`}
+      fill="none" stroke={c || GREEND} strokeWidth="1.8" strokeLinecap="round"
+    />
+  );
+}
+
+function miniFlower(x, y, c) {
+  return (
+    <G>
+      <Circle cx={x} cy={y - 2.4} r="1.9" fill={c || PINK} />
+      <Circle cx={x - 2.3} cy={y} r="1.9" fill={c || PINK} />
+      <Circle cx={x + 2.3} cy={y} r="1.9" fill={c || PINK} />
+      <Circle cx={x} cy={y} r="1.4" fill={YEL} />
+    </G>
+  );
+}
+
+function shadow(cx, cy, rx) {
+  return <Ellipse cx={cx} cy={cy} rx={rx} ry={rx * 0.22} fill="#4A2C17" opacity="0.10" />;
+}
+
+// Mắt long lanh + má hồng dùng chung
+function eyes(cx, cy, gap, closed) {
+  if (closed) {
+    return (
+      <G fill="none" stroke={INKD} strokeWidth="2.2" strokeLinecap="round">
+        <Path d={`M${cx - gap - 3} ${cy} Q${cx - gap} ${cy - 3} ${cx - gap + 3} ${cy}`} />
+        <Path d={`M${cx + gap - 3} ${cy} Q${cx + gap} ${cy - 3} ${cx + gap + 3} ${cy}`} />
+      </G>
+    );
+  }
+  return (
+    <G>
+      <Ellipse cx={cx - gap} cy={cy} rx="2" ry="2.9" fill={INKD} />
+      <Ellipse cx={cx + gap} cy={cy} rx="2" ry="2.9" fill={INKD} />
+      <Circle cx={cx - gap + 0.7} cy={cy - 1} r="0.85" fill="#FFFFFF" />
+      <Circle cx={cx + gap + 0.7} cy={cy - 1} r="0.85" fill="#FFFFFF" />
+    </G>
+  );
+}
+
+function blush(cx, cy, gap) {
+  return (
+    <G fill={BLUSH} opacity="0.85">
+      <Ellipse cx={cx - gap} cy={cy} rx="3.4" ry="2.1" />
+      <Ellipse cx={cx + gap} cy={cy} rx="3.4" ry="2.1" />
+    </G>
+  );
+}
+
+// Ngôi sao 5 cánh — dấu ấn riêng của bộ hình Chineasy Lab (tự vẽ nguyên bản)
+function star5(x, y, r, fill) {
+  const pts = [];
+  for (let i = 0; i < 10; i++) {
+    const ang = (Math.PI / 5) * i - Math.PI / 2;
+    const rad = i % 2 === 0 ? r : r * 0.48;
+    pts.push(`${(x + rad * Math.cos(ang)).toFixed(1)},${(y + rad * Math.sin(ang)).toFixed(1)}`);
+  }
+  return <Polygon points={pts.join(' ')} fill={fill || AMB} stroke={INK} strokeWidth="1.4" strokeLinejoin="round" />;
+}
+
+function sigStar(x, y, r) {
+  return star5(x, y, r || 4.5, AMB);
+}
+
+
+// ---------- Khung cảnh ----------
+function scene(children, opts) {
+  const o = opts || {};
+  const skyId = o.night ? 'skyNight' : o.blue ? 'skyBlue' : 'sky';
+  const gndId = o.night ? 'gndNight' : 'gnd';
+  const grassC = o.night ? '#8FB89C' : GREEND;
+  return (
+    <>
+      {defs()}
+      <Rect x="3" y="3" width="94" height="94" rx="21" fill={`url(#${skyId})`} />
+      {o.night ? (
+        <G fill="#FFECA6">
+          <Circle cx="18" cy="18" r="1.6" />
+          <Circle cx="82" cy="14" r="1.9" />
+          <Circle cx="70" cy="30" r="1.3" />
+          <Circle cx="28" cy="34" r="1.2" />
+          {spark(86, 34, 3.4, '#FFECA6')}
+          {spark(14, 44, 2.8, '#FFECA6')}
+        </G>
+      ) : (
+        <G>
+          {cloud(20, 15, 0.75, 0.9)}
+          {cloud(81, 12, 0.6, 0.8)}
+          {spark(88, 30, 3.2)}
+          {spark(12, 38, 2.6)}
+        </G>
+      )}
+      {o.ground === false ? null : (
+        <G>
+          <Path d="M3 78 Q26 70 50 76 Q74 82 97 74 L97 97 L3 97 Z" fill={`url(#${gndId})`} />
+          {tuft(14, 86, grassC)}
+          {tuft(84, 88, grassC)}
+          {miniFlower(22, 90)}
+          {miniFlower(76, 92, '#FFFFFF')}
+        </G>
+      )}
+      {o.shadow ? shadow(o.shadow[0], o.shadow[1], o.shadow[2]) : null}
+      {children}
+    </>
+  );
+}
+
+// ---------- Nhân vật chibi ----------
+// Vẽ trong tọa độ chuẩn: đầu tâm (50,29) r15, chân chạm y=88. Đặt vị trí bằng x/scale.
+function kid(o) {
+  const opts = o || {};
+  const x = opts.x || 50;
+  const s = opts.s || 1;
+  const shirt = opts.shirt || AMB;
+  const pants = opts.pants || '#5E8FD8';
+  const shoes = opts.shoes || RED;
+  const hairC = opts.hairC || HAIR;
+  const face = opts.face || 'smile';
+  const hair = opts.hair || 'boy';
+  const transform = `translate(${x} 88) scale(${s}) translate(-50 -88)`;
+
+  const hairEl = (() => {
+    switch (hair) {
+      case 'girl':
+        return (
+          <G>
+            <Path d="M34 34 Q30 12 50 11 Q70 12 66 34 Q68 52 62 56 Q66 34 50 26 Q34 34 38 56 Q32 52 34 34 Z" fill={hairC} stroke={INK} strokeWidth="2.2" strokeLinejoin="round" />
+            <Path d="M40 20 Q48 14 56 19" fill="none" stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" opacity="0.35" />
+            <G>
+              <Ellipse cx="63" cy="17" rx="4.6" ry="3" fill={PINKD} stroke={INK} strokeWidth="1.6" transform="rotate(-24 63 17)" />
+              <Ellipse cx="69" cy="20" rx="4.6" ry="3" fill={PINKD} stroke={INK} strokeWidth="1.6" transform="rotate(24 69 20)" />
+              <Circle cx="66" cy="18.5" r="1.8" fill={YEL} stroke={INK} strokeWidth="1.2" />
+            </G>
+          </G>
+        );
+      case 'bun':
+        return (
+          <G>
+            <Circle cx="50" cy="11" r="6" fill={hairC} stroke={INK} strokeWidth="2.2" />
+            <Path d="M35 30 Q36 13 50 13 Q64 13 65 30 Q58 21 50 21 Q42 21 35 30 Z" fill={hairC} stroke={INK} strokeWidth="2.2" strokeLinejoin="round" />
+            <Path d="M41 19 Q47 15 53 18" fill="none" stroke="#FFFFFF" strokeWidth="2.2" strokeLinecap="round" opacity="0.35" />
+          </G>
+        );
+      case 'cap':
+        return (
+          <G>
+            <Path d="M35 28 Q36 13 50 13 Q64 13 65 28 L65 25 Q50 18 35 25 Z" fill={hairC} stroke={INK} strokeWidth="2.2" strokeLinejoin="round" />
+            <Path d="M33 27 Q50 20 67 27 Q50 31 33 27 Z" fill={opts.capC || BLUED} stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+            <Circle cx="50" cy="13" r="2.4" fill={opts.capC || BLUED} stroke={INK} strokeWidth="1.5" />
+          </G>
+        );
+      case 'graybun':
+        return (
+          <G>
+            <Circle cx="50" cy="11" r="6" fill={GRAY} stroke={INK} strokeWidth="2.2" />
+            <Path d="M35 30 Q36 13 50 13 Q64 13 65 30 Q58 21 50 21 Q42 21 35 30 Z" fill={GRAY} stroke={INK} strokeWidth="2.2" strokeLinejoin="round" />
+          </G>
+        );
+      case 'bald':
+        return (
+          <G fill="none" stroke={hairC} strokeWidth="2" strokeLinecap="round">
+            <Path d="M42 15 Q44 11 47 13" />
+            <Path d="M52 13 Q55 11 57 15" />
+          </G>
+        );
+      default: // boy
+        return (
+          <G>
+            <Path d="M35 29 Q36 12 50 12 Q64 12 65 29 Q60 19 50 19 Q40 19 35 29 Z" fill={hairC} stroke={INK} strokeWidth="2.2" strokeLinejoin="round" />
+            <Path d="M41 18 Q47 13.5 54 17" fill="none" stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" opacity="0.35" />
+          </G>
+        );
+    }
+  })();
+
+  const mouthEl = (() => {
+    if (face === 'open') return <Ellipse cx="50" cy="37.5" rx="3" ry="3.6" fill="#96332A" stroke={INK} strokeWidth="1.4" />;
+    if (face === 'o') return <Circle cx="50" cy="37.5" r="2.4" fill="#96332A" stroke={INK} strokeWidth="1.3" />;
+    return <Path d="M46 36 Q50 39.6 54 36" fill="none" stroke={INKD} strokeWidth="2.1" strokeLinecap="round" />;
+  })();
+
+  return (
+    <G transform={transform}>
+      {/* chân + giày */}
+      <Rect x="40" y="64" width="8.5" height="17" rx="4" fill={pants} stroke={INK} strokeWidth="2.2" />
+      <Rect x="51.5" y="64" width="8.5" height="17" rx="4" fill={pants} stroke={INK} strokeWidth="2.2" />
+      <Ellipse cx="43" cy="83" rx="7" ry="4" fill={shoes} stroke={INK} strokeWidth="2.2" />
+      <Ellipse cx="57" cy="83" rx="7" ry="4" fill={shoes} stroke={INK} strokeWidth="2.2" />
+      {/* thân áo */}
+      <Path d="M36 68 Q33 46 50 44 Q67 46 64 68 Q50 72 36 68 Z" fill={shirt} stroke={INK} strokeWidth="2.4" strokeLinejoin="round" />
+      <Path d="M44 45 Q50 48.5 56 45" fill="none" stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" opacity="0.8" />
+      {opts.scarf ? (
+        <G>
+          <Path d="M38 46 Q50 51 62 46 L62 52 Q50 57 38 52 Z" fill={ORANGE} stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+          <Path d="M56 51 L62 68 L54 70 L52 54 Z" fill={ORANGE} stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+          <Path d="M55.5 69.5 L55.5 72 M58.5 69 L58.5 71.5 M61 68.5 L61 71" stroke={INK} strokeWidth="1.4" strokeLinecap="round" />
+          {star5(50, 49.5, 2.8, YEL)}
+        </G>
+      ) : null}
+      {opts.belly ? <Ellipse cx="50" cy="59" rx="7" ry="6" fill="#FFFFFF" opacity="0.35" /> : null}
+      {/* tay (vẽ sau thân để vai nối liền) */}
+      {opts.arms}
+      {/* đầu */}
+      <Circle cx="35.6" cy="31" r="3.6" fill={SKIN} stroke={INK} strokeWidth="2" />
+      <Circle cx="64.4" cy="31" r="3.6" fill={SKIN} stroke={INK} strokeWidth="2" />
+      <Circle cx="50" cy="29" r="15.5" fill={SKIN} stroke={INK} strokeWidth="2.4" />
+      {eyes(50, 30, 5.6, face === 'happy')}
+      {blush(50, 35.5, 9.6)}
+      {mouthEl}
+      {hairEl}
+      {opts.extra}
+    </G>
+  );
+}
+
+// Tay mặc định: hai tay xuôi
+function armsDown(skin) {
+  return (
+    <G fill="none" stroke={skin || SKIN} strokeWidth="5.5" strokeLinecap="round">
+      <Path d="M37 50 Q31 58 30 66" />
+      <Path d="M63 50 Q69 58 70 66" />
+    </G>
+  );
+}
+
+// Nét chữ Hán của số 4-9, vẽ trong bảng số gỗ (khung 100x100, thu nhỏ khi vẽ)
+const NUM_GLYPH = {
+  4: ['M32 22 L68 22 L68 74 L32 74 Z', 'M44 34 L44 62 Q44 68 54 62', 'M56 40 Q60 52 56 64'],
+  5: ['M28 26 L72 26', 'M50 26 L50 50 L68 50 L68 74 L30 74'],
+  6: ['M50 16 L50 26', 'M28 30 L72 30', 'M50 30 Q44 48 32 62', 'M50 30 Q56 48 68 62', 'M38 62 Q34 72 28 78', 'M62 62 Q66 72 72 78'],
+  7: ['M26 34 L74 34', 'M52 22 Q50 48 38 72 Q36 80 46 78'],
+  8: ['M42 30 Q38 52 28 74', 'M58 30 Q62 52 72 74'],
+  9: ['M30 28 Q50 22 70 28 Q62 44 50 50', 'M52 34 Q52 58 42 74 Q40 82 50 80'],
+};
+
+// Bảng số gỗ
+function numSign(n, dots) {
+  const strokes = [];
+  if (n <= 3) {
+    for (let i = 0; i < n; i++) {
+      const y = 40 + i * 13;
+      strokes.push(<Line key={i} x1="31" y1={y} x2="69" y2={y} stroke="#FFFFFF" strokeWidth="7.5" strokeLinecap="round" />);
+    }
+  }
+  return scene(
+    <G>
+      <Rect x="17" y="16" width="66" height="62" rx="12" fill="url(#wood)" stroke={INK} strokeWidth="2.6" />
+      <Circle cx="25" cy="24" r="2.2" fill={WOODD} />
+      <Circle cx="75" cy="24" r="2.2" fill={WOODD} />
+      <Circle cx="25" cy="70" r="2.2" fill={WOODD} />
+      <Circle cx="75" cy="70" r="2.2" fill={WOODD} />
+      <Rect x="24" y="23" width="52" height="48" rx="9" fill="url(#panel)" stroke={AMBD} strokeWidth="2" />
+      {sigStar(79, 19, 4.5)}
+      {n <= 3 ? strokes : (
+        <G>
+          <G transform="translate(25 17) scale(0.5)">
+            {NUM_GLYPH[n].map((d, i) => (
+              <Path key={'s' + i} d={d} fill="none" stroke={AMBD} strokeWidth="8.5" strokeLinecap="round" strokeLinejoin="round" opacity="0.45" transform="translate(0 3)" />
+            ))}
+            {NUM_GLYPH[n].map((d, i) => (
+              <Path key={'w' + i} d={d} fill="none" stroke="#FFFFFF" strokeWidth="8.5" strokeLinecap="round" strokeLinejoin="round" />
+            ))}
+          </G>
+          {dots}
+        </G>
+      )}
+    </G>,
+    { shadow: [50, 84, 26] }
+  );
+}
+
+function countDots(n) {
+  const pos = [[34, 62], [42, 62], [50, 62], [58, 62], [66, 62], [34, 68], [42, 68], [50, 68], [58, 68], [66, 68]];
+  return pos.slice(0, n).map((p, i) => (
+    <Circle key={i} cx={p[0]} cy={p[1]} r="2.9" fill={INKD} stroke="#FFFFFF" strokeWidth="1.1" />
+  ));
+}
+
+// Vệt màu (bảng màu + cọ)
+function paintBlob(hex, dark) {
+  return scene(
+    <G>
+      <Path d="M50 20 Q76 22 79 46 Q82 68 62 77 Q42 86 29 71 Q15 56 24 38 Q33 21 50 20 Z" fill={hex} stroke={dark || INK} strokeWidth="2.6" strokeLinejoin="round" />
+      <Ellipse cx="38" cy="38" rx="8" ry="11" fill="#FFFFFF" opacity="0.4" transform="rotate(-18 38 38)" />
+      <Circle cx="82" cy="74" r="5" fill={hex} stroke={dark || INK} strokeWidth="2" />
+      <Circle cx="17" cy="68" r="4" fill={hex} stroke={dark || INK} strokeWidth="2" />
+      {sigStar(63, 64, 4.2)}
+      <Path d="M40 78 Q40 88 44 88 Q48 88 47 78 M58 80 Q58 87 61 87 Q64 87 63 79" fill={hex} stroke={dark || INK} strokeWidth="2" strokeLinejoin="round" />
+      <Circle cx="84" cy="38" r="3.4" fill={hex} stroke={dark || INK} strokeWidth="1.8" />
+    </G>,
+    { shadow: [50, 86, 24] }
+  );
+}
+
+// Bộ xương nét chữ Hán cho từng icon (tự vẽ giản lược, nguyên bản)
+
+const ICONS = {
+  // ---------- Chào hỏi & cơ bản ----------
+  wave: scene(
+    kid({
+      shirt: AMB, face: 'happy', scarf: true,
+      arms: (
+        <G fill="none" stroke="#F6C48F" strokeWidth="6" strokeLinecap="round">
+          <Path d="M62 48 Q76 38 78 20" />
+          <Path d="M38 50 Q31 58 30 66" />
+        </G>
+      ),
+      extra: (
+        <G fill="none" stroke={AMBD} strokeWidth="3" strokeLinecap="round">
+          <Path d="M84 14 Q89 20 87 29" />
+          <Path d="M74 8 Q83 11 86 19" />
+        </G>
+      ),
+    }),
+    {shadow: [50, 88, 20] }
+  ),
+  heart: scene(
+    <G>
+      <Path d="M50 84 C20 62 13 42 26 29 C36 19 50 27 50 40 C50 27 64 19 74 29 C87 42 80 62 50 84 Z" fill="url(#heartG)" stroke={REDD} strokeWidth="2.6" strokeLinejoin="round" />
+      <Ellipse cx="33" cy="38" rx="6" ry="9" fill="#FFFFFF" opacity="0.45" transform="rotate(-24 33 38)" />
+      <Path d="M28 52 L41 52 L46 41 L53 62 L58 52 L72 52" fill="none" stroke="#FFFFFF" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+      {spark(16, 20, 4)}
+      {spark(84, 18, 3.4)}
+      {spark(88, 62, 2.8)}
+    </G>,
+    {shadow: [50, 88, 22] }
+  ),
+  thanks: scene(
+    <G>
+      {kid({
+        shirt: PINKD, pants: '#5E8FD8', shoes: '#FFFFFF', scarf: true, face: 'happy',
+        arms: (
+          <G fill="none" stroke="#F6C48F" strokeWidth="6" strokeLinecap="round">
+            <Path d="M38 50 Q42 60 48 62" />
+            <Path d="M62 50 Q58 60 52 62" />
+          </G>
+        ),
+      })}
+      <Path d="M50 8 C44 2 37 6 39 12 C40 16 45 18 50 22 C55 18 60 16 61 12 C63 6 56 2 50 8 Z" fill="url(#heartG)" stroke={REDD} strokeWidth="1.8" strokeLinejoin="round" />
+      {spark(16, 26, 3)}
+      {spark(84, 26, 3)}
+    </G>,
+    {shadow: [50, 88, 20] }
+  ),
+  hand: scene(
+    <G>
+      <Path d="M35 86 L34 50 Q34 40 41 41 L42 27 Q49 25 50 35 L50 23 Q57 22 58 33 L58 28 Q65 28 64 40 L60 58 Q75 47 78 58 Q80 75 64 84 Q47 92 35 86 Z" fill={SKIN} stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
+      <Path d="M42 46 L42 60 M50 42 L50 60 M58 44 L57 60" stroke={INK} strokeWidth="1.8" strokeLinecap="round" opacity="0.55" />
+      <Ellipse cx="46" cy="70" rx="8" ry="6" fill="#FFE2C0" opacity="0.7" />
+      {star5(54, 41, 3, YEL)}
+      {spark(20, 26, 3.2)}
+      {spark(84, 30, 2.8)}
+    </G>,
+    {shadow: [52, 90, 20] }
+  ),
+  bow: scene(
+    <G>
+      <Rect x="40" y="64" width="8.5" height="17" rx="4" fill="#5E8FD8" stroke={INK} strokeWidth="2.2" />
+      <Rect x="52" y="64" width="8.5" height="17" rx="4" fill="#5E8FD8" stroke={INK} strokeWidth="2.2" />
+      <Ellipse cx="43" cy="83" rx="7" ry="4" fill={RED} stroke={INK} strokeWidth="2.2" />
+      <Ellipse cx="57" cy="83" rx="7" ry="4" fill={RED} stroke={INK} strokeWidth="2.2" />
+      <Path d="M40 68 Q42 46 60 36 L72 48 Q58 64 50 70 Z" fill={AMB} stroke={INK} strokeWidth="2.4" strokeLinejoin="round" />
+      <Path d="M56 50 Q48 62 47 70 M62 56 Q56 64 52 70" fill="none" stroke="#F6C48F" strokeWidth="5.5" strokeLinecap="round" />
+      <Circle cx="49" cy="71" r="4" fill={SKIN} stroke={INK} strokeWidth="1.8" />
+      <Path d="M88 20 C88 20 83 27 83 30 Q83 35 88 35 Q93 35 93 30 C93 27 88 20 88 20 Z" fill={BLUE} stroke={BLUED} strokeWidth="1.8" />
+      <Circle cx="70" cy="38" r="14" fill={SKIN} stroke={INK} strokeWidth="2.4" />
+      <Path d="M56 35 Q58 22 71 22 Q84 22 84 35 Q77 27 70 27 Q62 27 56 35 Z" fill={HAIR} stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+      <Path d="M66 39 Q69 37 72 39 M76 39 Q79 37 82 39" fill="none" stroke={INKD} strokeWidth="2" strokeLinecap="round" />
+      <Ellipse cx="59" cy="43" rx="3" ry="2" fill={BLUSH} opacity="0.85" />
+      <Path d="M90 52 Q94 58 92 64" fill="none" stroke={AMBD} strokeWidth="2.6" strokeLinecap="round" />
+      {star5(52, 52, 3.4, YEL)}
+    </G>,
+    {shadow: [50, 88, 22] }
+  ),
+  smile: scene(
+    <G>
+      {kid({
+        shirt: GREEN, pants: '#5E8FD8', shoes: RED, scarf: true, face: 'happy',
+        arms: (
+          <G>
+            <Path d="M38 50 Q31 58 30 66" fill="none" stroke="#F6C48F" strokeWidth="6" strokeLinecap="round" />
+            <Path d="M62 48 Q73 44 74 33" fill="none" stroke="#F6C48F" strokeWidth="6" strokeLinecap="round" />
+            <Path d="M70 36 Q70 27 74 24 Q78 22 78 28 L78 31 L84 31 Q87 31 86 35 L84 42 Q83 45 79 45 L74 45 Q70 45 70 40 Z" fill={SKIN} stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+          </G>
+        ),
+      })}
+      {spark(14, 22, 3.4)}
+      {spark(88, 62, 3)}
+    </G>,
+    {shadow: [50, 88, 22] }
+  ),
+  check: scene(
+    <G>
+      <Circle cx="50" cy="50" r="33" fill={GREEN} stroke={GREEND} strokeWidth="2.6" />
+      <Ellipse cx="36" cy="34" rx="9" ry="6" fill="#FFFFFF" opacity="0.35" transform="rotate(-24 36 34)" />
+      <Path d="M31 51 L45 65 L71 35" fill="none" stroke="#FFFFFF" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" />
+      {spark(15, 24, 3.2, GREEND)}
+      {spark(86, 26, 2.8, GREEND)}
+      {sigStar(76, 72, 4)}
+    </G>,
+    {shadow: [50, 88, 24] }
+  ),
+  cross: scene(
+    <G>
+      <Circle cx="50" cy="50" r="33" fill={RED} stroke={REDD} strokeWidth="2.6" />
+      <Ellipse cx="36" cy="34" rx="9" ry="6" fill="#FFFFFF" opacity="0.35" transform="rotate(-24 36 34)" />
+      <Path d="M36 36 L64 64 M64 36 L36 64" stroke="#FFFFFF" strokeWidth="9" strokeLinecap="round" />
+      {star5(72, 70, 3.6, '#FFFFFF')}
+    </G>,
+    {shadow: [50, 88, 24] }
+  ),
+  person: scene(
+    kid({
+      shirt: BLUE, pants: '#8A6A45', shoes: '#FFFFFF', scarf: true,
+      arms: (
+        <G>
+          <Path d="M63 49 Q72 55 63 60" fill="none" stroke="#F6C48F" strokeWidth="6" strokeLinecap="round" />
+          <Path d="M63 60 Q58 56 57 60 Q57 64 62 64 L66 64 Q69 64 68 59 Q67 56 63 60 Z" fill={SKIN} stroke={INK} strokeWidth="1.8" strokeLinejoin="round" />
+          <Path d="M38 50 Q31 58 30 66" fill="none" stroke="#F6C48F" strokeWidth="6" strokeLinecap="round" />
+        </G>
+      ),
+      extra: <Circle cx="54" cy="60" r="7" fill="none" stroke="#FFFFFF" strokeWidth="2.2" opacity="0.75" strokeDasharray="4 3.4" />,
+    }),
+    {shadow: [50, 88, 20] }
+  ),
+  person2: scene(
+    kid({
+      shirt: GREEN, pants: '#5E8FD8', shoes: AMB, hair: 'girl', hairC: '#4A3320',
+      arms: (
+        <G>
+          <Path d="M62 50 Q73 53 78 58" fill="none" stroke="#F6C48F" strokeWidth="6" strokeLinecap="round" />
+          <Path d="M78 58 L88 58 M84 54 L90 58 L84 62" fill="none" stroke={INK} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+          <Path d="M38 50 Q31 58 30 66" fill="none" stroke="#F6C48F" strokeWidth="6" strokeLinecap="round" />
+        </G>
+      ),
+    }),
+    {shadow: [50, 88, 20] }
+  ),
+
+  // ---------- Gia đình ----------
+  father: scene(
+    kid({
+      shirt: '#33608F', pants: '#5A4736', shoes: INKD, arms: armsDown(),
+      extra: (
+        <G>
+          <Rect x="37.5" y="25" width="10" height="9" rx="3.5" fill="none" stroke={INKD} strokeWidth="2" />
+          <Rect x="52.5" y="25" width="10" height="9" rx="3.5" fill="none" stroke={INKD} strokeWidth="2" />
+          <Line x1="47.5" y1="28" x2="52.5" y2="28" stroke={INKD} strokeWidth="2" />
+          <Path d="M44 35 Q50 38 56 35" fill="none" stroke={INKD} strokeWidth="2.6" strokeLinecap="round" />
+        </G>
+      ),
+    }),
+    {shadow: [50, 88, 20] }
+  ),
+  mother: scene(
+    kid({
+      shirt: PINKD, pants: '#9E7BD8', shoes: '#FFFFFF', hair: 'bun', hairC: '#9A6233',
+      arms: (
+        <G fill="none" stroke="#F6C48F" strokeWidth="6" strokeLinecap="round">
+          <Path d="M38 50 Q36 62 44 66" />
+          <Path d="M62 50 Q64 62 56 66" />
+        </G>
+      ),
+      extra: (
+        <G>
+          <Path d="M40 56 Q50 50 60 56 L58 68 Q50 72 42 68 Z" fill="#C9ECFF" stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+          <Circle cx="50" cy="53" r="5.5" fill={SKIN} stroke={INK} strokeWidth="1.8" />
+          <Path d="M47 52 Q48.5 50.5 50 52 M50 52 Q51.5 50.5 53 52" fill="none" stroke={INKD} strokeWidth="1.4" strokeLinecap="round" />
+          <Path d="M45 62 Q50 65 55 62" fill="none" stroke={BLUED} strokeWidth="1.8" strokeLinecap="round" />
+        </G>
+      ),
+    }),
+    {shadow: [50, 88, 20] }
+  ),
+  brother: scene(
+    <G>
+      {kid({
+        x: 36, s: 1.02, shirt: BLUE, pants: '#8A6A45', shoes: '#FFFFFF', hair: 'cap', capC: '#33608F',
+        arms: (
+          <G fill="none" stroke="#F6C48F" strokeWidth="6" strokeLinecap="round">
+            <Path d="M38 50 Q31 58 30 66" />
+            <Path d="M62 48 Q76 50 84 58" />
+          </G>
+        ),
+      })}
+      {kid({
+        x: 72, s: 0.6, shirt: GREEN, pants: AMB, shoes: '#FFFFFF',
+        arms: armsDown(),
+      })}
+    </G>,
+    {shadow: [50, 88, 30] }
+  ),
+  sister: scene(
+    <G>
+      {kid({
+        x: 36, s: 1.02, shirt: RED, pants: '#FFDC66', shoes: '#FFFFFF', hair: 'girl', hairC: '#4A3320',
+        arms: (
+          <G fill="none" stroke="#F6C48F" strokeWidth="6" strokeLinecap="round">
+            <Path d="M38 50 Q31 58 30 66" />
+            <Path d="M62 50 Q72 56 78 62" />
+          </G>
+        ),
+        extra: <Circle cx="50" cy="55" r="3.4" fill="#FFFFFF" opacity="0.85" />,
+      })}
+      {kid({
+        x: 72, s: 0.6, shirt: PURPLE, pants: PINK, shoes: '#FFFFFF', hair: 'girl', hairC: '#4A3320',
+        arms: armsDown(),
+      })}
+    </G>,
+    {shadow: [50, 88, 30] }
+  ),
+  boy: scene(
+    kid({
+      shirt: GREEN, pants: AMB, shoes: '#FFFFFF', s: 0.84,
+      arms: armsDown(),
+      extra: (
+        <G>
+          <Circle cx="74" cy="80" r="8.5" fill="#FFFFFF" stroke={INK} strokeWidth="2.2" />
+          <Polygon points="74,74 79,78 77,84 71,84 69,78" fill={INKD} />
+          <Path d="M74 74 L74 71 M79 78 L82 76 M69 78 L66 76" stroke={INK} strokeWidth="1.6" />
+        </G>
+      ),
+    }),
+    {shadow: [48, 88, 20] }
+  ),
+  girl: scene(
+    kid({
+      shirt: PURPLE, pants: PINK, shoes: '#FFFFFF', s: 0.84, hair: 'girl', hairC: '#4A3320',
+      arms: armsDown(),
+    }),
+    {shadow: [50, 88, 20] }
+  ),
+  grandpa: scene(
+    kid({
+      shirt: '#9B8468', pants: '#6E5744', shoes: INKD, hair: 'bald', hairC: GRAY,
+      arms: (
+        <G>
+          <Path d="M38 50 Q31 58 30 66" fill="none" stroke="#F6C48F" strokeWidth="6" strokeLinecap="round" />
+          <Path d="M62 50 Q71 55 73 62" fill="none" stroke="#F6C48F" strokeWidth="6" strokeLinecap="round" />
+          <Path d="M74 58 L74 86" stroke="#9A6233" strokeWidth="4" strokeLinecap="round" />
+          <Path d="M74 58 Q80 56 79 51" fill="none" stroke="#9A6233" strokeWidth="4" strokeLinecap="round" />
+        </G>
+      ),
+      extra: (
+        <G>
+          <Path d="M41 36 Q50 44 59 36 L56 52 Q50 56 44 52 Z" fill={GRAY} stroke={INK} strokeWidth="1.8" strokeLinejoin="round" />
+          <Path d="M39 24 Q43 22 46 24 M54 24 Q57 22 61 24" fill="none" stroke={GRAY} strokeWidth="2.6" strokeLinecap="round" />
+        </G>
+      ),
+    }),
+    {shadow: [50, 88, 20] }
+  ),
+  grandma: scene(
+    kid({
+      shirt: WOOD, pants: '#8A6BA8', shoes: INKD, hair: 'graybun', arms: armsDown(),
+      extra: (
+        <G fill="none" stroke={INKD} strokeWidth="1.9">
+          <Circle cx="44.4" cy="30" r="4.6" />
+          <Circle cx="55.6" cy="30" r="4.6" />
+          <Line x1="49" y1="29" x2="51" y2="29" />
+        </G>
+      ),
+    }),
+    {shadow: [50, 88, 20] }
+  ),
+  friends: scene(
+    <G>
+      {kid({
+        x: 32, s: 0.92, shirt: BLUE, pants: '#8A6A45', shoes: '#FFFFFF',
+        arms: (
+          <G fill="none" stroke="#F6C48F" strokeWidth="6" strokeLinecap="round">
+            <Path d="M38 50 Q31 58 30 66" />
+            <Path d="M62 46 Q72 36 72 22" />
+          </G>
+        ),
+      })}
+      {kid({
+        x: 68, s: 0.92, shirt: RED, pants: '#FFDC66', shoes: '#FFFFFF', hair: 'girl', hairC: '#4A3320',
+        arms: (
+          <G fill="none" stroke="#F6C48F" strokeWidth="6" strokeLinecap="round">
+            <Path d="M38 46 Q28 36 28 22" />
+            <Path d="M62 50 Q69 58 70 66" />
+          </G>
+        ),
+      })}
+      {spark(50, 16, 5)}
+      {spark(40, 26, 2.8)}
+      {spark(60, 26, 2.8)}
+    </G>,
+    {shadow: [50, 88, 30] }
+  ),
+  house: scene(
+    <G>
+      <Polygon points="50,8 90,40 10,40" fill={RED} stroke={REDD} strokeWidth="2.6" strokeLinejoin="round" />
+      <Polygon points="50,8 90,40 76,40 50,18" fill="#FFFFFF" opacity="0.18" />
+      <Rect x="21" y="40" width="58" height="44" fill="#FFF6E0" stroke={INK} strokeWidth="2.6" />
+      <Rect x="28" y="50" width="15" height="13" rx="2" fill="#C9ECFF" stroke={INK} strokeWidth="2" />
+      <Rect x="57" y="50" width="15" height="13" rx="2" fill="#C9ECFF" stroke={INK} strokeWidth="2" />
+      <Line x1="35.5" y1="50" x2="35.5" y2="63" stroke={INK} strokeWidth="1.6" />
+      <Line x1="64.5" y1="50" x2="64.5" y2="63" stroke={INK} strokeWidth="1.6" />
+      <Rect x="42" y="60" width="16" height="24" rx="2" fill={WOOD} stroke={INK} strokeWidth="2.2" />
+      <Circle cx="54.5" cy="72" r="1.8" fill={YEL} stroke={INK} strokeWidth="1" />
+      {/* con lợn nhỏ đứng cạnh cửa = chữ 家 (mái nhà + lợn) */}
+      <G>
+        <Ellipse cx="31" cy="74" rx="8" ry="6" fill="#FBD0DC" stroke={INK} strokeWidth="1.8" />
+        <Circle cx="38" cy="70" r="4.6" fill="#FBD0DC" stroke={INK} strokeWidth="1.8" />
+        <Ellipse cx="40.5" cy="71.5" rx="2.4" ry="1.8" fill={PINKD} stroke={INK} strokeWidth="1.2" />
+        <Circle cx="37" cy="68.5" r="0.9" fill={INKD} />
+        <Path d="M24 71 Q20 68 21 65" fill="none" stroke={INK} strokeWidth="1.6" strokeLinecap="round" />
+        <Path d="M27 79 L27 82 M35 79 L35 82" stroke={INK} strokeWidth="1.8" strokeLinecap="round" />
+      </G>
+      <Circle cx="15" cy="30" r="9" fill={GREEN} stroke={GREEND} strokeWidth="2" />
+      <Rect x="66" y="12" width="8" height="12" fill="#9A6233" stroke={INK} strokeWidth="2" />
+      <Circle cx="70" cy="8" r="2.6" fill="#FFFFFF" opacity="0.85" />
+      <Circle cx="74" cy="4.5" r="1.9" fill="#FFFFFF" opacity="0.7" />
+      <Rect x="13.4" y="36" width="3.6" height="10" fill="#9A6233" />
+      <Circle cx="13" cy="28" r="1.8" fill={RED} />
+      <Circle cx="18" cy="33" r="1.8" fill={RED} />
+    </G>,
+    {shadow: [50, 88, 34] }
+  ),
+
+  // ---------- Cơ thể ----------
+  head: scene(
+    <G>
+      <Circle cx="50" cy="50" r="30" fill={SKIN} stroke={INK} strokeWidth="2.6" />
+      <Path d="M21 48 Q21 17 50 16 Q79 17 79 48 L68 30 Q50 21 32 30 Z" fill={HAIR} stroke={INK} strokeWidth="2.2" strokeLinejoin="round" />
+      <Path d="M34 26 Q44 19 54 22" fill="none" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" opacity="0.3" />
+      {eyes(50, 50, 10, false)}
+      {blush(50, 58, 17)}
+      <Path d="M50 53 L47.5 60 Q50 62 52.5 60" fill="none" stroke={INK} strokeWidth="2.2" strokeLinecap="round" />
+      <Path d="M43 66 Q50 71 57 66" fill="none" stroke={INKD} strokeWidth="2.6" strokeLinecap="round" />
+      <Path d="M38 42 Q42 40 45 42 M55 42 Q58 40 62 42" fill="none" stroke={INKD} strokeWidth="2.2" strokeLinecap="round" />
+      {star5(68, 30, 4, YEL)}
+    </G>,
+    {shadow: [50, 86, 24] }
+  ),
+  eye: scene(
+    <G>
+      <Path d="M8 50 Q50 12 92 50 Q50 88 8 50 Z" fill="#FFFFFF" stroke={INK} strokeWidth="3" strokeLinejoin="round" />
+      <Circle cx="50" cy="50" r="15.5" fill={BLUE} stroke={BLUED} strokeWidth="2.6" />
+      <Circle cx="50" cy="50" r="7.5" fill="#1A1A1A" />
+      <Circle cx="55.5" cy="44" r="3.2" fill="#FFFFFF" />
+      <Circle cx="44.5" cy="55" r="1.6" fill="#FFFFFF" opacity="0.8" />
+      <Path d="M26 28 L21 18 M50 21 L50 10 M74 28 L79 18" stroke={INKD} strokeWidth="3.4" strokeLinecap="round" />
+      <Path d="M16 62 Q50 80 84 62" fill="none" stroke={PINKD} strokeWidth="2.4" strokeLinecap="round" opacity="0.6" />
+      {spark(90, 30, 3)}
+      {spark(10, 70, 2.6)}
+    </G>,
+    {shadow: [50, 88, 28] }
+  ),
+  ear: scene(
+    <G>
+      <Path d="M34 24 Q70 13 74 47 Q77 78 52 86 Q35 91 32 69 Q29 50 45 45 Q59 41 53 31" fill={SKIN} stroke={INK} strokeWidth="3.4" strokeLinecap="round" />
+      <Path d="M43 60 Q52 57 54 47" fill="none" stroke={INK} strokeWidth="2.6" strokeLinecap="round" opacity="0.6" />
+      <Ellipse cx="44" cy="34" rx="6" ry="10" fill="#FFE2C0" opacity="0.7" transform="rotate(-16 44 34)" />
+      <Path d="M83 36 Q90 48 83 60 M90 28 Q100 48 90 68" fill="none" stroke={AMB} strokeWidth="3.6" strokeLinecap="round" />
+      {star5(52, 84, 3.6, YEL)}
+    </G>,
+    {shadow: [50, 90, 20] }
+  ),
+  nose: scene(
+    <G>
+      <Ellipse cx="52" cy="46" rx="17" ry="30" fill={SKIN} opacity="0.55" transform="rotate(10 52 46)" />
+      <Path d="M60 12 Q47 40 40 61 Q36 76 49 78 L65 78 Q72 78 69 68" fill="none" stroke={INK} strokeWidth="5" strokeLinecap="round" />
+      <Circle cx="52" cy="71" r="2.6" fill={INKD} />
+      <Ellipse cx="56" cy="34" rx="3" ry="9" fill="#FFE2C0" opacity="0.8" transform="rotate(14 56 34)" />
+      <Path d="M24 28 Q17 35 24 42 M76 22 Q83 29 76 36" fill="none" stroke={BLUE} strokeWidth="3" strokeLinecap="round" />
+      {spark(80, 58, 3)}
+      {spark(18, 60, 2.6)}
+      {miniFlower(82, 70, PINKD)}
+    </G>,
+    {shadow: [52, 86, 18] }
+  ),
+  mouth: scene(
+    <G>
+      <Ellipse cx="50" cy="52" rx="31" ry="21" fill="#96332A" stroke={INK} strokeWidth="2.6" />
+      <Path d="M23 45 Q50 35 77 45 L75 54 Q50 45 25 54 Z" fill="#FFFFFF" />
+      <Ellipse cx="50" cy="63" rx="13" ry="6.5" fill={PINKD} />
+      <Path d="M18 50 Q50 32 82 50 Q50 68 18 50" fill="none" stroke={RED} strokeWidth="5.5" strokeLinecap="round" />
+      <Ellipse cx="36" cy="40" rx="6" ry="2.6" fill="#FFFFFF" opacity="0.5" transform="rotate(-14 36 40)" />
+      <G fill={INKD}>
+        <Ellipse cx="82" cy="26" rx="3.4" ry="2.6" transform="rotate(-20 82 26)" />
+        <Path d="M85 25 L85 11 Q90 12 91 16 L91 12 Q90 8 85 7 Z" />
+      </G>
+    </G>,
+    {shadow: [50, 80, 26] }
+  ),
+  foot: scene(
+    <G>
+      <Path d="M38 10 Q59 8 61 33 L63 56 Q84 58 86 71 Q88 85 69 85 L40 85 Q27 85 29 67 L36 35 Z" fill={SKIN} stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
+      <Circle cx="78" cy="66" r="4.2" fill={SKIN} stroke={INK} strokeWidth="2" />
+      <Circle cx="84" cy="73" r="3.4" fill={SKIN} stroke={INK} strokeWidth="2" />
+      <Path d="M43 78 Q52 71 61 78" fill="none" stroke={INK} strokeWidth="2.2" strokeLinecap="round" opacity="0.55" />
+      <Ellipse cx="46" cy="30" rx="4" ry="10" fill="#FFE2C0" opacity="0.7" transform="rotate(8 46 30)" />
+      {star5(47, 52, 3.4, YEL)}
+    </G>,
+    {shadow: [54, 89, 22] }
+  ),
+  hair: scene(
+    <G>
+      <Path d="M22 60 Q8 18 50 8 Q92 18 78 60 Q88 86 66 84 Q78 48 50 34 Q22 48 34 84 Q12 86 22 60 Z" fill={HAIR} stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
+      <Path d="M28 30 Q24 52 30 72 M72 30 Q76 52 70 72 M36 20 Q30 44 36 66 M64 20 Q70 44 64 66" fill="none" stroke="#FFFFFF" strokeWidth="2.2" strokeLinecap="round" opacity="0.28" />
+      <Circle cx="50" cy="58" r="19" fill={SKIN} stroke={INK} strokeWidth="2.6" />
+      <Path d="M31 54 Q34 36 50 35 Q66 36 69 54 Q60 44 50 44 Q40 44 31 54 Z" fill={HAIR} stroke={INK} strokeWidth="2.2" strokeLinejoin="round" />
+      {eyes(50, 58, 6, false)}
+      {blush(50, 64, 11)}
+      <Path d="M46 68 Q50 71 54 68" fill="none" stroke={INKD} strokeWidth="2.2" strokeLinecap="round" />
+      <G transform="rotate(24 80 26)">
+        <Rect x="74" y="16" width="12" height="5" rx="2.4" fill={AMB} stroke={INK} strokeWidth="1.8" />
+        <Path d="M76 21 L76 28 M79.5 21 L79.5 28 M83 21 L83 28" stroke={INK} strokeWidth="1.8" strokeLinecap="round" />
+      </G>
+      <G>
+        <Ellipse cx="24" cy="18" rx="4.6" ry="3" fill={YEL} stroke={INK} strokeWidth="1.6" transform="rotate(-24 24 18)" />
+        <Ellipse cx="30" cy="21" rx="4.6" ry="3" fill={YEL} stroke={INK} strokeWidth="1.6" transform="rotate(24 30 21)" />
+        <Circle cx="27" cy="19.5" r="1.8" fill={AMB} stroke={INK} strokeWidth="1.2" />
+      </G>
+      {star5(86, 66, 3.8, YEL)}
+    </G>,
+    {shadow: [50, 88, 24] }
+  ),
+  body: scene(
+    <G>
+      <Circle cx="50" cy="50" r="42" fill="none" stroke={AMBD} strokeWidth="2.4" strokeDasharray="6 5" opacity="0.65" />
+      {kid({
+        shirt: AMB, pants: '#5E8FD8', shoes: RED, scarf: true,
+        arms: (
+          <G fill="none" stroke="#F6C48F" strokeWidth="6" strokeLinecap="round">
+            <Path d="M38 49 Q26 47 19 47" />
+            <Path d="M62 49 Q74 47 81 47" />
+          </G>
+        ),
+        extra: <Path d="M50 59 C46 54 41 57 42.5 61 C43.5 64 47 65.5 50 68 C53 65.5 56.5 64 57.5 61 C59 57 54 54 50 59 Z" fill="url(#heartG)" stroke={REDD} strokeWidth="1.6" strokeLinejoin="round" />,
+      })}
+    </G>,
+    {shadow: [50, 88, 24] }
+  ),
+
+  // ---------- Số đếm ----------
+  num1: numSign(1),
+  num2: numSign(2),
+  num3: numSign(3),
+  num4: numSign(4, countDots(4)),
+  num5: numSign(5, countDots(5)),
+  num6: numSign(6, countDots(6)),
+  num7: numSign(7, countDots(7)),
+  num8: numSign(8, countDots(8)),
+  num9: numSign(9, countDots(9)),
+  num10: scene(
+    <G>
+      <Rect x="17" y="16" width="66" height="62" rx="12" fill="url(#wood)" stroke={INK} strokeWidth="2.6" />
+      <Circle cx="25" cy="24" r="2.2" fill={WOODD} />
+      <Circle cx="75" cy="24" r="2.2" fill={WOODD} />
+      <Circle cx="25" cy="70" r="2.2" fill={WOODD} />
+      <Circle cx="75" cy="70" r="2.2" fill={WOODD} />
+      <Rect x="24" y="23" width="52" height="48" rx="9" fill="url(#panel)" stroke={AMBD} strokeWidth="2" />
+      <Path d="M50 32 L50 64 M33 48 L67 48" stroke={AMBD} strokeWidth="9" strokeLinecap="round" opacity="0.45" transform="translate(0 1.6)" />
+      {sigStar(79, 19, 4.5)}
+      <Path d="M50 32 L50 64 M33 48 L67 48" stroke="#FFFFFF" strokeWidth="9" strokeLinecap="round" />
+    </G>,
+    { shadow: [50, 84, 26] }
+  ),
+
+  // ---------- Màu sắc ----------
+  colorRed: paintBlob(RED, REDD),
+  colorBlue: paintBlob(BLUE, BLUED),
+  colorGreen: paintBlob(GREEN, GREEND),
+  colorYellow: paintBlob(YEL, AMBD),
+  colorWhite: paintBlob('#FFFFFF', '#D3D8DE'),
+  colorBlack: paintBlob('#424242', '#1A1A1A'),
+  colorPink: paintBlob(PINK, PINKD),
+  colorPurple: paintBlob(PURPLE, '#8A6FD0'),
+  colorOrange: paintBlob(ORANGE, '#E87E1E'),
+  colorGray: paintBlob('#C6CBD2', '#98A0AA'),
+
+  // ---------- Đồ ăn & uống ----------
+  water: scene(
+    <G>
+      <Path d="M50 8 L50 72" stroke={BLUE} strokeWidth="7.5" strokeLinecap="round" />
+      <Path d="M50 22 Q33 28 31 45 M50 22 Q67 28 69 45 M50 42 Q35 48 33 63 M50 42 Q65 48 67 63" fill="none" stroke={BLUE} strokeWidth="5.5" strokeLinecap="round" />
+      <Path d="M14 80 Q24 73 34 80 Q44 87 54 80 Q64 73 74 80 Q82 85 88 79" fill="none" stroke={BLUED} strokeWidth="4" strokeLinecap="round" />
+      <Path d="M20 14 C20 14 12 26 12 32 Q12 41 20 41 Q28 41 28 32 C28 26 20 14 20 14 Z" fill={BLUE} stroke={BLUED} strokeWidth="2" />
+      <Ellipse cx="17.5" cy="31" rx="2" ry="3.4" fill="#FFFFFF" opacity="0.6" transform="rotate(-14 17.5 31)" />
+      <Path d="M82 18 C82 18 76 27 76 31 Q76 38 82 38 Q88 38 88 31 C88 27 82 18 82 18 Z" fill={BLUE} stroke={BLUED} strokeWidth="2" />
+      <G>
+        <Path d="M60 74 Q68 66 76 74 Q68 81 60 74 Z" fill={ORANGE} stroke={INK} strokeWidth="1.6" />
+        <Polygon points="76,74 82,69 82,79" fill={ORANGE} stroke={INK} strokeWidth="1.6" />
+        <Circle cx="65" cy="73" r="1.2" fill={INKD} />
+      </G>
+    </G>,
+    {blue: true, ground: false }
+  ),
+  rice: scene(
+    <G>
+      <Path d="M14 56 Q50 44 86 56 L78 79 Q50 91 22 79 Z" fill="#FFFFFF" stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
+      <Path d="M14 56 Q50 44 86 56 L84 63 Q50 52 16 63 Z" fill={BLUE} opacity="0.85" />
+      <Path d="M23 54 Q31 36 44 47 Q50 29 59 45 Q69 32 77 54 Q50 62 23 54 Z" fill="#FFFFFF" stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
+      <Ellipse cx="38" cy="46" rx="4" ry="2.4" fill="#F1F4F7" />
+      <Ellipse cx="58" cy="43" rx="4" ry="2.4" fill="#F1F4F7" />
+      <Line x1="36" y1="8" x2="55" y2="44" stroke={INKD} strokeWidth="4" strokeLinecap="round" />
+      <Line x1="53" y1="6" x2="65" y2="42" stroke={INKD} strokeWidth="4" strokeLinecap="round" />
+      <Path d="M28 26 Q33 17 28 9 M74 28 Q79 19 74 11" fill="none" stroke="#C3D9E8" strokeWidth="3.2" strokeLinecap="round" />
+      {miniFlower(50, 42, ORANGE)}
+    </G>,
+    {shadow: [50, 90, 28] }
+  ),
+  bread: scene(
+    <G transform="rotate(-16 50 52)">
+      <Path d="M10 52 Q10 34 30 32 L72 32 Q90 34 90 52 Q90 70 72 72 L30 72 Q10 70 10 52 Z" fill="#F6C98C" stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
+      <Path d="M10 52 Q10 34 30 32 L72 32 Q90 34 90 52 Q50 42 10 52 Z" fill="#F0B26B" opacity="0.55" />
+      <Path d="M28 46 Q34 40 40 46 M46 46 Q52 40 58 46 M64 46 Q70 40 76 46" fill="none" stroke={WOODD} strokeWidth="4" strokeLinecap="round" />
+      <Ellipse cx="30" cy="40" rx="8" ry="3.4" fill="#FFFFFF" opacity="0.4" transform="rotate(-8 30 40)" />
+      <G fill="#FFF3D6">
+        <Ellipse cx="36" cy="58" rx="2.4" ry="1.5" transform="rotate(-20 36 58)" />
+        <Ellipse cx="54" cy="60" rx="2.4" ry="1.5" transform="rotate(15 54 60)" />
+        <Ellipse cx="68" cy="57" rx="2.4" ry="1.5" transform="rotate(-10 68 57)" />
+      </G>
+    </G>,
+    {shadow: [50, 88, 28] }
+  ),
+  milk: scene(
+    <G>
+      <Rect x="34" y="28" width="32" height="58" rx="6" fill="#FFFFFF" stroke={INK} strokeWidth="2.6" />
+      <Rect x="40" y="15" width="20" height="13" rx="2" fill={RED} stroke={REDD} strokeWidth="2.4" />
+      <Path d="M34 44 L66 44" stroke="#F1F4F7" strokeWidth="3" />
+      <Ellipse cx="50" cy="61" rx="12" ry="13" fill="#FFFFFF" stroke={INK} strokeWidth="2" />
+      <Ellipse cx="37.5" cy="54" rx="4" ry="2.6" fill="#FBD0DC" stroke={INK} strokeWidth="1.4" transform="rotate(-24 37.5 54)" />
+      <Ellipse cx="62.5" cy="54" rx="4" ry="2.6" fill="#FBD0DC" stroke={INK} strokeWidth="1.4" transform="rotate(24 62.5 54)" />
+      <Path d="M41 50 Q39 45 42 43 M59 50 Q61 45 58 43" fill="none" stroke={INK} strokeWidth="2.2" strokeLinecap="round" />
+      <Circle cx="45" cy="57" r="1.8" fill={INKD} />
+      <Circle cx="55" cy="57" r="1.8" fill={INKD} />
+      <Circle cx="52" cy="51" r="2.8" fill="#2B2B2B" />
+      <Ellipse cx="50" cy="68" rx="6" ry="4" fill="#FBD0DC" stroke={INK} strokeWidth="1.4" />
+      <Circle cx="47.8" cy="68" r="1.1" fill={INKD} />
+      <Circle cx="52.2" cy="68" r="1.1" fill={INKD} />
+      <Ellipse cx="41" cy="38" rx="2.6" ry="6" fill="#FFFFFF" opacity="0.9" />
+      {sigStar(60, 35, 3.2)}
+      {spark(78, 24, 3)}
+    </G>,
+    {shadow: [50, 90, 18] }
+  ),
+  apple: scene(
+    <G>
+      <Path d="M50 38 Q29 24 24 51 Q19 80 50 88 Q81 80 76 51 Q71 24 50 38 Z" fill="url(#appleG)" stroke={REDD} strokeWidth="2.6" strokeLinejoin="round" />
+      <Path d="M50 36 Q52 20 65 14" fill="none" stroke="#9A6233" strokeWidth="5" strokeLinecap="round" />
+      <Ellipse cx="69" cy="20" rx="11" ry="5.5" fill={GREEN} stroke={GREEND} strokeWidth="2" transform="rotate(-28 69 20)" />
+      <Path d="M60 24 Q69 20 78 17" fill="none" stroke={GREEND} strokeWidth="1.8" />
+      <Ellipse cx="37" cy="54" rx="5" ry="10" fill="#FFFFFF" opacity="0.5" transform="rotate(-15 37 54)" />
+      <G>
+        <Path d="M60 72 Q68 64 74 70 Q70 77 62 76 Q58 76 60 72 Z" fill={GREEN} stroke={GREEND} strokeWidth="1.8" />
+        <Circle cx="65" cy="70.5" r="1" fill={INKD} />
+        <Circle cx="70" cy="70.5" r="1" fill={INKD} />
+      </G>
+    </G>,
+    {shadow: [50, 90, 24] }
+  ),
+  banana: scene(
+    <G>
+      <Path d="M20 18 Q24 74 82 84 Q57 91 35 70 Q18 48 20 18 Z" fill={YEL} stroke={AMBD} strokeWidth="2.6" strokeLinejoin="round" />
+      <Path d="M29 29 Q38 68 74 78" fill="none" stroke="#ECB54A" strokeWidth="3.2" strokeLinecap="round" />
+      <Path d="M20 18 Q18 9 26 7 L32 14 Q26 16 26 23 Z" fill="#9A6233" stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+      <Ellipse cx="33" cy="40" rx="3" ry="9" fill="#FFFFFF" opacity="0.5" transform="rotate(14 33 40)" />
+      {sigStar(52, 66, 4)}
+    </G>,
+    {shadow: [50, 90, 26] }
+  ),
+  tea: scene(
+    <G>
+      <Ellipse cx="48" cy="84" rx="27" ry="5" fill="#F1F4F7" stroke={INK} strokeWidth="2" />
+      <Path d="M20 42 L76 42 L68 74 Q48 83 28 74 Z" fill="#FFFFFF" stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
+      <Path d="M76 48 Q92 50 84 64 Q80 71 68 69" fill="none" stroke={INK} strokeWidth="3" />
+      <Path d="M24 49 L72 49 L68 71 Q48 79 28 71 Z" fill="#E5A84E" />
+      <Ellipse cx="42" cy="58" rx="6.5" ry="3.2" fill={GREEN} transform="rotate(-25 42 58)" />
+      <Ellipse cx="56" cy="63" rx="6.5" ry="3.2" fill={GREEN} transform="rotate(20 56 63)" />
+      <Path d="M38 32 Q43 23 38 13 M56 32 Q61 23 56 13" fill="none" stroke="#C3D9E8" strokeWidth="3.2" strokeLinecap="round" />
+      <G>
+        <Circle cx="70" cy="44" r="6" fill={YEL} stroke={AMBD} strokeWidth="1.8" />
+        <Path d="M70 39 L70 49 M65 44 L75 44 M66.5 40.5 L73.5 47.5 M73.5 40.5 L66.5 47.5" stroke="#FFFFFF" strokeWidth="1.4" />
+      </G>
+    </G>,
+    {shadow: [48, 90, 26] }
+  ),
+  egg: scene(
+    <G>
+      <Path d="M18 60 Q13 37 33 30 L42 39 L50 29 L59 39 L68 30 Q87 37 82 60 Q78 81 50 82 Q22 81 18 60 Z" fill="#FFFFFF" stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
+      <Circle cx="50" cy="60" r="13.5" fill={AMB} stroke={AMBD} strokeWidth="2.6" />
+      <Circle cx="45" cy="54.5" r="3.6" fill="#FFFFFF" opacity="0.65" />
+      <Ellipse cx="31" cy="66" rx="5" ry="8" fill="#F7FAFC" transform="rotate(-16 31 66)" />
+      <Ellipse cx="68" cy="48" rx="5" ry="2.6" fill={GREEN} transform="rotate(-30 68 48)" />
+      {spark(78, 30, 2.8)}
+    </G>,
+    {shadow: [50, 88, 26] }
+  ),
+  fish: scene(
+    <G>
+      <Path d="M10 52 Q37 24 69 52 Q37 80 10 52 Z" fill={BLUE} stroke={BLUED} strokeWidth="2.6" strokeLinejoin="round" />
+      <Polygon points="69,52 90,30 90,74" fill={BLUED} stroke={BLUED} strokeWidth="2.6" strokeLinejoin="round" />
+      <Path d="M22 62 Q40 72 62 58 Q40 78 22 62 Z" fill="#FFFFFF" opacity="0.35" />
+      <Path d="M37 39 Q45 52 37 65 M49 37 Q57 52 49 67" fill="none" stroke={BLUED} strokeWidth="2.6" />
+      <Path d="M40 34 Q48 26 58 30 Q50 38 40 34 Z" fill={BLUED} stroke={BLUED} strokeWidth="2" strokeLinejoin="round" />
+      <Circle cx="27" cy="47" r="4.6" fill="#FFFFFF" stroke={INK} strokeWidth="2" />
+      <Circle cx="27" cy="47" r="2.1" fill={INKD} />
+      <Circle cx="28" cy="45.8" r="0.9" fill="#FFFFFF" />
+      <Path d="M13 55 Q16 57 19 55" fill="none" stroke={BLUED} strokeWidth="2" strokeLinecap="round" />
+      <Circle cx="16" cy="28" r="4.2" fill="none" stroke={BLUE} strokeWidth="2.4" />
+      <Circle cx="27" cy="17" r="3" fill="none" stroke={BLUE} strokeWidth="2.4" />
+      <Circle cx="84" cy="20" r="2.4" fill="none" stroke={BLUE} strokeWidth="2" />
+      <Path d="M38 10 C34 6 29 9 30.5 13 C31.5 16 35 18 38 20 C41 18 44.5 16 45.5 13 C47 9 42 6 38 10 Z" fill="none" stroke={BLUE} strokeWidth="2" />
+    </G>,
+    {blue: true, ground: false }
+  ),
+  meat: scene(
+    <G>
+      <Ellipse cx="41" cy="41" rx="28" ry="21.5" fill="#F79B8C" stroke={REDD} strokeWidth="2.6" transform="rotate(-32 41 41)" />
+      <Ellipse cx="36" cy="38" rx="12.5" ry="8.5" fill="#FBC4B8" transform="rotate(-32 36 38)" />
+      <Ellipse cx="31" cy="33" rx="5" ry="3.4" fill="#FFFFFF" opacity="0.5" transform="rotate(-32 31 33)" />
+      <Path d="M57 55 L76 74" stroke={INK} strokeWidth="11" strokeLinecap="round" />
+      <Path d="M57 55 L76 74" stroke="#F9EEDC" strokeWidth="8" strokeLinecap="round" />
+      <Circle cx="79" cy="71" r="6.4" fill="#F9EEDC" stroke={INK} strokeWidth="2.4" />
+      <Circle cx="72" cy="79" r="5.8" fill="#F9EEDC" stroke={INK} strokeWidth="2.4" />
+      <Ellipse cx="30" cy="28" rx="6" ry="3" fill={GREEN} transform="rotate(-30 30 28)" />
+      {spark(78, 30, 2.8)}
+    </G>,
+    {shadow: [48, 88, 26] }
+  ),
+
+  // ---------- Động vật (chibi đầu to) ----------
+  dog: scene(
+    <G>
+      <Path d="M22 56 Q10 48 13 34" fill="none" stroke="#E3AB63" strokeWidth="6.5" strokeLinecap="round" />
+      <Ellipse cx="46" cy="62" rx="25" ry="15" fill="#F0BC7A" stroke={INK} strokeWidth="2.6" />
+      <Ellipse cx="46" cy="66" rx="15" ry="9" fill="#F9E3C0" />
+      <Rect x="29" y="70" width="7.5" height="13" rx="3.5" fill="#E3AB63" stroke={INK} strokeWidth="2" />
+      <Rect x="57" y="70" width="7.5" height="13" rx="3.5" fill="#E3AB63" stroke={INK} strokeWidth="2" />
+      <Circle cx="72" cy="40" r="17" fill="#F0BC7A" stroke={INK} strokeWidth="2.6" />
+      <Ellipse cx="58" cy="30" rx="6.5" ry="13" fill="#C08A48" stroke={INK} strokeWidth="2.2" transform="rotate(20 58 30)" />
+      <Ellipse cx="84" cy="50" rx="9" ry="6.5" fill="#F9E3C0" stroke={INK} strokeWidth="2" />
+      <Ellipse cx="89" cy="46.5" rx="3.6" ry="2.8" fill={INKD} />
+      {eyes(70, 38, 6, false)}
+      {blush(72, 46, 11)}
+      <Path d="M82 55 Q87 60 83 66 Q80 60 82 55 Z" fill={PINKD} stroke={INK} strokeWidth="1.6" strokeLinejoin="round" />
+      <Path d="M60 52 Q72 57 84 52" fill="none" stroke={RED} strokeWidth="4" strokeLinecap="round" />
+      {star5(72, 57, 3.2, YEL)}
+    </G>,
+    {shadow: [48, 88, 28] }
+  ),
+  cat: scene(
+    <G>
+      <Path d="M72 80 Q90 78 88 58 Q87 47 79 44" fill="none" stroke={ORANGE} strokeWidth="7.5" strokeLinecap="round" />
+      <Path d="M86 52 L90 54 M84 64 L88 65" stroke="#E87E1E" strokeWidth="3" strokeLinecap="round" />
+      <Ellipse cx="46" cy="68" rx="22" ry="16.5" fill={AMB} stroke={INK} strokeWidth="2.6" />
+      <Ellipse cx="46" cy="72" rx="12" ry="9.5" fill="#FFEDC9" />
+      <Ellipse cx="33" cy="82" rx="7" ry="3.6" fill={AMB} stroke={INK} strokeWidth="2" />
+      <Ellipse cx="59" cy="82" rx="7" ry="3.6" fill={AMB} stroke={INK} strokeWidth="2" />
+      <Polygon points="25,34 29,13 45,25" fill={ORANGE} stroke={INK} strokeWidth="2.4" strokeLinejoin="round" />
+      <Polygon points="63,34 59,13 43,25" fill={ORANGE} stroke={INK} strokeWidth="2.4" strokeLinejoin="round" />
+      <Polygon points="30,30 32.5,19 41,26" fill="#FBD0DC" />
+      <Polygon points="58,30 55.5,19 47,26" fill="#FBD0DC" />
+      <Circle cx="44" cy="43" r="20" fill={AMB} stroke={INK} strokeWidth="2.6" />
+      <Path d="M36 27 L38 33 M44 25 L44 31 M52 27 L50 33" stroke="#E87E1E" strokeWidth="2.6" strokeLinecap="round" />
+      {eyes(44, 42, 7, false)}
+      {blush(44, 49, 12.5)}
+      <Polygon points="41,48 47,48 44,52" fill={PINKD} />
+      <Path d="M44 52 Q44 55 41 55.5 M44 52 Q44 55 47 55.5" fill="none" stroke={INKD} strokeWidth="1.8" strokeLinecap="round" />
+      <Path d="M12 45 L27 47 M12 54 L27 52 M76 45 L61 47 M76 54 L61 52" stroke={INK} strokeWidth="2" strokeLinecap="round" opacity="0.7" />
+      <Path d="M33 59 Q44 64 55 59" fill="none" stroke={RED} strokeWidth="3" strokeLinecap="round" />
+      <G>
+        <Path d="M40 67 Q44 63 48 67 Q44 71 40 67 Z" fill={BLUE} stroke={INK} strokeWidth="1.4" />
+        <Polygon points="48,67 52,64.5 52,69.5" fill={BLUE} stroke={INK} strokeWidth="1.4" />
+        <Circle cx="42.5" cy="66.5" r="0.8" fill={INKD} />
+      </G>
+    </G>,
+    {shadow: [48, 88, 26] }
+  ),
+  bird: scene(
+    <G>
+      <Path d="M6 80 Q50 71 94 80" stroke="#9A6233" strokeWidth="6" strokeLinecap="round" fill="none" />
+      <Ellipse cx="83" cy="70" rx="8" ry="4" fill={GREEN} transform="rotate(-25 83 70)" />
+      <Ellipse cx="17" cy="72" rx="7" ry="3.6" fill={GREEN} transform="rotate(20 17 72)" />
+      <Ellipse cx="45" cy="55" rx="24" ry="16.5" fill={BLUE} stroke={BLUED} strokeWidth="2.6" transform="rotate(-12 45 55)" />
+      <Ellipse cx="47" cy="60" rx="14" ry="9" fill="#E4F6FF" transform="rotate(-12 47 60)" />
+      <Circle cx="66" cy="38" r="13" fill={BLUE} stroke={BLUED} strokeWidth="2.6" />
+      <Path d="M60 27 Q63 20 69 19" fill="none" stroke={BLUED} strokeWidth="3" strokeLinecap="round" />
+      <Polygon points="78,38 93,42.5 78,48" fill={AMB} stroke={AMBD} strokeWidth="2" strokeLinejoin="round" />
+      {eyes(66, 37, 4.5, false)}
+      {blush(66, 43, 8.5)}
+      <Path d="M37 48 Q54 41 59 56 Q44 65 37 48 Z" fill={BLUED} stroke={BLUED} strokeWidth="2.2" strokeLinejoin="round" />
+      <Path d="M23 59 L8 68 L23 70 Z" fill={BLUED} stroke={BLUED} strokeWidth="2.2" strokeLinejoin="round" />
+      <Path d="M43 69 L43 77 M54 69 L54 77" stroke={AMB} strokeWidth="3.6" strokeLinecap="round" />
+      <Path d="M38 77 L48 77 M49 77 L59 77" stroke={AMB} strokeWidth="3" strokeLinecap="round" />
+      <G fill={INKD}>
+        <Ellipse cx="15" cy="24" rx="3.2" ry="2.4" transform="rotate(-20 15 24)" />
+        <Path d="M18 23 L18 10 Q23 11 24 15 L24 11 Q23 7 18 6 Z" />
+      </G>
+    </G>,
+    {blue: true, shadow: [48, 86, 26] }
+  ),
+  horse: scene(
+    <G>
+      <Path d="M17 48 Q8 63 12 80" fill="none" stroke={INKD} strokeWidth="6.5" strokeLinecap="round" />
+      <Ellipse cx="47" cy="55" rx="27" ry="14.5" fill="#D69A58" stroke={INK} strokeWidth="2.6" />
+      <Ellipse cx="47" cy="59" rx="16" ry="8.5" fill="#F0BC7A" />
+      <Rect x="27" y="62" width="7.5" height="21" rx="3.5" fill="#C08A48" stroke={INK} strokeWidth="2" />
+      <Rect x="38" y="64" width="7.5" height="19" rx="3.5" fill="#C08A48" stroke={INK} strokeWidth="2" />
+      <Rect x="56" y="64" width="7.5" height="19" rx="3.5" fill="#C08A48" stroke={INK} strokeWidth="2" />
+      <Rect x="66" y="62" width="7.5" height="21" rx="3.5" fill="#C08A48" stroke={INK} strokeWidth="2" />
+      <Rect x="26" y="79" width="9.5" height="5" rx="2" fill={INKD} />
+      <Rect x="65" y="79" width="9.5" height="5" rx="2" fill={INKD} />
+      <Path d="M65 48 Q68 27 81 20 L93 27 L86 41 Q78 45 73 56 Z" fill="#D69A58" stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
+      <Path d="M67 45 Q62 24 73 13 L80 24 Q71 31 71 47 Z" fill={INKD} stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+      <Polygon points="76,20 79,10 85,18" fill="#D69A58" stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+      {eyes(82, 29, 3.5, false)}
+      <Circle cx="89" cy="35" r="1.9" fill={INKD} />
+      <Ellipse cx="87" cy="38" rx="5" ry="4" fill="#F0BC7A" />
+      <Path d="M36 44 Q47 40 58 44 L56 54 Q47 57 38 54 Z" fill={RED} stroke={REDD} strokeWidth="2" strokeLinejoin="round" />
+      {star5(47, 49, 3.4, '#FFFFFF')}
+    </G>,
+    {shadow: [48, 88, 30] }
+  ),
+  cow: scene(
+    <G>
+      <Path d="M17 48 Q11 64 15 77" fill="none" stroke="#A8AFB6" strokeWidth="5.5" strokeLinecap="round" />
+      <Circle cx="15" cy="79" r="4" fill={INKD} />
+      <Rect x="27" y="62" width="7.5" height="21" rx="3.5" fill="#F1F4F7" stroke={INK} strokeWidth="2" />
+      <Rect x="38" y="64" width="7.5" height="19" rx="3.5" fill="#F1F4F7" stroke={INK} strokeWidth="2" />
+      <Rect x="53" y="64" width="7.5" height="19" rx="3.5" fill="#F1F4F7" stroke={INK} strokeWidth="2" />
+      <Rect x="63" y="62" width="7.5" height="21" rx="3.5" fill="#F1F4F7" stroke={INK} strokeWidth="2" />
+      <Ellipse cx="45" cy="54" rx="27" ry="15.5" fill="#FFFFFF" stroke={INK} strokeWidth="2.6" />
+      <Ellipse cx="34" cy="49" rx="9.5" ry="6.5" fill="#424242" />
+      <Ellipse cx="55" cy="60" rx="7.5" ry="5.5" fill="#424242" />
+      <Ellipse cx="51" cy="66" rx="8" ry="4.2" fill="#FBD0DC" stroke={INK} strokeWidth="2" />
+      <Path d="M63 46 L75 42 L77 57 L65 59 Z" fill="#FFFFFF" stroke={INK} strokeWidth="2.2" strokeLinejoin="round" />
+      <Path d="M66 36 Q59 25 68 20 M90 36 Q97 25 88 20" fill="none" stroke={INK} strokeWidth="4.2" strokeLinecap="round" />
+      <Ellipse cx="64" cy="42" rx="6.5" ry="4.2" fill="#FBD0DC" stroke={INK} strokeWidth="2" />
+      <Ellipse cx="92" cy="42" rx="6.5" ry="4.2" fill="#FBD0DC" stroke={INK} strokeWidth="2" />
+      <Ellipse cx="78" cy="45" rx="13.5" ry="12.5" fill="#FFFFFF" stroke={INK} strokeWidth="2.6" />
+      {eyes(78, 43, 5, false)}
+      {blush(78, 50, 9.5)}
+      <Ellipse cx="78" cy="54" rx="8.5" ry="5.8" fill="#FBD0DC" stroke={INK} strokeWidth="2" />
+      <Circle cx="74.5" cy="54" r="1.8" fill={INKD} />
+      <Circle cx="81.5" cy="54" r="1.8" fill={INKD} />
+      <Circle cx="78" cy="65" r="3" fill={YEL} stroke={INK} strokeWidth="1.6" />
+      {miniFlower(63, 36, PINKD)}
+    </G>,
+    {shadow: [48, 88, 30] }
+  ),
+  pig: scene(
+    <G>
+      <Path d="M15 52 Q6 48 10 39 Q14 32 19 39" fill="none" stroke={PINKD} strokeWidth="4.2" strokeLinecap="round" />
+      <Ellipse cx="45" cy="57" rx="27" ry="16.5" fill="#FBD8E4" stroke={INK} strokeWidth="2.6" />
+      <Ellipse cx="45" cy="62" rx="16" ry="9" fill="#FEE9F2" />
+      <Rect x="28" y="67" width="7.5" height="15" rx="3.5" fill="#F9B3CD" stroke={INK} strokeWidth="2" />
+      <Rect x="55" y="67" width="7.5" height="15" rx="3.5" fill="#F9B3CD" stroke={INK} strokeWidth="2" />
+      <Circle cx="73" cy="45" r="16" fill="#FBD8E4" stroke={INK} strokeWidth="2.6" />
+      <Polygon points="62,34 64,20 76,29" fill="#FBD8E4" stroke={INK} strokeWidth="2.4" strokeLinejoin="round" />
+      <Polygon points="65,31 66,24 73,29" fill={PINKD} />
+      {eyes(71, 42, 5.5, false)}
+      {blush(73, 49, 10)}
+      <Ellipse cx="82" cy="51" rx="8.5" ry="6.5" fill={PINKD} stroke={INK} strokeWidth="2" />
+      <Circle cx="79" cy="51" r="1.9" fill={INKD} />
+      <Circle cx="85" cy="51" r="1.9" fill={INKD} />
+      {miniFlower(68, 22, PINKD)}
+    </G>,
+    {shadow: [48, 88, 28] }
+  ),
+  rabbit: scene(
+    <G>
+      <Ellipse cx="35" cy="20" rx="7" ry="17" fill="#FFFFFF" stroke={INK} strokeWidth="2.6" transform="rotate(-8 35 20)" />
+      <Ellipse cx="59" cy="20" rx="7" ry="17" fill="#FFFFFF" stroke={INK} strokeWidth="2.6" transform="rotate(8 59 20)" />
+      <Ellipse cx="35" cy="22" rx="3" ry="11" fill="#FBD0DC" transform="rotate(-8 35 22)" />
+      <Ellipse cx="59" cy="22" rx="3" ry="11" fill="#FBD0DC" transform="rotate(8 59 22)" />
+      <Ellipse cx="47" cy="68" rx="22" ry="17" fill="#FFFFFF" stroke={INK} strokeWidth="2.6" />
+      <Ellipse cx="47" cy="72" rx="12" ry="9" fill="#F7FAFC" />
+      <Circle cx="47" cy="45" r="17" fill="#FFFFFF" stroke={INK} strokeWidth="2.6" />
+      {eyes(47, 43, 6.5, false)}
+      {blush(47, 50, 11.5)}
+      <Polygon points="44,49 50,49 47,53" fill={PINKD} />
+      <Rect x="44" y="54" width="6" height="6.5" rx="1.5" fill="#FFFFFF" stroke={INK} strokeWidth="1.6" />
+      <Ellipse cx="29" cy="82" rx="10.5" ry="4.2" fill="#FFFFFF" stroke={INK} strokeWidth="2" />
+      <Ellipse cx="65" cy="82" rx="10.5" ry="4.2" fill="#FFFFFF" stroke={INK} strokeWidth="2" />
+      <Circle cx="70" cy="65" r="6.5" fill="#FFFFFF" stroke={INK} strokeWidth="2" />
+      <G transform="translate(76 78) rotate(24)">
+      {star5(60, 13, 3.4, YEL)}
+        <Polygon points="0,0 7,-3 7,3" fill={ORANGE} stroke={INK} strokeWidth="1.6" strokeLinejoin="round" />
+        <Path d="M7 -1 Q12 -5 13 -8 M7 1 Q12 2 14 0" fill="none" stroke={GREEN} strokeWidth="2.4" strokeLinecap="round" />
+      </G>
+    </G>,
+    {shadow: [47, 88, 26] }
+  ),
+  tiger: scene(
+    <G>
+      <Path d="M15 54 Q6 41 12 27" fill="none" stroke={ORANGE} strokeWidth="6.5" strokeLinecap="round" />
+      <Path d="M10 36 L15 38 M9 46 L14 47" stroke={INKD} strokeWidth="3" strokeLinecap="round" />
+      <Ellipse cx="45" cy="59" rx="26" ry="14.5" fill={ORANGE} stroke={INK} strokeWidth="2.6" />
+      <Ellipse cx="45" cy="63" rx="15" ry="8.5" fill="#FFEDC9" />
+      <Path d="M33 47 L35 57 M45 45 L47 55 M57 47 L59 57" stroke={INKD} strokeWidth="3.4" strokeLinecap="round" />
+      <Rect x="28" y="66" width="7.5" height="17" rx="3.5" fill={ORANGE} stroke={INK} strokeWidth="2" />
+      <Rect x="56" y="66" width="7.5" height="17" rx="3.5" fill={ORANGE} stroke={INK} strokeWidth="2" />
+      <Circle cx="75" cy="41" r="17" fill={ORANGE} stroke={INK} strokeWidth="2.6" />
+      <Circle cx="62" cy="28" r="6.5" fill={ORANGE} stroke={INK} strokeWidth="2.4" />
+      <Circle cx="88" cy="28" r="6.5" fill={ORANGE} stroke={INK} strokeWidth="2.4" />
+      <Circle cx="62" cy="28" r="3" fill="#FFEDC9" />
+      <Circle cx="88" cy="28" r="3" fill="#FFEDC9" />
+      <Path d="M67 26 L69 34 M75 24 L75 32 M83 26 L81 34" stroke={INKD} strokeWidth="3" strokeLinecap="round" />
+      {eyes(75, 41, 6, false)}
+      {blush(75, 48, 11)}
+      <Ellipse cx="75" cy="51" rx="8.5" ry="5.8" fill="#FFFFFF" stroke={INK} strokeWidth="2" />
+      <Polygon points="71.5,48 78.5,48 75,52.5" fill={INKD} />
+      <Path d="M75 52.5 Q75 55 72 55.5 M75 52.5 Q75 55 78 55.5" fill="none" stroke={INKD} strokeWidth="1.7" strokeLinecap="round" />
+      <Ellipse cx="75" cy="21" rx="6" ry="3" fill={GREEN} transform="rotate(-15 75 21)" />
+    </G>,
+    {shadow: [48, 88, 28] }
+  ),
+  panda: scene(
+    <G>
+      <Ellipse cx="48" cy="66" rx="24" ry="19" fill="#FFFFFF" stroke={INK} strokeWidth="2.6" />
+      <Ellipse cx="48" cy="70" rx="13" ry="10" fill="#F7FAFC" />
+      <Ellipse cx="29" cy="81" rx="9.5" ry="5" fill="#2B2B2B" />
+      <Ellipse cx="67" cy="81" rx="9.5" ry="5" fill="#2B2B2B" />
+      <Circle cx="27" cy="25" r="9.5" fill="#2B2B2B" />
+      <Circle cx="69" cy="25" r="9.5" fill="#2B2B2B" />
+      <Circle cx="48" cy="42" r="22" fill="#FFFFFF" stroke={INK} strokeWidth="2.6" />
+      <Ellipse cx="38.5" cy="40" rx="5.8" ry="8" fill="#2B2B2B" transform="rotate(-18 38.5 40)" />
+      <Ellipse cx="57.5" cy="40" rx="5.8" ry="8" fill="#2B2B2B" transform="rotate(18 57.5 40)" />
+      <Circle cx="38.5" cy="39" r="2.1" fill="#FFFFFF" />
+      <Circle cx="57.5" cy="39" r="2.1" fill="#FFFFFF" />
+      {blush(48, 50, 13)}
+      <Ellipse cx="48" cy="49" rx="4.2" ry="3.2" fill="#2B2B2B" />
+      <Path d="M48 52 Q48 55 45 55.5 M48 52 Q48 55 51 55.5" fill="none" stroke={INKD} strokeWidth="1.8" strokeLinecap="round" />
+      <Path d="M71 86 L79 42" stroke={GREEN} strokeWidth="6.5" strokeLinecap="round" />
+      <Path d="M79 42 Q89 38 91 30 M78 54 Q87 52 90 45" fill="none" stroke={GREEN} strokeWidth="4.2" strokeLinecap="round" />
+      <Ellipse cx="67" cy="63" rx="7" ry="10.5" fill="#2B2B2B" transform="rotate(-30 67 63)" />
+      <Path d="M48 19 Q52 12 58 11 M48 19 Q44 12 38 11" fill="none" stroke={GREEN} strokeWidth="3" strokeLinecap="round" />
+      <Ellipse cx="59" cy="11" rx="4.5" ry="2.2" fill={GREEN} transform="rotate(-20 59 11)" />
+      <Ellipse cx="37" cy="11" rx="4.5" ry="2.2" fill={GREEN} transform="rotate(20 37 11)" />
+    </G>,
+    {shadow: [48, 88, 26] }
+  ),
+  monkey: scene(
+    <G>
+      <Path d="M21 68 Q4 64 6 44 Q7 31 17 33" fill="none" stroke="#C08A48" strokeWidth="5.5" strokeLinecap="round" />
+      <Ellipse cx="46" cy="64" rx="19" ry="16.5" fill="#D69A58" stroke={INK} strokeWidth="2.6" />
+      <Ellipse cx="46" cy="67" rx="11" ry="10.5" fill="#F9E3C0" />
+      <Path d="M34 76 L27 85 M58 76 L65 85" stroke="#C08A48" strokeWidth="6.5" strokeLinecap="round" />
+      <Circle cx="27" cy="37" r="8.5" fill="#F0BC7A" stroke={INK} strokeWidth="2.4" />
+      <Circle cx="65" cy="37" r="8.5" fill="#F0BC7A" stroke={INK} strokeWidth="2.4" />
+      <Circle cx="27" cy="37" r="4" fill="#F9E3C0" />
+      <Circle cx="65" cy="37" r="4" fill="#F9E3C0" />
+      <Circle cx="46" cy="39" r="18.5" fill="#D69A58" stroke={INK} strokeWidth="2.6" />
+      <Ellipse cx="46" cy="43" rx="13.5" ry="11.5" fill="#F9E3C0" />
+      {eyes(46, 39, 6, false)}
+      {blush(46, 46, 10.5)}
+      <Path d="M40 49 Q46 54.5 52 49" fill="none" stroke={INKD} strokeWidth="2.4" strokeLinecap="round" />
+      <Path d="M62 57 Q77 59 81 48 Q77 67 62 65 Z" fill={YEL} stroke={AMBD} strokeWidth="2.2" strokeLinejoin="round" />
+      <Ellipse cx="46" cy="19" rx="10" ry="4.5" fill={GREEN} stroke={GREEND} strokeWidth="1.8" transform="rotate(-8 46 19)" />
+    </G>,
+    {shadow: [46, 88, 24] }
+  ),
+
+  // ---------- Thiên nhiên & thời tiết ----------
+  sun: scene(
+    <G>
+      <Path d="M50 6 L50 19 M50 81 L50 94 M6 50 L19 50 M81 50 L94 50 M19 19 L28 28 M72 72 L81 81 M81 19 L72 28 M28 72 L19 81" stroke={AMB} strokeWidth="5.5" strokeLinecap="round" />
+      <Circle cx="50" cy="50" r="22.5" fill="url(#sunG)" stroke={AMBD} strokeWidth="2.6" />
+      <Ellipse cx="41" cy="39" rx="6" ry="4" fill="#FFFFFF" opacity="0.55" transform="rotate(-24 41 39)" />
+      <Circle cx="50" cy="50" r="5" fill={AMB} stroke={AMBD} strokeWidth="1.8" opacity="0.0" />
+      {eyes(50, 47, 7, true)}
+      {blush(50, 54, 12)}
+      <Path d="M44 56 Q50 61 56 56" fill="none" stroke={INKD} strokeWidth="2.6" strokeLinecap="round" />
+      <Path d="M78 14 Q82 10 86 14 Q90 10 94 14" fill="none" stroke={INKD} strokeWidth="2.2" strokeLinecap="round" />
+    </G>,
+    {blue: true, ground: false }
+  ),
+  moon: scene(
+    <G>
+      <Path d="M69 10 Q33 25 33 51 Q33 79 69 90 Q50 73 50 50 Q50 27 69 10 Z" fill={YEL} stroke={AMBD} strokeWidth="2.6" strokeLinejoin="round" />
+      <Ellipse cx="44" cy="34" rx="4" ry="8" fill="#FFFFFF" opacity="0.5" transform="rotate(-18 44 34)" />
+      <Polygon points="77,20 80.5,29 90,29 82.5,34.5 85,44 77,38.5 69,44 71.5,34.5 64,29 73.5,29" fill={AMB} stroke={AMBD} strokeWidth="1.6" strokeLinejoin="round" />
+      <Circle cx="84" cy="62" r="2.6" fill="#FFECA6" />
+      <Circle cx="72" cy="77" r="2.1" fill="#FFECA6" />
+      <Path d="M40 52 Q43 55 47 53" fill="none" stroke={AMBD} strokeWidth="2" strokeLinecap="round" opacity="0.7" />
+      <Path d="M66 14 Q78 2 90 6 L80 16 Q72 20 66 14 Z" fill={PURPLE} stroke={INK} strokeWidth="1.8" strokeLinejoin="round" />
+      <Circle cx="90" cy="6" r="2.6" fill="#FFFFFF" stroke={INK} strokeWidth="1.4" />
+    </G>,
+    {night: true, ground: false }
+  ),
+  star: scene(
+    <G>
+      <Polygon points="50,8 61.5,37 92,37 67.5,56.5 77,87 50,68.5 23,87 32.5,56.5 8,37 38.5,37" fill="url(#sunG)" stroke={AMBD} strokeWidth="2.6" strokeLinejoin="round" />
+      <Ellipse cx="40" cy="34" rx="6" ry="3.6" fill="#FFFFFF" opacity="0.55" transform="rotate(-20 40 34)" />
+      {eyes(50, 49, 6.5, false)}
+      {blush(50, 56, 11)}
+      <Path d="M44 57 Q50 62 56 57" fill="none" stroke={INKD} strokeWidth="2.6" strokeLinecap="round" />
+      {spark(14, 16, 3.4)}
+      {spark(87, 14, 3)}
+      {spark(90, 74, 2.6)}
+      <Path d="M30 76 Q18 84 10 80 Q18 74 16 66 Q24 68 30 76 Z" fill={PINKD} stroke={INK} strokeWidth="1.8" strokeLinejoin="round" />
+    </G>,
+    {night: true, ground: false }
+  ),
+  rain: scene(
+    <G>
+      <Path d="M27 50 Q14 50 14 37 Q14 24 29 22 Q34 9 51 9 Q68 9 72 24 Q86 26 84 39 Q82 50 69 50 Z" fill="#D3E8F5" stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
+      <Ellipse cx="36" cy="24" rx="9" ry="5" fill="#FFFFFF" opacity="0.7" transform="rotate(-14 36 24)" />
+      <Path d="M30 60 L25 75 M46 60 L41 75 M62 60 L57 75 M75 60 L70 75" stroke={BLUE} strokeWidth="5.5" strokeLinecap="round" />
+      <Ellipse cx="48" cy="86" rx="27" ry="5.5" fill={BLUE} opacity="0.5" />
+      <Ellipse cx="48" cy="85" rx="14" ry="3" fill="#FFFFFF" opacity="0.35" />
+      <Path d="M64 84 Q76 68 88 84" fill="none" stroke={RED} strokeWidth="3" />
+      <Path d="M67 84 Q76 72 85 84" fill="none" stroke={AMB} strokeWidth="3" />
+      <Path d="M70 84 Q76 76 82 84" fill="none" stroke={BLUE} strokeWidth="3" />
+    </G>,
+    {blue: true, ground: false }
+  ),
+  snow: scene(
+    <G>
+      <G stroke={BLUE} strokeWidth="4.6" strokeLinecap="round" fill="none">
+        <Path d="M50 10 L50 66 M50 18 L42 26 M50 18 L58 26 M50 30 L41 38 M50 30 L59 38 M50 58 L42 50 M50 58 L58 50" />
+        <Path d="M24 25 L76 51 M31 22 L33 32 M31 22 L40 27 M40 28 L42 38 M40 28 L49 33 M69 54 L67 44 M69 54 L60 49 M60 48 L58 38 M60 48 L51 43" />
+        <Path d="M76 25 L24 51 M69 22 L67 32 M69 22 L60 27 M60 28 L58 38 M60 28 L51 33 M31 54 L33 44 M31 54 L40 49 M40 48 L42 38 M40 48 L49 43" />
+      </G>
+      <Circle cx="50" cy="38" r="5" fill="#FFFFFF" stroke={BLUE} strokeWidth="2.4" />
+      <Path d="M10 88 Q29 79 50 85 Q71 91 90 85 L90 95 L10 95 Z" fill="#FFFFFF" stroke={INK} strokeWidth="2" />
+      <Circle cx="14" cy="16" r="2.4" fill={BLUE} opacity="0.7" />
+      <Circle cx="86" cy="14" r="2.8" fill={BLUE} opacity="0.7" />
+      <Circle cx="88" cy="68" r="2.2" fill={BLUE} opacity="0.7" />
+      <Circle cx="12" cy="60" r="2" fill={BLUE} opacity="0.7" />
+      <G>
+        <Circle cx="20" cy="84" r="5.5" fill="#FFFFFF" stroke={INK} strokeWidth="1.6" />
+        <Circle cx="20" cy="74" r="4" fill="#FFFFFF" stroke={INK} strokeWidth="1.6" />
+        <Circle cx="18.6" cy="73" r="0.8" fill={INKD} />
+        <Circle cx="21.4" cy="73" r="0.8" fill={INKD} />
+        <Polygon points="20,75 25,76.2 20,77.4" fill={ORANGE} />
+        <Path d="M15.5 79 Q20 81.5 24.5 79" fill="none" stroke={RED} strokeWidth="2.2" />
+      </G>
+    </G>,
+    {blue: true, ground: false }
+  ),
+  wind: scene(
+    <G>
+      <Path d="M10 32 L55 32 Q72 32 69 19 Q66 7 52 13 M10 53 L69 53 Q86 53 82 68 Q78 80 63 74 M10 69 L43 69" fill="none" stroke={BLUE} strokeWidth="5.5" strokeLinecap="round" />
+      <Ellipse cx="80" cy="27" rx="8.5" ry="4.2" fill={GREEN} transform="rotate(-30 80 27)" />
+      <Path d="M74 30 Q80 27 86 25" fill="none" stroke={GREEND} strokeWidth="1.6" />
+      <Ellipse cx="28" cy="84" rx="7.5" ry="3.8" fill={GREEN} transform="rotate(20 28 84)" />
+      <Ellipse cx="62" cy="40" rx="6" ry="3" fill={GREEN} transform="rotate(-12 62 40)" />
+      <G>
+        <Polygon points="82,8 90,16 82,26 74,16" fill={RED} stroke={REDD} strokeWidth="1.8" strokeLinejoin="round" />
+        <Path d="M82 26 Q78 34 82 40 Q86 46 82 52" fill="none" stroke={INK} strokeWidth="1.6" />
+        <Polygon points="80,34 84,34 82,38" fill={YEL} />
+        <Polygon points="80,44 84,44 82,48" fill={BLUE} />
+      </G>
+    </G>,
+    {blue: true, ground: false }
+  ),
+  cloud: scene(
+    <G>
+      <Circle cx="73" cy="27" r="13.5" fill="url(#sunG)" stroke={AMBD} strokeWidth="2.4" />
+      <Path d="M27 74 Q12 74 12 57 Q12 41 30 38 Q37 20 57 20 Q76 20 80 38 Q92 42 90 57 Q88 74 72 74 Z" fill="#FFFFFF" stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
+      <Ellipse cx="36" cy="36" rx="9" ry="5" fill="#F7FAFC" transform="rotate(-12 36 36)" />
+      {eyes(50, 55, 8.5, true)}
+      {blush(50, 62, 15)}
+      <Path d="M44 63 Q50 68 56 63" fill="none" stroke={INKD} strokeWidth="2.6" strokeLinecap="round" />
+      <Path d="M14 20 Q17 16 20 20 Q23 16 26 20" fill="none" stroke={INKD} strokeWidth="2" strokeLinecap="round" />
+    </G>,
+    {blue: true, shadow: [50, 84, 28] }
+  ),
+  tree: scene(
+    <G>
+      <Path d="M50 86 L50 42 M50 58 Q35 52 28 39 M50 51 Q65 45 72 32 M50 67 Q39 65 32 56 M50 62 Q61 60 68 51" stroke="#9A6233" strokeWidth="6.5" strokeLinecap="round" fill="none" />
+      <Path d="M50 86 Q41 92 32 92 M50 86 Q59 92 68 92" stroke="#9A6233" strokeWidth="4.2" strokeLinecap="round" fill="none" />
+      <Circle cx="50" cy="28" r="18" fill={GREEN} stroke={GREEND} strokeWidth="2.6" />
+      <Circle cx="29" cy="41" r="12.5" fill={GREEN} stroke={GREEND} strokeWidth="2.6" />
+      <Circle cx="71" cy="41" r="12.5" fill={GREEN} stroke={GREEND} strokeWidth="2.6" />
+      <Ellipse cx="42" cy="22" rx="7" ry="4.4" fill="#FFFFFF" opacity="0.4" transform="rotate(-20 42 22)" />
+      <Circle cx="41" cy="27" r="4.2" fill={RED} stroke={REDD} strokeWidth="1.6" />
+      <Circle cx="61" cy="35" r="4.2" fill={RED} stroke={REDD} strokeWidth="1.6" />
+      <Circle cx="31" cy="44" r="3.6" fill={RED} stroke={REDD} strokeWidth="1.6" />
+      <Circle cx="52" cy="42" r="3.6" fill={RED} stroke={REDD} strokeWidth="1.6" />
+      <Circle cx="39.8" cy="25.6" r="1.2" fill="#FFFFFF" opacity="0.7" />
+      <Circle cx="59.8" cy="33.6" r="1.2" fill="#FFFFFF" opacity="0.7" />
+      <G>
+        <Rect x="66" y="44" width="11" height="10" rx="1.5" fill="url(#wood)" stroke={INK} strokeWidth="1.8" />
+        <Polygon points="64,45 71.5,38 79,45" fill={RED} stroke={REDD} strokeWidth="1.6" strokeLinejoin="round" />
+        <Circle cx="71.5" cy="49" r="2.2" fill={INKD} />
+      </G>
+    </G>,
+    {shadow: [50, 90, 26] }
+  ),
+  flower: scene(
+    <G>
+      <Circle cx="50" cy="22" r="10.5" fill={PINK} stroke={PINKD} strokeWidth="2.4" />
+      <Circle cx="31" cy="35" r="10.5" fill={PINK} stroke={PINKD} strokeWidth="2.4" />
+      <Circle cx="69" cy="35" r="10.5" fill={PINK} stroke={PINKD} strokeWidth="2.4" />
+      <Circle cx="38" cy="52" r="10.5" fill={PINK} stroke={PINKD} strokeWidth="2.4" />
+      <Circle cx="62" cy="52" r="10.5" fill={PINK} stroke={PINKD} strokeWidth="2.4" />
+      <Ellipse cx="44" cy="18" rx="4" ry="2.4" fill="#FFFFFF" opacity="0.5" transform="rotate(-20 44 18)" />
+      <Circle cx="50" cy="37" r="9.5" fill={YEL} stroke={AMBD} strokeWidth="2.4" />
+      {eyes(50, 36, 3.4, false)}
+      <Path d="M46.5 41 Q50 44 53.5 41" fill="none" stroke={INKD} strokeWidth="2" strokeLinecap="round" />
+      <Path d="M50 55 L50 87 M50 72 Q36 68 34 56 M50 79 Q64 75 66 63" fill="none" stroke={GREEND} strokeWidth="4.2" strokeLinecap="round" />
+      <Ellipse cx="36" cy="63" rx="6" ry="3.4" fill={GREEN} transform="rotate(-30 36 63)" />
+      <Ellipse cx="64" cy="70" rx="6" ry="3.4" fill={GREEN} transform="rotate(30 64 70)" />
+      <Ellipse cx="83" cy="21" rx="7.5" ry="5.2" fill={YEL} stroke={AMBD} strokeWidth="2" transform="rotate(-20 83 21)" />
+      <Path d="M81 17 L83 25 M87 18 L88 24" stroke={INKD} strokeWidth="2" />
+      <Ellipse cx="81" cy="13" rx="5.5" ry="3.2" fill="#FFFFFF" opacity="0.9" transform="rotate(-30 81 13)" />
+      <Circle cx="88" cy="20" r="1.4" fill={INKD} />
+      <G>
+        <Ellipse cx="64" cy="68" rx="4.2" ry="3.4" fill={RED} stroke={INK} strokeWidth="1.4" transform="rotate(30 64 68)" />
+        <Path d="M62 65 L66 71" stroke={INKD} strokeWidth="1.4" />
+        <Circle cx="63" cy="67" r="0.8" fill={INKD} />
+        <Circle cx="65.5" cy="69.5" r="0.8" fill={INKD} />
+      </G>
+    </G>,
+    {shadow: [50, 90, 20] }
+  ),
+  mountain: scene(
+    <G>
+      <Circle cx="81" cy="18" r="9.5" fill="url(#sunG)" stroke={AMBD} strokeWidth="2.2" />
+      <Polygon points="4,88 30,32 46,57 58,24 72,51 84,36 97,88" fill="#A9BFD4" stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
+      <Polygon points="58,24 72,51 84,36 97,88 70,88" fill="#8CA6BE" opacity="0.65" />
+      <Polygon points="30,32 38,45 30,50.5 22,45" fill="#FFFFFF" />
+      <Polygon points="58,24 66,38 58,43.5 50,38" fill="#FFFFFF" />
+      <Path d="M16 72 Q23 65 30 72 M68 76 Q75 69 82 76" fill="none" stroke={GREEND} strokeWidth="3.2" strokeLinecap="round" />
+      <G fill={GREEND}>
+        <Polygon points="20,84 24,74 28,84" />
+        <Polygon points="76,84 80,74 84,84" />
+      <Path d="M58 24 L58 13" stroke={INK} strokeWidth="2.2" />
+      <Polygon points="58,13 67,16 58,19" fill={RED} stroke={REDD} strokeWidth="1.4" strokeLinejoin="round" />
+      <G>
+        <Rect x="46" y="78" width="9" height="8" fill="#FFF6E0" stroke={INK} strokeWidth="1.6" />
+        <Polygon points="44,79 50.5,73 57,79" fill={RED} stroke={REDD} strokeWidth="1.4" strokeLinejoin="round" />
+        <Rect x="48.8" y="81" width="3" height="5" fill="#9A6233" />
+      </G>
+      </G>
+    </G>,
+    {blue: true, ground: false }
+  ),
+
+  // ---------- Đồ vật hằng ngày ----------
+  book: scene(
+    <G>
+      <Path d="M50 22 Q32 10 14 18 L14 79 Q32 71 50 83 Q68 71 86 79 L86 18 Q68 10 50 22 Z" fill="#FFFFFF" stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
+      <Path d="M50 22 Q32 10 14 18 L14 79 Q32 71 50 83 Z" fill="#F7FAFC" />
+      <Line x1="50" y1="22" x2="50" y2="83" stroke={INK} strokeWidth="2.6" />
+      <Path d="M22 33 L42 29 M22 45 L42 41 M22 57 L42 53 M58 29 L78 33 M58 41 L78 45 M58 53 L78 57" stroke="#C3D9E8" strokeWidth="3.6" strokeLinecap="round" />
+      <Polygon points="50,83 43,70 57,70" fill={RED} stroke={REDD} strokeWidth="1.8" strokeLinejoin="round" />
+      <Path d="M14 79 Q32 71 50 83 Q68 71 86 79 L86 84 Q68 76 50 88 Q32 76 14 84 Z" fill={RED} stroke={REDD} strokeWidth="2" strokeLinejoin="round" />
+      {star5(50, 74, 3.4, YEL)}
+    </G>,
+    {shadow: [50, 90, 30] }
+  ),
+  pen: scene(
+    <G>
+      <Rect x="14" y="56" width="60" height="30" rx="5" fill="#FFFFFF" stroke={INK} strokeWidth="2.4" />
+      <Path d="M22 68 L48 68 M22 78 L40 78" stroke="#C3D9E8" strokeWidth="3.6" strokeLinecap="round" />
+      <Polygon points="63,10 87,34 44,77 25,81 29,62" fill={AMB} stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
+      <Polygon points="63,10 87,34 74,47 51,24" fill="#FFD46B" />
+      <Polygon points="25,81 29,62 44,77" fill={INKD} />
+      <Path d="M57 20 L74 37" stroke={INK} strokeWidth="2.4" />
+      <Rect x="60" y="13" width="9" height="9" rx="2" fill={PINKD} stroke={INK} strokeWidth="1.8" transform="rotate(45 64.5 17.5)" />
+      {sigStar(64, 72, 3.6)}
+    </G>,
+    {shadow: [48, 90, 28] }
+  ),
+  phone: scene(
+    <G>
+      <Rect x="32" y="8" width="36" height="80" rx="8" fill="#424242" stroke={INK} strokeWidth="2.6" />
+      <Rect x="37" y="18" width="26" height="56" rx="3" fill="#E4F6FF" />
+      <Path d="M41 28 L59 28 L59 39 L47 39 L41 45 Z" fill="#FFFFFF" stroke={INK} strokeWidth="1.6" strokeLinejoin="round" />
+      <Path d="M43 52 L59 52 L59 63 L49 63 L43 68 Z" fill={AMB} stroke={INK} strokeWidth="1.6" strokeLinejoin="round" />
+      <Circle cx="50" cy="80" r="3.2" fill="#FFFFFF" />
+      <Rect x="44" y="12" width="12" height="3" rx="1.5" fill="#6B6B6B" />
+      <Path d="M77 24 Q84 33 77 42 M83 18 Q93 33 83 48" fill="none" stroke={AMB} strokeWidth="3.2" strokeLinecap="round" />
+      {star5(59, 23, 3, YEL)}
+    </G>,
+    {shadow: [50, 90, 18] }
+  ),
+  computer: scene(
+    <G>
+      <Rect x="16" y="10" width="68" height="42" rx="6" fill="#424242" stroke={INK} strokeWidth="2.6" />
+      <Rect x="21" y="15" width="58" height="32" rx="3" fill="#E4F6FF" />
+      <Circle cx="50" cy="26" r="7" fill="url(#sunG)" stroke={AMBD} strokeWidth="2" />
+      <Path d="M24 43 Q36 34 48 43 Q60 34 76 43 L76 47 L24 47 Z" fill={GREEN} />
+      <Ellipse cx="34" cy="23" rx="5.5" ry="3" fill="#FFFFFF" />
+      <Rect x="43" y="52" width="14" height="7" fill={INK} />
+      <Path d="M24 74 L76 74 L82 86 L18 86 Z" fill="#FFFFFF" stroke={INK} strokeWidth="2.4" strokeLinejoin="round" />
+      <Path d="M30 78 L70 78 M28 82 L72 82" stroke="#C3D9E8" strokeWidth="2.6" strokeLinecap="round" />
+      <Path d="M38 75.5 L38 84 M48 75.5 L48 84 M58 75.5 L58 84 M66 75.5 L66 84" stroke="#C3D9E8" strokeWidth="2" strokeLinecap="round" />
+      <Ellipse cx="88" cy="80" rx="6" ry="8" fill="#FFFFFF" stroke={INK} strokeWidth="2.2" />
+      <Path d="M88 74 L88 79" stroke={INK} strokeWidth="1.8" strokeLinecap="round" />
+      <Path d="M84 74 Q80 66 84 60" fill="none" stroke={INK} strokeWidth="1.8" strokeLinecap="round" />
+      {star5(81, 14, 3.2, YEL)}
+    </G>,
+    {shadow: [50, 90, 30] }
+  ),
+  table: scene(
+    <G>
+      <Rect x="10" y="36" width="80" height="12" rx="4" fill="url(#wood)" stroke={INK} strokeWidth="2.6" />
+      <Rect x="19" y="48" width="9.5" height="38" rx="2" fill="#9A6233" stroke={INK} strokeWidth="2.4" />
+      <Rect x="71.5" y="48" width="9.5" height="38" rx="2" fill="#9A6233" stroke={INK} strokeWidth="2.4" />
+      <Path d="M33 36 L33 25 L53 25 L53 36" fill="#FFFFFF" stroke={INK} strokeWidth="2.4" strokeLinejoin="round" />
+      <Path d="M37 30 L49 30" stroke="#C3D9E8" strokeWidth="2.6" strokeLinecap="round" />
+      <Circle cx="67" cy="27" r="7.5" fill="url(#appleG)" stroke={REDD} strokeWidth="2" />
+      <Path d="M67 20 Q69 14 75 12" fill="none" stroke="#9A6233" strokeWidth="3" strokeLinecap="round" />
+      <Ellipse cx="64.5" cy="24.5" rx="1.8" ry="3" fill="#FFFFFF" opacity="0.55" transform="rotate(-16 64.5 24.5)" />
+      <G>
+        <Path d="M17 36 L19 27 L25 27 L27 36 Z" fill={BLUE} stroke={INK} strokeWidth="1.6" strokeLinejoin="round" />
+        <Path d="M22 27 L22 20" stroke={GREEND} strokeWidth="2" />
+        <Circle cx="22" cy="17" r="3.4" fill={PINK} stroke={PINKD} strokeWidth="1.4" />
+        <Circle cx="22" cy="17" r="1.2" fill={YEL} />
+      </G>
+    </G>,
+    {shadow: [50, 89, 34] }
+  ),
+  chair: scene(
+    <G>
+      <Rect x="27" y="8" width="8" height="44" rx="3.5" fill="url(#wood)" stroke={INK} strokeWidth="2.4" />
+      <Rect x="63" y="8" width="8" height="44" rx="3.5" fill="url(#wood)" stroke={INK} strokeWidth="2.4" />
+      <Rect x="27" y="14" width="44" height="8" rx="4" fill="url(#wood)" stroke={INK} strokeWidth="2.2" />
+      <Rect x="27" y="28" width="44" height="8" rx="4" fill="url(#wood)" stroke={INK} strokeWidth="2.2" />
+      <Rect x="21" y="50" width="56" height="11" rx="4" fill="url(#wood)" stroke={INK} strokeWidth="2.6" />
+      <Rect x="25" y="61" width="8.5" height="26" rx="2" fill="#9A6233" stroke={INK} strokeWidth="2.2" />
+      <Rect x="64.5" y="61" width="8.5" height="26" rx="2" fill="#9A6233" stroke={INK} strokeWidth="2.2" />
+      <Path d="M25 74 L73 74" stroke="#9A6233" strokeWidth="4" strokeLinecap="round" />
+      <Rect x="24" y="42" width="50" height="9" rx="4.5" fill={PINK} stroke={PINKD} strokeWidth="2" />
+      {star5(49, 46.5, 2.8, '#FFFFFF')}
+    </G>,
+    {shadow: [49, 90, 26] }
+  ),
+  door: scene(
+    <G>
+      <Rect x="23" y="8" width="54" height="80" rx="3" fill="#9A6233" stroke={INK} strokeWidth="2.6" />
+      <Rect x="28.5" y="13" width="19.5" height="70" rx="2" fill="url(#wood)" stroke={INK} strokeWidth="2" />
+      <Rect x="52" y="13" width="19.5" height="70" rx="2" fill="url(#wood)" stroke={INK} strokeWidth="2" />
+      <Rect x="32.5" y="20" width="11.5" height="20" rx="2" fill="none" stroke={INK} strokeWidth="1.8" />
+      <Rect x="56" y="20" width="11.5" height="20" rx="2" fill="none" stroke={INK} strokeWidth="1.8" />
+      <Rect x="32.5" y="50" width="11.5" height="24" rx="2" fill="none" stroke={INK} strokeWidth="1.8" />
+      <Rect x="56" y="50" width="11.5" height="24" rx="2" fill="none" stroke={INK} strokeWidth="1.8" />
+      <Circle cx="45.5" cy="47" r="3.6" fill={YEL} stroke={INK} strokeWidth="1.6" />
+      <Circle cx="54.5" cy="47" r="3.6" fill={YEL} stroke={INK} strokeWidth="1.6" />
+      <Path d="M31 16 L31 80" stroke="#FFFFFF" strokeWidth="2" opacity="0.3" strokeLinecap="round" />
+      <G>
+        <Circle cx="38" cy="30" r="7" fill="none" stroke={GREEND} strokeWidth="3.4" />
+        <Circle cx="33" cy="25" r="1.6" fill={RED} />
+        <Circle cx="43" cy="25" r="1.6" fill={RED} />
+        <Circle cx="38" cy="37" r="1.6" fill={RED} />
+        {star5(38, 30, 2.6, YEL)}
+      </G>
+    </G>,
+    {shadow: [50, 90, 24] }
+  ),
+  window: scene(
+    <G>
+      <Rect x="17" y="12" width="66" height="66" rx="5" fill="#E4F6FF" stroke={INK} strokeWidth="2.8" />
+      <Line x1="50" y1="12" x2="50" y2="78" stroke={INK} strokeWidth="3" />
+      <Line x1="17" y1="45" x2="83" y2="45" stroke={INK} strokeWidth="3" />
+      <Circle cx="33" cy="28" r="7.5" fill="url(#sunG)" stroke={AMBD} strokeWidth="2" />
+      <Ellipse cx="66" cy="33" rx="9" ry="5" fill="#FFFFFF" />
+      <Ellipse cx="60" cy="35" rx="6.5" ry="4" fill="#FFFFFF" />
+      <Path d="M55 68 Q63 57 74 63 Q79 69 74 73 L57 73 Q52 72 55 68 Z" fill="#FFFFFF" stroke={INK} strokeWidth="1.6" strokeLinejoin="round" />
+      <Path d="M22 70 Q30 62 38 68" fill="none" stroke={GREEND} strokeWidth="3" strokeLinecap="round" />
+      <Rect x="13" y="78" width="74" height="7.5" rx="3.5" fill="url(#wood)" stroke={INK} strokeWidth="2.2" />
+      <G>
+        <Path d="M19 78 L21 70 L29 70 L31 78 Z" fill={ORANGE} stroke={INK} strokeWidth="1.6" strokeLinejoin="round" />
+        <Path d="M25 70 Q21 64 17 65 M25 70 Q25 62 29 60 M25 70 Q29 65 33 66" fill="none" stroke={GREEND} strokeWidth="2.2" strokeLinecap="round" />
+      </G>
+    </G>,
+    {blue: true, shadow: [50, 89, 30] }
+  ),
+  key: scene(
+    <G>
+      <Circle cx="29" cy="31" r="17.5" fill="none" stroke={AMB} strokeWidth="8.5" />
+      <Circle cx="29" cy="31" r="17.5" fill="none" stroke={AMBD} strokeWidth="8.5" opacity="0.35" strokeDasharray="30 80" />
+      <Path d="M41 43 L79 81 M63 65 L78 57 M71 73 L86 65" stroke={AMB} strokeWidth="8.5" strokeLinecap="round" />
+      <Circle cx="29" cy="31" r="5" fill="#FFF9EC" stroke={INK} strokeWidth="2" />
+      {spark(14, 64, 3.4)}
+      {spark(88, 26, 3)}
+      {spark(70, 88, 2.6)}
+      <Path d="M29 48 L29 54" stroke={AMBD} strokeWidth="2" />
+      <Path d="M29 62 C24 57 20 60 21 64 C22 67 26 69 29 71 C32 69 36 67 37 64 C38 60 34 57 29 62 Z" fill={RED} stroke={REDD} strokeWidth="1.6" strokeLinejoin="round" />
+    </G>,
+    {shadow: [50, 88, 26] }
+  ),
+  umbrella: scene(
+    <G>
+      <Path d="M28 10 L24 23 M50 6 L49 19 M72 10 L75 23" stroke={BLUE} strokeWidth="4.2" strokeLinecap="round" />
+      <Path d="M10 55 Q16 18 50 16 Q84 18 90 55 Q77 43 63.5 55 Q50 43 36.5 55 Q23 43 10 55 Z" fill={RED} stroke={REDD} strokeWidth="2.6" strokeLinejoin="round" />
+      <Path d="M50 16 L50 55 M30 22 Q35 39 36.5 55 M70 22 Q65 39 63.5 55" fill="none" stroke={REDD} strokeWidth="2.4" />
+      <Ellipse cx="34" cy="28" rx="8" ry="4" fill="#FFFFFF" opacity="0.4" transform="rotate(-22 34 28)" />
+      <Path d="M50 55 L50 79 Q50 90 38 88" fill="none" stroke={INK} strokeWidth="4.6" strokeLinecap="round" />
+      <Circle cx="50" cy="14" r="3" fill={YEL} stroke={INK} strokeWidth="1.6" />
+      <Path d="M16 70 L13 79 M84 70 L87 79" stroke={BLUE} strokeWidth="3.6" strokeLinecap="round" />
+      <G fill="#FFFFFF" opacity="0.85">
+        <Circle cx="30" cy="38" r="3" />
+        <Circle cx="50" cy="30" r="3.4" />
+        <Circle cx="70" cy="38" r="3" />
+        <Circle cx="40" cy="46" r="2.6" />
+        <Circle cx="60" cy="46" r="2.6" />
+      </G>
+    </G>,
+    {blue: true, shadow: [50, 90, 28] }
+  ),
+
+  // ---------- Hành động ----------
+  eat: scene(
+    <G>
+      {kid({
+        x: 38, s: 0.94, shirt: AMB, pants: '#5E8FD8', shoes: RED, scarf: true,
+        arms: <Path d="M62 48 Q74 50 79 58" fill="none" stroke="#F6C48F" strokeWidth="6" strokeLinecap="round" />,
+        face: 'open',
+      })}
+      <Path d="M56 64 Q74 57 90 64 L85 79 Q71 86 58 79 Z" fill="#FFFFFF" stroke={INK} strokeWidth="2.4" strokeLinejoin="round" />
+      <Path d="M62 62 Q66 54 72 60 Q78 53 84 62 Q73 66 62 62 Z" fill="#FFFFFF" stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+      <Line x1="68" y1="32" x2="80" y2="58" stroke={INKD} strokeWidth="3.6" strokeLinecap="round" />
+      <Line x1="78" y1="30" x2="86" y2="56" stroke={INKD} strokeWidth="3.6" strokeLinecap="round" />
+      <Path d="M56 44 Q52 37 56 30" fill="none" stroke="#C3D9E8" strokeWidth="2.8" strokeLinecap="round" />
+    </G>,
+    {shadow: [50, 88, 28] }
+  ),
+  drink: scene(
+    <G>
+      {kid({
+        x: 38, s: 0.94, shirt: BLUE, pants: '#8A6A45', shoes: '#FFFFFF', scarf: true,
+        arms: <Path d="M62 48 Q72 44 76 36" fill="none" stroke="#F6C48F" strokeWidth="6" strokeLinecap="round" />,
+        face: 'o',
+      })}
+      <Path d="M57 24 L79 24 L75 48 L61 48 Z" fill="#FFFFFF" stroke={INK} strokeWidth="2.4" strokeLinejoin="round" />
+      <Path d="M59.5 31 L76.5 31 L75 48 L61 48 Z" fill={BLUE} />
+      <Ellipse cx="68" cy="31" rx="8.5" ry="2.2" fill="#E4F6FF" />
+      <Line x1="73" y1="10" x2="69" y2="26" stroke={RED} strokeWidth="4.2" strokeLinecap="round" />
+      <Circle cx="65" cy="38" r="2" fill="#FFFFFF" opacity="0.7" />
+      <Circle cx="70" cy="43" r="1.5" fill="#FFFFFF" opacity="0.7" />
+    </G>,
+    {shadow: [48, 88, 26] }
+  ),
+  look: scene(
+    <G>
+      {kid({
+        shirt: GREEN, pants: '#5E8FD8', shoes: '#FFFFFF', scarf: true,
+        arms: (
+          <G fill="none" stroke="#F6C48F" strokeWidth="6" strokeLinecap="round">
+            <Path d="M62 48 Q74 38 68 24" />
+            <Path d="M38 50 Q31 58 30 66" />
+          </G>
+        ),
+        extra: (
+          <G>
+            <Path d="M34 24 L66 24" stroke={SKIN} strokeWidth="7" strokeLinecap="round" />
+            <Path d="M34 24 L66 24" stroke={INK} strokeWidth="7" strokeLinecap="round" opacity="0.18" transform="translate(0 1.4)" />
+          </G>
+        ),
+      })}
+      <Circle cx="86" cy="16" r="6.5" fill="url(#sunG)" stroke={AMBD} strokeWidth="2" />
+      <Path d="M70 34 L84 30 M72 42 L84 40" stroke={AMBD} strokeWidth="2.2" strokeLinecap="round" opacity="0.7" />
+      {spark(14, 16, 3)}
+    </G>,
+    {shadow: [50, 88, 20] }
+  ),
+  listen: scene(
+    <G>
+      <Path d="M35 22 Q72 11 76 46 Q79 79 52 87 Q34 92 31 69 Q28 49 45 44 Q60 40 53 29" fill={SKIN} stroke={INK} strokeWidth="3.6" strokeLinecap="round" />
+      <Path d="M43 61 Q52 58 54 47" fill="none" stroke={INK} strokeWidth="2.8" strokeLinecap="round" opacity="0.6" />
+      <Ellipse cx="43" cy="33" rx="6" ry="10" fill="#FFE2C0" opacity="0.7" transform="rotate(-16 43 33)" />
+      <Path d="M84 34 Q91 48 84 62 M91 26 Q102 48 91 70" fill="none" stroke={AMB} strokeWidth="4" strokeLinecap="round" />
+      <Path d="M14 24 L14 39 M14 24 Q21 20 25 24 L25 37" fill="none" stroke={INK} strokeWidth="3.4" strokeLinecap="round" />
+      <Circle cx="11" cy="41" r="4.2" fill={INK} />
+      <Circle cx="22" cy="39" r="4.2" fill={INK} />
+      {star5(52, 85, 3.6, YEL)}
+    </G>,
+    {shadow: [52, 90, 20] }
+  ),
+  speak: scene(
+    <G>
+      {kid({
+        x: 32, s: 0.94, shirt: AMB, pants: '#5E8FD8', shoes: RED, scarf: true,
+        arms: armsDown(), face: 'open',
+      })}
+      <Path d="M52 18 L90 18 L90 50 L65 50 L54 63 L54 50 L52 50 Z" fill="#FFFFFF" stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
+      <Circle cx="62" cy="34" r="3.6" fill={INK} />
+      <Circle cx="71" cy="34" r="3.6" fill={INK} />
+      <Circle cx="80" cy="34" r="3.6" fill={INK} />
+      {sigStar(86, 23, 3.2)}
+    </G>,
+    {shadow: [44, 88, 26] }
+  ),
+  write: scene(
+    <G>
+      <Rect x="14" y="12" width="52" height="72" rx="5" fill="#FFFFFF" stroke={INK} strokeWidth="2.6" />
+      <Rect x="14" y="12" width="52" height="12" rx="5" fill={PINK} opacity="0.7" />
+      <Path d="M24 36 L56 36 M24 49 L56 49" stroke="#C3D9E8" strokeWidth="4" strokeLinecap="round" />
+      <Path d="M24 62 Q32 57 38 62 Q44 67 50 62" fill="none" stroke={INKD} strokeWidth="3" strokeLinecap="round" />
+      <Polygon points="72,28 88,44 56,76 48,78 50,70" fill={AMB} stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
+      <Polygon points="48,78 50,70 56,76" fill={INKD} />
+      <Path d="M66 34 L80 48" stroke={INK} strokeWidth="2.4" />
+      <Circle cx="62" cy="58" r="8" fill={SKIN} stroke={INK} strokeWidth="2.2" />
+      <Path d="M57 54 Q62 50 67 54" fill="none" stroke={INK} strokeWidth="1.8" strokeLinecap="round" opacity="0.6" />
+      {spark(88, 18, 3)}
+      {sigStar(60, 18, 3.6)}
+    </G>,
+    {shadow: [44, 88, 28] }
+  ),
+  read: scene(
+    <G>
+      {kid({
+        x: 50, s: 0.9, shirt: '#9E7BD8', pants: '#5E8FD8', shoes: '#FFFFFF',
+        arms: (
+          <G fill="none" stroke="#F6C48F" strokeWidth="6" strokeLinecap="round">
+            <Path d="M38 48 Q27 54 24 64" />
+            <Path d="M62 48 Q73 54 76 64" />
+          </G>
+        ),
+        extra: (
+          <G fill="none" stroke={INKD} strokeWidth="1.9">
+            <Circle cx="44.4" cy="30" r="4.6" />
+            <Circle cx="55.6" cy="30" r="4.6" />
+            <Line x1="49" y1="29" x2="51" y2="29" />
+          </G>
+        ),
+      })}
+      <Path d="M50 58 Q32 48 14 54 L14 86 Q32 80 50 90 Q68 80 86 86 L86 54 Q68 48 50 58 Z" fill="#FFF6E0" stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
+      <Line x1="50" y1="58" x2="50" y2="90" stroke={INK} strokeWidth="2.4" />
+      <Path d="M22 65 L42 61 M22 74 L42 70 M58 61 L78 65 M58 70 L78 74" stroke="#C3D9E8" strokeWidth="3" strokeLinecap="round" />
+      {star5(50, 80, 3.2, YEL)}
+    </G>,
+    {shadow: [50, 92, 30] }
+  ),
+  walk: scene(
+    <G>
+      {/* chân bước đi: một chân trước, một chân sau */}
+      <Path d="M46 58 L34 71 L31 84" fill="none" stroke="#5E8FD8" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
+      <Path d="M46 58 L58 67 L65 81" fill="none" stroke="#5E8FD8" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
+      <Ellipse cx="29" cy="85" rx="6.5" ry="3.6" fill={RED} stroke={INK} strokeWidth="2" />
+      <Ellipse cx="67" cy="83" rx="6.5" ry="3.6" fill={RED} stroke={INK} strokeWidth="2" />
+      {/* thân áo */}
+      <Path d="M36 62 Q34 40 50 38 Q66 40 64 62 Q50 66 36 62 Z" fill={AMB} stroke={INK} strokeWidth="2.4" strokeLinejoin="round" />
+      {/* tay vung ngược chiều chân */}
+      <Path d="M38 44 Q30 52 29 60 M62 44 Q69 48 71 55" fill="none" stroke="#F6C48F" strokeWidth="6" strokeLinecap="round" />
+      {/* đầu */}
+      <Circle cx="50" cy="24" r="14.5" fill={SKIN} stroke={INK} strokeWidth="2.4" />
+      <Path d="M36 21 Q37 8 50 8 Q63 8 64 21 Q59 13 50 13 Q41 13 36 21 Z" fill={HAIR} stroke={INK} strokeWidth="2.2" strokeLinejoin="round" />
+      {eyes(50, 25, 5.2, false)}
+      {blush(50, 30, 9)}
+      <Path d="M46.5 31.5 Q50 34.5 53.5 31.5" fill="none" stroke={INKD} strokeWidth="2" strokeLinecap="round" />
+      <Path d="M8 88 L92 88" stroke={INK} strokeWidth="2.6" strokeLinecap="round" opacity="0.45" />
+      <Path d="M12 76 L22 76 M76 72 L86 72" stroke="#C3D9E8" strokeWidth="3" strokeLinecap="round" />
+      <Path d="M40 39 Q50 43 60 39 L60 44 Q50 48 40 44 Z" fill={ORANGE} stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+      <Path d="M42 42 Q32 46 26 42 Q34 38 42 38 Z" fill={ORANGE} stroke={INK} strokeWidth="1.8" strokeLinejoin="round" />
+      {star5(50, 41.5, 2.4, YEL)}
+    </G>,
+    {ground: false, shadow: [48, 90, 26] }
+  ),
+  run: scene(
+    <G>
+      {/* chân chạy */}
+      <Path d="M48 56 L28 50 L14 60" fill="none" stroke="#5E8FD8" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
+      <Path d="M48 56 L64 66 L80 80" fill="none" stroke="#5E8FD8" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
+      <Ellipse cx="12" cy="62" rx="6.5" ry="3.6" fill={AMB} stroke={INK} strokeWidth="2" transform="rotate(-18 12 62)" />
+      <Ellipse cx="82" cy="82" rx="6.5" ry="3.6" fill={AMB} stroke={INK} strokeWidth="2" />
+      {/* thân áo nghiêng về trước */}
+      <Path d="M38 60 Q40 36 58 34 Q70 38 64 58 Q50 64 38 60 Z" fill={RED} stroke={REDD} strokeWidth="2.4" strokeLinejoin="round" />
+      {/* tay co */}
+      <Path d="M56 40 Q68 44 72 52 M44 42 Q34 48 32 56" fill="none" stroke="#F6C48F" strokeWidth="6" strokeLinecap="round" />
+      {/* đầu */}
+      <Circle cx="58" cy="21" r="14.5" fill={SKIN} stroke={INK} strokeWidth="2.4" />
+      <Path d="M44 18 Q45 5 58 5 Q71 5 72 18 Q67 10 58 10 Q49 10 44 18 Z" fill={HAIR} stroke={INK} strokeWidth="2.2" strokeLinejoin="round" />
+      {eyes(58, 22, 5.2, false)}
+      {blush(58, 27, 9)}
+      <Ellipse cx="58" cy="29" rx="2.6" ry="3.2" fill="#96332A" stroke={INK} strokeWidth="1.3" />
+      <Path d="M4 30 L20 30 M2 44 L16 44 M6 58 L18 58" stroke={AMB} strokeWidth="4" strokeLinecap="round" />
+      <Path d="M48 35 Q58 39 68 35 L68 40 Q58 44 48 40 Z" fill={ORANGE} stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+      <Path d="M50 38 Q38 40 30 34 Q40 32 50 32 Z" fill={ORANGE} stroke={INK} strokeWidth="1.8" strokeLinejoin="round" />
+      {star5(58, 37.5, 2.4, YEL)}
+      <Path d="M8 88 L92 88" stroke={INK} strokeWidth="2.6" strokeLinecap="round" opacity="0.45" />
+    </G>,
+    {ground: false, shadow: [48, 90, 26] }
+  ),
+  sleep: scene(
+    <G>
+      <Path d="M73 8 Q48 19 48 40 Q48 59 71 65 Q57 55 57 38 Q57 21 73 8 Z" fill={YEL} stroke={AMBD} strokeWidth="2.4" strokeLinejoin="round" />
+      <SvgText x="77" y="27" fontSize="17" fontWeight="bold" fill="#FFECA6">Z</SvgText>
+      <SvgText x="85" y="16" fontSize="12" fontWeight="bold" fill="#FFECA6">Z</SvgText>
+      <Rect x="10" y="62" width="78" height="13" rx="5" fill="url(#wood)" stroke={INK} strokeWidth="2.4" />
+      <Rect x="10" y="44" width="11" height="34" rx="3.5" fill="#9A6233" stroke={INK} strokeWidth="2.4" />
+      <Rect x="19" y="52" width="26" height="13" rx="6" fill="#FFFFFF" stroke={INK} strokeWidth="2" />
+      <Circle cx="32" cy="57" r="8.5" fill={SKIN} stroke={INK} strokeWidth="2" />
+      <Path d="M24 53 Q32 45 40 53 L40 49 Q32 43 24 49 Z" fill={HAIR} stroke={INK} strokeWidth="1.8" strokeLinejoin="round" />
+      <Path d="M28 57 Q30 55 32 57 M34 57 Q36 55 38 57" fill="none" stroke={INKD} strokeWidth="1.7" strokeLinecap="round" />
+      <Ellipse cx="26" cy="61" rx="2.4" ry="1.5" fill={BLUSH} opacity="0.85" />
+      <Path d="M40 57 Q63 50 86 59 L86 75 L40 75 Z" fill={BLUE} stroke={BLUED} strokeWidth="2.4" strokeLinejoin="round" />
+      <Path d="M46 64 Q57 59 66 64 M69 62 Q77 59 83 63" fill="none" stroke="#FFFFFF" strokeWidth="2.2" strokeLinecap="round" opacity="0.8" />
+      <Circle cx="58" cy="67" r="2" fill="#FFFFFF" opacity="0.7" />
+      <Circle cx="74" cy="68" r="1.6" fill="#FFFFFF" opacity="0.7" />
+      <G>
+        <Circle cx="79" cy="58" r="4.5" fill="#C08A48" stroke={INK} strokeWidth="1.6" />
+        <Circle cx="75.5" cy="54" r="2" fill="#C08A48" stroke={INK} strokeWidth="1.2" />
+        <Circle cx="82.5" cy="54" r="2" fill="#C08A48" stroke={INK} strokeWidth="1.2" />
+        <Ellipse cx="79" cy="65" rx="4.5" ry="4" fill="#C08A48" stroke={INK} strokeWidth="1.6" />
+        <Circle cx="77.5" cy="57.5" r="0.7" fill={INKD} />
+        <Circle cx="80.5" cy="57.5" r="0.7" fill={INKD} />
+      </G>
+    </G>,
+    {night: true, shadow: [48, 82, 34] }
+  ),
+
+  // ---------- Thời gian ----------
+  today: scene(
+    <G>
+      <Rect x="22" y="18" width="56" height="58" rx="9" fill="#FFFFFF" stroke={INK} strokeWidth="2.6" />
+      <Path d="M22 27 Q22 18 31 18 L69 18 Q78 18 78 27 L78 34 L22 34 Z" fill={RED} stroke={REDD} strokeWidth="2" strokeLinejoin="round" />
+      <Rect x="34" y="12" width="6" height="14" rx="3" fill={INKD} />
+      <Rect x="60" y="12" width="6" height="14" rx="3" fill={INKD} />
+      <Circle cx="50" cy="56" r="13" fill="url(#sunG)" stroke={AMBD} strokeWidth="2.4" />
+      <Circle cx="50" cy="56" r="18.5" fill="none" stroke={RED} strokeWidth="3.4" />
+      <Circle cx="33" cy="45" r="2.4" fill={GRAY} />
+      <Circle cx="67" cy="45" r="2.4" fill={GRAY} />
+      <Circle cx="33" cy="68" r="2.4" fill={GRAY} />
+      <Circle cx="67" cy="68" r="2.4" fill={GRAY} />
+      {sigStar(82, 80, 4)}
+    </G>,
+    {shadow: [50, 82, 28] }
+  ),
+  tomorrow: scene(
+    <G>
+      <Rect x="30" y="20" width="48" height="52" rx="8" fill="#F3E7CF" stroke={INK} strokeWidth="2.2" transform="rotate(6 54 46)" />
+      <Rect x="16" y="18" width="52" height="56" rx="8" fill="#FFFFFF" stroke={INK} strokeWidth="2.6" />
+      <Path d="M16 27 Q16 18 25 18 L59 18 Q68 18 68 27 L68 33 L16 33 Z" fill={BLUE} stroke={BLUED} strokeWidth="2" strokeLinejoin="round" />
+      <Rect x="27" y="12" width="6" height="13" rx="3" fill={INKD} />
+      <Rect x="51" y="12" width="6" height="13" rx="3" fill={INKD} />
+      <Path d="M30 60 A12 12 0 0 1 54 60 Z" fill="url(#sunG)" stroke={AMBD} strokeWidth="2.2" strokeLinejoin="round" />
+      <Line x1="24" y1="60" x2="60" y2="60" stroke={INK} strokeWidth="2.4" strokeLinecap="round" />
+      <Path d="M42 40 L42 34 M31 44 L27 39 M53 44 L57 39" stroke={AMBD} strokeWidth="2.6" strokeLinecap="round" />
+      <Path d="M72 46 L86 46 M80 39 L87 46 L80 53" fill="none" stroke={REDD} strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round" />
+    </G>,
+    {shadow: [48, 80, 30] }
+  ),
+  yesterday: scene(
+    <G>
+      <Rect x="22" y="18" width="56" height="58" rx="9" fill="#FFFFFF" stroke={INK} strokeWidth="2.6" />
+      <Path d="M22 27 Q22 18 31 18 L69 18 Q78 18 78 27 L78 34 L22 34 Z" fill={PURPLE} stroke="#8A6FD0" strokeWidth="2" strokeLinejoin="round" />
+      <Rect x="34" y="12" width="6" height="14" rx="3" fill={INKD} />
+      <Rect x="60" y="12" width="6" height="14" rx="3" fill={INKD} />
+      <Path d="M36 66 A14 14 0 0 1 64 66 Z" fill="#FF9E45" stroke={AMBD} strokeWidth="2.4" strokeLinejoin="round" />
+      <Line x1="28" y1="66" x2="72" y2="66" stroke={INK} strokeWidth="2.4" strokeLinecap="round" />
+      <Path d="M50 42 L50 48 M36 46 L33 51 M64 46 L67 51" stroke={AMBD} strokeWidth="2.6" strokeLinecap="round" />
+      <Path d="M28 46 L14 46 M20 39 L13 46 L20 53" fill="none" stroke={REDD} strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round" />
+      <Circle cx="33" cy="42" r="2.2" fill={GRAY} />
+      <Circle cx="67" cy="42" r="2.2" fill={GRAY} />
+      {sigStar(84, 80, 4)}
+    </G>,
+    {shadow: [50, 82, 28] }
+  ),
+  morning: scene(
+    <G>
+      <Path d="M28 66 A22 22 0 0 1 72 66 Z" fill="url(#sunG)" stroke={AMBD} strokeWidth="2.6" strokeLinejoin="round" />
+      <Ellipse cx="41" cy="52" rx="6" ry="4" fill="#FFFFFF" opacity="0.5" transform="rotate(-20 41 52)" />
+      <Path d="M50 34 L50 26 M33 40 L27 34 M67 40 L73 34 M24 52 L16 50 M76 52 L84 50" stroke={AMBD} strokeWidth="3" strokeLinecap="round" />
+      <Path d="M14 66 Q50 58 86 66 L86 72 L14 72 Z" fill="#84DE82" stroke={GREEND} strokeWidth="2" strokeLinejoin="round" />
+      <Path d="M20 30 Q24 26 28 30 M72 24 Q76 20 80 24" fill="none" stroke={INKD} strokeWidth="2" strokeLinecap="round" />
+      {miniFlower(26, 78)}
+      {miniFlower(74, 79, '#FFFFFF')}
+    </G>,
+    {shadow: [50, 84, 30] }
+  ),
+  evening: scene(
+    <G>
+      <Path d="M74 10 Q58 18 58 32 Q58 44 72 48 Q62 40 62 28 Q62 17 74 10 Z" fill={YEL} stroke={AMBD} strokeWidth="2" strokeLinejoin="round" />
+      <Rect x="24" y="48" width="44" height="32" rx="3" fill="#FFF3D6" stroke={INK} strokeWidth="2.4" />
+      <Path d="M18 50 L46 32 L74 50 Z" fill={REDD} stroke={INK} strokeWidth="2.4" strokeLinejoin="round" />
+      <Rect x="42" y="62" width="10" height="18" rx="2" fill={WOOD} stroke={INK} strokeWidth="2" />
+      <Rect x="29" y="56" width="9" height="9" rx="1.5" fill={YEL} stroke={INK} strokeWidth="1.8" />
+      <Rect x="55" y="56" width="9" height="9" rx="1.5" fill={YEL} stroke={INK} strokeWidth="1.8" />
+      <Line x1="33.5" y1="56" x2="33.5" y2="65" stroke={INK} strokeWidth="1.2" />
+      <Line x1="59.5" y1="56" x2="59.5" y2="65" stroke={INK} strokeWidth="1.2" />
+      {spark(16, 24, 3, '#FFECA6')}
+      {spark(88, 52, 2.6, '#FFECA6')}
+    </G>,
+    {night: true, shadow: [46, 84, 30] }
+  ),
+  nowClock: scene(
+    <G>
+      <Circle cx="50" cy="52" r="30" fill="#FFFFFF" stroke={AMB} strokeWidth="5" />
+      <Circle cx="50" cy="52" r="30" fill="none" stroke={INK} strokeWidth="1.6" opacity="0.35" />
+      <Circle cx="50" cy="29" r="2.2" fill={INKD} />
+      <Circle cx="73" cy="52" r="2.2" fill={INKD} />
+      <Circle cx="50" cy="75" r="2.2" fill={INKD} />
+      <Circle cx="27" cy="52" r="2.2" fill={INKD} />
+      <Line x1="50" y1="52" x2="50" y2="36" stroke={INKD} strokeWidth="4" strokeLinecap="round" />
+      <Line x1="50" y1="52" x2="63" y2="58" stroke={INKD} strokeWidth="4" strokeLinecap="round" />
+      <Line x1="50" y1="52" x2="40" y2="40" stroke={RED} strokeWidth="2.4" strokeLinecap="round" />
+      <Circle cx="50" cy="52" r="3.4" fill={RED} stroke="#FFFFFF" strokeWidth="1.4" />
+      {spark(16, 20, 4)}
+      {spark(85, 18, 3.4)}
+      {spark(88, 74, 3)}
+      {sigStar(14, 72, 4)}
+    </G>,
+    {shadow: [50, 86, 26] }
+  ),
+  yearCal: scene(
+    <G>
+      <Rect x="20" y="16" width="60" height="62" rx="9" fill="#FFFFFF" stroke={INK} strokeWidth="2.6" />
+      <Path d="M20 25 Q20 16 29 16 L71 16 Q80 16 80 25 L80 32 L20 32 Z" fill={GREEN} stroke={GREEND} strokeWidth="2" strokeLinejoin="round" />
+      <Rect x="32" y="10" width="6" height="13" rx="3" fill={INKD} />
+      <Rect x="62" y="10" width="6" height="13" rx="3" fill={INKD} />
+      <Path d="M50 70 L50 44" stroke={AMBD} strokeWidth="3" strokeLinecap="round" />
+      <Ellipse cx="43" cy="48" rx="4" ry="6.5" fill={YEL} stroke={AMBD} strokeWidth="1.8" transform="rotate(-24 43 48)" />
+      <Ellipse cx="57" cy="48" rx="4" ry="6.5" fill={YEL} stroke={AMBD} strokeWidth="1.8" transform="rotate(24 57 48)" />
+      <Ellipse cx="44" cy="57" rx="4" ry="6.5" fill={YEL} stroke={AMBD} strokeWidth="1.8" transform="rotate(-24 44 57)" />
+      <Ellipse cx="56" cy="57" rx="4" ry="6.5" fill={YEL} stroke={AMBD} strokeWidth="1.8" transform="rotate(24 56 57)" />
+      <Ellipse cx="50" cy="41" rx="4" ry="7" fill={YEL} stroke={AMBD} strokeWidth="1.8" />
+      <Path d="M50 70 Q40 64 36 70 M50 70 Q60 64 64 70" fill="none" stroke={GREEND} strokeWidth="2.4" strokeLinecap="round" />
+    </G>,
+    {shadow: [50, 82, 28] }
+  ),
+  monthCal: scene(
+    <G>
+      <Rect x="20" y="16" width="60" height="62" rx="9" fill="#FFFFFF" stroke={INK} strokeWidth="2.6" />
+      <Path d="M20 25 Q20 16 29 16 L71 16 Q80 16 80 25 L80 32 L20 32 Z" fill={PURPLE} stroke="#8A6FD0" strokeWidth="2" strokeLinejoin="round" />
+      <Rect x="32" y="10" width="6" height="13" rx="3" fill={INKD} />
+      <Rect x="62" y="10" width="6" height="13" rx="3" fill={INKD} />
+      <Path d="M62 40 Q46 46 46 58 Q46 68 60 71 Q52 64 52 56 Q52 47 62 40 Z" fill={YEL} stroke={AMBD} strokeWidth="2.2" strokeLinejoin="round" />
+      {star5(66, 46, 3.6, AMB)}
+      <Circle cx="36" cy="66" r="2.2" fill={GRAY} />
+      <Circle cx="66" cy="66" r="2.2" fill={GRAY} />
+    </G>,
+    {shadow: [50, 82, 28] }
+  ),
+  weekCal: scene(
+    <G>
+      <Rect x="14" y="18" width="72" height="56" rx="9" fill="#FFFFFF" stroke={INK} strokeWidth="2.6" />
+      <Path d="M14 27 Q14 18 23 18 L77 18 Q86 18 86 27 L86 33 L14 33 Z" fill={BLUE} stroke={BLUED} strokeWidth="2" strokeLinejoin="round" />
+      <Rect x="26" y="12" width="6" height="13" rx="3" fill={INKD} />
+      <Rect x="68" y="12" width="6" height="13" rx="3" fill={INKD} />
+      {[0, 1, 2, 3].map((i) => (
+        <Rect key={'a' + i} x={20 + i * 16} y="40" width="12" height="12" rx="3" fill="#EFF6FF" stroke={GRAY} strokeWidth="1.6" />
+      ))}
+      {[0, 1, 2].map((i) => (
+        <Rect key={'b' + i} x={20 + i * 16} y="56" width="12" height="12" rx="3" fill="#EFF6FF" stroke={GRAY} strokeWidth="1.6" />
+      ))}
+      <Rect x="68" y="56" width="12" height="12" rx="3" fill="#FFF3D6" stroke={AMBD} strokeWidth="1.8" />
+      {star5(74, 62, 4, AMB)}
+      <Circle cx="26" cy="46" r="1.8" fill={BLUED} />
+      <Circle cx="42" cy="46" r="1.8" fill={BLUED} />
+      <Circle cx="58" cy="46" r="1.8" fill={BLUED} />
+    </G>,
+    {shadow: [50, 80, 32] }
+  ),
+  clock: scene(
+    <G>
+      <Ellipse cx="28" cy="20" rx="9" ry="6" fill={AMB} stroke={INK} strokeWidth="2.2" transform="rotate(-30 28 20)" />
+      <Ellipse cx="72" cy="20" rx="9" ry="6" fill={AMB} stroke={INK} strokeWidth="2.2" transform="rotate(30 72 20)" />
+      <Circle cx="50" cy="54" r="29" fill="#FFFFFF" stroke={REDD} strokeWidth="5" />
+      <Circle cx="50" cy="31" r="2.2" fill={INKD} />
+      <Circle cx="73" cy="54" r="2.2" fill={INKD} />
+      <Circle cx="50" cy="77" r="2.2" fill={INKD} />
+      <Circle cx="27" cy="54" r="2.2" fill={INKD} />
+      <Line x1="50" y1="54" x2="50" y2="38" stroke={INKD} strokeWidth="4.4" strokeLinecap="round" />
+      <Line x1="50" y1="54" x2="66" y2="54" stroke={INKD} strokeWidth="4.4" strokeLinecap="round" />
+      <Circle cx="50" cy="54" r="3.6" fill={REDD} stroke="#FFFFFF" strokeWidth="1.4" />
+      <Path d="M34 80 L30 88 M66 80 L70 88" stroke={INK} strokeWidth="3.4" strokeLinecap="round" />
+      {sigStar(84, 44, 4)}
+    </G>,
+    {shadow: [50, 90, 26] }
+  ),
+
+  // ---------- Trường học ----------
+  teacher: scene(
+    <G>
+      <Rect x="8" y="10" width="84" height="52" rx="6" fill="#3E7C59" stroke={INK} strokeWidth="2.4" />
+      <Path d="M16 24 L44 24 M16 34 L38 34 M16 44 L48 44" stroke="#FFFFFF" strokeWidth="2.6" strokeLinecap="round" opacity="0.85" />
+      <Rect x="66" y="56" width="14" height="4" rx="2" fill="#FFFFFF" opacity="0.9" />
+      {kid({
+        shirt: '#33608F', pants: '#5A4736', shoes: INKD, x: 50, s: 0.92,
+        arms: (
+          <G fill="none" stroke="#F6C48F" strokeWidth="6" strokeLinecap="round">
+            <Path d="M38 50 Q31 58 30 66" />
+            <Path d="M62 48 Q72 40 76 30" />
+          </G>
+        ),
+        extra: (
+          <G>
+            <Rect x="37.5" y="25" width="10" height="9" rx="3.5" fill="none" stroke={INKD} strokeWidth="2" />
+            <Rect x="52.5" y="25" width="10" height="9" rx="3.5" fill="none" stroke={INKD} strokeWidth="2" />
+            <Line x1="47.5" y1="28" x2="52.5" y2="28" stroke={INKD} strokeWidth="2" />
+            <Line x1="76" y1="30" x2="88" y2="16" stroke={WOODD} strokeWidth="3" strokeLinecap="round" />
+            {star5(50, 52, 2.8, YEL)}
+          </G>
+        ),
+      })}
+    </G>,
+    {shadow: [50, 88, 20] }
+  ),
+  student: scene(
+    kid({
+      shirt: GREEN, pants: '#5E8FD8', shoes: '#FFFFFF', hair: 'cap', capC: REDD, scarf: true,
+      arms: (
+        <G fill="none" stroke="#F6C48F" strokeWidth="6" strokeLinecap="round">
+          <Path d="M38 50 Q34 58 36 64" />
+          <Path d="M62 50 Q66 58 64 64" />
+        </G>
+      ),
+      extra: (
+        <G>
+          <Rect x="27" y="44" width="9" height="20" rx="4" fill={PURPLE} stroke={INK} strokeWidth="2" />
+          <Rect x="64" y="44" width="9" height="20" rx="4" fill={PURPLE} stroke={INK} strokeWidth="2" />
+          <Path d="M36 58 L50 62 L64 58 L64 72 L50 76 L36 72 Z" fill="#FFFFFF" stroke={INK} strokeWidth="2.2" strokeLinejoin="round" />
+          <Line x1="50" y1="62" x2="50" y2="76" stroke={INK} strokeWidth="1.8" />
+          <Path d="M40 64 L46 65.5 M54 65.5 L60 64 M40 68 L46 69.5 M54 69.5 L60 68" stroke={GRAY} strokeWidth="1.8" strokeLinecap="round" />
+        </G>
+      ),
+    }),
+    {shadow: [50, 88, 20] }
+  ),
+  school: scene(
+    <G>
+      <Line x1="50" y1="6" x2="50" y2="20" stroke={INK} strokeWidth="2.6" strokeLinecap="round" />
+      <Path d="M50 6 L64 10 L50 15 Z" fill={RED} stroke={REDD} strokeWidth="1.8" strokeLinejoin="round" />
+      <Path d="M14 34 L50 18 L86 34 Z" fill={REDD} stroke={INK} strokeWidth="2.4" strokeLinejoin="round" />
+      <Rect x="20" y="34" width="60" height="46" rx="3" fill="#FFF3D6" stroke={INK} strokeWidth="2.4" />
+      <Circle cx="50" cy="44" r="6" fill="#FFFFFF" stroke={INK} strokeWidth="2" />
+      <Line x1="50" y1="44" x2="50" y2="40" stroke={INKD} strokeWidth="1.8" strokeLinecap="round" />
+      <Line x1="50" y1="44" x2="53.5" y2="44" stroke={INKD} strokeWidth="1.8" strokeLinecap="round" />
+      <Rect x="43" y="60" width="14" height="20" rx="2" fill={WOOD} stroke={INK} strokeWidth="2" />
+      <Circle cx="54" cy="70" r="1.6" fill={INKD} />
+      <Rect x="26" y="54" width="11" height="11" rx="2" fill={BLUE} stroke={INK} strokeWidth="1.8" />
+      <Rect x="63" y="54" width="11" height="11" rx="2" fill={BLUE} stroke={INK} strokeWidth="1.8" />
+      <Line x1="31.5" y1="54" x2="31.5" y2="65" stroke={INK} strokeWidth="1.2" />
+      <Line x1="68.5" y1="54" x2="68.5" y2="65" stroke={INK} strokeWidth="1.2" />
+      {sigStar(84, 68, 3.6)}
+    </G>,
+    {shadow: [50, 84, 34] }
+  ),
+  hanyu: scene(
+    <G>
+      <Path d="M14 18 Q14 12 22 12 L78 12 Q86 12 86 20 L86 52 Q86 60 78 60 L44 60 L30 74 L32 60 L22 60 Q14 60 14 52 Z" fill="#FFFFFF" stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
+      <G fill="none" stroke={INKD} strokeWidth="4.6" strokeLinecap="round" strokeLinejoin="round">
+        <Path d="M30 22 L34 28" />
+        <Path d="M31 34 L35 40" />
+        <Path d="M28 48 Q34 46 39 42" />
+        <Path d="M44 24 L74 24 Q70 36 62 42" />
+        <Path d="M62 24 Q58 42 44 50" />
+        <Path d="M62 36 Q70 44 76 48" />
+      </G>
+      <Circle cx="24" cy="22" r="2" fill={AMB} />
+      <Circle cx="76" cy="22" r="2" fill={AMB} />
+      {sigStar(84, 78, 4.2)}
+      {spark(14, 82, 3)}
+    </G>,
+    {shadow: [50, 82, 30] }
+  ),
+  vietnam: scene(
+    <G>
+      <Line x1="24" y1="10" x2="24" y2="88" stroke={INKD} strokeWidth="3.6" strokeLinecap="round" />
+      <Circle cx="24" cy="9" r="3.4" fill={AMB} stroke={INK} strokeWidth="1.6" />
+      <Path d="M24 14 Q52 8 84 16 L84 52 Q52 44 24 50 Z" fill="#E84536" stroke={REDD} strokeWidth="2.4" strokeLinejoin="round" />
+      {star5(54, 31, 11, YEL)}
+      <Path d="M24 84 L34 84 L29 78 Z" fill={INKD} />
+    </G>,
+    {shadow: [48, 90, 28] }
+  ),
+  china: scene(
+    <G>
+      <Line x1="24" y1="10" x2="24" y2="88" stroke={INKD} strokeWidth="3.6" strokeLinecap="round" />
+      <Circle cx="24" cy="9" r="3.4" fill={AMB} stroke={INK} strokeWidth="1.6" />
+      <Path d="M24 14 Q52 8 84 16 L84 52 Q52 44 24 50 Z" fill="#E84536" stroke={REDD} strokeWidth="2.4" strokeLinejoin="round" />
+      {star5(38, 28, 7, YEL)}
+      {star5(52, 20, 3.2, YEL)}
+      {star5(57, 27, 3.2, YEL)}
+      {star5(57, 36, 3.2, YEL)}
+      {star5(52, 43, 3.2, YEL)}
+      <Path d="M24 84 L34 84 L29 78 Z" fill={INKD} />
+    </G>,
+    {shadow: [48, 90, 28] }
+  ),
+  lesson: scene(
+    <G>
+      <Path d="M50 30 Q34 22 18 28 L18 72 Q34 66 50 74 Q66 66 82 72 L82 28 Q66 22 50 30 Z" fill="#FFFFFF" stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
+      <Line x1="50" y1="30" x2="50" y2="74" stroke={INK} strokeWidth="2" />
+      <Path d="M25 38 Q35 34 44 37 M25 48 Q35 44 44 47 M25 58 Q35 54 44 57" fill="none" stroke={GRAY} strokeWidth="2.2" strokeLinecap="round" />
+      <Path d="M56 37 Q65 34 75 38 M56 47 Q65 44 75 48 M56 57 Q65 54 75 58" fill="none" stroke={GRAY} strokeWidth="2.2" strokeLinecap="round" />
+      <Path d="M18 28 Q34 22 50 30 Q66 22 82 28 L82 22 Q66 16 50 24 Q34 16 18 22 Z" fill={BLUE} stroke={BLUED} strokeWidth="2" strokeLinejoin="round" />
+      <Circle cx="76" cy="72" r="11" fill="#FFFFFF" stroke={AMB} strokeWidth="3.4" />
+      <Line x1="76" y1="72" x2="76" y2="65" stroke={INKD} strokeWidth="2.4" strokeLinecap="round" />
+      <Line x1="76" y1="72" x2="81" y2="74" stroke={INKD} strokeWidth="2.4" strokeLinecap="round" />
+      <Circle cx="76" cy="72" r="1.8" fill={REDD} />
+    </G>,
+    {shadow: [50, 82, 32] }
+  ),
+  homework: scene(
+    <G>
+      <Rect x="24" y="14" width="48" height="62" rx="5" fill="#FFFFFF" stroke={INK} strokeWidth="2.6" />
+      <Path d="M32 28 L64 28 M32 38 L64 38 M32 48 L56 48" stroke={GRAY} strokeWidth="2.4" strokeLinecap="round" />
+      <Circle cx="58" cy="62" r="9" fill={GREEN} stroke={GREEND} strokeWidth="2.2" />
+      <Path d="M53 62 L57 66 L64 57" fill="none" stroke="#FFFFFF" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" />
+      <Path d="M66 78 L86 58 L92 64 L72 84 L62 86 Z" fill={YEL} stroke={INK} strokeWidth="2.2" strokeLinejoin="round" />
+      <Path d="M66 78 L72 84 L62 86 Z" fill={SKIN} stroke={INK} strokeWidth="1.8" strokeLinejoin="round" />
+      <Path d="M86 58 L92 64 L88 68 L82 62 Z" fill={PINK} stroke={INK} strokeWidth="1.8" strokeLinejoin="round" />
+      {sigStar(20, 20, 4)}
+    </G>,
+    {shadow: [50, 82, 28] }
+  ),
+  question: scene(
+    <G>
+      <Path d="M14 18 Q14 12 22 12 L78 12 Q86 12 86 20 L86 52 Q86 60 78 60 L44 60 L30 74 L32 60 L22 60 Q14 60 14 52 Z" fill="#FFFFFF" stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
+      <SvgText x="50" y="52" fontSize="42" fontWeight="bold" fill={AMBD} textAnchor="middle">?</SvgText>
+      {spark(16, 84, 3.2)}
+      {spark(86, 80, 2.8)}
+      {sigStar(88, 30, 3.6)}
+    </G>,
+    {shadow: [50, 82, 30] }
+  ),
+  exam: scene(
+    <G>
+      <Rect x="24" y="12" width="48" height="64" rx="5" fill="#FFFFFF" stroke={INK} strokeWidth="2.6" />
+      <Path d="M32 24 L64 24 M32 33 L64 33 M32 42 L56 42" stroke={GRAY} strokeWidth="2.4" strokeLinecap="round" />
+      <Circle cx="56" cy="60" r="13" fill="none" stroke={REDD} strokeWidth="3.2" />
+      <SvgText x="56" y="67" fontSize="17" fontWeight="bold" fill={REDD} textAnchor="middle">A+</SvgText>
+      <Path d="M66 78 L86 58 L92 64 L72 84 L62 86 Z" fill={BLUE} stroke={INK} strokeWidth="2.2" strokeLinejoin="round" />
+      <Path d="M66 78 L72 84 L62 86 Z" fill={SKIN} stroke={INK} strokeWidth="1.8" strokeLinejoin="round" />
+      <Path d="M86 58 L92 64 L88 68 L82 62 Z" fill={PINK} stroke={INK} strokeWidth="1.8" strokeLinejoin="round" />
+      {sigStar(18, 18, 4)}
+    </G>,
+    {shadow: [50, 82, 28] }
+  ),
+};
+
+export default function Illustration({ icon, size }) {
+  const s = size || 120;
+  const body = ICONS[icon] || ICONS.star;
+  return (
+    <Svg width={s} height={s} viewBox="0 0 100 100">
+      {body}
+    </Svg>
+  );
+}
