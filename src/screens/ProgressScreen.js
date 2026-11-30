@@ -1,15 +1,16 @@
 import React, { useState } from 'react';
-import { Alert, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Alert, ScrollView, Share, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { TOPICS, VOCAB, wordsByTopic } from '../data/vocab';
 import { answerStats, weakestWords } from '../data/mistakes';
 import { GOAL_OPTIONS, currentStreak, bestStreak, last7Days, activityTotals, todayGoalProgress } from '../data/activity';
 import { BADGES, badgesEarned, countGoalDays, countSessions } from '../data/weekly';
 import { REMINDER_HOURS } from '../data/reminder';
 import { todayStr } from '../data/srs';
+import { buildExport, serializeExport, exportSummary, exportFileName } from '../data/export';
 import { checkForUpdate, downloadAndApplyUpdate } from '../updates';
 import { COLORS } from '../theme';
-import { t, topicName, meaningOf } from '../i18n';
-import { displayHanzi } from '../data/script';
+import { t, topicName, meaningOf, LANGUAGES } from '../i18n';
+import { displayHanzi, SCRIPT_OPTIONS } from '../data/script';
 
 const BADGE_KEY = {
   firstWord: 'badgeFirstWord', words10: 'badgeWords10', words50: 'badgeWords50',
@@ -23,7 +24,9 @@ const BADGE_KEY = {
 export default function ProgressScreen({
   learned, quizStats, premium, premiumDays, lang, script,
   activity, mistakes, reminder, soundOn,
-  onOpenPremium, onResetProgress, onSetGoal, onSetReminder, onSetSound,
+  srs, notebook, notes, levelTests, account, dueReminder,
+  onOpenPremium, onResetProgress, onSetGoal, onSetReminder, onSetSound, onSetDueReminder,
+  onPickLang, onPickScript,
 }) {
   const [updateMsg, setUpdateMsg] = useState('');
   const [updateBusy, setUpdateBusy] = useState(false);
@@ -74,6 +77,34 @@ export default function ProgressScreen({
 
   const reminderOn = !!(reminder && reminder.enabled);
   const reminderHour = reminder ? reminder.hour : 19;
+  const dueOn = !!(dueReminder && dueReminder.enabled);
+  const dueHour = dueReminder ? dueReminder.hour : 19;
+
+  // Xuất tiến độ: gom toàn bộ tiến độ của tài khoản hiện tại thành JSON rồi chia sẻ.
+  const handleExport = async () => {
+    const exportObj = buildExport({
+      appVersion: '1.17.0',
+      account: account ? { username: account.username, displayName: account.displayName } : null,
+      lang,
+      script,
+      learned,
+      quizStats,
+      srs: srs || {},
+      mistakes,
+      activity,
+      notebook: notebook || [],
+      notes: notes || {},
+      levelTests: levelTests || {},
+    });
+    try {
+      await Share.share({ title: exportFileName(exportObj.exportedAt), message: serializeExport(exportObj) });
+    } catch (e) {
+      // người dùng hủy chia sẻ — bỏ qua
+    }
+  };
+  const summary = exportSummary({
+    learned, srs: srs || {}, notebook: notebook || [], notes: notes || {}, quizStats,
+  });
 
   return (
     <ScrollView style={styles.wrap} contentContainerStyle={styles.content}>
@@ -96,6 +127,34 @@ export default function ProgressScreen({
               onPress={() => onSetGoal && onSetGoal(g)}
             >
               <Text style={[styles.chipText, goal.goal === g && styles.chipTextOn]}>{g}</Text>
+            </TouchableOpacity>
+          ))}
+        </View>
+      </View>
+
+      <View style={styles.card}>
+        <Text style={styles.title}>{t(lang, 'settingsTitle')}</Text>
+        <Text style={styles.subTitle}>{t(lang, 'language')}</Text>
+        <View style={styles.chipsRow}>
+          {LANGUAGES.map((l) => (
+            <TouchableOpacity
+              key={l.code}
+              style={[styles.chip, lang === l.code && styles.chipOn]}
+              onPress={() => onPickLang && onPickLang(l.code)}
+            >
+              <Text style={[styles.chipText, lang === l.code && styles.chipTextOn]}>{l.nativeName}</Text>
+            </TouchableOpacity>
+          ))}
+        </View>
+        <Text style={styles.subTitle}>{t(lang, 'scriptLabel')}</Text>
+        <View style={styles.chipsRow}>
+          {SCRIPT_OPTIONS.map((o) => (
+            <TouchableOpacity
+              key={o.id}
+              style={[styles.chip, script === o.id && styles.chipOn]}
+              onPress={() => onPickScript && onPickScript(o.id)}
+            >
+              <Text style={[styles.chipText, script === o.id && styles.chipTextOn]}>{t(lang, o.labelKey)}</Text>
             </TouchableOpacity>
           ))}
         </View>
@@ -225,6 +284,41 @@ export default function ProgressScreen({
           <Text style={styles.premiumBtnText}>{'⭐ ' + t(lang, 'premiumOpen')}</Text>
         </TouchableOpacity>
         <Text style={styles.note}>{t(lang, 'premiumNote')}</Text>
+      </View>
+
+      <View style={styles.card}>
+        <Text style={styles.title}>{t(lang, 'dueReminderTitle')}</Text>
+        <Text style={styles.line}>{dueOn ? t(lang, 'reminderOn') : t(lang, 'reminderOff')}</Text>
+        <Text style={styles.subTitle}>{t(lang, 'reminderHour')}</Text>
+        <View style={styles.chipsRow}>
+          {REMINDER_HOURS.map((h) => (
+            <TouchableOpacity
+              key={h}
+              style={[styles.chip, dueHour === h && styles.chipOn]}
+              onPress={() => onSetDueReminder && onSetDueReminder({ enabled: true, hour: h, minute: 0 })}
+            >
+              <Text style={[styles.chipText, dueHour === h && styles.chipTextOn]}>{h}:00</Text>
+            </TouchableOpacity>
+          ))}
+        </View>
+        <TouchableOpacity
+          style={[styles.premiumBtn, dueOn && styles.offBtn]}
+          onPress={() => onSetDueReminder && onSetDueReminder({ enabled: !dueOn, hour: dueHour, minute: 0 })}
+        >
+          <Text style={styles.premiumBtnText}>{dueOn ? t(lang, 'reminderOff') : t(lang, 'reminderOn')}</Text>
+        </TouchableOpacity>
+        <Text style={styles.note}>{t(lang, 'dueReminderNote')}</Text>
+      </View>
+
+      <View style={styles.card}>
+        <Text style={styles.title}>{t(lang, 'exportTitle')}</Text>
+        <Text style={styles.line}>
+          {t(lang, 'exportSummary', { words: summary.learnedCount, srs: summary.srsCount, notebook: summary.notebookCount, notes: summary.notesCount })}
+        </Text>
+        <TouchableOpacity style={styles.updateBtn} onPress={handleExport}>
+          <Text style={styles.updateBtnText}>{'📤 ' + t(lang, 'exportBtn')}</Text>
+        </TouchableOpacity>
+        <Text style={styles.note}>{t(lang, 'exportNote')}</Text>
       </View>
 
       <TouchableOpacity style={styles.resetBtn} onPress={confirmReset}>

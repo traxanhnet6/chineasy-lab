@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { FlatList, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { filterByLearned, searchWords, TOPICS, wordsByTopic } from '../data/vocab';
+import { getNote } from '../data/notes';
 import { COLORS } from '../theme';
 import Illustration from '../components/Illustration';
 import { speakHanzi } from '../speech';
@@ -13,10 +14,12 @@ const LEARNED_FILTERS = [
   { id: 'learned', key: 'filterLearned' },
 ];
 
-export default function WordListScreen({ learned, lang, script, onToggleLearned, onOpenFlashcards }) {
+export default function WordListScreen({ learned, lang, script, notes, onSaveNote, onToggleLearned, onOpenFlashcards }) {
   const [topic, setTopic] = useState('all');
   const [query, setQuery] = useState('');
   const [learnedFilter, setLearnedFilter] = useState('all');
+  const [noteEditId, setNoteEditId] = useState(null);
+  const [noteDraft, setNoteDraft] = useState('');
 
   const words = useMemo(() => {
     const base = wordsByTopic(topic);
@@ -75,7 +78,10 @@ export default function WordListScreen({ learned, lang, script, onToggleLearned,
         data={words}
         keyExtractor={(w) => w.id}
         ListEmptyComponent={<Text style={styles.empty}>{t(lang, 'noResults')}</Text>}
-        renderItem={({ item }) => (
+        renderItem={({ item }) => {
+          const note = getNote(notes, item.id);
+          const editing = noteEditId === item.id;
+          return (
           <View style={styles.card}>
             <Illustration icon={item.icon} size={56} />
             <View style={styles.cardMid}>
@@ -87,9 +93,39 @@ export default function WordListScreen({ learned, lang, script, onToggleLearned,
                   {displayHanzi(item.example.zh, script)} — {exampleOf(item, lang).text}
                 </Text>
               )}
+              {!!note && !editing && <Text style={styles.noteLine}>📝 {note}</Text>}
+              {editing ? (
+                <View>
+                  <TextInput
+                    style={styles.noteInput}
+                    placeholder={t(lang, 'notePlaceholder')}
+                    placeholderTextColor={COLORS.muted}
+                    value={noteDraft}
+                    onChangeText={setNoteDraft}
+                    multiline
+                  />
+                  <TouchableOpacity
+                    style={styles.noteSaveBtn}
+                    onPress={() => {
+                      if (onSaveNote) onSaveNote(item.id, noteDraft);
+                      setNoteEditId(null);
+                    }}
+                  >
+                    <Text style={styles.noteSaveText}>{t(lang, 'noteSave')}</Text>
+                  </TouchableOpacity>
+                </View>
+              ) : null}
             </View>
             <TouchableOpacity style={styles.iconBtn} onPress={() => speakHanzi(item.hanzi)}>
               <Text style={styles.iconBtnText}>🔊</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={styles.iconBtn}
+              onPress={() => {
+                if (editing) { setNoteEditId(null); } else { setNoteEditId(item.id); setNoteDraft(note); }
+              }}
+            >
+              <Text style={styles.iconBtnText}>✏️</Text>
             </TouchableOpacity>
             <TouchableOpacity style={styles.iconBtn} onPress={() => onToggleLearned(item.id)}>
               <Text style={[styles.iconBtnText, learned[item.id] && styles.learnedOn]}>
@@ -97,7 +133,8 @@ export default function WordListScreen({ learned, lang, script, onToggleLearned,
               </Text>
             </TouchableOpacity>
           </View>
-        )}
+          );
+        }}
       />
     </View>
   );
@@ -141,6 +178,17 @@ const styles = StyleSheet.create({
   pinyin: { fontSize: 15, color: COLORS.accent, marginTop: 2 },
   meaning: { fontSize: 15, color: COLORS.text, marginTop: 2 },
   example: { fontSize: 13, color: COLORS.muted, marginTop: 4, lineHeight: 18 },
+  noteLine: { fontSize: 13, color: COLORS.brown, marginTop: 4, lineHeight: 18 },
+  noteInput: {
+    backgroundColor: COLORS.bg, borderRadius: 10, borderWidth: 1, borderColor: COLORS.border,
+    paddingHorizontal: 10, paddingVertical: 8, fontSize: 15, color: COLORS.text,
+    marginTop: 6, minHeight: 44, textAlignVertical: 'top',
+  },
+  noteSaveBtn: {
+    backgroundColor: COLORS.accent, borderRadius: 10, paddingVertical: 8,
+    alignItems: 'center', marginTop: 6,
+  },
+  noteSaveText: { color: '#4A2C17', fontSize: 14, fontWeight: 'bold' },
   iconBtn: { padding: 8 },
   iconBtnText: { fontSize: 22, color: COLORS.muted },
   learnedOn: { color: COLORS.ok, fontWeight: 'bold' },

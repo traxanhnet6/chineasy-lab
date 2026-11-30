@@ -21,6 +21,8 @@ const KEY_NOTEBOOK = 'chineasylab.notebook.v1';
 const KEY_LEVELTEST = 'chineasylab.leveltest.v1';
 const KEY_REMINDER = 'chineasylab.reminder.v1';
 const KEY_SOUND = 'chineasylab.sound.v1';
+const KEY_NOTES = 'chineasylab.notes.v1';
+const KEY_DUEREMINDER = 'chineasylab.duereminder.v1';
 
 const EMPTY_QUIZ = { plays: 0, correct: 0, total: 0, best: 0 };
 
@@ -54,6 +56,10 @@ function notebookKey(accountId) {
 
 function levelTestKey(accountId) {
   return accountId ? KEY_LEVELTEST + '.' + accountId : KEY_LEVELTEST;
+}
+
+function notesKey(accountId) {
+  return accountId ? KEY_NOTES + '.' + accountId : KEY_NOTES;
 }
 
 // ---------- Tiến độ học (theo tài khoản) ----------
@@ -197,6 +203,43 @@ export async function saveLevelTests(map, accountId) {
   } catch (e) {}
 }
 
+// ---------- Ghi chú cá nhân từng từ (theo tài khoản) ----------
+// Ghi chú là nội dung người dùng tự viết: resetProgress KHÔNG xóa ghi chú;
+// chỉ xóa khi xóa hẳn tài khoản (deleteAccountData).
+
+export async function loadNotes(accountId) {
+  try {
+    const raw = await AsyncStorage.getItem(notesKey(accountId));
+    const map = raw ? JSON.parse(raw) : {};
+    return map && typeof map === 'object' ? map : {};
+  } catch (e) {
+    return {};
+  }
+}
+
+export async function saveNotes(map, accountId) {
+  try {
+    await AsyncStorage.setItem(notesKey(accountId), JSON.stringify(map || {}));
+  } catch (e) {}
+}
+
+// ---------- Nhắc ôn từ đến hạn (cài đặt chung) ----------
+
+export async function loadDueReminder() {
+  try {
+    const raw = await AsyncStorage.getItem(KEY_DUEREMINDER);
+    return raw ? JSON.parse(raw) : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+export async function saveDueReminder(reminder) {
+  try {
+    await AsyncStorage.setItem(KEY_DUEREMINDER, JSON.stringify(reminder || {}));
+  } catch (e) {}
+}
+
 // ---------- Nhắc học hằng ngày (cài đặt chung) ----------
 
 export async function loadReminder() {
@@ -311,6 +354,6 @@ export async function saveSession(accountId) {
 // Xóa hẳn một tài khoản: bản ghi tài khoản + tiến độ riêng của tài khoản đó.
 export async function deleteAccountData(accountId) {
   try {
-    await AsyncStorage.multiRemove([learnedKey(accountId), quizKey(accountId), srsKey(accountId), scriptKey(accountId), mistakesKey(accountId), activityKey(accountId), notebookKey(accountId), levelTestKey(accountId)]);
+    await AsyncStorage.multiRemove([learnedKey(accountId), quizKey(accountId), srsKey(accountId), scriptKey(accountId), mistakesKey(accountId), activityKey(accountId), notebookKey(accountId), levelTestKey(accountId), notesKey(accountId)]);
   } catch (e) {}
 }

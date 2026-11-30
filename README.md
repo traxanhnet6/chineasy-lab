@@ -1,4 +1,4 @@
-# Chineasy Lab v1.16
+# Chineasy Lab v1.17
 
 Ứng dụng Android học tiếng Trung qua hình ảnh — React Native + Expo.
 **Đường học chính Việt → Trung dành cho người Việt** (có thêm tiếng Anh, Trung, Hàn, Nhật).
@@ -26,6 +26,33 @@ phục vụ vòng **học → ôn ngắt quãng**. Phương pháp đầy đủ:
 
 Mọi bài học đều đi theo vòng: **xem hình/câu chuyện → nghe → tự nhớ → luyện →
 kiểm tra → ôn lại theo lịch**. (Trong ứng dụng: Hướng dẫn mục 12, đủ 5 tiếng.)
+
+## Tính năng mới v1.17 (12 tính năng vòng 3 — đều miễn phí)
+
+- **Thẻ ghi nhớ kiểu Anki**: lật thẻ, tự chấm Quên / Nhớ khó / Nhớ / Dễ — nút hiện
+  khoảng cách ôn dự kiến, lịch SRS tự giãn; hàng đợi gồm từ đến hạn + tối đa
+  10 thẻ mới mỗi ngày *(số tạm, chờ chủ app chốt)*.
+- **Phim ngắn tự vẽ**: 2 phim hoạt hình vẽ ngay trong app (cảnh minh họa SVG +
+  chuyển động nhẹ — *không phải video quay thật*), phụ đề chạy theo từng dòng,
+  chạm vào từ trong phụ đề để xem nghĩa + nghe phát âm.
+- **Nghe chép chính tả**: nghe câu ví dụ, gõ lại chữ Hán hoặc Pinyin, chấm ngay
+  (bỏ dấu câu khi chấm chữ Hán; Pinyin chấm khoan dung bỏ dấu thanh).
+- **Ghép câu từ mảnh từ**: chạm các mảnh theo đúng thứ tự để xếp lại thành câu đúng.
+- **Từ điển tra nhanh**: tra chữ / Pinyin / nghĩa trên từ vựng + gạch + chữ ghép +
+  sổ tay; màn chi tiết hiện bộ phận trong chữ, chữ ghép và ô ghi chú cá nhân.
+- **Bộ thủ nâng cao**: 28 chữ phức tạp ghép từ nhiều thành phần (40 thành phần mới
+  + gạch cơ bản), ghi rõ cấu trúc trái–phải / trên–dưới / bao quanh, kèm trò ghép chữ.
+- **Báo cáo tuần**: tổng hợp 7 ngày — từ mới, độ chính xác, lượt học, ngày đạt mục
+  tiêu, chuỗi ngày, so với 7 ngày trước và các từ hay sai nhất.
+- **Chế độ trẻ em**: hình to, ít chữ, màu tươi — chạm hình để nghe + đố vui chọn hình.
+- **Ghi chú cá nhân từng từ**: nút ✏️ ở danh sách từ và trong từ điển, lưu theo tài
+  khoản (tối đa 200 ký tự/từ — *số tạm*); xóa tiến độ không xóa ghi chú.
+- **Xuất tiến độ ra tệp JSON**: ở màn Tiến độ, gom toàn bộ tiến độ của tài khoản
+  hiện tại thành tệp JSON để lưu/chia sẻ (định dạng `chineasy-lab-progress` v1).
+- **Nhắc ôn từ sắp quên theo giờ**: thông báo cục bộ theo giờ chọn, nội dung ghi số
+  từ đến hạn tại lúc đặt lịch (đặt lại mỗi lần mở app).
+- **Âm gần giống nhau**: 7 nhóm cặp từ dễ nhầm (zh/ch, n/l, -n/-ng, bật hơi, j/q/x,
+  ü/u, cùng âm khác thanh) — xem cặp từ rồi nghe chọn từ đúng.
 
 ## Tính năng mới v1.16
 
@@ -116,6 +143,18 @@ src/data/srs.js                 Ôn lặp lại ngắt quãng (SM-2 rút gọn)
 src/data/strokes.js             Luyện viết nét chữ: 19 chữ, nét vẽ theo thứ tự viết
 src/data/speed.js               Trò chơi đua tốc độ 30 giây
 src/data/accounts.js            Logic tài khoản (băm SHA-256, kiểm tra đăng ký)
+src/data/anki.js                Thẻ ghi nhớ kiểu Anki (chấm 4 mức, giới hạn thẻ mới/ngày)
+src/data/films.js               Phim ngắn hoạt hình tự vẽ + phụ đề bấm từ
+src/data/dictation.js           Nghe chép chính tả (chữ Hán / Pinyin)
+src/data/sentence.js            Trò ghép câu từ mảnh từ
+src/data/dictionary.js          Từ điển tra nhanh (từ vựng + gạch + chữ ghép + sổ tay)
+src/data/radicals.js            Bộ thủ nâng cao: chữ phức tạp + cấu trúc + trò ghép
+src/data/report.js              Báo cáo tuần (7 ngày + so sánh tuần trước)
+src/data/kids.js                Chế độ trẻ em (hình to, màu tươi)
+src/data/notes.js               Ghi chú cá nhân từng từ
+src/data/export.js              Xuất tiến độ ra JSON
+src/data/duereminder.js         Nhắc ôn từ đến hạn theo giờ
+src/data/confusables.js         Nhóm từ âm gần giống nhau (cặp dễ nhầm)
 src/i18n/                       5 thứ tiếng: giao diện + nghĩa + câu ví dụ + gợi nhớ
 src/components/Illustration.js  Minh họa vector tự vẽ (138 hình)
 src/screens/                    WordList / Flashcard / LearnHub / Path / Story / Blocks /

@@ -679,6 +679,31 @@ const extraMod = await loadAsEsm('src/data/extra.js', 'extra.mjs', [
   ["from './path'", "from './path.mjs'"],
 ]);
 const reminderMod = await loadAsEsm('src/data/reminder.js', 'reminder.mjs');
+const ankiMod = await loadAsEsm('src/data/anki.js', 'anki.mjs', [
+  ["from './srs'", "from './srs.mjs'"],
+]);
+const filmsMod = await loadAsEsm('src/data/films.js', 'films.mjs');
+const dictationMod = await loadAsEsm('src/data/dictation.js', 'dictation.mjs', [
+  ["from './typing'", "from './typing.mjs'"],
+]);
+const sentenceMod = await loadAsEsm('src/data/sentence.js', 'sentence.mjs');
+const dictionaryMod = await loadAsEsm('src/data/dictionary.js', 'dictionary.mjs', [
+  ["from './vocab'", "from './vocab.mjs'"],
+  ["from './blocks'", "from './blocks.mjs'"],
+]);
+const radicalsMod = await loadAsEsm('src/data/radicals.js', 'radicals.mjs');
+const reportMod = await loadAsEsm('src/data/report.js', 'report.mjs', [
+  ["from './srs'", "from './srs.mjs'"],
+  ["from './activity'", "from './activity.mjs'"],
+  ["from './mistakes'", "from './mistakes.mjs'"],
+]);
+const kidsMod = await loadAsEsm('src/data/kids.js', 'kids.mjs');
+const notesMod = await loadAsEsm('src/data/notes.js', 'notes.mjs');
+const exportMod = await loadAsEsm('src/data/export.js', 'export.mjs');
+const dueReminderMod = await loadAsEsm('src/data/duereminder.js', 'duereminder.mjs', [
+  ["from './reminder'", "from './reminder.mjs'"],
+]);
+const confusablesMod = await loadAsEsm('src/data/confusables.js', 'confusables.mjs');
 
 check('từ hay sai: ghi nhận đúng/sai + xếp từ yếu nhất lên đầu', (() => {
   let m = {};
@@ -875,6 +900,217 @@ check('khóa Pinyin: bài tập nghe chọn thanh có đáp án + 5 lựa chọn
     return qs.length === 10 && qs.every((q) => q.hanzi && q.options.length === 5
       && q.options.includes(q.answer) && q.answer >= 0 && q.answer <= 4);
   })());
+
+// ---------- v1.17: 12 tính năng vòng 3 ----------
+
+// 1) Thẻ ghi nhớ kiểu Anki
+check('Anki: hàng đợi rỗng lịch = đúng số thẻ mới tối đa, toàn thẻ mới',
+  (() => {
+    const q = ankiMod.buildAnkiQueue(VOCAB, {}, {}, '2026-11-30');
+    return q.length === ankiMod.ANKI_NEW_PER_DAY && q.every((x) => x.isNew);
+  })());
+check('Anki: từ đến hạn ôn đứng đầu hàng đợi, không tính là thẻ mới',
+  (() => {
+    const q = ankiMod.buildAnkiQueue(VOCAB,
+      { mao: { due: '2020-01-01', interval: 1 } }, { mao: true }, '2026-11-30');
+    return q.length > 0 && q[0].word.id === 'mao' && q[0].isNew === false;
+  })());
+check('Anki: khoảng cách dự kiến tăng dần again ≤ hard ≤ good < easy',
+  (() => {
+    const p = ankiMod.previewAnkiIntervals(ankiMod.freshAnkiState(), '2026-11-30');
+    return p.again <= p.hard && p.hard <= p.good && p.good < p.easy && p.again === 0;
+  })());
+check('Anki: chấm easy cho ngày hẹn xa hơn chấm good',
+  ankiMod.gradeAnki(ankiMod.freshAnkiState(), 'easy', '2026-11-30').due
+    > ankiMod.gradeAnki(ankiMod.freshAnkiState(), 'good', '2026-11-30').due);
+check('Anki: thống kê lượt — 2/3 nhớ = 67%',
+  (() => {
+    const s = ankiMod.ankiSessionStats(['again', 'good', 'easy']);
+    return s.total === 3 && s.remembered === 2 && s.pct === 67;
+  })());
+
+// 2) Phim ngắn tự vẽ + phụ đề bấm từ
+check('phim ngắn: có 2 phim, mọi dòng phụ đề đủ chữ/Pinyin/Việt/Anh/thời lượng',
+  filmsMod.FILMS.length === 2 && filmsMod.FILMS.every((f) =>
+    filmsMod.filmLines(f).length >= 4
+    && filmsMod.filmLines(f).every((x) => x.line.zh && x.line.pinyin && x.line.vi && x.line.en && x.line.durMs > 0)));
+check('phim ngắn: dòng tại 0ms là dòng đầu, quá thời lượng thì hết phim',
+  (() => {
+    const f = filmsMod.FILMS[0];
+    return filmsMod.filmLineAt(f, 0).flatIndex === 0
+      && filmsMod.filmLineAt(f, filmsMod.filmDurationMs(f) + 1) === null;
+  })());
+check('phim ngắn: tách phụ đề ghép lại đúng nguyên văn, từ trong phim đều có trong từ vựng',
+  (() => {
+    const ids = new Set(VOCAB.map((w) => w.id));
+    const f = filmsMod.FILMS[0];
+    const line = filmsMod.filmLines(f)[0].line.zh;
+    const joined = filmsMod.tokenizeLine(line, VOCAB).map((tk) => tk.text).join('');
+    return joined === line && filmsMod.FILMS.every((x) => filmsMod.filmWordIds(x).every((id) => ids.has(id)));
+  })());
+
+// 3) Nghe chép chính tả
+check('chính tả: lượt 8 câu không trùng từ, chép đúng chữ Hán (kể cả thêm dấu câu) thì qua',
+  (() => {
+    const s = dictationMod.makeDictationSession(VOCAB, 8, rand);
+    return s.length === 8 && new Set(s.map((q) => q.wordId)).size === 8
+      && s.every((q) => dictationMod.checkDictationHanzi(q.zh, q)
+        && dictationMod.checkDictationHanzi(q.zh + '。', q)
+        && !dictationMod.checkDictationHanzi('sai het', q));
+  })());
+check('chính tả: chép Pinyin đúng thì qua, sai thì chặn; tiền tố đúng đếm đúng',
+  (() => {
+    const q = dictationMod.makeDictationSession(VOCAB, 1, rand)[0];
+    const first2 = dictationMod.normalizeHanzi(q.zh).slice(0, 2);
+    return dictationMod.checkDictationPinyin(q.pinyin, q)
+      && !dictationMod.checkDictationPinyin('sai', q)
+      && dictationMod.hanziPrefixMatch(first2, q) === 2
+      && dictationMod.scoreDictation([q], [true]).pct === 100;
+  })());
+
+// 4) Ghép câu từ mảnh từ
+check('ghép câu: mỗi câu 3–9 mảnh, xếp đúng thứ tự thì qua, đảo ngược thì sai',
+  (() => {
+    const s = sentenceMod.makeSentenceSession(VOCAB, 8, rand);
+    return s.length === 8 && s.every((q) =>
+      q.pieces.length >= sentenceMod.MIN_PIECES && q.pieces.length <= sentenceMod.MAX_PIECES
+      && sentenceMod.checkSentence(q.answerIds, q)
+      && !sentenceMod.checkSentence(q.answerIds.slice().reverse(), q));
+  })());
+check('ghép câu: tách câu rồi ghép mảnh lại đúng nguyên văn (bỏ dấu cuối câu)',
+  (() => {
+    const pieces = sentenceMod.splitSentence('我爱我的妈妈。', VOCAB);
+    return pieces.map((p) => p.text).join('') === '我爱我的妈妈';
+  })());
+
+// 5) Từ điển tra nhanh
+check('từ điển: tra chữ/Pinyin/nghĩa đều ra từ, tra rỗng ra rỗng',
+  (() => {
+    const byHanzi = dictionaryMod.lookupDictionary('猫', []);
+    const byPinyin = dictionaryMod.lookupDictionary('mao', []);
+    const empty = dictionaryMod.lookupDictionary('', []);
+    return byHanzi.words.some((w) => w.hanzi === '猫')
+      && byPinyin.words.some((w) => w.hanzi === '猫')
+      && empty.words.length === 0 && empty.blocks.length === 0;
+  })());
+check('từ điển: tra gạch 女 ra gạch, chi tiết từ chứa gạch, sổ tay tra được',
+  (() => {
+    const r = dictionaryMod.lookupDictionary('女', []);
+    // Không từ nào trong 190 từ chứa nguyên chữ 女 (女 là thành phần của 好/妈/姐/妹/奶);
+    // chọn từ chứa gạch 女 theo wordIds của gạch.
+    const nuBlock = blocks.BLOCKS.find((b) => b.char === '女');
+    const wordWithNu = VOCAB.find((w) => nuBlock.wordIds.includes(w.id));
+    const detail = dictionaryMod.wordDetail(wordWithNu);
+    const nb = dictionaryMod.lookupDictionary('test', [{ hanzi: '测', pinyin: 'cè', meaning: 'test word', note: '' }]);
+    return r.blocks.some((b) => b.char === '女')
+      && detail.blocks.some((b) => b.char === '女')
+      && nb.notebook.length === 1;
+  })());
+
+// 6) Bộ thủ nâng cao
+check('bộ thủ nâng cao: mọi chữ phức tạp đủ cấu trúc, thành phần tra được, từ liên kết có thật',
+  (() => {
+    const ids = new Set(VOCAB.map((w) => w.id));
+    return radicalsMod.COMPONENTS.length >= 30 && radicalsMod.ADVANCED_CHARS.length >= 20
+      && radicalsMod.ADVANCED_CHARS.every((c) =>
+        radicalsMod.STRUCTURES.includes(c.structure) && ids.has(c.wordId) && c.parts.length >= 2
+        && c.parts.every((pid) => radicalsMod.componentById(pid) || blocks.blockById(pid)));
+  })());
+check('bộ thủ nâng cao: trò ghép chữ 4 lựa chọn có đáp án, chữ của từ 谢谢 tra được',
+  (() => {
+    const g = radicalsMod.makeAdvancedGame(8, rand);
+    return g.length === 8 && g.every((q) => q.options.length === 4
+      && q.options.some((o) => o.id === q.answerId))
+      && radicalsMod.advancedForWord('xie-xie').some((c) => c.char === '谢');
+  })());
+
+// 7) Báo cáo tuần
+check('báo cáo tuần: tổng hợp đúng 7 ngày + độ chính xác + so sánh tuần trước',
+  (() => {
+    let a = activityMod.emptyActivity();
+    a = activityMod.recordActivity(a, '2026-11-30', { words: 5, answers: 10, correct: 8, sessions: 2 });
+    a = activityMod.recordActivity(a, '2026-11-29', { words: 3, answers: 0, correct: 0, sessions: 1 });
+    a = activityMod.recordActivity(a, '2026-11-20', { words: 1, answers: 0, correct: 0, sessions: 0 });
+    const r = reportMod.weeklyReport(a, {}, VOCAB, '2026-11-30');
+    return r.days.length === 7 && r.current.words === 8 && r.current.sessions === 3
+      && r.current.accuracy === 0.8 && r.previous.words === 1 && r.wordsDelta === 7
+      && r.hasData === true;
+  })());
+check('báo cáo tuần: chưa học gì thì báo chưa có dữ liệu',
+  reportMod.weeklyReport(activityMod.emptyActivity(), {}, VOCAB, '2026-11-30').hasData === false);
+
+// 8) Chế độ trẻ em
+check('trẻ em: chỉ lấy 5 nhóm gần gũi (50 từ), đố chọn hình 3 lựa chọn có đáp án',
+  (() => {
+    const quiz = kidsMod.makeKidsQuiz(VOCAB, 6, rand);
+    return kidsMod.kidsWords(VOCAB).length === 50 && quiz.length === 6
+      && quiz.every((q) => q.options.length === 3 && q.options.some((o) => o.id === q.answerId))
+      && kidsMod.scoreKidsQuiz(quiz, quiz.map((q) => q.answerId)).pct === 100;
+  })());
+
+// 9) Ghi chú cá nhân từng từ
+check('ghi chú: lưu/cắt khoảng trắng/giới hạn 200 ký tự/xóa khi rỗng, không sửa bản cũ',
+  (() => {
+    const n1 = notesMod.setNote({}, 'mao', '  nhớ mèo  ');
+    const n2 = notesMod.setNote(n1, 'gou', 'x'.repeat(300));
+    const n3 = notesMod.setNote(n2, 'mao', '');
+    return notesMod.getNote(n1, 'mao') === 'nhớ mèo'
+      && notesMod.getNote(n2, 'gou').length === notesMod.MAX_NOTE_LEN
+      && notesMod.hasNote(n3, 'mao') === false && notesMod.noteCount(n3) === 1
+      && notesMod.getNote(n1, 'gou') === '';
+  })());
+
+// 10) Xuất tiến độ ra tệp JSON
+check('xuất tiến độ: đúng định dạng + tóm tắt đúng + JSON đọc lại được + tên tệp đúng mẫu',
+  (() => {
+    const e = exportMod.buildExport({
+      appVersion: '1.17.0', learned: { mao: true, gou: true }, srs: { mao: {} },
+      notebook: [{ id: 'x' }], notes: { mao: 'ghi' }, quizStats: { plays: 3, correct: 1, total: 2, best: 50 },
+    });
+    const sum = exportMod.exportSummary(e);
+    const back = JSON.parse(exportMod.serializeExport(e));
+    return e.format === 'chineasy-lab-progress' && e.version === 1
+      && sum.learnedCount === 2 && sum.srsCount === 1 && sum.notebookCount === 1 && sum.notesCount === 1
+      && back.format === e.format
+      && /^chineasy-lab-tien-do-\d{4}-\d{2}-\d{2}\.json$/.test(exportMod.exportFileName(e.exportedAt));
+  })());
+
+// 11) Nhắc ôn từ sắp quên theo giờ
+check('nhắc ôn đến hạn: chuẩn hóa giờ (sai → 19h) + đếm từ đã học đến hạn đúng',
+  (() => {
+    const d = dueReminderMod.normalizeDueReminder(null);
+    const bad = dueReminderMod.normalizeDueReminder({ enabled: true, hour: 999 });
+    const ok = dueReminderMod.normalizeDueReminder({ enabled: true, hour: 7 });
+    const due = dueReminderMod.dueCountOn(VOCAB, {}, { mao: true }, '2026-11-30');
+    const notDue = dueReminderMod.dueCountOn(VOCAB,
+      { mao: { due: '2026-12-05' } }, { mao: true }, '2026-11-30');
+    return d.enabled === false && d.hour === 19 && bad.hour === 19 && ok.hour === 7
+      && due === 1 && notDue === 0;
+  })());
+
+// 12) Nhóm từ âm gần giống nhau
+check('âm gần giống: mọi cặp đều là từ có thật, đố nghe 2 lựa chọn có đáp án, chấm đúng',
+  (() => {
+    const groups = confusablesMod.validGroups(VOCAB);
+    const quiz = confusablesMod.makeConfusableQuiz(VOCAB, 10, rand);
+    return groups.length >= 5 && groups.every((g) => g.pairs.length > 0)
+      && quiz.length >= 5 && quiz.every((q) => q.options.length === 2
+        && q.options.some((o) => o.id === q.answerId))
+      && confusablesMod.scoreConfusable(quiz, quiz.map((q) => q.answerId)).pct === 100;
+  })());
+
+// i18n + Hướng dẫn v1.17 + Premium (12 tính năng mới miễn phí)
+check('chuỗi giao diện v1.17 đủ 5 tiếng + Hướng dẫn 14 đủ 5 tiếng + tính năng mới không khóa Premium',
+  ['vi', 'en', 'zh', 'ko', 'ja'].every((l) => [
+    'learnAnki', 'learnFilm', 'learnDictation', 'learnSentence', 'learnDictionary',
+    'learnRadicals', 'learnReport', 'learnKids', 'learnConfusable', 'ankiTitle', 'gradeGood',
+    'ankiDone', 'filmTitle', 'filmNote', 'dictationTitle', 'sentenceTitle', 'dictTitle',
+    'noteTitle', 'radicalsTitle', 'reportTitle', 'kidsTitle', 'confTitle', 'exportTitle',
+    'exportBtn', 'dueReminderTitle', 'wrongPlain', 'settingsTitle',
+  ].every((k) => typeof i18n.t(l, k) === 'string' && i18n.t(l, k).length > 0)
+    && i18n.guideSections(l).some((sec) => sec && typeof sec.title === 'string' && sec.title.startsWith('14.')))
+  && ['anki', 'film', 'dictation', 'sentence', 'dictionary', 'radicals', 'report', 'kids', 'confusables']
+    .every((v) => !premium.PREMIUM_FEATURES.includes(v)));
 
 console.log(`\nKết quả: ${pass} PASS / ${fail} FAIL`);
 if (fail > 0) process.exit(1);

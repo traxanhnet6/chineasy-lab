@@ -690,7 +690,8 @@ export function filterByLearned(words, learned, mode) {
 }
 
 // Bỏ dấu thanh/dấu tiếng Việt để tìm kiếm dễ hơn (gõ "lao shi" ra 老师, "meo" ra Mèo).
-function stripMarks(s) {
+// Export để dictionary.js dùng chung chuẩn hóa tìm kiếm.
+export function stripMarks(s) {
   return (s || '')
     .toLowerCase()
     .normalize('NFD')

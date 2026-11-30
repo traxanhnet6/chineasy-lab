@@ -1,5 +1,51 @@
 # Chineasy Lab — tiến độ
 
+## 2026-11-30 — bản 1.17: đủ 12 tính năng vòng 3 (đã viết xong mã, CHƯA chạy test)
+
+Theo lệnh Bui 15:08 ngày 2026-11-30 "Làm đủ 12 tính năng vòng 3" (cả 12 đều
+miễn phí, nội dung tự soạn nguyên bản, giao diện + Hướng dẫn đủ 5 tiếng):
+
+- **Thẻ ghi nhớ kiểu Anki** (src/data/anki.js + AnkiScreen): hàng đợi từ đến hạn
+  + tối đa thẻ mới/ngày, chấm 4 mức Quên/Khó/Nhớ/Dễ hiện khoảng cách dự kiến,
+  mức Dễ giãn ×1,3 + 1 ngày; chấm thẻ mới tự đánh dấu đã học.
+- **Phim ngắn tự vẽ** (films.js + FilmScreen): 2 phim hoạt hình vẽ trong app
+  (ghi rõ không phải video quay thật), phụ đề chạy theo, chạm từ tra nghĩa +
+  nghe; xem hết phim ghi lượt học + đưa từ trong phim vào lịch ôn.
+- **Nghe chép chính tả** (dictation.js + DictationScreen): 2 chế độ chữ Hán /
+  Pinyin, chấm ngay, hiện số ký tự đầu đã đúng.
+- **Ghép câu từ mảnh từ** (sentence.js + SentenceScreen): tách câu khớp từ vựng
+  dài nhất, mảnh 3–9, chạm theo thứ tự.
+- **Từ điển tra nhanh** (dictionary.js + DictionaryScreen): tra chữ/Pinyin/nghĩa
+  trên từ vựng + gạch + chữ ghép + sổ tay; chi tiết từ có bộ phận, chữ ghép,
+  ghi chú cá nhân.
+- **Bộ thủ nâng cao** (radicals.js + RadicalScreen): 40 thành phần mới + 28 chữ
+  phức tạp có cấu trúc trái–phải/trên–dưới/bao quanh, xem chữ + trò ghép chữ.
+- **Báo cáo tuần** (report.js + ReportScreen): 7 ngày gần nhất + so sánh 7 ngày
+  trước (từ mới, độ chính xác, lượt học, ngày đạt mục tiêu, từ hay sai nhất).
+- **Chế độ trẻ em** (kids.js + KidsScreen): 5 nhóm gần gũi, hình to ít chữ màu
+  tươi, chạm nghe + đố vui chọn hình 3 lựa chọn.
+- **Ghi chú cá nhân từng từ** (notes.js; storage KEY_NOTES theo tài khoản): nút
+  ✏️ ở danh sách từ + trong từ điển; xóa tiến độ KHÔNG xóa ghi chú, xóa tài
+  khoản mới xóa.
+- **Xuất tiến độ ra JSON** (export.js; thẻ ở Tiến độ): định dạng
+  `chineasy-lab-progress` v1, chia sẻ qua nút Chia sẻ của hệ điều hành.
+- **Nhắc ôn từ đến hạn** (duereminder.js; thẻ ở Tiến độ): thông báo cục bộ theo
+  giờ chọn, identifier riêng không đụng nhắc học hằng ngày; đặt lại khi mở app.
+- **Âm gần giống nhau** (confusables.js + ConfusableScreen): 7 nhóm, 21 cặp từ
+  dễ nhầm; xem cặp từ + đố nghe chọn từ.
+- **Số tạm chờ Bui phán**: thẻ mới Anki/ngày = 10; ghi chú tối đa 200 ký tự;
+  chính tả 8 câu/lượt; ghép câu 8 câu, mảnh 3–9; đố trẻ em 6 câu; mức Dễ của
+  Anki giãn ×1,3 + 1 ngày; nội dung thông báo nhắc ôn tính số từ lúc đặt lịch.
+- Test offline: đã thêm ~17 kiểm cho 12 tính năng + chuỗi v1.17/Hướng dẫn 14
+  đủ 5 tiếng (dự kiến 171 → ~188 PASS) — **CHƯA CHẠY**: bước thực thi (chạy
+  suite, đóng zip + kiểm bản giải nén sạch, git push) đang chờ phép rõ ràng.
+  Version đã bump 1.17.0 (app.json + package.json). Chưa dựng APK EAS.
+- **Giao diện gọn hơn (lệnh Bui 15:20 ngày 2026-11-30)**: bỏ hàng nút chọn
+  ngôn ngữ + hàng Dạng chữ ở đầu màn hình chính; chuyển vào thẻ **Cài đặt**
+  trong tab Tiến độ (cùng chỗ với âm thanh, nhắc học, nhắc ôn, xuất tiến độ).
+  Đầu màn hình chỉ còn tên app + nút tài khoản. Hướng dẫn mục 5 + 11 đã sửa
+  theo đủ 5 tiếng.
+
 ## 2026-11-30 — bản 1.16: nâng cấp sâu tính năng học + phương pháp học đúng (chờ Bui thử)
 
 Theo phán Bui 13:01 ngày 2026-11-30 "Tính năng học còn khá sơ xài" + các lệnh gộp

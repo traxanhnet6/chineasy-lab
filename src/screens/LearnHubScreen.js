@@ -16,6 +16,8 @@ import { displayHanzi } from '../data/script';
 //               | 'dialog' | 'song' | 'notebook' | 'quick' | 'duel' | 'story' | 'blocks'
 //               | 'game' | 'review' | 'strokes' | 'speed' | 'listen' | 'exam'
 //               | 'grammar' | 'tones' | 'textdeck' | 'hsk'
+//               | 'anki' | 'film' | 'dictation' | 'sentence' | 'dictionary'
+//               | 'radicals' | 'report' | 'kids' | 'confusables'
 // dueCount: số từ đến hạn ôn lặp lại hôm nay (hiện huy hiệu ở mục Ôn lặp lại).
 const ITEMS = [
   { view: 'lesson', title: 'learnLesson', desc: 'learnLessonDesc' },
@@ -42,6 +44,15 @@ const ITEMS = [
   { view: 'tones', title: 'learnTone', desc: 'learnToneDesc' },
   { view: 'textdeck', title: 'learnTextDeck', desc: 'learnTextDeckDesc' },
   { view: 'hsk', title: 'learnHsk', desc: 'learnHskDesc' },
+  { view: 'anki', title: 'learnAnki', desc: 'learnAnkiDesc' },
+  { view: 'film', title: 'learnFilm', desc: 'learnFilmDesc' },
+  { view: 'dictation', title: 'learnDictation', desc: 'learnDictationDesc' },
+  { view: 'sentence', title: 'learnSentence', desc: 'learnSentenceDesc' },
+  { view: 'dictionary', title: 'learnDictionary', desc: 'learnDictionaryDesc' },
+  { view: 'radicals', title: 'learnRadicals', desc: 'learnRadicalsDesc' },
+  { view: 'report', title: 'learnReport', desc: 'learnReportDesc' },
+  { view: 'kids', title: 'learnKids', desc: 'learnKidsDesc' },
+  { view: 'confusables', title: 'learnConfusable', desc: 'learnConfusableDesc' },
 ];
 
 export default function LearnHubScreen({ lang, script, dueCount, dueReview, premium, activity, onOpen }) {

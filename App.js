@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Alert, ScrollView, StatusBar, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Alert, StatusBar, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import WordListScreen from './src/screens/WordListScreen';
 import FlashcardScreen from './src/screens/FlashcardScreen';
 import LearnHubScreen from './src/screens/LearnHubScreen';
@@ -31,6 +31,15 @@ import LevelTestScreen from './src/screens/LevelTestScreen';
 import PinyinScreen from './src/screens/PinyinScreen';
 import PlacementScreen from './src/screens/PlacementScreen';
 import CultureScreen from './src/screens/CultureScreen';
+import AnkiScreen from './src/screens/AnkiScreen';
+import FilmScreen from './src/screens/FilmScreen';
+import DictationScreen from './src/screens/DictationScreen';
+import SentenceScreen from './src/screens/SentenceScreen';
+import DictionaryScreen from './src/screens/DictionaryScreen';
+import RadicalScreen from './src/screens/RadicalScreen';
+import ReportScreen from './src/screens/ReportScreen';
+import KidsScreen from './src/screens/KidsScreen';
+import ConfusableScreen from './src/screens/ConfusableScreen';
 import PremiumScreen from './src/screens/PremiumScreen';
 import QuizScreen from './src/screens/QuizScreen';
 import ProgressScreen from './src/screens/ProgressScreen';
@@ -45,6 +54,8 @@ import {
   loadActivity, saveActivity,
   loadNotebook, saveNotebook,
   loadLevelTests, saveLevelTests,
+  loadNotes, saveNotes,
+  loadDueReminder, saveDueReminder,
   loadReminder, saveReminder,
   loadSound, saveSound,
   loadAccounts, saveAccounts, loadSession, saveSession, deleteAccountData,
@@ -54,20 +65,23 @@ import { recordAnswer } from './src/data/mistakes';
 import { emptyActivity, recordActivity, setDailyGoal } from './src/data/activity';
 import { recordLevelTest } from './src/data/extra';
 import { normalizeReminder, applyReminder } from './src/data/reminder';
+import { gradeAnki } from './src/data/anki';
+import { setNote } from './src/data/notes';
+import { normalizeDueReminder, applyDueReminder, dueCountOn } from './src/data/duereminder';
 import { checkForUpdate, downloadAndApplyUpdate } from './src/updates';
 import { setSoundEnabled, playCorrect, playWrong } from './src/sound';
 import {
   validateRegistration, createAccountRecord, findAccount, verifyPassword, publicProfile,
 } from './src/data/accounts';
 import { VOCAB } from './src/data/vocab';
-import { SCRIPT_OPTIONS, DEFAULT_SCRIPT, isSupportedScript } from './src/data/script';
+import { DEFAULT_SCRIPT, isSupportedScript } from './src/data/script';
 import { isPremium, activatePremium, featureNeedsPremium, purchaseWithGooglePlay, premiumDaysLeft } from './src/data/premium';
-import { LANGUAGES, DEFAULT_LANG, isSupportedLang, t } from './src/i18n';
+import { DEFAULT_LANG, isSupportedLang, t } from './src/i18n';
 import { COLORS } from './src/theme';
 
 export default function App() {
   const [tab, setTab] = useState('words');
-  const [learnView, setLearnView] = useState(null); // null | 'path' | 'lesson' | 'speak' | 'typing' | 'smart' | 'weekly' | 'handwrite' | 'dialog' | 'song' | 'notebook' | 'quick' | 'duel' | 'leveltest' | 'story' | 'blocks' | 'game' | 'review' | 'strokes' | 'speed' | 'listen' | 'exam' | 'grammar' | 'tones' | 'textdeck' | 'hsk'
+  const [learnView, setLearnView] = useState(null); // null | 'path' | 'lesson' | 'speak' | 'typing' | 'smart' | 'weekly' | 'handwrite' | 'dialog' | 'song' | 'notebook' | 'quick' | 'duel' | 'leveltest' | 'story' | 'blocks' | 'game' | 'review' | 'strokes' | 'speed' | 'listen' | 'exam' | 'grammar' | 'tones' | 'textdeck' | 'hsk' | 'pinyin' | 'placement' | 'culture' | 'anki' | 'film' | 'dictation' | 'sentence' | 'dictionary' | 'radicals' | 'report' | 'kids' | 'confusables'
   const [lang, setLang] = useState(DEFAULT_LANG);
   const [script, setScript] = useState(DEFAULT_SCRIPT); // dạng chữ Hán: giản thể (mặc định) / phồn thể
   const [learned, setLearned] = useState({});
@@ -77,6 +91,8 @@ export default function App() {
   const [activity, setActivity] = useState(emptyActivity());
   const [notebook, setNotebook] = useState([]);
   const [levelTests, setLevelTests] = useState({});
+  const [notes, setNotes] = useState({});
+  const [dueReminder, setDueReminder] = useState(normalizeDueReminder(null));
   const [reminder, setReminder] = useState(normalizeReminder(null));
   const [soundOn, setSoundOn] = useState(true);
   const [levelTestId, setLevelTestId] = useState(null);
@@ -89,16 +105,20 @@ export default function App() {
   const accountId = account ? account.id : null;
 
   const loadProgressFor = async (id) => {
-    setLearned(await loadLearned(id));
+    const freshLearned = await loadLearned(id);
+    setLearned(freshLearned);
     setQuizStats(await loadQuizStats(id));
-    setSrs(await loadSrs(id));
+    const freshSrs = await loadSrs(id);
+    setSrs(freshSrs);
     setMistakes(await loadMistakes(id));
     const savedActivity = await loadActivity(id);
     setActivity(savedActivity || emptyActivity());
     setNotebook(await loadNotebook(id));
     setLevelTests(await loadLevelTests(id));
+    setNotes(await loadNotes(id));
     const savedScript = await loadScript(id);
     setScript(isSupportedScript(savedScript) ? savedScript : DEFAULT_SCRIPT);
+    return { learned: freshLearned, srs: freshSrs };
   };
 
   useEffect(() => {
@@ -110,8 +130,17 @@ export default function App() {
       const sessionId = await loadSession();
       const current = list.find((a) => a.id === sessionId) || null;
       setAccount(current);
-      await loadProgressFor(current ? current.id : null);
+      const fresh = await loadProgressFor(current ? current.id : null);
       setReminder(normalizeReminder(await loadReminder()));
+      // Nhắc ôn từ đến hạn: đặt lại mỗi lần mở app để số từ trong thông báo luôn mới.
+      const initLang = isSupportedLang(saved) ? saved : DEFAULT_LANG;
+      const savedDue = normalizeDueReminder(await loadDueReminder());
+      setDueReminder(savedDue);
+      applyDueReminder(
+        savedDue,
+        t(initLang, 'dueReminderTitle'),
+        t(initLang, 'dueReminderBody', { n: dueCountOn(VOCAB, fresh.srs, fresh.learned, todayStr()) }),
+      );
       const savedSound = await loadSound();
       setSoundOn(savedSound);
       setSoundEnabled(savedSound);
@@ -217,6 +246,18 @@ export default function App() {
     await applyReminder(normalized, t(lang, 'reminderTitle'), t(lang, 'goalToday', { done: 0, goal: activity.goal || 10 }));
   };
 
+  // Nhắc ôn từ đến hạn: thông báo ghi số từ đến hạn tại lúc đặt lịch.
+  const handleSetDueReminder = async (nextReminder) => {
+    const normalized = normalizeDueReminder(nextReminder);
+    setDueReminder(normalized);
+    await saveDueReminder(normalized);
+    await applyDueReminder(
+      normalized,
+      t(lang, 'dueReminderTitle'),
+      t(lang, 'dueReminderBody', { n: dueCountOn(VOCAB, srs, learned, todayStr()) }),
+    );
+  };
+
   const handleSetSound = (on) => {
     setSoundOn(on);
     setSoundEnabled(on);
@@ -227,6 +268,15 @@ export default function App() {
   const handleSaveNotebook = (list) => {
     setNotebook(list);
     saveNotebook(list, accountId);
+  };
+
+  // Ghi chú cá nhân cho từng từ (lưu theo tài khoản).
+  const handleSaveNote = (wordId, text) => {
+    setNotes((prev) => {
+      const next = setNote(prev, wordId, text);
+      saveNotes(next, accountId);
+      return next;
+    });
   };
 
   const handleRecordLevelTest = (levelId, result) => {
@@ -248,7 +298,7 @@ export default function App() {
   }).length;
 
   // Học mới: còn mục đến hạn ôn thì nhắc rõ ôn trước (vẫn cho học tiếp nếu người học chọn).
-  const NEW_LEARNING_VIEWS = ['lesson', 'path', 'speak', 'typing', 'story', 'dialog', 'song', 'blocks', 'strokes', 'handwrite', 'grammar', 'tones', 'textdeck', 'hsk', 'notebook', 'quick', 'duel', 'leveltest'];
+  const NEW_LEARNING_VIEWS = ['lesson', 'path', 'speak', 'typing', 'story', 'dialog', 'song', 'blocks', 'strokes', 'handwrite', 'grammar', 'tones', 'textdeck', 'hsk', 'notebook', 'quick', 'duel', 'leveltest', 'film', 'dictation', 'sentence', 'radicals', 'kids', 'confusables'];
   const openLearn = (view) => {
     if (featureNeedsPremium(view) && !premium) { setShowPremium(true); return; }
     if (dueReviewCount > 0 && NEW_LEARNING_VIEWS.indexOf(view) >= 0) {
@@ -294,6 +344,20 @@ export default function App() {
     next[wordId] = gradeSrs(srs[wordId], grade, todayStr());
     setSrs(next);
     saveSrs(next, accountId);
+  };
+
+  // Chấm thẻ Anki: 'again' | 'hard' | 'good' | 'easy' → lịch SRS + đánh dấu đã học nếu là thẻ mới.
+  const handleGradeAnki = (wordId, grade) => {
+    const next = Object.assign({}, srs);
+    next[wordId] = gradeAnki(srs[wordId], grade, todayStr());
+    setSrs(next);
+    saveSrs(next, accountId);
+    if (!learned[wordId]) {
+      const nextLearned = Object.assign({}, learned, { [wordId]: true });
+      setLearned(nextLearned);
+      saveLearned(nextLearned, accountId);
+      bumpActivity({ words: 1 });
+    }
   };
 
   // ---------- Tài khoản ----------
@@ -358,7 +422,7 @@ export default function App() {
         <View style={styles.headerRow}>
           <View style={styles.headerTitles}>
             <Text style={styles.appName}>Chineasy Lab</Text>
-            <Text style={styles.appSub}>{t(lang, 'subtitle')} · v1.16</Text>
+            <Text style={styles.appSub}>{t(lang, 'subtitle')} · v1.17</Text>
           </View>
           <TouchableOpacity style={styles.accountBtn} onPress={() => setShowAccount(true)}>
             <Text style={styles.accountBtnText}>
@@ -366,34 +430,6 @@ export default function App() {
             </Text>
           </TouchableOpacity>
         </View>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.langRow}>
-          <Text style={styles.langLabel}>{t(lang, 'language')}:</Text>
-          {LANGUAGES.map((l) => (
-            <TouchableOpacity
-              key={l.code}
-              style={[styles.langChip, lang === l.code && styles.langChipOn]}
-              onPress={() => pickLang(l.code)}
-            >
-              <Text style={[styles.langChipText, lang === l.code && styles.langChipTextOn]}>
-                {l.nativeName}
-              </Text>
-            </TouchableOpacity>
-          ))}
-        </ScrollView>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.langRow}>
-          <Text style={styles.langLabel}>{t(lang, 'scriptLabel')}:</Text>
-          {SCRIPT_OPTIONS.map((o) => (
-            <TouchableOpacity
-              key={o.id}
-              style={[styles.langChip, script === o.id && styles.langChipOn]}
-              onPress={() => pickScript(o.id)}
-            >
-              <Text style={[styles.langChipText, script === o.id && styles.langChipTextOn]}>
-                {t(lang, o.labelKey)}
-              </Text>
-            </TouchableOpacity>
-          ))}
-        </ScrollView>
       </View>
       <View style={styles.body}>
         {showPremium ? (
@@ -431,6 +467,8 @@ export default function App() {
             learned={learned}
             lang={lang}
             script={script}
+            notes={notes}
+            onSaveNote={handleSaveNote}
             onToggleLearned={toggleLearned}
             onOpenFlashcards={setFlashWords}
           />
@@ -557,6 +595,39 @@ export default function App() {
             <PlacementScreen lang={lang} script={script} onBack={() => setLearnView(null)} />
           ) : learnView === 'culture' ? (
             <CultureScreen lang={lang} script={script} learned={learned} onBack={() => setLearnView(null)} onStudyDeck={setFlashWords} />
+          ) : learnView === 'anki' ? (
+            <AnkiScreen
+              lang={lang}
+              script={script}
+              srs={srs}
+              learned={learned}
+              onGradeAnki={handleGradeAnki}
+              onSession={handleSession}
+              onBack={() => setLearnView(null)}
+            />
+          ) : learnView === 'film' ? (
+            <FilmScreen lang={lang} script={script} onSession={handleSession} onScheduleWords={handleScheduleWords} onBack={() => setLearnView(null)} />
+          ) : learnView === 'dictation' ? (
+            <DictationScreen lang={lang} script={script} onAnswer={handleAnswer} onSession={handleSession} onBack={() => setLearnView(null)} />
+          ) : learnView === 'sentence' ? (
+            <SentenceScreen lang={lang} script={script} onAnswer={handleAnswer} onSession={handleSession} onBack={() => setLearnView(null)} />
+          ) : learnView === 'dictionary' ? (
+            <DictionaryScreen
+              lang={lang}
+              script={script}
+              notebook={notebook}
+              notes={notes}
+              onSaveNote={handleSaveNote}
+              onBack={() => setLearnView(null)}
+            />
+          ) : learnView === 'radicals' ? (
+            <RadicalScreen lang={lang} script={script} onAnswer={handleAnswer} onBack={() => setLearnView(null)} />
+          ) : learnView === 'report' ? (
+            <ReportScreen lang={lang} script={script} activity={activity} mistakes={mistakes} onBack={() => setLearnView(null)} />
+          ) : learnView === 'kids' ? (
+            <KidsScreen lang={lang} script={script} onAnswer={handleAnswer} onSession={handleSession} onBack={() => setLearnView(null)} />
+          ) : learnView === 'confusables' ? (
+            <ConfusableScreen lang={lang} script={script} onAnswer={handleAnswer} onSession={handleSession} onBack={() => setLearnView(null)} />
           ) : (
             <LearnHubScreen lang={lang} script={script} dueCount={dueCount} dueReview={dueReviewCount} premium={premium} activity={activity} onOpen={openLearn} />
           )
@@ -576,11 +647,20 @@ export default function App() {
             mistakes={mistakes}
             reminder={reminder}
             soundOn={soundOn}
+            srs={srs}
+            notebook={notebook}
+            notes={notes}
+            levelTests={levelTests}
+            account={publicProfile(account)}
+            dueReminder={dueReminder}
             onOpenPremium={() => setShowPremium(true)}
             onResetProgress={handleResetProgress}
             onSetGoal={handleSetGoal}
             onSetReminder={handleSetReminder}
             onSetSound={handleSetSound}
+            onSetDueReminder={handleSetDueReminder}
+            onPickLang={pickLang}
+            onPickScript={pickScript}
           />
         )}
       </View>
@@ -613,15 +693,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14, paddingVertical: 8, marginTop: 6, maxWidth: 160,
   },
   accountBtnText: { color: '#FFFFFF', fontSize: 13, fontWeight: 'bold' },
-  langRow: { marginTop: 8 },
-  langLabel: { fontSize: 13, color: COLORS.muted, alignSelf: 'center', marginRight: 6 },
-  langChip: {
-    borderWidth: 1, borderColor: COLORS.border, borderRadius: 16,
-    paddingHorizontal: 12, paddingVertical: 6, marginRight: 8, backgroundColor: COLORS.card,
-  },
-  langChipOn: { backgroundColor: COLORS.accentSoft, borderColor: COLORS.brown },
-  langChipText: { fontSize: 14, color: COLORS.muted },
-  langChipTextOn: { color: COLORS.brown, fontWeight: 'bold' },
   body: { flex: 1 },
   tabbar: {
     flexDirection: 'row', borderTopWidth: 1, borderTopColor: COLORS.border,
