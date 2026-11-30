@@ -42,6 +42,7 @@ export const MEANINGS = {
     'yi-fu': 'Clothes', 'ku-zi': 'Pants / trousers', 'qun-zi': 'Skirt / dress', 'xie-shoe': 'Shoes',
     'mao-zi': 'Hat / cap', 'wa-zi': 'Socks', 'yan-jing-glasses': 'Glasses', 'bao': 'Bag',
     'shou-biao': 'Wristwatch', 'wai-tao': 'Coat / jacket',
+    'mai-buy': 'to buy', 'mai-sell': 'to sell', 'qian': 'Money', 'gui': 'Expensive', 'pian-yi': 'Cheap', 'shang-dian': 'Shop', 'shi-chang': 'Market', 'duo-shao': 'How much / how many', 'jian': 'piece (measure word for clothes)', 'xin-yong-ka': 'Credit card', 'lv-xing': 'Travel / trip', 'fei-ji-piao': 'Plane ticket', 'jiu-dian': 'Hotel', 'di-tu': 'Map', 'hu-zhao': 'Passport', 'xing-li': 'Luggage', 'zhao-pian': 'Photo', 'hai-bian': 'Seaside / beach', 'cheng-shi': 'City', 'can-guan': 'to visit (a place)', 'gong-zuo': 'Work / job', 'gong-si': 'Company', 'lao-ban': 'Boss', 'tong-shi': 'Colleague', 'hui-yi': 'Meeting', 'ban-gong-shi': 'Office', 'mang': 'Busy', 'xiu-xi': 'to rest', 'gong-zi': 'Salary', 'shang-ban': 'to go to work',
   },
   zh: {
     'ni-hao': '你好', 'xie-xie': '谢谢', 'zai-jian': '再见', 'qing': '请',
@@ -83,6 +84,7 @@ export const MEANINGS = {
     'yi-fu': '衣服', 'ku-zi': '裤子', 'qun-zi': '裙子', 'xie-shoe': '鞋',
     'mao-zi': '帽子', 'wa-zi': '袜子', 'yan-jing-glasses': '眼镜', 'bao': '包',
     'shou-biao': '手表', 'wai-tao': '外套',
+    'mai-buy': '买', 'mai-sell': '卖', 'qian': '钱', 'gui': '贵', 'pian-yi': '便宜', 'shang-dian': '商店', 'shi-chang': '市场', 'duo-shao': '多少', 'jian': '件', 'xin-yong-ka': '信用卡', 'lv-xing': '旅行', 'fei-ji-piao': '飞机票', 'jiu-dian': '酒店', 'di-tu': '地图', 'hu-zhao': '护照', 'xing-li': '行李', 'zhao-pian': '照片', 'hai-bian': '海边', 'cheng-shi': '城市', 'can-guan': '参观', 'gong-zuo': '工作', 'gong-si': '公司', 'lao-ban': '老板', 'tong-shi': '同事', 'hui-yi': '会议', 'ban-gong-shi': '办公室', 'mang': '忙', 'xiu-xi': '休息', 'gong-zi': '工资', 'shang-ban': '上班',
   },
   ko: {
     'ni-hao': '안녕하세요', 'xie-xie': '감사합니다', 'zai-jian': '안녕히 가세요', 'qing': '부탁합니다 / 어서 하세요',
@@ -124,6 +126,7 @@ export const MEANINGS = {
     'yi-fu': '옷', 'ku-zi': '바지', 'qun-zi': '치마', 'xie-shoe': '신발',
     'mao-zi': '모자', 'wa-zi': '양말', 'yan-jing-glasses': '안경', 'bao': '가방',
     'shou-biao': '손목시계', 'wai-tao': '외투 / 코트',
+    'mai-buy': '사다', 'mai-sell': '팔다', 'qian': '돈', 'gui': '비싸다', 'pian-yi': '싸다', 'shang-dian': '가게', 'shi-chang': '시장', 'duo-shao': '얼마', 'jian': '벌 (옷 세는 말)', 'xin-yong-ka': '신용카드', 'lv-xing': '여행', 'fei-ji-piao': '비행기표', 'jiu-dian': '호텔', 'di-tu': '지도', 'hu-zhao': '여권', 'xing-li': '짐', 'zhao-pian': '사진', 'hai-bian': '바닷가', 'cheng-shi': '도시', 'can-guan': '참관하다', 'gong-zuo': '일', 'gong-si': '회사', 'lao-ban': '사장', 'tong-shi': '동료', 'hui-yi': '회의', 'ban-gong-shi': '사무실', 'mang': '바쁘다', 'xiu-xi': '쉬다', 'gong-zi': '월급', 'shang-ban': '출근하다',
   },
   ja: {
     'ni-hao': 'こんにちは', 'xie-xie': 'ありがとう', 'zai-jian': 'さようなら', 'qing': 'どうぞ / お願いします',
@@ -165,6 +168,7 @@ export const MEANINGS = {
     'yi-fu': '服', 'ku-zi': 'ズボン', 'qun-zi': 'スカート', 'xie-shoe': '靴',
     'mao-zi': '帽子', 'wa-zi': '靴下', 'yan-jing-glasses': '眼鏡', 'bao': 'かばん',
     'shou-biao': '腕時計', 'wai-tao': 'コート / 上着',
+    'mai-buy': '買う', 'mai-sell': '売る', 'qian': 'お金', 'gui': '高い', 'pian-yi': '安い', 'shang-dian': '店', 'shi-chang': '市場', 'duo-shao': 'いくら', 'jian': '着 (服の数え方)', 'xin-yong-ka': 'クレジットカード', 'lv-xing': '旅行', 'fei-ji-piao': '飛行機のチケット', 'jiu-dian': 'ホテル', 'di-tu': '地図', 'hu-zhao': 'パスポート', 'xing-li': '荷物', 'zhao-pian': '写真', 'hai-bian': '海辺', 'cheng-shi': '都市', 'can-guan': '見学する', 'gong-zuo': '仕事', 'gong-si': '会社', 'lao-ban': '社長', 'tong-shi': '同僚', 'hui-yi': '会議', 'ban-gong-shi': 'オフィス', 'mang': '忙しい', 'xiu-xi': '休む', 'gong-zi': '給料', 'shang-ban': '出勤する',
   },
 };
 
@@ -234,6 +238,7 @@ export const EXAMPLES_I18N = {
     'mao-zi': 'He put on a hat.', 'wa-zi': 'The socks are on the bed.',
     'yan-jing-glasses': 'Dad wears glasses to read.', 'bao': 'There is a book in the bag.',
     'shou-biao': 'What time is it? Look at the wristwatch.', 'wai-tao': 'It is cold, put on a coat.',
+    'mai-buy': 'I want to buy a book.', 'mai-sell': 'He sells fruit at the market.', 'qian': 'I have no money left.', 'gui': 'This piece of clothing is too expensive.', 'pian-yi': 'This book is very cheap.', 'shang-dian': 'The shop is next to the school.', 'shi-chang': 'Mom goes to the market to buy vegetables.', 'duo-shao': 'How much is this?', 'jian': 'I bought one piece of clothing.', 'xin-yong-ka': 'I use a credit card to buy things.', 'lv-xing': 'We travel in the summer.', 'fei-ji-piao': 'I bought a plane ticket.', 'jiu-dian': 'The hotel is by the sea.', 'di-tu': 'Please look at the map.', 'hu-zhao': 'The passport is in the bag.', 'xing-li': 'My luggage is very heavy.', 'zhao-pian': 'This is my family photo.', 'hai-bian': 'We play at the seaside.', 'cheng-shi': 'This city is very big.', 'can-guan': 'We visit the school.', 'gong-zuo': 'Dad is very busy with work.', 'gong-si': 'He works at a company.', 'lao-ban': 'The boss is very happy today.', 'tong-shi': 'My colleague helps me a lot.', 'hui-yi': 'There is a meeting in the afternoon.', 'ban-gong-shi': 'There is a computer in the office.', 'mang': 'I am very busy today.', 'xiu-xi': 'Please rest for a while.', 'gong-zi': 'He gets a salary every month.', 'shang-ban': 'I go to work at eight o’clock.',
   },
   ko: {
     'ni-hao': '안녕하세요! 저는 샤오밍입니다.', 'xie-xie': '도와주셔서 감사합니다.', 'zai-jian': '안녕히 가세요, 내일 만나요!',
@@ -299,6 +304,7 @@ export const EXAMPLES_I18N = {
     'mao-zi': '그는 모자 하나를 썼어요.', 'wa-zi': '양말이 침대 위에 있어요.',
     'yan-jing-glasses': '아빠는 안경을 쓰고 책을 읽어요.', 'bao': '가방 안에 책 한 권이 있어요.',
     'shou-biao': '지금 몇 시예요? 손목시계를 보세요.', 'wai-tao': '추워요, 외투를 입으세요.',
+    'mai-buy': '책 한 권을 사고 싶어요.', 'mai-sell': '그는 시장에서 과일을 팔아요.', 'qian': '돈이 다 떨어졌어요.', 'gui': '이 옷은 너무 비싸요.', 'pian-yi': '이 책은 아주 싸요.', 'shang-dian': '가게는 학교 옆에 있어요.', 'shi-chang': '엄마는 시장에 채소를 사러 가요.', 'duo-shao': '이거 얼마예요?', 'jian': '옷 한 벌을 샀어요.', 'xin-yong-ka': '신용카드로 물건을 사요.', 'lv-xing': '우리는 여름에 여행을 가요.', 'fei-ji-piao': '비행기표를 샀어요.', 'jiu-dian': '호텔은 바닷가에 있어요.', 'di-tu': '지도를 보세요.', 'hu-zhao': '여권은 가방 안에 있어요.', 'xing-li': '제 짐은 아주 무거워요.', 'zhao-pian': '이건 우리 가족 사진이에요.', 'hai-bian': '우리는 바닷가에서 놀아요.', 'cheng-shi': '이 도시는 아주 커요.', 'can-guan': '우리는 학교를 참관해요.', 'gong-zuo': '아빠는 일이 아주 바빠요.', 'gong-si': '그는 회사에서 일해요.', 'lao-ban': '사장은 오늘 아주 기뻐요.', 'tong-shi': '동료가 저를 많이 도와줘요.', 'hui-yi': '오후에 회의가 있어요.', 'ban-gong-shi': '사무실에 컴퓨터가 있어요.', 'mang': '오늘 저는 아주 바빠요.', 'xiu-xi': '좀 쉬세요.', 'gong-zi': '그는 매달 월급을 받아요.', 'shang-ban': '저는 8시에 출근해요.',
   },
   ja: {
     'ni-hao': 'こんにちは！私はシャオミンです。', 'xie-xie': '助けてくれてありがとう。', 'zai-jian': 'さようなら、また明日！',
@@ -364,6 +370,7 @@ export const EXAMPLES_I18N = {
     'mao-zi': '彼は帽子を1つかぶりました。', 'wa-zi': '靴下はベッドの上にあります。',
     'yan-jing-glasses': 'お父さんは眼鏡をかけて本を読みます。', 'bao': 'かばんの中に本が1冊あります。',
     'shou-biao': '今何時ですか？腕時計を見てください。', 'wai-tao': '寒いです、コートを着てください。',
+    'mai-buy': '本を1冊買いたいです。', 'mai-sell': '彼は市場で果物を売ります。', 'qian': 'お金がなくなりました。', 'gui': 'この服は高すぎます。', 'pian-yi': 'この本はとても安いです。', 'shang-dian': '店は学校の隣にあります。', 'shi-chang': '母は市場へ野菜を買いに行きます。', 'duo-shao': 'これはいくらですか？', 'jian': '服を1着買いました。', 'xin-yong-ka': 'クレジットカードで買い物をします。', 'lv-xing': '私たちは夏に旅行に行きます。', 'fei-ji-piao': '飛行機のチケットを買いました。', 'jiu-dian': 'ホテルは海辺にあります。', 'di-tu': '地図を見てください。', 'hu-zhao': 'パスポートはかばんの中にあります。', 'xing-li': '私の荷物はとても重いです。', 'zhao-pian': 'これは私の家族の写真です。', 'hai-bian': '私たちは海辺で遊びます。', 'cheng-shi': 'この都市はとても大きいです。', 'can-guan': '私たちは学校を見学します。', 'gong-zuo': '父は仕事がとても忙しいです。', 'gong-si': '彼は会社で働いています。', 'lao-ban': '社長は今日とても嬉しそうです。', 'tong-shi': '同僚がたくさん手伝ってくれます。', 'hui-yi': '午後に会議があります。', 'ban-gong-shi': 'オフィスにパソコンがあります。', 'mang': '今日はとても忙しいです。', 'xiu-xi': '少し休んでください。', 'gong-zi': '彼は毎月給料をもらいます。', 'shang-ban': '私は8時に出勤します。',
   },
 };
 
@@ -530,4 +537,34 @@ export const HINTS_EN = {
   'bao': 'A handbag with a handle. 包 is something wrapped up: a curved stroke embracing everything inside — a bag for wrapping things is 包.',
   'shou-biao': 'A watch worn on the wrist. 手 means hand, 表 means dial: a watch worn on the hand is 手表.',
   'wai-tao': 'A thick coat hanging on a hanger. 外 means outside, 套 means to wear over: the outermost layer is a coat 外套.',
+  'mai-buy': '买 has a curved top like a person bending to pick goods, and the dot below is the coin paid — to buy 买.',
+  'mai-sell': '卖 = 买 with an extra top stroke like a stall awning — putting goods out to sell is 卖.',
+  'qian': '钱 has the metal radical 钅 on the left — old money was cast from metal: money 钱.',
+  'gui': '贵 has 贝 (shell — ancient money) at the bottom — something costing many shells is expensive 贵.',
+  'pian-yi': '便 has the person radical 亻 — a price that feels easy for the buyer is cheap 便宜.',
+  'shang-dian': '商 means trade, 店 means shop — a trading shop is a store 商店.',
+  'shi-chang': '市 is an old market place, 场 is an open ground — the open ground for buying and selling is a market 市场.',
+  'duo-shao': '多 means many, 少 means few — asking many-or-few is asking how much 多少.',
+  'jian': '件 = 亻 (person) + 牛 (ox) — long ago used to count single items: one piece 件.',
+  'xin-yong-ka': '信用 means trust, 卡 means card — a trusted pay-later card is a credit card 信用卡.',
+  'lv-xing': '旅 has the flag radical 方 — a group traveling far with a flag is a trip 旅行.',
+  'fei-ji-piao': '飞机 means airplane, 票 means ticket — an airplane ticket is 飞机票.',
+  'jiu-dian': '酒 means wine, 店 means shop — an old wine shop where guests stayed overnight is a hotel 酒店.',
+  'di-tu': '地 means land, 图 means drawing — a drawing of the land is a map 地图.',
+  'hu-zhao': '护 means protect, 照 means certificate — a protective certificate for travelers is a passport 护照.',
+  'xing-li': '行 means to go, 李 means belongings — things you carry when traveling are luggage 行李.',
+  'zhao-pian': '照 means to shine, 片 means a slice — a slice of paper lit into an image is a photo 照片.',
+  'hai-bian': '海 means sea (water radical 氵), 边 means side — the side of the sea is the seaside 海边.',
+  'cheng-shi': '城 means city wall, 市 means market — a place with walls and a busy market is a city 城市.',
+  'can-guan': '参 means to join, 观 means to look — joining to look around is a visit 参观.',
+  'gong-zuo': '工 means craftsman, 作 means to do — what a craftsman does is work 工作.',
+  'gong-si': '公 means shared, 司 means to manage — a place managed together by many people is a company 公司.',
+  'lao-ban': '老 is a respectful word, 板 means board — the head person holding the shop board is the boss 老板.',
+  'tong-shi': '同 means same, 事 means work — a person doing the same work is a colleague 同事.',
+  'hui-yi': '会 means to meet, 议 means to discuss — meeting to discuss is a meeting 会议.',
+  'ban-gong-shi': '办公 means office work, 室 means room — a room for office work is an office 办公室.',
+  'mang': '忙 has the heart radical 心 on the left — a heart racing from too much work is busy 忙.',
+  'xiu-xi': '休 = 亻 (person) leaning on 木 (tree) — a person resting against a tree is to rest 休息.',
+  'gong-zi': '工 means work, 资 means money — money paid for work is a salary 工资.',
+  'shang-ban': '上 means to go to, 班 means shift — going to your work shift is to go to work 上班.',
 };

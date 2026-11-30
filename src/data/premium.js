@@ -7,8 +7,9 @@
 // mua trả về 'not-connected', và có nút "Bật dùng thử" để xem trước trạng thái mở khóa.
 //
 // Quyền lợi Premium: mở khóa cấp độ 4–8 của lộ trình, truyện, luyện viết nét,
-// luyện nghe, thi thử, đua tốc độ. Bản miễn phí: cấp độ 1–3, thẻ học, trắc nghiệm,
-// gạch xây chữ, trò chơi lật thẻ, ôn lặp lại SRS.
+// luyện nghe, thi thử, đua tốc độ, luyện nói. Bản miễn phí: cấp độ 1–3, thẻ học,
+// trắc nghiệm, gạch xây chữ, trò chơi lật thẻ, ôn lặp lại SRS, bài học theo bước,
+// luyện gõ Pinyin + điền từ, ôn thông minh theo từ hay sai.
 
 export const FREE_LEVELS = 3; // số cấp đầu của lộ trình được dùng miễn phí
 
@@ -18,7 +19,7 @@ export const PREMIUM_PLANS = [
 ];
 
 // Các tính năng chỉ dành cho Premium (theo view ở LearnHubScreen).
-export const PREMIUM_FEATURES = ['story', 'strokes', 'speed', 'listen', 'exam'];
+export const PREMIUM_FEATURES = ['story', 'strokes', 'speed', 'listen', 'exam', 'speak', 'textdeck', 'hsk'];
 
 export function planById(planId) {
   return PREMIUM_PLANS.find((p) => p.id === planId) || null;

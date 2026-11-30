@@ -4,6 +4,7 @@ import { VOCAB } from '../data/vocab';
 import { makeMemoryDeck, isPair } from '../data/game';
 import { COLORS } from '../theme';
 import Illustration from '../components/Illustration';
+import { playCorrect, playWrong } from '../sound';
 import { speakHanzi } from '../speech';
 import { t, meaningOf } from '../i18n';
 import { displayHanzi } from '../data/script';
@@ -11,36 +12,61 @@ import { displayHanzi } from '../data/script';
 const wordById = {};
 VOCAB.forEach((w) => { wordById[w.id] = w; });
 
-const PAIRS = 6;
+// Độ khó lật thẻ nhớ: số cặp thẻ. Ghép cặp tính giờ: 60 giây.
+const DIFF_PAIRS = { easy: 4, medium: 6, hard: 8 };
+const PAIRS_SECONDS = 60;
 
-// Trò chơi lật thẻ nhớ cặp: mỗi cặp = 1 thẻ chữ Hán + 1 thẻ nghĩa của cùng một từ.
-// Ưu tiên lấy từ đã học (đủ 6 từ trở lên), chưa đủ thì lấy tất cả các từ.
+// Trò chơi ôn tập 2 chế độ:
+// - 'memory': lật thẻ nhớ cặp (mỗi cặp = 1 thẻ chữ Hán + 1 thẻ nghĩa), độ khó theo số cặp.
+// - 'pairs': ghép cặp chữ–hình tính giờ (thẻ mở sẵn, chạm 2 thẻ khớp nhau).
+// Ưu tiên lấy từ đã học (đủ số cặp trở lên), chưa đủ thì lấy tất cả các từ.
 export default function GameScreen({ lang, script, learned, onBack }) {
+  const [mode, setMode] = useState('memory'); // 'memory' | 'pairs'
+  const [difficulty, setDifficulty] = useState('medium');
+  const pairCount = DIFF_PAIRS[difficulty];
   const pool = useMemo(() => {
     const done = VOCAB.filter((w) => learned[w.id]);
-    return done.length >= PAIRS ? done : VOCAB;
-  }, [learned]);
+    return done.length >= pairCount ? done : VOCAB;
+  }, [learned, pairCount]);
 
   const [round, setRound] = useState(0);
-  const deck = useMemo(() => makeMemoryDeck(pool, PAIRS), [pool, round]);
+  const deck = useMemo(() => makeMemoryDeck(pool, pairCount), [pool, pairCount, round]);
   const [openKeys, setOpenKeys] = useState([]);
   const [matchedKeys, setMatchedKeys] = useState([]);
   const [flips, setFlips] = useState(0);
   const [lock, setLock] = useState(false);
+  const [secondsLeft, setSecondsLeft] = useState(PAIRS_SECONDS);
+  const [timeUp, setTimeUp] = useState(false);
 
   useEffect(() => {
     setOpenKeys([]);
     setMatchedKeys([]);
     setFlips(0);
     setLock(false);
+    setSecondsLeft(PAIRS_SECONDS);
+    setTimeUp(false);
   }, [deck]);
 
   const totalPairs = deck.length / 2;
   const matchedPairs = matchedKeys.length / 2;
   const won = totalPairs > 0 && matchedPairs === totalPairs;
 
+  useEffect(() => {
+    if (mode !== 'pairs' || won || timeUp) return undefined;
+    const timer = setInterval(() => {
+      setSecondsLeft((s) => {
+        if (s <= 1) {
+          setTimeUp(true);
+          return 0;
+        }
+        return s - 1;
+      });
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [mode, won, timeUp, deck]);
+
   const flip = (card) => {
-    if (lock || won) return;
+    if (lock || won || timeUp) return;
     if (matchedKeys.indexOf(card.key) >= 0 || openKeys.indexOf(card.key) >= 0) return;
     const open = openKeys.concat([card.key]);
     setOpenKeys(open);
@@ -52,7 +78,12 @@ export default function GameScreen({ lang, script, learned, onBack }) {
       if (isPair(a, b)) {
         setMatchedKeys((m) => m.concat(open));
         setOpenKeys([]);
+        playCorrect();
+      } else if (mode === 'pairs') {
+        setOpenKeys([]);
+        playWrong();
       } else {
+        playWrong();
         setLock(true);
         setTimeout(() => {
           setOpenKeys([]);
@@ -71,6 +102,33 @@ export default function GameScreen({ lang, script, learned, onBack }) {
         <Text style={styles.title}>{t(lang, 'gameTitle')}</Text>
       </View>
       <Text style={styles.intro}>{t(lang, 'gameIntro')}</Text>
+      <View style={styles.modeRow}>
+        <TouchableOpacity style={[styles.modeBtn, mode === 'memory' && styles.modeBtnOn]} onPress={() => setMode('memory')}>
+          <Text style={[styles.modeText, mode === 'memory' && styles.modeTextOn]}>{t(lang, 'gameModeMemory')}</Text>
+        </TouchableOpacity>
+        <TouchableOpacity style={[styles.modeBtn, mode === 'pairs' && styles.modeBtnOn]} onPress={() => setMode('pairs')}>
+          <Text style={[styles.modeText, mode === 'pairs' && styles.modeTextOn]}>{t(lang, 'gameModePairs')}</Text>
+        </TouchableOpacity>
+      </View>
+      <View style={styles.modeRow}>
+        <Text style={styles.diffLabel}>{t(lang, 'gameDifficulty')}:</Text>
+        {['easy', 'medium', 'hard'].map((d) => (
+          <TouchableOpacity
+            key={d}
+            style={[styles.diffBtn, difficulty === d && styles.modeBtnOn]}
+            onPress={() => setDifficulty(d)}
+          >
+            <Text style={[styles.modeText, difficulty === d && styles.modeTextOn]}>
+              {t(lang, d === 'easy' ? 'diffEasy' : d === 'medium' ? 'diffMedium' : 'diffHard')}
+            </Text>
+          </TouchableOpacity>
+        ))}
+      </View>
+      {mode === 'pairs' ? (
+        <Text style={styles.timerText}>
+          {t(lang, 'gameTimed', { n: PAIRS_SECONDS })} · {t(lang, 'quickTimeLeft', { n: secondsLeft })}
+        </Text>
+      ) : null}
       <View style={styles.statsRow}>
         <Text style={styles.stat}>{t(lang, 'flips', { n: flips })}</Text>
         <Text style={styles.stat}>{t(lang, 'pairsDone', { done: matchedPairs, total: totalPairs })}</Text>
@@ -78,12 +136,13 @@ export default function GameScreen({ lang, script, learned, onBack }) {
       <View style={styles.grid}>
         {deck.map((card) => {
           const w = wordById[card.wordId];
-          const isOpen = openKeys.indexOf(card.key) >= 0 || matchedKeys.indexOf(card.key) >= 0;
+          const isOpen = mode === 'pairs' || openKeys.indexOf(card.key) >= 0 || matchedKeys.indexOf(card.key) >= 0;
           const isMatched = matchedKeys.indexOf(card.key) >= 0;
+          const isSelected = mode === 'pairs' && openKeys.indexOf(card.key) >= 0;
           return (
             <TouchableOpacity
               key={card.key}
-              style={[styles.card, isOpen && styles.cardOpen, isMatched && styles.cardMatched]}
+              style={[styles.card, isOpen && styles.cardOpen, isMatched && styles.cardMatched, isSelected && styles.cardSelected]}
               onPress={() => flip(card)}
             >
               {isOpen ? (
@@ -105,9 +164,9 @@ export default function GameScreen({ lang, script, learned, onBack }) {
           );
         })}
       </View>
-      {won ? (
+      {won || timeUp ? (
         <View style={styles.winBox}>
-          <Text style={styles.winText}>{t(lang, 'gameWin')}</Text>
+          <Text style={styles.winText}>{won ? t(lang, 'gameWin') : t(lang, 'quickDone')}</Text>
           <Text style={styles.winFlips}>{t(lang, 'flips', { n: flips })}</Text>
           <TouchableOpacity style={styles.btn} onPress={() => setRound((r) => r + 1)}>
             <Text style={styles.btnText}>{t(lang, 'playAgain')}</Text>
@@ -140,6 +199,15 @@ const styles = StyleSheet.create({
   },
   cardOpen: { backgroundColor: COLORS.card, borderColor: COLORS.border },
   cardMatched: { backgroundColor: '#E3F4E6', borderColor: COLORS.ok },
+  cardSelected: { borderColor: COLORS.accent, borderWidth: 2 },
+  modeRow: { flexDirection: 'row', gap: 8, marginTop: 12, alignItems: 'center' },
+  modeBtn: { flex: 1, backgroundColor: COLORS.card, borderWidth: 1, borderColor: COLORS.border, borderRadius: 14, paddingVertical: 10, alignItems: 'center' },
+  modeBtnOn: { backgroundColor: COLORS.brown, borderColor: COLORS.brownDark },
+  modeText: { fontSize: 15, color: COLORS.text },
+  modeTextOn: { color: '#FFFFFF', fontWeight: 'bold' },
+  diffLabel: { fontSize: 15, color: COLORS.brown, fontWeight: 'bold' },
+  diffBtn: { backgroundColor: COLORS.card, borderWidth: 1, borderColor: COLORS.border, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 8 },
+  timerText: { fontSize: 15, color: COLORS.bad, fontWeight: 'bold', textAlign: 'center', marginTop: 10 },
   cardBack: { fontSize: 36, color: '#FFFFFF', fontWeight: 'bold' },
   cardInner: { alignItems: 'center' },
   cardHanzi: { fontSize: 30, color: COLORS.brownDark, fontWeight: 'bold' },

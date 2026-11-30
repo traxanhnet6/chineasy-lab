@@ -14,7 +14,7 @@ VOCAB.forEach((w) => { wordById[w.id] = w; });
 const GAME_SIZE = 8;
 
 // Gạch xây chữ: (1) xem các gạch (bộ thủ) + từ chứa gạch đó; (2) trò chơi ghép chữ.
-export default function BlocksScreen({ lang, script, onBack }) {
+export default function BlocksScreen({ lang, script, onAnswer, onBack }) {
   const [mode, setMode] = useState('browse'); // 'browse' | 'game'
   const [pickedBlock, setPickedBlock] = useState(null);
 
@@ -40,6 +40,7 @@ export default function BlocksScreen({ lang, script, onBack }) {
   const pickOption = (id) => {
     if (picked) return;
     setPicked(id);
+    if (q && onAnswer) onAnswer(q.wordId, id === q.answerId);
   };
 
   const next = () => {

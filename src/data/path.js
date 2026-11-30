@@ -1,4 +1,4 @@
-// Lộ trình học theo cấp độ: 8 cấp, mỗi cấp gồm 2 nhóm chủ đề (20 từ).
+// Lộ trình học theo cấp độ: 10 cấp, mỗi cấp gồm 1–2 nhóm chủ đề (10–20 từ).
 // Cấp sau mở khóa khi cấp trước đã học đủ ngưỡng (mặc định 80% số từ của cấp trước).
 // Logic thuần JS, kiểm thử offline được bằng node. Tên cấp đủ 5 thứ tiếng.
 
@@ -13,6 +13,8 @@ export const LEVELS = [
   { id: 'level-6', topics: ['thoi-gian', 'truong-hoc'] },
   { id: 'level-7', topics: ['giao-thong', 'nghe-nghiep'] },
   { id: 'level-8', topics: ['nha-o', 'quan-ao'] },
+  { id: 'level-9', topics: ['mua-sam', 'du-lich'] },
+  { id: 'level-10', topics: ['cong-viec'] },
 ];
 
 export const LEVEL_NAMES = {
@@ -22,6 +24,8 @@ export const LEVEL_NAMES = {
     'level-5': 'Cấp 5 · Đồ vật & hành động', 'level-6': 'Cấp 6 · Thời gian & trường học',
     'level-7': 'Cấp 7 · Giao thông & nghề nghiệp',
     'level-8': 'Cấp 8 · Nhà ở & quần áo',
+    'level-9': 'Cấp 9 · Mua sắm & du lịch',
+    'level-10': 'Cấp 10 · Công việc',
   },
   en: {
     'level-1': 'Level 1 · First Steps', 'level-2': 'Level 2 · Family & Body',
@@ -29,6 +33,8 @@ export const LEVEL_NAMES = {
     'level-5': 'Level 5 · Objects & Actions', 'level-6': 'Level 6 · Time & School',
     'level-7': 'Level 7 · Transport & Jobs',
     'level-8': 'Level 8 · Home & Clothes',
+    'level-9': 'Level 9 · Shopping & Travel',
+    'level-10': 'Level 10 · Work',
   },
   zh: {
     'level-1': '第1级 · 入门', 'level-2': '第2级 · 家庭与身体',
@@ -36,6 +42,8 @@ export const LEVEL_NAMES = {
     'level-5': '第5级 · 物品与动作', 'level-6': '第6级 · 时间与学校',
     'level-7': '第7级 · 交通与职业',
     'level-8': '第8级 · 房屋与衣服',
+    'level-9': '第9级 · 购物与旅行',
+    'level-10': '第10级 · 工作',
   },
   ko: {
     'level-1': '1단계 · 첫걸음', 'level-2': '2단계 · 가족과 몸',
@@ -43,6 +51,8 @@ export const LEVEL_NAMES = {
     'level-5': '5단계 · 물건과 동작', 'level-6': '6단계 · 시간과 학교',
     'level-7': '7단계 · 교통과 직업',
     'level-8': '8단계 · 집과 옷',
+    'level-9': '9단계 · 쇼핑과 여행',
+    'level-10': '10단계 · 일',
   },
   ja: {
     'level-1': 'レベル1 · はじめの一歩', 'level-2': 'レベル2 · 家族と体',
@@ -50,6 +60,8 @@ export const LEVEL_NAMES = {
     'level-5': 'レベル5 · 物と動作', 'level-6': 'レベル6 · 時間と学校',
     'level-7': 'レベル7 · 交通と職業',
     'level-8': 'レベル8 · 家と服',
+    'level-9': 'レベル9 · 買い物と旅行',
+    'level-10': 'レベル10 · 仕事',
   },
 };
 

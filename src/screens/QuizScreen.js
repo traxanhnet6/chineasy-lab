@@ -20,7 +20,7 @@ const MODE_KEYS = {
 const wordById = {};
 VOCAB.forEach((w) => { wordById[w.id] = w; });
 
-export default function QuizScreen({ onFinish, onReviewWords, lang, script }) {
+export default function QuizScreen({ onFinish, onReviewWords, onAnswer, lang, script }) {
   const [mode, setMode] = useState('hanzi2vi');
   const [round, setRound] = useState(0);
   const questions = useMemo(() => makeQuiz(VOCAB, QUIZ_SIZE), [round]);
@@ -41,6 +41,8 @@ export default function QuizScreen({ onFinish, onReviewWords, lang, script }) {
   const pick = (optionId) => {
     if (picked) return;
     setPicked(optionId);
+    const q = questions[index];
+    if (q && onAnswer) onAnswer(q.wordId, optionId === q.answerId);
   };
 
   const next = async () => {

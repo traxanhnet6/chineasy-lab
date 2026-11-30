@@ -1,4 +1,4 @@
-// Kiểm thử offline: dữ liệu 160 từ + logic quiz. Chạy: node test/run-tests.mjs
+// Kiểm thử offline: dữ liệu 190 từ + logic học. Chạy: node test/run-tests.mjs
 import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
@@ -49,11 +49,11 @@ const exam = await loadAsEsm('src/data/exam.js', 'exam.mjs');
 const premium = await loadAsEsm('src/data/premium.js', 'premium.mjs');
 const { VOCAB, TOPICS, wordsByTopic, searchWords, filterByLearned } = vocab;
 
-check('đủ 160 từ', VOCAB.length === 160);
-check('đủ 16 nhóm chủ đề', TOPICS.length === 16);
+check('đủ 190 từ', VOCAB.length === 190);
+check('đủ 19 nhóm chủ đề', TOPICS.length === 19);
 check('mỗi nhóm đúng 10 từ', TOPICS.every((t) => wordsByTopic(t.id).length === 10));
-check('id không trùng', new Set(VOCAB.map((w) => w.id)).size === 160);
-check('chữ Hán không trùng', new Set(VOCAB.map((w) => w.hanzi)).size === 160);
+check('id không trùng', new Set(VOCAB.map((w) => w.id)).size === 190);
+check('chữ Hán không trùng', new Set(VOCAB.map((w) => w.hanzi)).size === 190);
 check(
   'mọi từ đủ chữ Hán + Pinyin + nghĩa + icon',
   VOCAB.every((w) => w.hanzi && w.pinyin && w.meaning && w.icon && w.topic)
@@ -65,8 +65,8 @@ check(
 check('tìm theo nghĩa "mèo" ra 猫', searchWords('mèo').some((w) => w.hanzi === '猫'));
 check('tìm theo Pinyin "xie" ra 谢谢', searchWords('xie').some((w) => w.hanzi === '谢谢'));
 check('tìm theo chữ Hán "水" ra nước', searchWords('水').some((w) => w.meaning === 'Nước'));
-check('tìm rỗng trả đủ 160', searchWords('').length === 160);
-check('wordsByTopic all = 160', wordsByTopic('all').length === 160);
+check('tìm rỗng trả đủ 190', searchWords('').length === 190);
+check('wordsByTopic all = 190', wordsByTopic('all').length === 190);
 check('tìm theo nghĩa "Việt Nam" ra 越南', searchWords('Việt Nam').some((w) => w.hanzi === '越南'));
 check('tìm theo Pinyin "lao shi" ra 老师', searchWords('lao shi').some((w) => w.hanzi === '老师'));
 
@@ -98,16 +98,16 @@ check('quiz nhóm nhỏ tự kẹp số câu = 10', qSmall.length === 10);
 // Lọc theo trạng thái đã học (mới v1.11)
 const fakeLearned = { mao: true, gou: true, shui: true };
 check('lọc "đã học" ra đúng 3 từ', filterByLearned(VOCAB, fakeLearned, 'learned').length === 3);
-check('lọc "chưa học" ra 157 từ', filterByLearned(VOCAB, fakeLearned, 'unlearned').length === 157);
-check('lọc "tất cả" ra 160 từ', filterByLearned(VOCAB, fakeLearned, 'all').length === 160);
+check('lọc "chưa học" ra 187 từ', filterByLearned(VOCAB, fakeLearned, 'unlearned').length === 187);
+check('lọc "tất cả" ra 190 từ', filterByLearned(VOCAB, fakeLearned, 'all').length === 190);
 check('lọc với learned rỗng không vỡ', filterByLearned(VOCAB, {}, 'learned').length === 0
-  && filterByLearned(VOCAB, null, 'unlearned').length === 160);
-check('lọc không sửa mảng gốc', VOCAB.length === 160);
+  && filterByLearned(VOCAB, null, 'unlearned').length === 190);
+check('lọc không sửa mảng gốc', VOCAB.length === 190);
 
 // Trộn thẻ + danh sách từ sai (mới v1.11)
 const shuffled = quiz.shuffleWords(VOCAB, rand);
-check('trộn thẻ giữ đủ 160 từ, không trùng',
-  shuffled.length === 160 && new Set(shuffled.map((w) => w.id)).size === 160);
+check('trộn thẻ giữ đủ 190 từ, không trùng',
+  shuffled.length === 190 && new Set(shuffled.map((w) => w.id)).size === 190);
 check('trộn thẻ không sửa mảng gốc', VOCAB[0].id === 'ni-hao');
 const halfWrong = q10.map((q, i) => (i % 2 === 0 ? q.answerId : 'sai'));
 check('wrongWordIds ra đúng 5 từ sai', quiz.wrongWordIds(q10, halfWrong).length === 5);
@@ -244,9 +244,9 @@ check(
     LANGUAGES.every((l) => typeof t(l.code, k) === 'string' && t(l.code, k).length > 0))
 );
 check(
-  'tên 16 nhóm chủ đề đủ cả 5 tiếng + Hướng dẫn có mục ở cả 5 tiếng',
+  'tên 19 nhóm chủ đề đủ cả 5 tiếng + Hướng dẫn có mục ở cả 5 tiếng',
   TOPICS.every((tp) => LANGUAGES.every((l) => topicName(tp.id, l.code).length > 0))
-    && LANGUAGES.every((l) => guideSections(l.code).length >= 7)
+    && LANGUAGES.every((l) => guideSections(l.code).length >= 12)
 );
 check(
   'tìm kiếm được bằng nghĩa tiếng Anh và tiếng Hàn',
@@ -316,10 +316,10 @@ check('countMatchedPairs đếm đúng số cặp đã khớp',
     && game.countMatchedPairs(deck, []) === 0);
 
 // --- Lộ trình theo cấp độ (mới v1.12) ---
-check('lộ trình có 8 cấp', path.LEVELS.length === 8);
+check('lộ trình có 10 cấp', path.LEVELS.length === 10);
 const pathWordIds = path.LEVELS.flatMap((lv) => path.levelWords(lv, VOCAB).map((w) => w.id));
-check('8 cấp phủ đủ 160 từ, mỗi từ đúng 1 lần',
-  pathWordIds.length === 160 && new Set(pathWordIds).size === 160);
+check('10 cấp phủ đủ 190 từ, mỗi từ đúng 1 lần',
+  pathWordIds.length === 190 && new Set(pathWordIds).size === 190);
 check('cấp 1 luôn mở, cấp 2 khóa khi chưa học gì',
   path.isLevelUnlocked(0, VOCAB, {}) === true && path.isLevelUnlocked(1, VOCAB, {}) === false);
 const lv1Words = path.levelWords(path.LEVELS[0], VOCAB);
@@ -329,7 +329,7 @@ check('học đủ 80% cấp 1 (16/20) thì cấp 2 mở khóa',
   path.isLevelUnlocked(1, VOCAB, learned16) === true
     && path.levelProgress(path.LEVELS[0], VOCAB, learned16).ratio === 0.8);
 check('cấp hiện tại khi chưa học gì là cấp 1', path.currentLevelIndex(VOCAB, {}) === 0);
-check('tên 8 cấp đủ cả 5 tiếng',
+check('tên 10 cấp đủ cả 5 tiếng',
   path.LEVELS.every((lv) => LANGUAGES.every((l) => path.levelName(lv.id, l.code).length > 0)));
 
 // --- Ôn lặp lại SRS (mới v1.12) ---
@@ -353,9 +353,9 @@ const srsMap = {
 };
 const dueIds = srs.dueWordIds(VOCAB, srsMap, TODAY);
 check('đến hạn gồm từ mới + từ quá hạn, loại từ hẹn tương lai',
-  dueIds.includes('mao') && !dueIds.includes('gou') && dueIds.length === 159);
+  dueIds.includes('mao') && !dueIds.includes('gou') && dueIds.length === 189);
 const stats = srs.srsStats(VOCAB, srsMap, TODAY);
-check('thống kê SRS đúng', stats.due === 159 && stats.inReview === 2 && stats.mastered === 0 && stats.total === 160);
+check('thống kê SRS đúng', stats.due === 189 && stats.inReview === 2 && stats.mastered === 0 && stats.total === 190);
 
 // --- Luyện viết nét chữ (mới v1.13) ---
 check('có ít nhất 15 chữ luyện nét', strokes.STROKE_CHARS.length >= 15);
@@ -494,10 +494,10 @@ check('đối chiếu theo từ: 手表 → 手錶',
 check('bộ thủ giản → phồn: 纟→糸, 艹→艸, 钅→金, 马→馬, 门→門',
   toTraditional('纟') === '糸' && toTraditional('艹') === '艸' && toTraditional('钅') === '金'
     && toTraditional('马') === '馬' && toTraditional('门') === '門');
-check('toàn bộ 160 từ: hanziOf phồn thể không còn chữ giản trong bảng đối chiếu',
+check('toàn bộ 190 từ: hanziOf phồn thể không còn chữ giản trong bảng đối chiếu',
   VOCAB.every((w) => {
     const trad = hanziOf(w, 'traditional');
-    return trad === toTraditional(w.hanzi) && !/[谢谢请对没关系妈爷头脚发体红蓝绿黄饭面苹鸡鱼猫鸟马猪阳风云树书笔电语国课问试车飞机桥医护农厨画间厅卧灯墙楼卫裤袜镜来个这开欢帮内儿长灵张里兴运动叶爱萝会圆凉给习带们视乐气几骑条买两种厂卖东顶担吗热]/.test(trad);
+    return trad === toTraditional(w.hanzi) && !/[谢谢请对没关系妈爷头脚发体红蓝绿黄饭面苹鸡鱼猫鸟马猪阳风云树书笔电语国课问试车飞机桥医护农厨画间厅卧灯墙楼卫裤袜镜来个这开欢帮内儿长灵张里兴运动叶爱萝会圆凉给习带们视乐气几骑条买两种厂卖东顶担吗热钱贵场图边参观议办资护]/.test(trad);
   }));
 check('tìm kiếm bằng chữ phồn thể ra đúng từ',
   searchWords('媽媽').some((w) => w.id === 'ma-ma') && searchWords('謝謝').some((w) => w.id === 'xie-xie'));
@@ -509,6 +509,360 @@ check('chuỗi chọn dạng chữ có đủ 5 tiếng + mục Hướng dẫn 11
       && i18n.t(l, 'scriptSimplified').includes('简体') && i18n.t(l, 'scriptTraditional').includes('繁體')
       && g.some((sec) => sec && typeof sec.title === 'string' && sec.title.startsWith('11.'));
   }));
+
+// ---------- Tính năng kiểu Laoshi + SuperChinese (ngữ pháp, thanh điệu, bộ thẻ văn bản, HSK, Pinyin, xếp lớp, thẻ văn hóa) ----------
+const tones = await loadAsEsm('src/data/tones.js', 'tones.mjs');
+const textdeck = await loadAsEsm('src/data/textdeck.js', 'textdeck.mjs', [
+  ["from './script'", "from './script.mjs'"],
+]);
+const hsk = await loadAsEsm('src/data/hsk.js', 'hsk.mjs');
+const grammar = await loadAsEsm('src/data/grammar.js', 'grammar.mjs');
+const pinyinMod = await loadAsEsm('src/data/pinyin.js', 'pinyin.mjs');
+const placement = await loadAsEsm('src/data/placement.js', 'placement.mjs', [
+  ["from './quiz'", "from './quiz.mjs'"],
+  ["from './hsk'", "from './hsk.mjs'"],
+  ["from './path'", "from './path.mjs'"],
+]);
+const culture = await loadAsEsm('src/data/culture.js', 'culture.mjs');
+
+check('thanh điệu: đọc đúng thanh từ Pinyin (mā=1, má=2, mǎ=3, mà=4, ma=0)',
+  tones.toneOfSyllable('mā') === 1 && tones.toneOfSyllable('má') === 2
+    && tones.toneOfSyllable('mǎ') === 3 && tones.toneOfSyllable('mà') === 4
+    && tones.toneOfSyllable('ma') === 0
+    && tones.tonesOfWord({ pinyin: 'nǐ hǎo' }).join('-') === '3-3'
+    && tones.basePinyin({ pinyin: 'mǎi' }) === 'mai');
+check('thanh điệu: phiên nghe→thanh có đáp án đúng + 4 lựa chọn 1-4',
+  (() => {
+    const s = tones.makeToneIdentifySession(VOCAB, 10, () => 0.42);
+    return s.length > 0 && s.every((q) => q.options.length === 4 && q.answer >= 1 && q.answer <= 4);
+  })());
+check('thanh điệu: phiên cặp thanh có 4 lựa chọn, đáp án khớp từ',
+  (() => {
+    const s = tones.makeTonePairSession(VOCAB, 10, () => 0.42);
+    const byId = {};
+    VOCAB.forEach((w) => { byId[w.id] = w; });
+    return s.length > 0 && s.every((q) => q.options.length === 4 && q.options.includes(q.answer)
+      && q.answer === tones.tonePattern(byId[q.wordId]));
+  })());
+check('thanh điệu: cặp tối thiểu cùng âm khác thanh (买/卖)',
+  (() => {
+    const groups = tones.minimalPairGroups(VOCAB);
+    const mai = groups.find((g) => g.base === 'mai');
+    return !!mai && mai.words.some((w) => w.id === 'mai-buy') && mai.words.some((w) => w.id === 'mai-sell');
+  })());
+check('thanh điệu: chấm điểm đúng số câu + liệt kê từ sai',
+  (() => {
+    const s = tones.makeToneIdentifySession(VOCAB, 4, () => 0.42);
+    const allRight = tones.scoreTones(s, s.map((q) => q.answer));
+    const allWrong = tones.scoreTones(s, s.map((q) => (q.answer === 1 ? 2 : 1)));
+    return allRight.correct === s.length && allWrong.correct === 0 && allWrong.wrongIds.length > 0;
+  })());
+
+check('bộ thẻ văn bản: tách đúng từ đã biết, tính bao phủ',
+  (() => {
+    const r = textdeck.analyzeText('你好，我是学生。我喜欢汉语。', VOCAB);
+    const ids = r.deck.map((w) => w.id);
+    return ids.includes('ni-hao') && ids.includes('xue-sheng') && ids.includes('han-yu')
+      && r.coverage > 50 && r.hanziTotal > 0;
+  })());
+check('bộ thẻ văn bản: khớp dài nhất thắng (公共汽车 không tách lẻ), phồn thể cũng ra từ',
+  (() => {
+    const r1 = textdeck.analyzeText('我坐公共汽车去学校。', VOCAB);
+    const r2 = textdeck.analyzeText('謝謝你，媽媽！', VOCAB);
+    return r1.deck.some((w) => w.id === 'gong-gong-qi-che')
+      && r2.deck.some((w) => w.id === 'xie-xie') && r2.deck.some((w) => w.id === 'ma-ma');
+  })());
+check('bộ thẻ văn bản: đoạn mẫu tách được từ, chữ lạ được ghi nhận',
+  (() => {
+    const r = textdeck.analyzeText(textdeck.SAMPLE_TEXTS[0].zh, VOCAB);
+    const r2 = textdeck.analyzeText('你好，龘龘！', VOCAB);
+    return r.deck.length >= 5 && r2.unknownChars.includes('龘');
+  })());
+
+check('HSK: mọi từ có cấp 1-3, 3 cấp đều có từ, tiến độ tính đúng',
+  (() => {
+    const prog = hsk.hskProgress(VOCAB, { 'ni-hao': true, 'wo': true });
+    const total = prog.reduce((a, p) => a + p.total, 0);
+    return total === VOCAB.length && prog.every((p) => p.total > 0)
+      && prog[0].learned === 2 && VOCAB.every((w) => [1, 2, 3].includes(hsk.hskOf(w)));
+  })());
+check('HSK: học đủ 80% cấp 1 thì cấp hiện tại = 1',
+  (() => {
+    const learned = {};
+    hsk.wordsByHsk(VOCAB, 1).forEach((w) => { learned[w.id] = true; });
+    return hsk.currentHskLevel(VOCAB, learned) === 1 && hsk.currentHskLevel(VOCAB, {}) === 0;
+  })());
+
+check('ngữ pháp: đủ 20 điểm, mỗi điểm có mẫu + giải thích 5 tiếng + 3 ví dụ + bài tập 3 lựa chọn',
+  grammar.GRAMMAR_POINTS.length >= 20 && grammar.GRAMMAR_POINTS.every((g) =>
+    g.pattern && ['vi', 'en', 'zh', 'ko', 'ja'].every((l) => g.title[l] && g.explain[l])
+    && g.examples.length === 3 && g.examples.every((ex) => ex.zh && ex.pinyin && ex.vi && ex.en)
+    && g.quiz.options.length === 3 && g.quiz.answerIndex >= 0 && g.quiz.answerIndex < 3));
+check('ngữ pháp: chấm đáp án đúng/sai + dịch ví dụ theo tiếng',
+  (() => {
+    const g = grammar.grammarById('shi');
+    return grammar.checkGrammarAnswer(g, g.quiz.answerIndex)
+      && !grammar.checkGrammarAnswer(g, (g.quiz.answerIndex + 1) % 3)
+      && grammar.grammarExampleText(g.examples[0], 'en') === g.examples[0].en
+      && grammar.grammarExampleText(g.examples[0], 'zh') === g.examples[0].zh;
+  })());
+
+check('Pinyin: đủ thanh mẫu + vận mẫu + bảng thanh ma, mỗi mục có ví dụ nghe được',
+  pinyinMod.INITIALS.length >= 21 && pinyinMod.FINALS.length >= 20
+    && pinyinMod.TONE_CHART.length === 5
+    && pinyinMod.INITIALS.every((i) => i.pinyin && i.example && i.hanzi && i.vi && i.en)
+    && pinyinMod.FINALS.every((f) => f.pinyin && f.example && f.hanzi && f.vi && f.en));
+check('Pinyin: phiên bài tập nghe có 4 lựa chọn, đáp án nằm trong lựa chọn',
+  (() => {
+    const s = pinyinMod.makePinyinSession(10, () => 0.42);
+    const score = pinyinMod.scorePinyin(s, s.map((q) => q.answer));
+    return s.length === 10 && s.every((q) => q.options.length === 4 && q.options.includes(q.answer))
+      && score.correct === 10;
+  })());
+
+check('xếp lớp: đề đủ 3 băng HSK, chấm gợi ý cấp bắt đầu hợp lý',
+  (() => {
+    const test = placement.makePlacementTest(VOCAB, 5, () => 0.42);
+    const bands = new Set(test.map((q) => q.band));
+    const allRight = placement.gradePlacement(test, test.map((q) => q.answerId), VOCAB);
+    const allWrong = placement.gradePlacement(test, test.map(() => 'khong-dung'), VOCAB);
+    return test.length >= 10 && bands.size === 3
+      && allRight.pct === 100 && allRight.hskStart === 3
+      && allWrong.pct === 0 && allWrong.hskStart === 1
+      && allRight.pathStartIndex >= 0 && allRight.pathStartIndex < 10;
+  })());
+
+check('thẻ văn hóa: 12 thẻ, mở khóa theo số từ đã học, từ liên quan đều có trong từ vựng',
+  (() => {
+    const ids = new Set(VOCAB.map((w) => w.id));
+    return culture.CULTURE_CARDS.length === 12
+      && culture.CULTURE_CARDS.every((c) => c.wordIds.every((id) => ids.has(id))
+        && ['vi', 'en', 'zh', 'ko', 'ja'].every((l) => c.title[l] && c.body[l]))
+      && culture.unlockedCards(0).length === 0
+      && culture.unlockedCards(10).length === 1
+      && culture.unlockedCards(999).length === 12
+      && culture.nextCard(0).unlockAt === 10 && culture.nextCard(999) === null;
+  })());
+
+check('chuỗi giao diện tính năng mới có đủ 5 tiếng (ngữ pháp/thanh điệu/văn bản/HSK/Pinyin/xếp lớp/văn hóa)',
+  ['vi', 'en', 'zh', 'ko', 'ja'].every((l) => [
+    'learnGrammar', 'learnTone', 'learnTextDeck', 'learnHsk', 'learnPinyin', 'learnPlacement', 'learnCulture',
+    'grammarTitle', 'toneTitle', 'textDeckTitle', 'hskTitle', 'pinyinTitle', 'placementTitle', 'cultureTitle',
+    'tone1', 'tone4', 'textDeckAnalyze', 'hskStudy', 'pinyinAsk', 'placementStart', 'cultureLocked',
+  ].every((k) => typeof i18n.t(l, k) === 'string' && i18n.t(l, k).length > 0)));
+
+// ---------- Nâng cấp sâu tính năng học (v1.16) ----------
+const mistakesMod = await loadAsEsm('src/data/mistakes.js', 'mistakes.mjs');
+const activityMod = await loadAsEsm('src/data/activity.js', 'activity.mjs', [
+  ["from './srs'", "from './srs.mjs'"],
+]);
+const typingMod = await loadAsEsm('src/data/typing.js', 'typing.mjs');
+const speakingMod = await loadAsEsm('src/data/speaking.js', 'speaking.mjs');
+const lessonMod = await loadAsEsm('src/data/lesson.js', 'lesson.mjs', [
+  ["from './quiz'", "from './quiz.mjs'"],
+  ["from './blocks'", "from './blocks.mjs'"],
+  ["from './strokes'", "from './strokes.mjs'"],
+  ["from './typing'", "from './typing.mjs'"],
+]);
+const weeklyMod = await loadAsEsm('src/data/weekly.js', 'weekly.mjs', [
+  ["from './srs'", "from './srs.mjs'"],
+]);
+const handwritingMod = await loadAsEsm('src/data/handwriting.js', 'handwriting.mjs', [
+  ["from './strokes'", "from './strokes.mjs'"],
+]);
+const notebookMod = await loadAsEsm('src/data/notebook.js', 'notebook.mjs');
+const dialogsMod = await loadAsEsm('src/data/dialogs.js', 'dialogs.mjs');
+const songsMod = await loadAsEsm('src/data/songs.js', 'songs.mjs');
+const extraMod = await loadAsEsm('src/data/extra.js', 'extra.mjs', [
+  ["from './quiz'", "from './quiz.mjs'"],
+  ["from './mistakes'", "from './mistakes.mjs'"],
+  ["from './path'", "from './path.mjs'"],
+]);
+const reminderMod = await loadAsEsm('src/data/reminder.js', 'reminder.mjs');
+
+check('từ hay sai: ghi nhận đúng/sai + xếp từ yếu nhất lên đầu', (() => {
+  let m = {};
+  m = mistakesMod.recordAnswer(m, 'mao', false, TODAY);
+  m = mistakesMod.recordAnswer(m, 'mao', false, TODAY);
+  m = mistakesMod.recordAnswer(m, 'gou', true, TODAY);
+  const weak = mistakesMod.weakestWords(VOCAB, m);
+  const stats2 = mistakesMod.answerStats(VOCAB, m);
+  return weak.length === 1 && weak[0].word.id === 'mao' && weak[0].wrong === 2
+    && stats2.totalSeen === 3 && stats2.totalWrong === 2;
+})());
+check('ôn thông minh: ưu tiên từ hay sai, không trùng', (() => {
+  let m = {};
+  m = mistakesMod.recordAnswer(m, 'mao', false, TODAY);
+  const picked = mistakesMod.smartReviewWords(VOCAB, m, ['gou'], {}, 5);
+  return picked.length === 5 && picked[0].id === 'mao' && picked[1].id === 'gou'
+    && new Set(picked.map((w) => w.id)).size === 5;
+})());
+check('nhật ký ngày: chuỗi ngày + mục tiêu hôm nay', (() => {
+  let a = activityMod.emptyActivity();
+  a = activityMod.recordActivity(a, '2026-11-28', { words: 5, answers: 10, correct: 8, sessions: 1 });
+  a = activityMod.recordActivity(a, '2026-11-29', { words: 12, answers: 5, correct: 5, sessions: 1 });
+  a = activityMod.recordActivity(a, '2026-11-30', { words: 3, answers: 2, correct: 1, sessions: 0 });
+  const goal = activityMod.todayGoalProgress(a, TODAY);
+  return activityMod.currentStreak(a, TODAY) === 3
+    && activityMod.bestStreak(a) === 3
+    && goal.done === 3 && goal.goal === 10 && goal.reached === false
+    && activityMod.isGoalDay(a, '2026-11-29') === true
+    && activityMod.last7Days(a, TODAY).length === 7;
+})());
+check('gõ Pinyin khoan dung: bỏ dấu thanh, số thanh, v=ü', (() => {
+  const w = VOCAB.find((x) => x.id === 'xie-xie');
+  const lv = { pinyin: 'lǜ sè' };
+  return typingMod.checkPinyin('xiexie', w) && typingMod.checkPinyin('xie4 xie', w)
+    && typingMod.checkPinyin('xiè xiè', w) && !typingMod.checkPinyin('nihao', w)
+    && typingMod.checkPinyin('lvse', lv)
+    && typingMod.pinyinSyllables(w).length === 2;
+})());
+check('điền từ vào câu: câu khuyết thay đúng chữ Hán của từ', (() => {
+  const w = VOCAB.find((x) => x.id === 'mao');
+  const q = typingMod.makeFillQuestion(w, VOCAB, () => 0.42);
+  return q && q.zhBlank.includes('＿＿') && !q.zhBlank.includes('猫')
+    && q.options.length === 4 && q.answerId === 'mao';
+})());
+check('luyện nói: chấm theo thời lượng + âm lượng, xếp loại đúng', (() => {
+  const w = VOCAB.find((x) => x.id === 'ni-hao');
+  const good = speakingMod.scoreSpeaking(w, speakingMod.estimateSampleMs(w), [-20, -25, -22]);
+  const silent = speakingMod.scoreSpeaking(w, speakingMod.estimateSampleMs(w), [-160, -160]);
+  const session = speakingMod.makeSpeakSession(VOCAB, ['mao'], {}, 8, () => 0.42);
+  return good.score > silent.score && good.grade === 'great'
+    && speakingMod.speakingGrade(90) === 'great' && speakingMod.speakingGrade(10) === 'retry'
+    && session.length === 8 && session[0].id === 'mao';
+})());
+check('bài học theo bước: 5 từ, mỗi từ đủ chuỗi nghe→nghĩa→ghép→viết', (() => {
+  const lesson = lessonMod.buildLesson(VOCAB, {}, null, 5, () => 0.42);
+  return lesson.length === 5
+    && lesson.every((item) => item.steps.length >= 4
+      && item.steps[0].type === 'listen'
+      && item.steps[1].type === 'meaning'
+      && item.steps[2].type === 'build'
+      && item.steps[3].type === 'write')
+    && lessonMod.scoreLesson(lesson, [{ wordId: 'mao', correct: true }, { wordId: 'gou', correct: false }]).pct === 50;
+})());
+check('xếp hạng tuần: điểm tuần + hạng + từ của ngày ổn định', (() => {
+  let a = activityMod.emptyActivity();
+  a = activityMod.recordActivity(a, '2026-11-30', { words: 10, answers: 20, correct: 18, sessions: 2 });
+  const sum = weeklyMod.weeklySummary(a, TODAY);
+  const wod1 = weeklyMod.wordOfDay(VOCAB, TODAY);
+  const wod2 = weeklyMod.wordOfDay(VOCAB, TODAY);
+  return sum.thisWeek === weeklyMod.dayScore({ words: 10, answers: 20, correct: 18, sessions: 2 })
+    && sum.tier.id === 'silver' && wod1.id === wod2.id
+    && weeklyMod.tierForScore(0).tier.id === 'bronze'
+    && weeklyMod.tierForScore(700).tier.id === 'diamond';
+})());
+check('huy hiệu: nhận đúng theo số liệu', (() => {
+  const earned = weeklyMod.badgesEarned({
+    learnedCount: 120, totalWords: 190, bestStreak: 8, totalAnswers: 150,
+    accuracy: 0.95, goalDays: 9, totalSessions: 12,
+  });
+  return ['firstWord', 'words10', 'words50', 'words100', 'streak3', 'streak7', 'answers100', 'accuracy90', 'goal7', 'sessions10']
+    .every((id) => earned.includes(id)) && !earned.includes('wordsAll') && !earned.includes('streak30');
+})());
+check('viết tay: nét mẫu hoàn hảo đạt điểm cao, nét rỗng 0 điểm', (() => {
+  const chars = handwritingMod.handwritingChars();
+  const c = chars[0];
+  const perfect = c.strokes.map((d) => handwritingMod.parsePathPoints(d));
+  const r1 = handwritingMod.scoreHandwriting(c, perfect);
+  const r0 = handwritingMod.scoreHandwriting(c, []);
+  return chars.length >= 15 && r1.score >= 95 && r0.score === 0
+    && handwritingMod.strokeScore(0) === 100 && handwritingMod.strokeScore(25) === 0;
+})());
+check('sổ tay: kiểm tra nhập, thêm/xóa/tìm đúng', (() => {
+  const w = notebookMod.createNotebookWord('朋友', 'péngyou', 'Bạn bè', 'ghi chú', '2026-11-30T00:00:00Z', () => 0.5);
+  const list = notebookMod.addNotebookWord([], w);
+  return notebookMod.validateNotebookWord('', 'x', []) === 'errFillAll'
+    && notebookMod.validateNotebookWord('朋友', 'Bạn', list) === 'errNotebookDup'
+    && notebookMod.searchNotebook(list, 'bạn').length === 1
+    && notebookMod.removeNotebookWord(list, w.id).length === 0;
+})());
+check('hội thoại mẫu: 4 tình huống, câu hỏi điền thoại hợp lệ, từ đều có trong từ vựng', (() => {
+  const ids = new Set(VOCAB.map((w) => w.id));
+  return dialogsMod.DIALOGS.length === 4
+    && dialogsMod.DIALOGS.every((d) => d.lines.length >= 4
+      && d.quiz.blankIndex < d.lines.length
+      && d.quiz.optionsZh.length === 3
+      && d.quiz.optionsZh[d.quiz.answer] === d.lines[d.quiz.blankIndex].zh
+      && dialogsMod.dialogWordIds(d).every((id) => ids.has(id)));
+})());
+check('bài hát: 3 bài, lời chạy theo thời gian đúng dòng', (() => {
+  const s = songsMod.SONGS[0];
+  return songsMod.SONGS.length === 3
+    && songsMod.songDurationMs(s) > 0
+    && songsMod.songLineAt(s, 0) === 0
+    && songsMod.songLineAt(s, songsMod.songDurationMs(s) + 9999) === s.lines.length - 1
+    && songsMod.SONGS.every((x) => x.lines.every((l) => l.zh && l.pinyin && l.vi && l.en));
+})());
+check('kiểm tra cuối cấp: đề 10 câu của cấp, đạt 80% qua cấp', (() => {
+  const test = extraMod.makeLevelTest(path.LEVELS[0], VOCAB, () => 0.42);
+  const graded = extraMod.gradeLevelTest(test, test.map((q) => q.answerId));
+  const map = extraMod.recordLevelTest({}, 'level-1', graded);
+  return test.length === 10 && graded.passed === true && graded.pct === 100
+    && extraMod.levelTestPassed(map, 'level-1') === true
+    && extraMod.LEVEL_TEST_PASS === 80;
+})());
+check('học nhanh + ôn cuối tuần + thách đấu mã phòng ổn định', (() => {
+  const quick = extraMod.makeQuickSession(VOCAB, {}, {}, () => 0.42);
+  const duel1 = extraMod.makeDuelQuiz(VOCAB, 'ABC234').map((q) => q.wordId).join(',');
+  const duel2 = extraMod.makeDuelQuiz(VOCAB, 'ABC234').map((q) => q.wordId).join(',');
+  const bot = extraMod.botAnswers(extraMod.makeDuelQuiz(VOCAB, 'ABC234'), 1, () => 0.42);
+  return quick.length === 15 && duel1 === duel2
+    && extraMod.makeRoomCode(() => 0).length === 6
+    && bot.length === 10
+    && extraMod.duelResult(8, 5) === 'win' && extraMod.duelResult(5, 5) === 'draw'
+    && extraMod.isWeekend('2026-11-28') === true && extraMod.isWeekend('2026-11-30') === false;
+})());
+check('âm tiết + dấu thanh: tách đúng số thanh', (() => {
+  const w = VOCAB.find((x) => x.id === 'ni-hao');
+  const syl = extraMod.wordSyllables(w);
+  return syl.length === 2 && syl[0].tone === 3 && syl[1].tone === 3
+    && extraMod.syllableTone('mā') === 1 && extraMod.syllableTone('ma') === 5;
+})());
+check('nhắc học: chuẩn hóa giờ + lần nhắc kế tiếp', (() => {
+  const r = reminderMod.normalizeReminder({ enabled: true, hour: 99 });
+  const next = reminderMod.nextReminderDate({ enabled: true, hour: 19, minute: 0 }, new Date(2026, 10, 30, 20, 0, 0));
+  return r.hour === 19 && r.enabled === true
+    && next.getDate() === 1 && next.getHours() === 19
+    && reminderMod.REMINDER_HOURS.length === 4;
+})());
+check('truyện tương tác: mọi truyện có 3 câu hỏi, chấm đúng', (() => {
+  const s = stories.STORIES[0];
+  const score = stories.scoreStoryQuestions(s, s.questions.map((q) => q.answer));
+  return stories.STORIES.every((x) => (x.questions || []).length === 3
+    && x.questions.every((q) => q.qVi && q.qEn && q.optionsVi.length === 3 && q.optionsEn.length === 3
+      && q.answer >= 0 && q.answer < 3))
+    && score.correct === 3 && score.total === 3
+    && stories.questionText(s.questions[0], 'en') === s.questions[0].qEn;
+})());
+check('nghe câu dài: đề nghe câu có 4 lựa chọn câu, đáp án đúng câu của từ', (() => {
+  const s = listening.makeSentenceSession(VOCAB, 10, () => 0.42);
+  return s.length === 10 && s.every((q) => q.options.length === 4
+    && q.options.some((o) => o.id === q.answerId && o.sentence === q.sentence));
+})());
+check('chuỗi giao diện v1.16 có đủ 5 tiếng + Hướng dẫn 12 (phương pháp học) đủ 5 tiếng',
+  ['vi', 'en', 'zh', 'ko', 'ja'].every((l) => [
+    'learnLesson', 'learnSpeak', 'learnTyping', 'learnSmart', 'learnWeekly', 'learnHandwrite',
+    'learnDialog', 'learnSong', 'learnNotebook', 'learnQuick', 'learnDuel', 'learnLevelTest',
+    'wordOfDay', 'streakLine', 'goalToday', 'lessonTitle', 'speakTitle', 'typingTitle',
+    'smartTitle', 'weeklyTitle', 'handwriteTitle', 'dialogTitle', 'songTitle', 'notebookTitle',
+    'quickTitle', 'duelTitle', 'levelTestTitle', 'badgeTitle', 'statsTitle', 'reminderTitle',
+    'updateTitle', 'updateCheck', 'benefitSpeak', 'syllableSlow', 'toneLabel',
+  ].every((k) => typeof i18n.t(l, k) === 'string' && i18n.t(l, k).length > 0)
+    && i18n.guideSections(l).some((sec) => sec && typeof sec.title === 'string' && sec.title.startsWith('12.'))));
+check('Premium: luyện nói nằm trong tính năng Premium', premium.PREMIUM_FEATURES.includes('speak'));
+check('cốt lõi SRS: chuỗi nhắc ôn đủ 5 tiếng + Hướng dẫn 12 nêu lặp lại ngắt quãng là cốt lõi',
+  ['vi', 'en', 'zh', 'ko', 'ja'].every((l) =>
+    ['srsDueLine', 'srsDueTitle', 'srsDueBody', 'srsReviewNow', 'srsLearnAnyway']
+      .every((k) => typeof i18n.t(l, k) === 'string' && i18n.t(l, k).length > 0)
+    && i18n.guideSections(l).some((sec) => sec && sec.title.startsWith('12.')
+      && (sec.body.includes('SRS') || sec.body.includes('间隔重复') || sec.body.includes('간격 반복') || sec.body.includes('間隔反復')))));
+check('âm thanh đúng/sai: chuỗi bật/tắt đủ 5 tiếng + tệp WAV tự tạo tồn tại',
+  ['vi', 'en', 'zh', 'ko', 'ja'].every((l) =>
+    ['soundTitle', 'soundOn', 'soundOff'].every((k) => typeof i18n.t(l, k) === 'string' && i18n.t(l, k).length > 0))
+  && readFileSync(join(root, 'assets/sounds/correct.wav')).length > 1000
+  && readFileSync(join(root, 'assets/sounds/wrong.wav')).length > 1000);
 
 console.log(`\nKết quả: ${pass} PASS / ${fail} FAIL`);
 if (fail > 0) process.exit(1);

@@ -1,5 +1,5 @@
 // Dữ liệu từ vựng Chineasy Lab — tự soạn, không dùng tài sản của Chineasy.
-// 160 từ cơ bản, 16 nhóm chủ đề × 10 từ. Song ngữ Trung – Việt: mỗi từ có chữ Hán,
+// 190 từ cơ bản, 19 nhóm chủ đề × 10 từ. Song ngữ Trung – Việt: mỗi từ có chữ Hán,
 // Pinyin, nghĩa tiếng Việt, câu gợi nhớ tượng hình tiếng Việt và câu ví dụ song ngữ
 // (chữ Hán + Pinyin + dịch tiếng Việt).
 // icon: khóa minh họa vector tự vẽ (xem src/components/Illustration.js)
@@ -25,6 +25,9 @@ export const TOPICS = [
   { id: 'nghe-nghiep', name: 'Nghề nghiệp' },
   { id: 'nha-o', name: 'Nhà ở & phòng' },
   { id: 'quan-ao', name: 'Quần áo' },
+  { id: 'mua-sam', name: 'Mua sắm' },
+  { id: 'du-lich', name: 'Du lịch' },
+  { id: 'cong-viec', name: 'Công việc' },
 ];
 
 export const VOCAB = [
@@ -219,6 +222,42 @@ export const VOCAB = [
   { id: 'bao', hanzi: '包', pinyin: 'bāo', meaning: 'Túi xách', topic: 'quan-ao', icon: 'bag' },
   { id: 'shou-biao', hanzi: '手表', pinyin: 'shǒu biǎo', meaning: 'Đồng hồ đeo tay', topic: 'quan-ao', icon: 'watch' },
   { id: 'wai-tao', hanzi: '外套', pinyin: 'wài tào', meaning: 'Áo khoác', topic: 'quan-ao', icon: 'coat' },
+
+  // --- Mua sắm ---
+  { id: 'mai-buy', hanzi: '买', pinyin: 'mǎi', meaning: 'Mua', topic: 'mua-sam', icon: 'buyBag' },
+  { id: 'mai-sell', hanzi: '卖', pinyin: 'mài', meaning: 'Bán', topic: 'mua-sam', icon: 'sellStall' },
+  { id: 'qian', hanzi: '钱', pinyin: 'qián', meaning: 'Tiền', topic: 'mua-sam', icon: 'coin' },
+  { id: 'gui', hanzi: '贵', pinyin: 'guì', meaning: 'Đắt (giá cao)', topic: 'mua-sam', icon: 'tagUp' },
+  { id: 'pian-yi', hanzi: '便宜', pinyin: 'pián yi', meaning: 'Rẻ', topic: 'mua-sam', icon: 'tagDown' },
+  { id: 'shang-dian', hanzi: '商店', pinyin: 'shāng diàn', meaning: 'Cửa hàng', topic: 'mua-sam', icon: 'shop' },
+  { id: 'shi-chang', hanzi: '市场', pinyin: 'shì chǎng', meaning: 'Chợ', topic: 'mua-sam', icon: 'market' },
+  { id: 'duo-shao', hanzi: '多少', pinyin: 'duō shao', meaning: 'Bao nhiêu', topic: 'mua-sam', icon: 'howMuch' },
+  { id: 'jian', hanzi: '件', pinyin: 'jiàn', meaning: 'Chiếc / cái (lượng từ áo)', topic: 'mua-sam', icon: 'shirtTag' },
+  { id: 'xin-yong-ka', hanzi: '信用卡', pinyin: 'xìn yòng kǎ', meaning: 'Thẻ tín dụng', topic: 'mua-sam', icon: 'creditCard' },
+
+  // --- Du lịch ---
+  { id: 'lv-xing', hanzi: '旅行', pinyin: 'lǚ xíng', meaning: 'Du lịch', topic: 'du-lich', icon: 'travel' },
+  { id: 'fei-ji-piao', hanzi: '飞机票', pinyin: 'fēi jī piào', meaning: 'Vé máy bay', topic: 'du-lich', icon: 'planeTicket' },
+  { id: 'jiu-dian', hanzi: '酒店', pinyin: 'jiǔ diàn', meaning: 'Khách sạn', topic: 'du-lich', icon: 'hotel' },
+  { id: 'di-tu', hanzi: '地图', pinyin: 'dì tú', meaning: 'Bản đồ', topic: 'du-lich', icon: 'map' },
+  { id: 'hu-zhao', hanzi: '护照', pinyin: 'hù zhào', meaning: 'Hộ chiếu', topic: 'du-lich', icon: 'passport' },
+  { id: 'xing-li', hanzi: '行李', pinyin: 'xíng li', meaning: 'Hành lý', topic: 'du-lich', icon: 'luggage' },
+  { id: 'zhao-pian', hanzi: '照片', pinyin: 'zhào piàn', meaning: 'Ảnh / hình', topic: 'du-lich', icon: 'photo' },
+  { id: 'hai-bian', hanzi: '海边', pinyin: 'hǎi biān', meaning: 'Bờ biển', topic: 'du-lich', icon: 'seaside' },
+  { id: 'cheng-shi', hanzi: '城市', pinyin: 'chéng shì', meaning: 'Thành phố', topic: 'du-lich', icon: 'city' },
+  { id: 'can-guan', hanzi: '参观', pinyin: 'cān guān', meaning: 'Tham quan', topic: 'du-lich', icon: 'visit' },
+
+  // --- Công việc ---
+  { id: 'gong-zuo', hanzi: '工作', pinyin: 'gōng zuò', meaning: 'Công việc / làm việc', topic: 'cong-viec', icon: 'briefcase' },
+  { id: 'gong-si', hanzi: '公司', pinyin: 'gōng sī', meaning: 'Công ty', topic: 'cong-viec', icon: 'company' },
+  { id: 'lao-ban', hanzi: '老板', pinyin: 'lǎo bǎn', meaning: 'Ông chủ / bà chủ', topic: 'cong-viec', icon: 'boss' },
+  { id: 'tong-shi', hanzi: '同事', pinyin: 'tóng shì', meaning: 'Đồng nghiệp', topic: 'cong-viec', icon: 'colleague' },
+  { id: 'hui-yi', hanzi: '会议', pinyin: 'huì yì', meaning: 'Cuộc họp', topic: 'cong-viec', icon: 'meeting' },
+  { id: 'ban-gong-shi', hanzi: '办公室', pinyin: 'bàn gōng shì', meaning: 'Văn phòng', topic: 'cong-viec', icon: 'office' },
+  { id: 'mang', hanzi: '忙', pinyin: 'máng', meaning: 'Bận', topic: 'cong-viec', icon: 'busy' },
+  { id: 'xiu-xi', hanzi: '休息', pinyin: 'xiū xi', meaning: 'Nghỉ ngơi', topic: 'cong-viec', icon: 'rest' },
+  { id: 'gong-zi', hanzi: '工资', pinyin: 'gōng zī', meaning: 'Lương', topic: 'cong-viec', icon: 'salary' },
+  { id: 'shang-ban', hanzi: '上班', pinyin: 'shàng bān', meaning: 'Đi làm', topic: 'cong-viec', icon: 'goWork' },
 ];
 
 // Gợi nhớ tượng hình: một câu ngắn nối hình vẽ với chữ Hán (tự soạn).
@@ -383,6 +422,36 @@ const HINTS = {
   'bao': 'Túi xách có quai. Chữ 包 là vật được gói lại: nét cong ôm trọn bên trong — túi gói đồ là 包.',
   'shou-biao': 'Đồng hồ đeo trên cổ tay. 手 = tay, 表 = mặt số: đồng hồ đeo ở tay là 手表.',
   'wai-tao': 'Áo khoác dày treo trên móc. 外 = bên ngoài, 套 = mặc chồng: áo mặc ngoài cùng là áo khoác 外套.',
+  'mai-buy': 'Chữ 买 có nét cong trên như người cúi xuống chọn hàng, chấm dưới là đồng tiền trả — mua 买.',
+  'mai-sell': 'Chữ 卖 = 买 thêm nét ngang trên đầu như mái che gian hàng — bày hàng ra bán là bán 卖.',
+  'qian': 'Chữ 钱 có bộ 钅 (kim loại) bên trái — tiền xưa đúc bằng kim loại: tiền 钱.',
+  'gui': 'Chữ 贵 có chữ 贝 (vỏ sò — tiền cổ) ở dưới — thứ tốn nhiều vỏ sò là đắt 贵.',
+  'pian-yi': '便 có bộ 亻 (người) — giá dễ chịu cho người mua là rẻ 便宜.',
+  'shang-dian': '商 là buôn bán, 店 là tiệm — tiệm buôn bán là cửa hàng 商店.',
+  'shi-chang': '市 là nơi họp chợ xưa, 场 là bãi đất rộng — bãi họp mua bán là chợ 市场.',
+  'duo-shao': '多 là nhiều, 少 là ít — hỏi nhiều hay ít là hỏi bao nhiêu 多少.',
+  'jian': '件 = 亻 (người) + 牛 (bò) — xưa đếm từng món hàng riêng lẻ: một chiếc 件.',
+  'xin-yong-ka': '信用 là tin cậy, 卡 là thẻ — thẻ được tin cậy cho trả sau là thẻ tín dụng 信用卡.',
+  'lv-xing': '旅 có bộ 方 (cờ) — đoàn người giương cờ đi xa là du lịch 旅行.',
+  'fei-ji-piao': '飞机 là máy bay, 票 là vé — vé đi máy bay là 飞机票.',
+  'jiu-dian': '酒 là rượu, 店 là tiệm — xưa tiệm rượu cho khách trọ lại là khách sạn 酒店.',
+  'di-tu': '地 là đất, 图 là hình vẽ — hình vẽ mặt đất là bản đồ 地图.',
+  'hu-zhao': '护 là bảo vệ, 照 là giấy chứng — giấy chứng bảo vệ người đi xa là hộ chiếu 护照.',
+  'xing-li': '行 là đi, 李 là đồ đạc mang theo — đồ mang theo khi đi xa là hành lý 行李.',
+  'zhao-pian': '照 là soi sáng, 片 là mảnh — mảnh giấy được ánh sáng soi thành hình là ảnh 照片.',
+  'hai-bian': '海 là biển (bộ 氵 nước), 边 là bên cạnh — bên cạnh biển là bờ biển 海边.',
+  'cheng-shi': '城 là tường thành, 市 là chợ — nơi có tường thành và chợ sầm uất là thành phố 城市.',
+  'can-guan': '参 là tham gia, 观 là xem — tham gia đi xem là tham quan 参观.',
+  'gong-zuo': '工 là thợ, 作 là làm — việc người thợ làm là công việc 工作.',
+  'gong-si': '公 là chung, 司 là quản lý — nơi nhiều người cùng quản lý chung là công ty 公司.',
+  'lao-ban': '老 là kính trọng, 板 là tấm bảng — người đứng đầu cầm bảng hiệu là ông chủ 老板.',
+  'tong-shi': '同 là cùng, 事 là việc — người cùng làm một việc là đồng nghiệp 同事.',
+  'hui-yi': '会 là gặp nhau, 议 là bàn bạc — gặp nhau để bàn bạc là cuộc họp 会议.',
+  'ban-gong-shi': '办公 là làm việc công, 室 là phòng — phòng làm việc là văn phòng 办公室.',
+  'mang': '忙 có bộ 心 (tim) bên trái — tim đập nhanh vì nhiều việc là bận 忙.',
+  'xiu-xi': '休 = 亻 (người) tựa vào 木 (cây) — người tựa cây nghỉ là nghỉ ngơi 休息.',
+  'gong-zi': '工 là công việc, 资 là tiền của — tiền trả cho công việc là lương 工资.',
+  'shang-ban': '上 là đến, 班 là ca lớp — đến ca làm của mình là đi làm 上班.',
 };
 
 VOCAB.forEach((w) => {
@@ -567,6 +636,36 @@ const EXAMPLES = {
   'bao': { zh: '包里有一本书。', pinyin: 'Bāo lǐ yǒu yì běn shū.', vi: 'Trong túi có một cuốn sách.' },
   'shou-biao': { zh: '现在几点？看手表。', pinyin: 'Xiànzài jǐ diǎn? Kàn shǒubiǎo.', vi: 'Bây giờ mấy giờ? Xem đồng hồ đeo tay.' },
   'wai-tao': { zh: '天冷，穿外套吧。', pinyin: 'Tiān lěng, chuān wàitào ba.', vi: 'Trời lạnh, mặc áo khoác vào nhé.' },
+  'mai-buy': { zh: '我想买一本书。', pinyin: 'Wǒ xiǎng mǎi yì běn shū.', vi: 'Tôi muốn mua một cuốn sách.' },
+  'mai-sell': { zh: '他在市场卖水果。', pinyin: 'Tā zài shìchǎng mài shuǐguǒ.', vi: 'Anh ấy bán trái cây ở chợ.' },
+  'qian': { zh: '我没有钱了。', pinyin: 'Wǒ méiyǒu qián le.', vi: 'Tôi hết tiền rồi.' },
+  'gui': { zh: '这件衣服太贵了。', pinyin: 'Zhè jiàn yīfu tài guì le.', vi: 'Chiếc áo này đắt quá.' },
+  'pian-yi': { zh: '这本书很便宜。', pinyin: 'Zhè běn shū hěn piányi.', vi: 'Cuốn sách này rất rẻ.' },
+  'shang-dian': { zh: '商店在学校旁边。', pinyin: 'Shāngdiàn zài xuéxiào pángbiān.', vi: 'Cửa hàng ở cạnh trường học.' },
+  'shi-chang': { zh: '妈妈去市场买菜。', pinyin: 'Māma qù shìchǎng mǎi cài.', vi: 'Mẹ đi chợ mua rau.' },
+  'duo-shao': { zh: '这个多少钱？', pinyin: 'Zhège duōshao qián?', vi: 'Cái này bao nhiêu tiền?' },
+  'jian': { zh: '我买了一件衣服。', pinyin: 'Wǒ mǎi le yí jiàn yīfu.', vi: 'Tôi đã mua một chiếc áo.' },
+  'xin-yong-ka': { zh: '我用信用卡买东西。', pinyin: 'Wǒ yòng xìnyòngkǎ mǎi dōngxi.', vi: 'Tôi dùng thẻ tín dụng để mua đồ.' },
+  'lv-xing': { zh: '我们夏天去旅行。', pinyin: 'Wǒmen xiàtiān qù lǚxíng.', vi: 'Mùa hè chúng tôi đi du lịch.' },
+  'fei-ji-piao': { zh: '我买了飞机票。', pinyin: 'Wǒ mǎi le fēijīpiào.', vi: 'Tôi đã mua vé máy bay.' },
+  'jiu-dian': { zh: '酒店在海边。', pinyin: 'Jiǔdiàn zài hǎibiān.', vi: 'Khách sạn ở bờ biển.' },
+  'di-tu': { zh: '请看地图。', pinyin: 'Qǐng kàn dìtú.', vi: 'Xin hãy xem bản đồ.' },
+  'hu-zhao': { zh: '护照在包里。', pinyin: 'Hùzhào zài bāo lǐ.', vi: 'Hộ chiếu ở trong túi.' },
+  'xing-li': { zh: '我的行李很重。', pinyin: 'Wǒ de xíngli hěn zhòng.', vi: 'Hành lý của tôi rất nặng.' },
+  'zhao-pian': { zh: '这是我家的照片。', pinyin: 'Zhè shì wǒ jiā de zhàopiàn.', vi: 'Đây là ảnh gia đình tôi.' },
+  'hai-bian': { zh: '我们在海边玩。', pinyin: 'Wǒmen zài hǎibiān wán.', vi: 'Chúng tôi chơi ở bờ biển.' },
+  'cheng-shi': { zh: '这个城市很大。', pinyin: 'Zhège chéngshì hěn dà.', vi: 'Thành phố này rất lớn.' },
+  'can-guan': { zh: '我们参观学校。', pinyin: 'Wǒmen cānguān xuéxiào.', vi: 'Chúng tôi tham quan trường học.' },
+  'gong-zuo': { zh: '爸爸工作很忙。', pinyin: 'Bàba gōngzuò hěn máng.', vi: 'Bố làm việc rất bận.' },
+  'gong-si': { zh: '他在公司上班。', pinyin: 'Tā zài gōngsī shàngbān.', vi: 'Anh ấy làm việc ở công ty.' },
+  'lao-ban': { zh: '老板今天很高兴。', pinyin: 'Lǎobǎn jīntiān hěn gāoxìng.', vi: 'Ông chủ hôm nay rất vui.' },
+  'tong-shi': { zh: '同事帮我很多。', pinyin: 'Tóngshì bāng wǒ hěn duō.', vi: 'Đồng nghiệp giúp tôi rất nhiều.' },
+  'hui-yi': { zh: '下午有会议。', pinyin: 'Xiàwǔ yǒu huìyì.', vi: 'Buổi chiều có cuộc họp.' },
+  'ban-gong-shi': { zh: '办公室里有电脑。', pinyin: 'Bàngōngshì lǐ yǒu diànnǎo.', vi: 'Trong văn phòng có máy tính.' },
+  'mang': { zh: '我今天很忙。', pinyin: 'Wǒ jīntiān hěn máng.', vi: 'Hôm nay tôi rất bận.' },
+  'xiu-xi': { zh: '你休息一下吧。', pinyin: 'Nǐ xiūxi yíxià ba.', vi: 'Bạn nghỉ một chút đi.' },
+  'gong-zi': { zh: '他每个月有工资。', pinyin: 'Tā měi gè yuè yǒu gōngzī.', vi: 'Anh ấy mỗi tháng có lương.' },
+  'shang-ban': { zh: '我八点上班。', pinyin: 'Wǒ bā diǎn shàngbān.', vi: 'Tôi đi làm lúc tám giờ.' },
 };
 
 VOCAB.forEach((w) => {

@@ -13,7 +13,7 @@ VOCAB.forEach((w) => { wordById[w.id] = w; });
 
 // Trò chơi "Đua tốc độ": 30 giây, nhìn chữ Hán chọn nghĩa đúng càng nhanh càng tốt.
 // Mỗi câu đúng 1 điểm; trả lời xong chuyển câu ngay. Kỷ lục giữ trong phiên chơi.
-export default function SpeedScreen({ lang, script, onBack }) {
+export default function SpeedScreen({ lang, script, onAnswer, onBack }) {
   const [phase, setPhase] = useState('ready'); // 'ready' | 'playing' | 'done'
   const [timeLeft, setTimeLeft] = useState(SPEED_SECONDS);
   const [question, setQuestion] = useState(null);
@@ -65,6 +65,7 @@ export default function SpeedScreen({ lang, script, onBack }) {
     if (phase !== 'playing' || !question || picked) return;
     setPicked(opt.id);
     const isRight = opt.id === question.answerId;
+    if (onAnswer) onAnswer(question.wordId, isRight);
     setTotal((n) => n + 1);
     if (isRight) setCorrect((n) => n + 1);
     speakHanzi(question.options.find((o) => o.id === question.answerId).hanzi);

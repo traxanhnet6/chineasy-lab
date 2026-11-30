@@ -2,8 +2,11 @@
   "dependencies": {
     "@react-native-async-storage/async-storage": "1.24.0",
     "expo": "~51.0.0",
+    "expo-av": "~14.0.7",
+    "expo-notifications": "~0.28.19",
     "expo-speech": "~12.0.2",
     "expo-status-bar": "~1.12.1",
+    "expo-updates": "~0.25.27",
     "react": "18.2.0",
     "react-native": "0.74.2",
     "react-native-svg": "15.2.0"
@@ -20,5 +23,5 @@
     "start": "expo start",
     "test": "node test/run-tests.mjs"
   },
-  "version": "1.15.0"
+  "version": "1.16.0"
 }

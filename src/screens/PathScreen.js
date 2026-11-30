@@ -2,14 +2,15 @@ import React from 'react';
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { VOCAB } from '../data/vocab';
 import { LEVELS, levelName, levelWords, levelProgress, isLevelUnlocked, currentLevelIndex } from '../data/path';
+import { levelTestPassed } from '../data/extra';
 import { COLORS } from '../theme';
 import { t, topicName } from '../i18n';
 import { levelNeedsPremium } from '../data/premium';
 
-// Lộ trình học theo cấp độ: 8 cấp, mỗi cấp 2 nhóm chủ đề (20 từ).
-// Cấp sau mở khóa khi cấp trước đã học đủ 80%. Chạm cấp đã mở để học thẻ của cấp đó.
+// Lộ trình học theo cấp độ: mỗi cấp 2 nhóm chủ đề (20 từ).
+// Cấp sau mở khóa khi cấp trước đã học đủ 80% VÀ đã qua kiểm tra cuối cấp trước (đạt 80%).
 // Cấp 4–8 là nội dung Premium: bản miễn phí thấy khóa Premium, chạm vào mở màn hình gói.
-export default function PathScreen({ lang, learned, premium, onOpenPremium, onOpenFlashcards, onBack }) {
+export default function PathScreen({ lang, learned, premium, levelTests, onOpenPremium, onOpenFlashcards, onOpenLevelTest, onBack }) {
   const current = currentLevelIndex(VOCAB, learned);
   return (
     <ScrollView style={styles.wrap} contentContainerStyle={styles.content}>
@@ -22,8 +23,10 @@ export default function PathScreen({ lang, learned, premium, onOpenPremium, onOp
       {LEVELS.map((lv, i) => {
         const prog = levelProgress(lv, VOCAB, learned);
         const premLocked = levelNeedsPremium(i) && !premium;
-        const unlocked = isLevelUnlocked(i, VOCAB, learned) && !premLocked;
+        const testLocked = i > 0 && !levelTestPassed(levelTests, LEVELS[i - 1].id);
+        const unlocked = isLevelUnlocked(i, VOCAB, learned) && !premLocked && !testLocked;
         const doneAll = prog.ratio >= 1;
+        const best = levelTests && levelTests[lv.id] ? levelTests[lv.id].best : 0;
         return (
           <View key={lv.id} style={[styles.card, !unlocked && styles.cardLocked]}>
             <View style={styles.cardHead}>
@@ -47,16 +50,28 @@ export default function PathScreen({ lang, learned, premium, onOpenPremium, onOp
               {doneAll ? ' · ' + t(lang, 'levelDone') : ''}
             </Text>
             {unlocked ? (
-              <TouchableOpacity
-                style={styles.studyBtn}
-                onPress={() => onOpenFlashcards(levelWords(lv, VOCAB))}
-              >
-                <Text style={styles.studyBtnText}>{t(lang, 'studyLevel')}</Text>
-              </TouchableOpacity>
+              <View>
+                <TouchableOpacity
+                  style={styles.studyBtn}
+                  onPress={() => onOpenFlashcards(levelWords(lv, VOCAB))}
+                >
+                  <Text style={styles.studyBtnText}>{t(lang, 'studyLevel')}</Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  style={styles.testBtn}
+                  onPress={() => onOpenLevelTest && onOpenLevelTest(lv.id)}
+                >
+                  <Text style={styles.testBtnText}>
+                    {t(lang, 'levelTestTitle')}{best > 0 ? ' · ' + t(lang, 'levelTestBest', { n: best }) : ''}
+                  </Text>
+                </TouchableOpacity>
+              </View>
             ) : premLocked ? (
               <TouchableOpacity style={styles.premiumBtn} onPress={onOpenPremium}>
                 <Text style={styles.premiumBtnText}>{'⭐ ' + t(lang, 'levelPremium')}</Text>
               </TouchableOpacity>
+            ) : testLocked && isLevelUnlocked(i, VOCAB, learned) ? (
+              <Text style={styles.lockText}>{t(lang, 'levelTestLocked')}</Text>
             ) : (
               <Text style={styles.lockText}>{t(lang, 'levelLocked')}</Text>
             )}
@@ -93,6 +108,11 @@ const styles = StyleSheet.create({
   },
   studyBtnText: { color: '#FFFFFF', fontSize: 16, fontWeight: 'bold' },
   lockText: { fontSize: 14, color: COLORS.muted, marginTop: 10 },
+  testBtn: {
+    backgroundColor: COLORS.accentSoft, borderWidth: 1, borderColor: COLORS.brown, borderRadius: 14,
+    paddingVertical: 11, alignItems: 'center', marginTop: 8,
+  },
+  testBtnText: { color: COLORS.brownDark, fontSize: 15, fontWeight: 'bold' },
   premiumBtn: {
     backgroundColor: COLORS.accent, borderRadius: 14, paddingVertical: 11,
     alignItems: 'center', marginTop: 12,

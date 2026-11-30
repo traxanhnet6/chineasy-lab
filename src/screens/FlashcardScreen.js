@@ -2,8 +2,9 @@ import React, { useMemo, useState } from 'react';
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { COLORS } from '../theme';
 import Illustration from '../components/Illustration';
-import { speakHanzi, speakSlow } from '../speech';
+import { speakHanzi, speakSlow, speakSyllables } from '../speech';
 import { shuffleWords } from '../data/quiz';
+import { wordSyllables } from '../data/extra';
 import { t, meaningOf, exampleOf, hintOf } from '../i18n';
 import { displayHanzi } from '../data/script';
 
@@ -52,6 +53,9 @@ export default function FlashcardScreen({ words, learned, lang, script, onToggle
         {flipped ? (
           <>
             <Text style={styles.pinyin}>{word.pinyin}</Text>
+            <Text style={styles.tones}>
+              {wordSyllables(word).map((s) => s.text + ' (' + t(lang, 'toneLabel', { n: s.tone }) + ')').join(' · ')}
+            </Text>
             <Text style={styles.meaning}>{meaningOf(word, lang)}</Text>
             {!!hintOf(word, lang) && <Text style={styles.mnemonic}>💡 {hintOf(word, lang)}</Text>}
             {!!word.example && !!word.example.zh && (
@@ -81,6 +85,9 @@ export default function FlashcardScreen({ words, learned, lang, script, onToggle
       <View style={styles.row}>
         <TouchableOpacity style={[styles.btn, styles.btnGhost]} onPress={() => speakSlow(word.hanzi)}>
           <Text style={styles.btnText}>{t(lang, 'listenSlow')}</Text>
+        </TouchableOpacity>
+        <TouchableOpacity style={[styles.btn, styles.btnGhost]} onPress={() => speakSyllables(word.hanzi)}>
+          <Text style={styles.btnText}>{t(lang, 'syllableSlow')}</Text>
         </TouchableOpacity>
         <TouchableOpacity style={[styles.btn, styles.btnGhost]} onPress={shuffle}>
           <Text style={styles.btnText}>{t(lang, 'shuffle')}</Text>
@@ -118,6 +125,7 @@ const styles = StyleSheet.create({
   },
   hanzi: { fontSize: 64, color: COLORS.brownDark, fontWeight: 'bold', marginTop: 12 },
   pinyin: { fontSize: 24, color: COLORS.accent, marginTop: 8 },
+  tones: { fontSize: 14, color: COLORS.muted, marginTop: 4, textAlign: 'center' },
   meaning: { fontSize: 22, color: COLORS.text, marginTop: 6 },
   hint: { fontSize: 15, color: COLORS.muted, marginTop: 14 },
   mnemonic: { fontSize: 15, color: COLORS.brown, marginTop: 10, textAlign: 'center', lineHeight: 21 },

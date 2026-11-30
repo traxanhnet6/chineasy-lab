@@ -1,7 +1,7 @@
 // Logic "Luyện nghe": nghe phát âm rồi chọn chữ Hán đúng hoặc chọn Pinyin đúng.
 // Logic thuần JS, kiểm thử offline được bằng node.
 
-export const LISTEN_MODES = ['hanzi', 'pinyin'];
+export const LISTEN_MODES = ['hanzi', 'pinyin', 'sentence'];
 export const LISTEN_QUESTIONS = 10;
 export const LISTEN_OPTIONS = 4;
 
@@ -96,4 +96,28 @@ export function wrongListenWordIds(questions, answers) {
     if (answers[i] !== q.answerId) out.push(q.wordId);
   });
   return out;
+}
+
+// ---------- Nghe câu dài chọn câu đúng ----------
+
+// Một lượt nghe câu: nghe câu ví dụ của một từ, chọn đúng câu đó trong 4 câu.
+// Trả về [{wordId, sentence, pinyin, options: [{id, sentence}], answerId}].
+export function makeSentenceSession(words, count, rand) {
+  const rng = rand || Math.random;
+  const withEx = (words || []).filter((w) => w.example && w.example.zh);
+  const n = Math.min(count || LISTEN_QUESTIONS, withEx.length);
+  const picked = shuffle(withEx, rng).slice(0, n);
+  return picked.map((w) => {
+    const distractors = shuffle(withEx.filter((x) => x.id !== w.id), rng).slice(0, LISTEN_OPTIONS - 1);
+    const options = shuffle([w].concat(distractors), rng).map((x) => ({
+      id: x.id, sentence: x.example.zh,
+    }));
+    return {
+      wordId: w.id,
+      sentence: w.example.zh,
+      pinyin: w.example.pinyin || '',
+      options,
+      answerId: w.id,
+    };
+  });
 }

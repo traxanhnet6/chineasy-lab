@@ -1,7 +1,7 @@
 // Dạng chữ Hán: giản thể (mặc định) / phồn thể.
 // Dữ liệu gốc của app viết bằng chữ giản thể; khi người học chọn phồn thể,
 // tầng hiển thị đổi từng chữ qua bảng đối chiếu giản→phồn tự soạn dưới đây
-// (phủ đủ 160 từ vựng + câu ví dụ + bộ thủ + chữ ghép + chữ luyện viết + truyện).
+// (phủ đủ 190 từ vựng + câu ví dụ + bộ thủ + chữ ghép + chữ luyện viết + truyện).
 // Chữ nào giống nhau ở hai dạng thì không có trong bảng (giữ nguyên).
 // Phát âm luôn dùng chữ gốc giản thể (zh-CN) — không đổi theo dạng chữ.
 
@@ -20,6 +20,7 @@ export function isSupportedScript(id) {
 // một ký tự nhưng phồn thể tách riêng theo nghĩa.
 const WORD_OVERRIDES = {
   '手表': '手錶', // đồng hồ đeo tay (表 = mặt ngoài thì vẫn là 表)
+  '老板': '老闆', // ông chủ (板 = tấm bảng thì vẫn là 板)
   '一只': '一隻', // lượng từ cho con vật (只 = chỉ/thôi thì vẫn là 只)
 };
 
@@ -48,6 +49,8 @@ const SIMP_TO_TRAD = {
   '气': '氣', '几': '幾', '骑': '騎', '条': '條', '买': '買', '两': '兩',
   '种': '種', '厂': '廠', '卖': '賣', '东': '東', '顶': '頂',
   '担': '擔', '吗': '嗎', '热': '熱',
+  '钱': '錢', '贵': '貴', '场': '場', '图': '圖', '边': '邊',
+  '参': '參', '观': '觀', '议': '議', '办': '辦', '资': '資',
   // Bộ thủ dạng giản → dạng phồn
   '纟': '糸', '艹': '艸', '钅': '金',
 };

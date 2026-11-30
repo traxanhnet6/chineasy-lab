@@ -1,0 +1,48 @@
+import { Audio } from 'expo-av';
+
+// Âm thanh phản hồi đúng/sai — tệp WAV tự tổng hợp (assets/sounds/), phát qua expo-av.
+// Bật/tắt do App.js điều khiển qua setSoundEnabled (lưu bền trong storage).
+let enabled = true;
+let correctSound = null;
+let wrongSound = null;
+let loading = null;
+
+export function setSoundEnabled(on) {
+  enabled = !!on;
+}
+
+export function isSoundEnabled() {
+  return enabled;
+}
+
+async function ensureLoaded() {
+  if (correctSound && wrongSound) return true;
+  if (!loading) {
+    loading = (async () => {
+      try {
+        const c = await Audio.Sound.createAsync(require('../assets/sounds/correct.wav'));
+        const w = await Audio.Sound.createAsync(require('../assets/sounds/wrong.wav'));
+        correctSound = c.sound;
+        wrongSound = w.sound;
+        return true;
+      } catch (e) {
+        return false;
+      }
+    })();
+  }
+  return loading;
+}
+
+export async function playCorrect() {
+  if (!enabled) return;
+  try {
+    if (await ensureLoaded()) await correctSound.replayAsync();
+  } catch (e) {}
+}
+
+export async function playWrong() {
+  if (!enabled) return;
+  try {
+    if (await ensureLoaded()) await wrongSound.replayAsync();
+  } catch (e) {}
+}

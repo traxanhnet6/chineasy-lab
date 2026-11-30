@@ -1,5 +1,38 @@
 # Chineasy Lab — tiến độ
 
+## 2026-11-30 — bản 1.16: nâng cấp sâu tính năng học + phương pháp học đúng (chờ Bui thử)
+
+Theo phán Bui 13:01 ngày 2026-11-30 "Tính năng học còn khá sơ xài" + các lệnh gộp
+13:02–13:14 (tính năng kiểu app mẫu bằng nội dung tự soạn, đủ 24 tính năng gợi ý
+2 vòng, tự cập nhật OTA, cốt lõi phương pháp học đúng, màn Luyện phát âm theo ảnh mẫu):
+
+- **Phương pháp học làm cốt lõi** (Hướng dẫn mục 12 đủ 5 tiếng + README): hình
+  tượng hình + câu chuyện, SRS, gợi nhớ chủ động, bậc dễ→khó có kiểm tra mở khóa,
+  trộn dạng bài, phản hồi ngay + ôn từ sai, mục tiêu nhỏ mỗi ngày; vòng học
+  xem hình/câu chuyện → nghe → tự nhớ → luyện → kiểm tra → ôn lại theo lịch.
+- **Màn hình mới**: Bài học theo bước, Luyện phát âm (cảnh minh họa chuyển động
+  nhẹ + câu tình huống + ghi âm + chấm điểm/tô âm tiết yếu/sóng âm — chấm đơn giản
+  trên máy, ghi rõ giới hạn), Gõ Pinyin + điền từ, Ôn thông minh (+ ôn cuối tuần),
+  Xếp hạng tuần (trên máy, chưa có máy chủ), Nhận diện chữ viết tay, Hội thoại
+  mẫu, Học qua bài hát (karaoke), Sổ tay cá nhân, Học nhanh 5 phút, Thách đấu
+  bạn qua mã phòng (bot mô phỏng, chưa có máy chủ), Kiểm tra cuối cấp (đạt 80%
+  mới mở cấp tiếp).
+- **Mở rộng màn cũ**: truyện có câu hỏi hiểu bài; luyện nghe thêm chế độ câu dài;
+  trò chơi thêm ghép cặp chữ–hình tính giờ + độ khó lật thẻ; thẻ học thêm đọc
+  chậm từng âm tiết + dấu thanh; Tiến độ thêm thống kê/huy hiệu/mục tiêu ngày/
+  nhắc học/nút Tự cập nhật; Học thêm có thẻ Từ của ngày + băng chuỗi ngày.
+- **+30 từ đời sống** (Mua sắm, Du lịch, Công việc — tổng 190 từ / 19 nhóm /
+  10 cấp, 188 minh họa SVG).
+- **Tự cập nhật OTA** (expo-updates): kiểm tra khi mở app + nút "Kiểm tra cập
+  nhật" ở Tiến độ; cập nhật nội dung/giao diện qua server không cần cài lại APK,
+  đổi thư viện gốc vẫn cần dựng APK mới. Thư viện mới: expo-av (ghi âm),
+  expo-notifications (nhắc học), expo-updates (OTA).
+- Test offline 169 PASS / 0 FAIL; Babel parse 81 tệp OK. **Đã dựng, chờ Bui thử trên máy thật.**
+- **Chốt bổ sung 13:23–13:24**: cốt lõi = lặp lại ngắt quãng (mọi từ đã học vào
+  lịch ôn SRS; Học thêm hiện số mục đến hạn hôm nay; học mới có cổng nhắc ôn
+  trước); âm thanh đúng (chuông vui) / sai (tiếng trầm nhẹ) tự tổng hợp WAV phát
+  ở mọi bài tập qua điểm ghi nhận trả lời chung, có nút bật/tắt ở Tiến độ.
+
 ## 2026-11-30 — bản 1.15: chọn dạng chữ giản thể / phồn thể (chờ Bui thử)
 
 Theo lệnh Bui 12:45 ngày 2026-11-30 "App có thể chọn trung giản thể hay phồn thể

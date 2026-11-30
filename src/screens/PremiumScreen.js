@@ -7,7 +7,7 @@ import { PREMIUM_PLANS, isPremium, premiumDaysLeft } from '../data/premium';
 // Màn hình gói Premium: trạng thái theo tài khoản + 2 gói cước + quyền lợi.
 // LƯU Ý: chưa thu tiền thật — nút mua gọi điểm nối CH Play (hiện trả 'not-connected'),
 // nút dùng thử kích hoạt Premium ngay trên máy để Bui xem trạng thái mở khóa.
-const BENEFITS = ['benefitLevels', 'benefitStories', 'benefitStrokes', 'benefitListen', 'benefitExam', 'benefitSpeed'];
+const BENEFITS = ['benefitLevels', 'benefitStories', 'benefitStrokes', 'benefitListen', 'benefitExam', 'benefitSpeed', 'benefitSpeak'];
 
 export default function PremiumScreen({ lang, account, onBuy, onTrial, onBack }) {
   const [msg, setMsg] = useState('');

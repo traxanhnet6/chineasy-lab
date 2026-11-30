@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { VOCAB } from '../data/vocab';
-import { LISTEN_QUESTIONS, makeListenSession, scoreListen, wrongListenWordIds } from '../data/listening';
+import { LISTEN_QUESTIONS, makeListenSession, makeSentenceSession, scoreListen, wrongListenWordIds } from '../data/listening';
 import { COLORS } from '../theme';
 import Illustration from '../components/Illustration';
 import { speakHanzi, speakSlow } from '../speech';
@@ -11,12 +11,16 @@ import { displayHanzi } from '../data/script';
 const wordById = {};
 VOCAB.forEach((w) => { wordById[w.id] = w; });
 
-// Luyện nghe: nghe phát âm rồi chọn chữ Hán đúng (chế độ 'hanzi')
-// hoặc chọn Pinyin đúng (chế độ 'pinyin'). 10 câu/lượt, có nghe lại + nghe chậm.
-export default function ListenScreen({ lang, script, onBack, onReviewWords }) {
-  const [mode, setMode] = useState('hanzi'); // 'hanzi' | 'pinyin'
+// Luyện nghe: nghe phát âm rồi chọn chữ Hán đúng (chế độ 'hanzi'),
+// chọn Pinyin đúng (chế độ 'pinyin') hoặc nghe câu dài chọn câu đúng ('sentence').
+// 10 câu/lượt, có nghe lại + nghe chậm.
+export default function ListenScreen({ lang, script, onAnswer, onBack, onReviewWords }) {
+  const [mode, setMode] = useState('hanzi'); // 'hanzi' | 'pinyin' | 'sentence'
   const [round, setRound] = useState(0);
-  const questions = useMemo(() => makeListenSession(VOCAB, LISTEN_QUESTIONS), [round]);
+  const questions = useMemo(
+    () => (mode === 'sentence' ? makeSentenceSession(VOCAB, LISTEN_QUESTIONS) : makeListenSession(VOCAB, LISTEN_QUESTIONS)),
+    [mode, round]
+  );
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState([]);
   const [picked, setPicked] = useState(null);
@@ -26,7 +30,7 @@ export default function ListenScreen({ lang, script, onBack, onReviewWords }) {
   const word = q && wordById[q.wordId];
 
   // Tự phát âm khi câu hỏi mới hiện ra
-  const qHanzi = q && q.hanzi;
+  const qHanzi = q && (mode === 'sentence' ? q.sentence : q.hanzi);
   useEffect(() => {
     if (qHanzi && !picked && !done) speakHanzi(qHanzi);
   }, [index, round, qHanzi, picked, done]);
@@ -34,6 +38,7 @@ export default function ListenScreen({ lang, script, onBack, onReviewWords }) {
   const pick = (optionId) => {
     if (picked) return;
     setPicked(optionId);
+    if (q && onAnswer) onAnswer(q.wordId, optionId === q.answerId);
   };
 
   const next = () => {
@@ -77,6 +82,14 @@ export default function ListenScreen({ lang, script, onBack, onReviewWords }) {
       >
         <Text style={[styles.modeText, mode === 'pinyin' && styles.modeTextOn]}>
           {t(lang, 'listenModePinyin')}
+        </Text>
+      </TouchableOpacity>
+      <TouchableOpacity
+        style={[styles.modeChip, mode === 'sentence' && styles.modeChipOn]}
+        onPress={() => changeMode('sentence')}
+      >
+        <Text style={[styles.modeText, mode === 'sentence' && styles.modeTextOn]}>
+          {t(lang, 'listenModeSentence')}
         </Text>
       </TouchableOpacity>
     </View>
@@ -149,7 +162,7 @@ export default function ListenScreen({ lang, script, onBack, onReviewWords }) {
         <Illustration icon={word.icon} size={110} />
         {picked ? (
           <>
-            <Text style={styles.hanzi}>{displayHanzi(q.hanzi, script)}</Text>
+            <Text style={styles.hanzi}>{displayHanzi(mode === 'sentence' ? q.sentence : q.hanzi, script)}</Text>
             <Text style={styles.pinyin}>{q.pinyin}</Text>
             <Text style={styles.meaningBig}>{meaningOf(word, lang)}</Text>
           </>
@@ -157,16 +170,16 @@ export default function ListenScreen({ lang, script, onBack, onReviewWords }) {
           <Text style={styles.listenHint}>{t(lang, 'listeningHint')}</Text>
         )}
         <View style={styles.listenRow}>
-          <TouchableOpacity style={styles.listenBtn} onPress={() => speakHanzi(q.hanzi)}>
+          <TouchableOpacity style={styles.listenBtn} onPress={() => speakHanzi(mode === 'sentence' ? q.sentence : q.hanzi)}>
             <Text style={styles.listenText}>{t(lang, 'listenPronunciation')}</Text>
           </TouchableOpacity>
-          <TouchableOpacity style={styles.listenBtn} onPress={() => speakSlow(q.hanzi)}>
+          <TouchableOpacity style={styles.listenBtn} onPress={() => speakSlow(mode === 'sentence' ? q.sentence : q.hanzi)}>
             <Text style={styles.listenText}>{t(lang, 'listenSlow')}</Text>
           </TouchableOpacity>
         </View>
       </View>
       <Text style={styles.ask}>
-        {mode === 'hanzi' ? t(lang, 'listenAskHanzi') : t(lang, 'listenAskPinyin')}
+        {mode === 'hanzi' ? t(lang, 'listenAskHanzi') : mode === 'pinyin' ? t(lang, 'listenAskPinyin') : t(lang, 'listenAskSentence')}
       </Text>
       {q.options.map((o) => {
         let st = styles.option;
@@ -176,6 +189,8 @@ export default function ListenScreen({ lang, script, onBack, onReviewWords }) {
           <TouchableOpacity key={o.id} style={st} onPress={() => pick(o.id)}>
             {mode === 'hanzi' ? (
               <Text style={styles.optionHanzi}>{displayHanzi(o.hanzi, script)}</Text>
+            ) : mode === 'sentence' ? (
+              <Text style={styles.optionSentence}>{displayHanzi(o.sentence, script)}</Text>
             ) : (
               <Text style={styles.optionPinyin}>{o.pinyin}</Text>
             )}
@@ -243,6 +258,7 @@ const styles = StyleSheet.create({
   optionBad: { backgroundColor: '#FBE7E6', borderColor: COLORS.bad },
   optionHanzi: { fontSize: 30, color: COLORS.brownDark, fontWeight: 'bold' },
   optionPinyin: { fontSize: 20, color: COLORS.brownDark, fontWeight: 'bold' },
+  optionSentence: { fontSize: 19, color: COLORS.brownDark, fontWeight: 'bold', textAlign: 'center' },
   feedback: { borderRadius: 14, borderWidth: 1, padding: 12, marginBottom: 10 },
   feedbackOk: { backgroundColor: '#E3F4E6', borderColor: COLORS.ok },
   feedbackBad: { backgroundColor: '#FBE7E6', borderColor: COLORS.bad },

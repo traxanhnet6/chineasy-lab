@@ -33,7 +33,7 @@ const GRADE_KEYS = {
 };
 
 // Thi thử: 20 câu trộn 4 loại, không báo đúng/sai từng câu — chấm điểm cuối bài + xếp loại.
-export default function ExamScreen({ lang, script, onBack, onReviewWords }) {
+export default function ExamScreen({ lang, script, onAnswer, onBack, onReviewWords }) {
   const [phase, setPhase] = useState('ready'); // 'ready' | 'doing' | 'done'
   const [round, setRound] = useState(0);
   const questions = useMemo(() => makeExam(VOCAB, EXAM_QUESTIONS), [round]);
@@ -58,6 +58,7 @@ export default function ExamScreen({ lang, script, onBack, onReviewWords }) {
   };
 
   const pick = (optionId) => {
+    if (q && onAnswer) onAnswer(q.wordId, optionId === q.answerId);
     const all = answers.concat([optionId]);
     setAnswers(all);
     if (index + 1 >= questions.length) {

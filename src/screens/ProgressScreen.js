@@ -1,12 +1,54 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Alert, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { TOPICS, VOCAB, wordsByTopic } from '../data/vocab';
+import { answerStats, weakestWords } from '../data/mistakes';
+import { GOAL_OPTIONS, currentStreak, bestStreak, last7Days, activityTotals, todayGoalProgress } from '../data/activity';
+import { BADGES, badgesEarned, countGoalDays, countSessions } from '../data/weekly';
+import { REMINDER_HOURS } from '../data/reminder';
+import { todayStr } from '../data/srs';
+import { checkForUpdate, downloadAndApplyUpdate } from '../updates';
 import { COLORS } from '../theme';
-import { t, topicName } from '../i18n';
+import { t, topicName, meaningOf } from '../i18n';
+import { displayHanzi } from '../data/script';
 
-export default function ProgressScreen({ learned, quizStats, premium, premiumDays, lang, onOpenPremium, onResetProgress }) {
+const BADGE_KEY = {
+  firstWord: 'badgeFirstWord', words10: 'badgeWords10', words50: 'badgeWords50',
+  words100: 'badgeWords100', wordsAll: 'badgeWordsAll', streak3: 'badgeStreak3',
+  streak7: 'badgeStreak7', streak30: 'badgeStreak30', answers100: 'badgeAnswers100',
+  accuracy90: 'badgeAccuracy90', goal7: 'badgeGoal7', sessions10: 'badgeSessions10',
+};
+
+// Màn hình Tiến độ: tổng quan + thống kê chi tiết (độ chính xác, từ hay sai, 7 ngày,
+// huy hiệu) + mục tiêu ngày + nhắc học hằng ngày + nút Tự cập nhật (OTA).
+export default function ProgressScreen({
+  learned, quizStats, premium, premiumDays, lang, script,
+  activity, mistakes, reminder, soundOn,
+  onOpenPremium, onResetProgress, onSetGoal, onSetReminder, onSetSound,
+}) {
+  const [updateMsg, setUpdateMsg] = useState('');
+  const [updateBusy, setUpdateBusy] = useState(false);
+
   const learnedCount = VOCAB.filter((w) => learned[w.id]).length;
   const pct = Math.round((learnedCount / VOCAB.length) * 100);
+  const today = todayStr();
+  const stats = answerStats(VOCAB, mistakes);
+  const weak = weakestWords(VOCAB, mistakes, 5);
+  const streak = currentStreak(activity, today);
+  const goal = todayGoalProgress(activity, today);
+  const week = last7Days(activity, today);
+  const totals = activityTotals(activity);
+  const sessions = countSessions(activity);
+  const earned = badgesEarned({
+    learnedCount,
+    totalWords: VOCAB.length,
+    bestStreak: bestStreak(activity),
+    totalAnswers: totals.totalAnswers,
+    accuracy: totals.totalAnswers > 0 ? totals.totalCorrect / totals.totalAnswers : 0,
+    goalDays: countGoalDays(activity),
+    totalSessions: sessions,
+  });
+  const maxWeekWords = Math.max(1, ...week.map((d) => d.words));
+  const estMinutes = sessions * 5;
 
   const confirmReset = () => {
     Alert.alert(t(lang, 'resetTitle'), t(lang, 'resetBody'), [
@@ -15,6 +57,24 @@ export default function ProgressScreen({ learned, quizStats, premium, premiumDay
     ]);
   };
 
+  const handleCheckUpdate = async () => {
+    if (updateBusy) return;
+    setUpdateBusy(true);
+    setUpdateMsg('');
+    const res = await checkForUpdate();
+    if (res.ok && res.available) {
+      setUpdateMsg(t(lang, 'updateAvailable'));
+      const applied = await downloadAndApplyUpdate();
+      if (!applied.applied) setUpdateMsg(t(lang, 'updateApplying'));
+    } else {
+      setUpdateMsg(t(lang, 'updateNone'));
+    }
+    setUpdateBusy(false);
+  };
+
+  const reminderOn = !!(reminder && reminder.enabled);
+  const reminderHour = reminder ? reminder.hour : 19;
+
   return (
     <ScrollView style={styles.wrap} contentContainerStyle={styles.content}>
       <View style={styles.card}>
@@ -22,6 +82,69 @@ export default function ProgressScreen({ learned, quizStats, premium, premiumDay
         <Text style={styles.big}>{t(lang, 'learnedLine', { done: learnedCount, total: VOCAB.length, pct })}</Text>
         <View style={styles.barBg}>
           <View style={[styles.barFill, { width: pct + '%' }]} />
+        </View>
+        <Text style={styles.line}>{t(lang, 'streakLine', { n: streak })}</Text>
+        <Text style={styles.line}>
+          {goal.reached ? t(lang, 'goalDone') : t(lang, 'goalToday', { done: goal.done, goal: goal.goal })}
+        </Text>
+        <Text style={styles.subTitle}>{t(lang, 'goalPick')}</Text>
+        <View style={styles.chipsRow}>
+          {GOAL_OPTIONS.map((g) => (
+            <TouchableOpacity
+              key={g}
+              style={[styles.chip, goal.goal === g && styles.chipOn]}
+              onPress={() => onSetGoal && onSetGoal(g)}
+            >
+              <Text style={[styles.chipText, goal.goal === g && styles.chipTextOn]}>{g}</Text>
+            </TouchableOpacity>
+          ))}
+        </View>
+      </View>
+
+      <View style={styles.card}>
+        <Text style={styles.title}>{t(lang, 'statsTitle')}</Text>
+        <Text style={styles.line}>
+          {t(lang, 'statsAccuracy', { n: stats.accuracy === null ? 0 : Math.round(stats.accuracy * 100) })}
+        </Text>
+        <Text style={styles.line}>{t(lang, 'statsSessions', { n: sessions })}</Text>
+        <Text style={styles.line}>{t(lang, 'statsStudyTime', { n: estMinutes })}</Text>
+        <Text style={styles.subTitle}>{t(lang, 'statsLast7')}</Text>
+        {week.map((d) => (
+          <View key={d.date} style={styles.dayRow}>
+            <Text style={styles.dayDate}>{d.date.slice(5)}{d.goalReached ? ' ✓' : ''}</Text>
+            <View style={styles.barBgSmall}>
+              <View style={[styles.barFillSmall, { width: Math.round((d.words / maxWeekWords) * 100) + '%' }]} />
+            </View>
+            <Text style={styles.dayVal}>{d.words}</Text>
+          </View>
+        ))}
+        <Text style={styles.subTitle}>{t(lang, 'statsWeakWords')}</Text>
+        {weak.length === 0 ? (
+          <Text style={styles.line}>{t(lang, 'smartEmpty')}</Text>
+        ) : (
+          weak.map((x) => (
+            <View key={x.word.id} style={styles.weakRow}>
+              <Text style={styles.weakHanzi}>{displayHanzi(x.word.hanzi, script)}</Text>
+              <Text style={styles.weakInfo}>
+                {x.word.pinyin} · {meaningOf(x.word, lang)} · {t(lang, 'correctLine', { correct: x.seen - x.wrong, total: x.seen })}
+              </Text>
+            </View>
+          ))
+        )}
+      </View>
+
+      <View style={styles.card}>
+        <Text style={styles.title}>{t(lang, 'badgeTitle')}</Text>
+        <View style={styles.badgeGrid}>
+          {BADGES.map((b) => {
+            const on = earned.indexOf(b.id) >= 0;
+            return (
+              <View key={b.id} style={[styles.badgeItem, on && styles.badgeItemOn]}>
+                <Text style={styles.badgeIcon}>{on ? '🏅' : '🔒'}</Text>
+                <Text style={[styles.badgeName, on && styles.badgeNameOn]}>{t(lang, BADGE_KEY[b.id])}</Text>
+              </View>
+            );
+          })}
         </View>
       </View>
 
@@ -50,6 +173,50 @@ export default function ProgressScreen({ learned, quizStats, premium, premiumDay
       </View>
 
       <View style={styles.card}>
+        <Text style={styles.title}>{t(lang, 'reminderTitle')}</Text>
+        <Text style={styles.line}>{reminderOn ? t(lang, 'reminderOn') : t(lang, 'reminderOff')}</Text>
+        <Text style={styles.subTitle}>{t(lang, 'reminderHour')}</Text>
+        <View style={styles.chipsRow}>
+          {REMINDER_HOURS.map((h) => (
+            <TouchableOpacity
+              key={h}
+              style={[styles.chip, reminderHour === h && styles.chipOn]}
+              onPress={() => onSetReminder && onSetReminder({ enabled: true, hour: h, minute: 0 })}
+            >
+              <Text style={[styles.chipText, reminderHour === h && styles.chipTextOn]}>{h}:00</Text>
+            </TouchableOpacity>
+          ))}
+        </View>
+        <TouchableOpacity
+          style={[styles.premiumBtn, reminderOn && styles.offBtn]}
+          onPress={() => onSetReminder && onSetReminder({ enabled: !reminderOn, hour: reminderHour, minute: 0 })}
+        >
+          <Text style={styles.premiumBtnText}>{reminderOn ? t(lang, 'reminderOff') : t(lang, 'reminderOn')}</Text>
+        </TouchableOpacity>
+        <Text style={styles.note}>{t(lang, 'reminderNote')}</Text>
+      </View>
+
+      <View style={styles.card}>
+        <Text style={styles.title}>{t(lang, 'soundTitle')}</Text>
+        <Text style={styles.line}>{soundOn ? t(lang, 'soundOn') : t(lang, 'soundOff')}</Text>
+        <TouchableOpacity
+          style={[styles.premiumBtn, soundOn && styles.offBtn]}
+          onPress={() => onSetSound && onSetSound(!soundOn)}
+        >
+          <Text style={styles.premiumBtnText}>{soundOn ? t(lang, 'soundOff') : t(lang, 'soundOn')}</Text>
+        </TouchableOpacity>
+      </View>
+
+      <View style={styles.card}>
+        <Text style={styles.title}>{t(lang, 'updateTitle')}</Text>
+        <TouchableOpacity style={styles.updateBtn} onPress={handleCheckUpdate} disabled={updateBusy}>
+          <Text style={styles.updateBtnText}>{'🔄 ' + t(lang, 'updateCheck')}</Text>
+        </TouchableOpacity>
+        {updateMsg ? <Text style={styles.line}>{updateMsg}</Text> : null}
+        <Text style={styles.note}>{t(lang, 'updateNote')}</Text>
+      </View>
+
+      <View style={styles.card}>
         <Text style={styles.title}>{t(lang, 'premiumName')}</Text>
         <Text style={styles.line}>
           {premium ? t(lang, 'premiumActive', { n: premiumDays }) : t(lang, 'premiumFree')}
@@ -75,19 +242,45 @@ const styles = StyleSheet.create({
     padding: 16, marginBottom: 14,
   },
   title: { fontSize: 18, color: COLORS.brownDark, fontWeight: 'bold', marginBottom: 10 },
+  subTitle: { fontSize: 15, color: COLORS.brown, fontWeight: 'bold', marginTop: 12, marginBottom: 8 },
   big: { fontSize: 20, color: COLORS.brown, marginBottom: 10 },
-  barBg: { height: 12, backgroundColor: COLORS.accentSoft, borderRadius: 999, overflow: 'hidden' },
+  barBg: { height: 12, backgroundColor: COLORS.accentSoft, borderRadius: 999, overflow: 'hidden', marginBottom: 10 },
   barFill: { height: 12, backgroundColor: COLORS.accent, borderRadius: 999 },
+  chipsRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  chip: { backgroundColor: COLORS.bg, borderWidth: 1, borderColor: COLORS.border, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 8 },
+  chipOn: { backgroundColor: COLORS.brown, borderColor: COLORS.brownDark },
+  chipText: { fontSize: 15, color: COLORS.text },
+  chipTextOn: { color: '#FFFFFF', fontWeight: 'bold' },
+  dayRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: 4 },
+  dayDate: { fontSize: 13, color: COLORS.muted, width: 64 },
+  barBgSmall: { flex: 1, height: 10, backgroundColor: COLORS.accentSoft, borderRadius: 999, overflow: 'hidden' },
+  barFillSmall: { height: 10, backgroundColor: COLORS.ok, borderRadius: 999 },
+  dayVal: { fontSize: 14, color: COLORS.brown, fontWeight: 'bold', width: 32, textAlign: 'right' },
+  weakRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: 6, borderBottomWidth: 1, borderBottomColor: COLORS.border },
+  weakHanzi: { fontSize: 20, color: COLORS.brownDark, fontWeight: 'bold', marginRight: 10 },
+  weakInfo: { fontSize: 14, color: COLORS.text, flex: 1 },
+  badgeGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  badgeItem: { width: '31%', backgroundColor: COLORS.bg, borderWidth: 1, borderColor: COLORS.border, borderRadius: 14, paddingVertical: 10, alignItems: 'center', opacity: 0.55 },
+  badgeItemOn: { backgroundColor: COLORS.accentSoft, borderColor: COLORS.accent, opacity: 1 },
+  badgeIcon: { fontSize: 22 },
+  badgeName: { fontSize: 12, color: COLORS.muted, marginTop: 4, textAlign: 'center' },
+  badgeNameOn: { color: COLORS.brownDark, fontWeight: 'bold' },
   row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: 6 },
   rowName: { fontSize: 15, color: COLORS.text, flex: 1 },
   rowVal: { fontSize: 15, color: COLORS.brown, fontWeight: 'bold' },
   line: { fontSize: 15, color: COLORS.text, paddingVertical: 3 },
-  note: { fontSize: 13, color: COLORS.muted, marginTop: 8 },
+  note: { fontSize: 13, color: COLORS.muted, marginTop: 8, lineHeight: 19 },
   premiumBtn: {
     backgroundColor: COLORS.accent, borderRadius: 14, paddingVertical: 11,
     alignItems: 'center', marginTop: 10,
   },
+  offBtn: { backgroundColor: COLORS.muted },
   premiumBtnText: { color: '#4A2C17', fontSize: 15, fontWeight: 'bold' },
+  updateBtn: {
+    backgroundColor: COLORS.brown, borderRadius: 14, paddingVertical: 13,
+    alignItems: 'center', marginTop: 4,
+  },
+  updateBtnText: { color: '#FFFFFF', fontSize: 16, fontWeight: 'bold' },
   resetBtn: {
     borderWidth: 1, borderColor: COLORS.bad, borderRadius: 14,
     paddingVertical: 12, alignItems: 'center', marginBottom: 24,

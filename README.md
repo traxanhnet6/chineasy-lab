@@ -1,8 +1,58 @@
-# Chineasy Lab v1.13
+# Chineasy Lab v1.16
 
 Ứng dụng Android học tiếng Trung qua hình ảnh — React Native + Expo.
 **Đường học chính Việt → Trung dành cho người Việt** (có thêm tiếng Anh, Trung, Hàn, Nhật).
 Mã nguồn, hình minh họa và dữ liệu từ vựng đều tự làm, không dùng tài sản bản quyền của Chineasy.
+
+## Phương pháp học (cốt lõi)
+
+**Cốt lõi của ứng dụng là lặp lại ngắt quãng (SRS):** mọi từ/câu đã học đều vào
+lịch ôn ngắt quãng, ứng dụng tự đưa lại đúng lúc sắp quên; màn hình Học thêm hiện
+số mục đến hạn ôn hôm nay và nhắc ôn trước khi học mới. Các tính năng khác đều
+phục vụ vòng **học → ôn ngắt quãng**. Phương pháp đầy đủ:
+
+- **Nhớ bằng hình tượng hình + câu chuyện (mnemonic):** mỗi chữ gắn với hình vẽ và
+  câu gợi nhớ tự soạn, giúp não liên tưởng cấu tạo chữ thay vì học vẹt.
+- **Lặp lại ngắt quãng (SRS):** từ đến hạn ôn được nhắc đúng lúc sắp quên, khoảng
+  cách ôn giãn dần khi nhớ tốt.
+- **Gợi nhớ chủ động (active recall):** luôn tự nhớ/tự đoán trước khi xem đáp án
+  (thẻ học, bài học theo bước, trắc nghiệm).
+- **Học theo bậc dễ → khó:** lộ trình cấp độ mở khóa dần, có **kiểm tra cuối cấp**
+  (đạt 80%) mới qua cấp tiếp.
+- **Trộn dạng bài:** nghe, nhìn, nói, viết, gõ — cùng một từ được luyện nhiều giác quan.
+- **Phản hồi ngay + ôn từ sai:** biết đúng/sai ngay, từ hay sai được gom vào
+  Ôn thông minh và ôn tổng hợp cuối tuần.
+- **Mục tiêu nhỏ mỗi ngày:** đặt mục tiêu số từ/ngày, giữ chuỗi ngày học liên tục.
+
+Mọi bài học đều đi theo vòng: **xem hình/câu chuyện → nghe → tự nhớ → luyện →
+kiểm tra → ôn lại theo lịch**. (Trong ứng dụng: Hướng dẫn mục 12, đủ 5 tiếng.)
+
+## Tính năng mới v1.16
+
+- **Bài học theo bước**: mỗi từ đi theo vòng nghe + hình gợi nhớ → chọn nghĩa →
+  ghép chữ/chọn Pinyin → viết nét/gõ Pinyin → điền từ vào câu ví dụ.
+- **Luyện phát âm**: cảnh minh họa có chuyển động nhẹ + câu theo tình huống
+  (chữ Hán + Pinyin + nghĩa) → nghe mẫu → đọc theo (ghi âm) → chấm điểm trên máy
+  + tô màu âm tiết yếu + sóng âm. *Giới hạn: máy không nhận diện giọng nói thật —
+  điểm dựa trên thời lượng + âm lượng từng âm tiết, chỉ để tham khảo.*
+- **Gõ Pinyin + điền từ**: gõ Pinyin khoan dung (không cần dấu thanh) hoặc điền
+  từ còn thiếu vào câu ví dụ.
+- **Ôn thông minh**: gom từ hay sai nhất + từ đến hạn SRS, kèm ôn tổng hợp cuối tuần.
+- **Mục tiêu ngày + chuỗi ngày học** (streak), **thống kê chi tiết** (độ chính xác,
+  từ hay sai, 7 ngày gần nhất, huy hiệu thành tích).
+- **Truyện tương tác**: 6 truyện có câu hỏi hiểu bài cuối truyện.
+- **Xếp hạng tuần** (tính trên máy, chưa có máy chủ), **Từ của ngày**.
+- **3 nhóm đời sống mới** (mua sắm, du lịch, công việc — tổng 190 từ / 19 nhóm,
+  lộ trình 10 cấp).
+- **Nhận diện chữ viết tay**: viết chữ lên khung, app chấm độ giống nét mẫu trên máy.
+- **Nhắc học hằng ngày** (thông báo cục bộ), **hội thoại mẫu** theo tình huống,
+  **học qua bài hát** (lời chạy theo), **ghép cặp chữ–hình tính giờ + lật thẻ theo
+  độ khó**, **nghe câu dài chọn câu đúng**, **sổ tay từ vựng cá nhân**,
+  **học nhanh 5 phút**, **kiểm tra cuối cấp**, **thách đấu bạn qua mã phòng**
+  (đối thủ mô phỏng trên máy, chưa có máy chủ), **phát âm chậm từng âm tiết + dấu thanh**.
+- **Tự cập nhật app (OTA)**: nút "Kiểm tra cập nhật" ở Tiến độ + tự kiểm tra khi
+  mở app; cập nhật nội dung/giao diện qua server không cần cài lại APK.
+  *Đổi thư viện gốc vẫn cần dựng APK mới.*
 
 ## Tính năng v1.13
 

@@ -3,6 +3,9 @@
 // xuất hiện trong câu (wordIds) để chạm vào nghe + xem nghĩa. Nội dung hoàn toàn tự soạn,
 // không dùng truyện/nội dung của Chineasy. Tiếng Trung/Hàn/Nhật tạm hiện bản tiếng Việt
 // (giống gợi nhớ), phát triển sau.
+//
+// Truyện tương tác (v1.16): mỗi truyện có thêm questions — câu hỏi hiểu bài cuối truyện
+// (hỏi + 3 lựa chọn, tiếng Việt + tiếng Anh), answer là chỉ số lựa chọn đúng.
 
 export const STORIES = [
   {
@@ -40,6 +43,23 @@ export const STORIES = [
         zh: '今天我很高兴。', pinyin: 'Jīntiān wǒ hěn gāoxìng.',
         vi: 'Hôm nay tôi rất vui.', en: 'Today I am very happy.',
         wordIds: ['jin-tian', 'wo', 'xin'],
+      },
+    ],
+    questions: [
+      {
+        qVi: 'Buổi sáng, Tiểu Minh ăn và uống gì?', qEn: 'In the morning, what does Xiao Ming eat and drink?',
+        optionsVi: ['Sữa bò và bánh mì', 'Trà và cơm', 'Cá và trứng'], optionsEn: ['Milk and bread', 'Tea and rice', 'Fish and eggs'],
+        answer: 0,
+      },
+      {
+        qVi: 'Mấy giờ Tiểu Minh đi đến trường?', qEn: 'At what time does Xiao Ming go to school?',
+        optionsVi: ['Bảy giờ', 'Tám giờ', 'Chín giờ'], optionsEn: ['Seven o’clock', 'Eight o’clock', 'Nine o’clock'],
+        answer: 1,
+      },
+      {
+        qVi: 'Hôm nay Tiểu Minh cảm thấy thế nào?', qEn: 'How does Xiao Ming feel today?',
+        optionsVi: ['Rất mệt', 'Rất buồn', 'Rất vui'], optionsEn: ['Very tired', 'Very sad', 'Very happy'],
+        answer: 2,
       },
     ],
   },
@@ -80,6 +100,23 @@ export const STORIES = [
         wordIds: ['mao', 'shi', 'wo', 'peng-you'],
       },
     ],
+    questions: [
+      {
+        qVi: 'Mèo nhỏ thích ăn gì?', qEn: 'What does the little cat like to eat?',
+        optionsVi: ['Cá', 'Bánh mì', 'Táo'], optionsEn: ['Fish', 'Bread', 'Apples'],
+        answer: 0,
+      },
+      {
+        qVi: 'Mèo nhỏ nhìn con gì?', qEn: 'What does the little cat watch?',
+        optionsVi: ['Con chó', 'Con chim', 'Con ngựa'], optionsEn: ['A dog', 'A bird', 'A horse'],
+        answer: 1,
+      },
+      {
+        qVi: 'Buổi tối mèo nhỏ làm gì?', qEn: 'What does the little cat do at night?',
+        optionsVi: ['Đi học', 'Uống trà', 'Ngủ'], optionsEn: ['Goes to school', 'Drinks tea', 'Sleeps'],
+        answer: 2,
+      },
+    ],
   },
   {
     id: 'di-cho',
@@ -116,6 +153,23 @@ export const STORIES = [
         zh: '回家吃米饭！', pinyin: 'Huí jiā chī mǐfàn!',
         vi: 'Về nhà ăn cơm thôi!', en: 'Let’s go home and eat rice!',
         wordIds: ['jia', 'chi', 'mi-fan'],
+      },
+    ],
+    questions: [
+      {
+        qVi: 'Mẹ mua những quả gì?', qEn: 'What fruit does Mom buy?',
+        optionsVi: ['Táo và chuối', 'Cam và nho', 'Dưa hấu và lê'], optionsEn: ['Apples and bananas', 'Oranges and grapes', 'Watermelon and pears'],
+        answer: 0,
+      },
+      {
+        qVi: 'Tôi mua gì ở chợ?', qEn: 'What do I buy at the market?',
+        optionsVi: ['Sữa và bánh mì', 'Cá và trứng gà', 'Trà và cơm'], optionsEn: ['Milk and bread', 'Fish and eggs', 'Tea and rice'],
+        answer: 1,
+      },
+      {
+        qVi: 'Bố thích uống gì?', qEn: 'What does Dad like to drink?',
+        optionsVi: ['Sữa bò', 'Nước', 'Trà'], optionsEn: ['Milk', 'Water', 'Tea'],
+        answer: 2,
       },
     ],
   },
@@ -156,6 +210,23 @@ export const STORIES = [
         wordIds: ['wo', 'he', 'yi', 'cha'],
       },
     ],
+    questions: [
+      {
+        qVi: 'Hôm nay thời tiết thế nào?', qEn: 'What is the weather like today?',
+        optionsVi: ['Nắng to', 'Mưa và gió to', 'Có tuyết'], optionsEn: ['Very sunny', 'Rainy and windy', 'Snowy'],
+        answer: 1,
+      },
+      {
+        qVi: 'Tôi mang gì đến trường?', qEn: 'What do I take to school?',
+        optionsVi: ['Ô', 'Sách', 'Mèo'], optionsEn: ['An umbrella', 'A book', 'A cat'],
+        answer: 0,
+      },
+      {
+        qVi: 'Buổi tối tôi làm gì ở nhà?', qEn: 'What do I do at home in the evening?',
+        optionsVi: ['Ngủ sớm', 'Đi chợ', 'Đọc sách và uống trà nóng'], optionsEn: ['Sleep early', 'Go to the market', 'Read a book and drink hot tea'],
+        answer: 2,
+      },
+    ],
   },
   {
     id: 'gia-dinh-toi',
@@ -192,6 +263,23 @@ export const STORIES = [
         zh: '弟弟和妹妹是好朋友。', pinyin: 'Dìdi hé mèimei shì hǎo péngyou.',
         vi: 'Em trai và em gái là bạn tốt.', en: 'My younger brother and sister are good friends.',
         wordIds: ['di-di', 'mei-mei', 'shi', 'peng-you'],
+      },
+    ],
+    questions: [
+      {
+        qVi: 'Nhà tôi có mấy người?', qEn: 'How many people are in my family?',
+        optionsVi: ['Năm người', 'Sáu người', 'Bảy người'], optionsEn: ['Five', 'Six', 'Seven'],
+        answer: 2,
+      },
+      {
+        qVi: 'Bố và mẹ đang làm gì?', qEn: 'What are Dad and Mom doing?',
+        optionsVi: ['Bố đọc sách, mẹ nấu cơm', 'Bố nấu cơm, mẹ đọc sách', 'Cả hai đi chợ'], optionsEn: ['Dad reads, Mom cooks', 'Dad cooks, Mom reads', 'Both go to the market'],
+        answer: 0,
+      },
+      {
+        qVi: 'Chị gái thích gì?', qEn: 'What does my older sister like?',
+        optionsVi: ['Chạy nhanh', 'Hoa', 'Đọc sách'], optionsEn: ['Running fast', 'Flowers', 'Reading books'],
+        answer: 1,
       },
     ],
   },
@@ -232,6 +320,23 @@ export const STORIES = [
         wordIds: ['ming-tian', 'kao-shi', 'wo', 'zuo-ye'],
       },
     ],
+    questions: [
+      {
+        qVi: 'Tôi học tiếng gì ở trường?', qEn: 'What language do I study at school?',
+        optionsVi: ['Tiếng Anh', 'Tiếng Hán', 'Tiếng Hàn'], optionsEn: ['English', 'Chinese', 'Korean'],
+        answer: 1,
+      },
+      {
+        qVi: 'Tôi dùng gì để viết chữ Hán?', qEn: 'What do I use to write Chinese characters?',
+        optionsVi: ['Bút', 'Điện thoại', 'Thước'], optionsEn: ['A pen', 'A phone', 'A ruler'],
+        answer: 0,
+      },
+      {
+        qVi: 'Ngày mai có gì?', qEn: 'What is there tomorrow?',
+        optionsVi: ['Ngày nghỉ', 'Đi chợ', 'Kỳ thi'], optionsEn: ['A holiday', 'A market trip', 'An exam'],
+        answer: 2,
+      },
+    ],
   },
 ];
 
@@ -262,4 +367,25 @@ export function storyTitle(story, lang) {
 export function sentenceText(sentence, lang) {
   if (lang === 'en') return sentence.en;
   return sentence.vi;
+}
+
+// Câu hỏi hiểu bài theo ngôn ngữ: tiếng Anh dùng bản en, các tiếng khác tạm dùng tiếng Việt.
+export function questionText(question, lang) {
+  if (lang === 'en') return question.qEn;
+  return question.qVi;
+}
+
+export function questionOptions(question, lang) {
+  if (lang === 'en') return question.optionsEn;
+  return question.optionsVi;
+}
+
+// Chấm câu hỏi hiểu bài: answers là mảng chỉ số lựa chọn đã chọn.
+export function scoreStoryQuestions(story, answers) {
+  const qs = (story && story.questions) || [];
+  let correct = 0;
+  qs.forEach((q, i) => {
+    if (answers && answers[i] === q.answer) correct += 1;
+  });
+  return { correct, total: qs.length };
 }

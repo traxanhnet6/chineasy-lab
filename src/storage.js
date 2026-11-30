@@ -15,6 +15,12 @@ const KEY_SCRIPT = 'chineasylab.script.v1';
 const KEY_ACCOUNTS = 'chineasylab.accounts.v1';
 const KEY_SESSION = 'chineasylab.session.v1';
 const KEY_SRS = 'chineasylab.srs.v1';
+const KEY_MISTAKES = 'chineasylab.mistakes.v1';
+const KEY_ACTIVITY = 'chineasylab.activity.v1';
+const KEY_NOTEBOOK = 'chineasylab.notebook.v1';
+const KEY_LEVELTEST = 'chineasylab.leveltest.v1';
+const KEY_REMINDER = 'chineasylab.reminder.v1';
+const KEY_SOUND = 'chineasylab.sound.v1';
 
 const EMPTY_QUIZ = { plays: 0, correct: 0, total: 0, best: 0 };
 
@@ -32,6 +38,22 @@ function srsKey(accountId) {
 
 function scriptKey(accountId) {
   return accountId ? KEY_SCRIPT + '.' + accountId : KEY_SCRIPT;
+}
+
+function mistakesKey(accountId) {
+  return accountId ? KEY_MISTAKES + '.' + accountId : KEY_MISTAKES;
+}
+
+function activityKey(accountId) {
+  return accountId ? KEY_ACTIVITY + '.' + accountId : KEY_ACTIVITY;
+}
+
+function notebookKey(accountId) {
+  return accountId ? KEY_NOTEBOOK + '.' + accountId : KEY_NOTEBOOK;
+}
+
+function levelTestKey(accountId) {
+  return accountId ? KEY_LEVELTEST + '.' + accountId : KEY_LEVELTEST;
 }
 
 // ---------- Tiến độ học (theo tài khoản) ----------
@@ -74,13 +96,13 @@ export async function recordQuiz(correct, total, accountId) {
   return s;
 }
 
-// Xóa tiến độ học + thống kê trắc nghiệm + lịch ôn lặp lại của tài khoản hiện tại
-// (giữ lựa chọn ngôn ngữ + dạng chữ).
+// Xóa tiến độ học + thống kê trắc nghiệm + lịch ôn lặp lại + thống kê từ hay sai
+// + nhật ký hoạt động của tài khoản hiện tại (giữ lựa chọn ngôn ngữ + dạng chữ).
 export async function resetProgress(accountId) {
   try {
-    await AsyncStorage.multiRemove([learnedKey(accountId), quizKey(accountId), srsKey(accountId)]);
+    await AsyncStorage.multiRemove([learnedKey(accountId), quizKey(accountId), srsKey(accountId), mistakesKey(accountId), activityKey(accountId), levelTestKey(accountId)]);
   } catch (e) {}
-  return { learned: {}, quizStats: Object.assign({}, EMPTY_QUIZ), srs: {} };
+  return { learned: {}, quizStats: Object.assign({}, EMPTY_QUIZ), srs: {}, mistakes: {}, activity: null, levelTests: {} };
 }
 
 // ---------- Ôn lặp lại (SRS, theo tài khoản) ----------
@@ -101,6 +123,111 @@ export async function saveSrs(map, accountId) {
   } catch (e) {
     // bỏ qua lỗi lưu — app vẫn chạy
   }
+}
+
+// ---------- Thống kê từ hay sai (theo tài khoản) ----------
+
+export async function loadMistakes(accountId) {
+  try {
+    const raw = await AsyncStorage.getItem(mistakesKey(accountId));
+    const map = raw ? JSON.parse(raw) : {};
+    return map && typeof map === 'object' ? map : {};
+  } catch (e) {
+    return {};
+  }
+}
+
+export async function saveMistakes(map, accountId) {
+  try {
+    await AsyncStorage.setItem(mistakesKey(accountId), JSON.stringify(map || {}));
+  } catch (e) {}
+}
+
+// ---------- Nhật ký hoạt động ngày + mục tiêu (theo tài khoản) ----------
+
+export async function loadActivity(accountId) {
+  try {
+    const raw = await AsyncStorage.getItem(activityKey(accountId));
+    const data = raw ? JSON.parse(raw) : null;
+    return data && typeof data === 'object' ? data : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+export async function saveActivity(activity, accountId) {
+  try {
+    await AsyncStorage.setItem(activityKey(accountId), JSON.stringify(activity || {}));
+  } catch (e) {}
+}
+
+// ---------- Sổ tay từ vựng cá nhân (theo tài khoản) ----------
+
+export async function loadNotebook(accountId) {
+  try {
+    const raw = await AsyncStorage.getItem(notebookKey(accountId));
+    const list = raw ? JSON.parse(raw) : [];
+    return Array.isArray(list) ? list : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+export async function saveNotebook(list, accountId) {
+  try {
+    await AsyncStorage.setItem(notebookKey(accountId), JSON.stringify(list || []));
+  } catch (e) {}
+}
+
+// ---------- Kiểm tra cuối cấp độ (theo tài khoản) ----------
+
+export async function loadLevelTests(accountId) {
+  try {
+    const raw = await AsyncStorage.getItem(levelTestKey(accountId));
+    const map = raw ? JSON.parse(raw) : {};
+    return map && typeof map === 'object' ? map : {};
+  } catch (e) {
+    return {};
+  }
+}
+
+export async function saveLevelTests(map, accountId) {
+  try {
+    await AsyncStorage.setItem(levelTestKey(accountId), JSON.stringify(map || {}));
+  } catch (e) {}
+}
+
+// ---------- Nhắc học hằng ngày (cài đặt chung) ----------
+
+export async function loadReminder() {
+  try {
+    const raw = await AsyncStorage.getItem(KEY_REMINDER);
+    return raw ? JSON.parse(raw) : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+export async function saveReminder(reminder) {
+  try {
+    await AsyncStorage.setItem(KEY_REMINDER, JSON.stringify(reminder || {}));
+  } catch (e) {}
+}
+
+// ---------- Âm thanh đúng/sai (cài đặt chung, mặc định bật) ----------
+
+export async function loadSound() {
+  try {
+    return (await AsyncStorage.getItem(KEY_SOUND)) !== '0';
+  } catch (e) {
+    return true;
+  }
+}
+
+export async function saveSound(on) {
+  try {
+    await AsyncStorage.setItem(KEY_SOUND, on ? '1' : '0');
+  } catch (e) {}
 }
 
 // ---------- Cài đặt chung ----------
@@ -184,6 +311,6 @@ export async function saveSession(accountId) {
 // Xóa hẳn một tài khoản: bản ghi tài khoản + tiến độ riêng của tài khoản đó.
 export async function deleteAccountData(accountId) {
   try {
-    await AsyncStorage.multiRemove([learnedKey(accountId), quizKey(accountId), srsKey(accountId), scriptKey(accountId)]);
+    await AsyncStorage.multiRemove([learnedKey(accountId), quizKey(accountId), srsKey(accountId), scriptKey(accountId), mistakesKey(accountId), activityKey(accountId), notebookKey(accountId), levelTestKey(accountId)]);
   } catch (e) {}
 }

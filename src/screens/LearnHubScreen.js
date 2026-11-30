@@ -1,28 +1,90 @@
 import React from 'react';
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { VOCAB } from '../data/vocab';
+import { wordOfDay } from '../data/weekly';
+import { currentStreak, todayGoalProgress } from '../data/activity';
+import { todayStr } from '../data/srs';
 import { COLORS } from '../theme';
-import { t } from '../i18n';
+import Illustration from '../components/Illustration';
+import { speakHanzi } from '../speech';
+import { t, meaningOf } from '../i18n';
 import { featureNeedsPremium } from '../data/premium';
+import { displayHanzi } from '../data/script';
 
-// Trung tâm "Học thêm": 9 cách học kiểu Chineasy (nội dung tự soạn).
-// onOpen(view): 'path' | 'story' | 'blocks' | 'game' | 'review' | 'strokes' | 'speed' | 'listen' | 'exam'
+// Trung tâm "Học thêm": các cách học kiểu Chineasy + kiểu Laoshi (nội dung tự soạn).
+// onOpen(view): 'path' | 'lesson' | 'speak' | 'typing' | 'smart' | 'weekly' | 'handwrite'
+//               | 'dialog' | 'song' | 'notebook' | 'quick' | 'duel' | 'story' | 'blocks'
+//               | 'game' | 'review' | 'strokes' | 'speed' | 'listen' | 'exam'
+//               | 'grammar' | 'tones' | 'textdeck' | 'hsk'
 // dueCount: số từ đến hạn ôn lặp lại hôm nay (hiện huy hiệu ở mục Ôn lặp lại).
 const ITEMS = [
+  { view: 'lesson', title: 'learnLesson', desc: 'learnLessonDesc' },
   { view: 'path', title: 'learnPath', desc: 'learnPathDesc' },
+  { view: 'speak', title: 'learnSpeak', desc: 'learnSpeakDesc' },
+  { view: 'typing', title: 'learnTyping', desc: 'learnTypingDesc' },
+  { view: 'smart', title: 'learnSmart', desc: 'learnSmartDesc' },
   { view: 'story', title: 'learnStory', desc: 'learnStoryDesc' },
+  { view: 'dialog', title: 'learnDialog', desc: 'learnDialogDesc' },
+  { view: 'song', title: 'learnSong', desc: 'learnSongDesc' },
   { view: 'blocks', title: 'learnBlocks', desc: 'learnBlocksDesc' },
   { view: 'game', title: 'learnGame', desc: 'learnGameDesc' },
   { view: 'review', title: 'learnReview', desc: 'learnReviewDesc' },
   { view: 'strokes', title: 'learnStrokes', desc: 'learnStrokesDesc' },
+  { view: 'handwrite', title: 'learnHandwrite', desc: 'learnHandwriteDesc' },
   { view: 'speed', title: 'learnSpeed', desc: 'learnSpeedDesc' },
   { view: 'listen', title: 'learnListen', desc: 'learnListenDesc' },
   { view: 'exam', title: 'learnExam', desc: 'learnExamDesc' },
+  { view: 'quick', title: 'learnQuick', desc: 'learnQuickDesc' },
+  { view: 'duel', title: 'learnDuel', desc: 'learnDuelDesc' },
+  { view: 'weekly', title: 'learnWeekly', desc: 'learnWeeklyDesc' },
+  { view: 'notebook', title: 'learnNotebook', desc: 'learnNotebookDesc' },
+  { view: 'grammar', title: 'learnGrammar', desc: 'learnGrammarDesc' },
+  { view: 'tones', title: 'learnTone', desc: 'learnToneDesc' },
+  { view: 'textdeck', title: 'learnTextDeck', desc: 'learnTextDeckDesc' },
+  { view: 'hsk', title: 'learnHsk', desc: 'learnHskDesc' },
 ];
 
-export default function LearnHubScreen({ lang, dueCount, premium, onOpen }) {
+export default function LearnHubScreen({ lang, script, dueCount, dueReview, premium, activity, onOpen }) {
+  const today = todayStr();
+  const wod = wordOfDay(VOCAB, today);
+  const streak = currentStreak(activity, today);
+  const goal = todayGoalProgress(activity, today);
+
   return (
     <ScrollView style={styles.wrap} contentContainerStyle={styles.content}>
       <Text style={styles.title}>{t(lang, 'learnTitle')}</Text>
+
+      <View style={styles.streakCard}>
+        <Text style={styles.streakText}>{t(lang, 'streakLine', { n: streak })}</Text>
+        {dueReview > 0 ? (
+          <TouchableOpacity onPress={() => onOpen('review')}>
+            <Text style={styles.dueText}>{t(lang, 'srsDueLine', { n: dueReview })}</Text>
+          </TouchableOpacity>
+        ) : null}
+        <Text style={styles.goalText}>
+          {goal.reached
+            ? t(lang, 'goalDone')
+            : t(lang, 'goalToday', { done: goal.done, goal: goal.goal })}
+        </Text>
+        <View style={styles.barBg}>
+          <View style={[styles.barFill, { width: Math.round(goal.ratio * 100) + '%' }]} />
+        </View>
+      </View>
+
+      {wod ? (
+        <TouchableOpacity style={styles.wodCard} onPress={() => speakHanzi(wod.hanzi)}>
+          <Illustration icon={wod.icon} size={64} />
+          <View style={styles.wodMid}>
+            <Text style={styles.wodLabel}>{t(lang, 'wordOfDay')}</Text>
+            <Text style={styles.wodHanzi}>
+              {displayHanzi(wod.hanzi, script)} <Text style={styles.wodPinyin}>{wod.pinyin}</Text>
+            </Text>
+            <Text style={styles.wodMeaning}>{meaningOf(wod, lang)}</Text>
+          </View>
+          <Text style={styles.wodListen}>🔊</Text>
+        </TouchableOpacity>
+      ) : null}
+
       {ITEMS.map((it) => {
         const locked = featureNeedsPremium(it.view) && !premium;
         return (
@@ -53,6 +115,26 @@ const styles = StyleSheet.create({
   wrap: { flex: 1, backgroundColor: COLORS.bg },
   content: { padding: 16 },
   title: { fontSize: 24, color: COLORS.brownDark, fontWeight: 'bold', marginBottom: 14 },
+  streakCard: {
+    backgroundColor: COLORS.accentSoft, borderRadius: 18, borderWidth: 1, borderColor: COLORS.border,
+    padding: 16, marginBottom: 12,
+  },
+  streakText: { fontSize: 19, color: COLORS.brownDark, fontWeight: 'bold' },
+  dueText: { fontSize: 16, color: COLORS.bad, fontWeight: 'bold', marginTop: 6 },
+  goalText: { fontSize: 15, color: COLORS.text, marginTop: 6 },
+  barBg: { height: 10, backgroundColor: COLORS.card, borderRadius: 999, marginTop: 10, overflow: 'hidden' },
+  barFill: { height: 10, backgroundColor: COLORS.ok, borderRadius: 999 },
+  wodCard: {
+    flexDirection: 'row', alignItems: 'center', backgroundColor: COLORS.card,
+    borderRadius: 18, borderWidth: 1, borderColor: COLORS.border,
+    padding: 14, marginBottom: 14,
+  },
+  wodMid: { flex: 1, marginLeft: 12 },
+  wodLabel: { fontSize: 13, color: COLORS.accent, fontWeight: 'bold' },
+  wodHanzi: { fontSize: 24, color: COLORS.brownDark, fontWeight: 'bold', marginTop: 2 },
+  wodPinyin: { fontSize: 15, color: COLORS.accent },
+  wodMeaning: { fontSize: 15, color: COLORS.text, marginTop: 2 },
+  wodListen: { fontSize: 22 },
   card: {
     flexDirection: 'row', alignItems: 'center', backgroundColor: COLORS.card,
     borderRadius: 18, borderWidth: 1, borderColor: COLORS.border,

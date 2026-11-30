@@ -1,0 +1,97 @@
+// Luyện nói theo phát âm mẫu — phần chấm đơn giản trên máy (logic thuần JS, kiểm thử offline được).
+// Máy không nhận diện giọng nói: điểm dựa trên thời lượng ghi âm so với thời lượng mẫu ước lượng
+// + mức âm lượng trung bình (metering của expo-av, đơn vị dBFS từ -160 tới 0).
+// Đây là điểm tham khảo để tự luyện, không thay thế tai người nghe.
+
+export const SPEAK_QUESTIONS = 8;
+
+// Ước lượng thời lượng phát âm mẫu (ms) theo số âm tiết Pinyin: mỗi âm tiết ~420ms ở tốc độ 0.85,
+// cộng 300ms đệm đầu/cuối. Tối thiểu 700ms.
+export function estimateSampleMs(word) {
+  const syllables = word && word.pinyin ? word.pinyin.trim().split(/\s+/).length : 1;
+  return Math.max(700, syllables * 420 + 300);
+}
+
+// Chuẩn hóa metering dBFS (-160..0) thành 0..1 (0 = im lặng, 1 = rất to).
+export function normalizeMeter(db) {
+  if (typeof db !== 'number' || isNaN(db)) return 0;
+  const clamped = Math.max(-60, Math.min(0, db));
+  return Math.round(((clamped + 60) / 60) * 100) / 100;
+}
+
+// Mức âm lượng trung bình của một đoạn ghi (mảng metering dBFS) → 0..1.
+export function averageLevel(meterSamples) {
+  const arr = (meterSamples || []).filter((x) => typeof x === 'number' && !isNaN(x));
+  if (arr.length === 0) return 0;
+  const sum = arr.reduce((a, b) => a + normalizeMeter(b), 0);
+  return Math.round((sum / arr.length) * 100) / 100;
+}
+
+// Chấm một lần nói: điểm 0–100.
+// - Thời lượng (60 điểm): gần thời lượng mẫu nhất thì cao; quá ngắn/quá dài bị trừ dần.
+// - Âm lượng (40 điểm): nói đủ to (mức trung bình >= 0.45) thì trọn điểm âm lượng.
+export function scoreSpeaking(word, durationMs, meterSamples) {
+  const target = estimateSampleMs(word);
+  const dur = Math.max(0, durationMs || 0);
+  const ratio = target > 0 ? dur / target : 0;
+  let durationScore;
+  if (dur === 0) durationScore = 0;
+  else if (ratio >= 0.7 && ratio <= 1.5) durationScore = 60;
+  else if (ratio < 0.7) durationScore = Math.round(60 * (ratio / 0.7));
+  else durationScore = Math.max(0, Math.round(60 * (1 - (ratio - 1.5) / 1.5)));
+  const level = averageLevel(meterSamples);
+  const volumeScore = Math.round(40 * Math.min(1, level / 0.45));
+  const score = durationScore + volumeScore;
+  return {
+    score,
+    durationScore,
+    volumeScore,
+    level,
+    targetMs: target,
+    durationMs: dur,
+    grade: speakingGrade(score),
+  };
+}
+
+// Xếp loại điểm nói: 'great' | 'good' | 'ok' | 'retry'.
+export function speakingGrade(score) {
+  if (score >= 85) return 'great';
+  if (score >= 65) return 'good';
+  if (score >= 40) return 'ok';
+  return 'retry';
+}
+
+// Chọn từ cho một lượt luyện nói: ưu tiên từ chưa học + từ hay sai (weakIds), không trùng.
+export function makeSpeakSession(words, weakIds, learned, count, rand) {
+  const r = rand || Math.random;
+  const n = Math.min(count || SPEAK_QUESTIONS, (words || []).length);
+  const byId = {};
+  (words || []).forEach((w) => { byId[w.id] = w; });
+  const picked = [];
+  const seen = new Set();
+  (weakIds || []).forEach((id) => {
+    if (picked.length < n && byId[id] && !seen.has(id)) {
+      seen.add(id);
+      picked.push(byId[id]);
+    }
+  });
+  const rest = (words || []).filter((w) => !seen.has(w.id) && !(learned && learned[w.id]));
+  const restAll = (words || []).filter((w) => !seen.has(w.id));
+  const shuffled = (arr) => {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(r() * (i + 1));
+      const t = a[i];
+      a[i] = a[j];
+      a[j] = t;
+    }
+    return a;
+  };
+  shuffled(rest).concat(shuffled(restAll)).forEach((w) => {
+    if (picked.length < n && !seen.has(w.id)) {
+      seen.add(w.id);
+      picked.push(w);
+    }
+  });
+  return picked;
+}
