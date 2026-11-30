@@ -1,4 +1,4 @@
-// Kiểm thử offline: dữ liệu 230 từ + logic học. Chạy: node test/run-tests.mjs
+// Kiểm thử offline: dữ liệu 693 từ + logic học. Chạy: node test/run-tests.mjs
 import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
@@ -49,11 +49,11 @@ const exam = await loadAsEsm('src/data/exam.js', 'exam.mjs');
 const premium = await loadAsEsm('src/data/premium.js', 'premium.mjs');
 const { VOCAB, TOPICS, wordsByTopic, searchWords, filterByLearned } = vocab;
 
-check('đủ 230 từ', VOCAB.length === 230);
-check('đủ 23 nhóm chủ đề', TOPICS.length === 23);
-check('mỗi nhóm đúng 10 từ', TOPICS.every((t) => wordsByTopic(t.id).length === 10));
-check('id không trùng', new Set(VOCAB.map((w) => w.id)).size === 230);
-check('chữ Hán không trùng', new Set(VOCAB.map((w) => w.hanzi)).size === 230);
+check('đủ 693 từ', VOCAB.length === 693);
+check('đủ 69 nhóm chủ đề', TOPICS.length === 69);
+check('mỗi nhóm ít nhất 10 từ', TOPICS.every((t) => wordsByTopic(t.id).length >= 10));
+check('id không trùng', new Set(VOCAB.map((w) => w.id)).size === 693);
+check('chữ Hán + Pinyin không trùng', new Set(VOCAB.map((w) => w.hanzi + '|' + w.pinyin)).size === 693);
 check(
   'mọi từ đủ chữ Hán + Pinyin + nghĩa + icon',
   VOCAB.every((w) => w.hanzi && w.pinyin && w.meaning && w.icon && w.topic)
@@ -65,8 +65,8 @@ check(
 check('tìm theo nghĩa "mèo" ra 猫', searchWords('mèo').some((w) => w.hanzi === '猫'));
 check('tìm theo Pinyin "xie" ra 谢谢', searchWords('xie').some((w) => w.hanzi === '谢谢'));
 check('tìm theo chữ Hán "水" ra nước', searchWords('水').some((w) => w.meaning === 'Nước'));
-check('tìm rỗng trả đủ 230', searchWords('').length === 230);
-check('wordsByTopic all = 230', wordsByTopic('all').length === 230);
+check('tìm rỗng trả đủ 693', searchWords('').length === 693);
+check('wordsByTopic all = 693', wordsByTopic('all').length === 693);
 check('tìm theo nghĩa "Việt Nam" ra 越南', searchWords('Việt Nam').some((w) => w.hanzi === '越南'));
 check('tìm theo Pinyin "lao shi" ra 老师', searchWords('lao shi').some((w) => w.hanzi === '老师'));
 
@@ -98,16 +98,16 @@ check('quiz nhóm nhỏ tự kẹp số câu = 10', qSmall.length === 10);
 // Lọc theo trạng thái đã học (mới v1.11)
 const fakeLearned = { mao: true, gou: true, shui: true };
 check('lọc "đã học" ra đúng 3 từ', filterByLearned(VOCAB, fakeLearned, 'learned').length === 3);
-check('lọc "chưa học" ra 227 từ', filterByLearned(VOCAB, fakeLearned, 'unlearned').length === 227);
-check('lọc "tất cả" ra 230 từ', filterByLearned(VOCAB, fakeLearned, 'all').length === 230);
+check('lọc "chưa học" ra 690 từ', filterByLearned(VOCAB, fakeLearned, 'unlearned').length === 690);
+check('lọc "tất cả" ra 693 từ', filterByLearned(VOCAB, fakeLearned, 'all').length === 693);
 check('lọc với learned rỗng không vỡ', filterByLearned(VOCAB, {}, 'learned').length === 0
-  && filterByLearned(VOCAB, null, 'unlearned').length === 230);
-check('lọc không sửa mảng gốc', VOCAB.length === 230);
+  && filterByLearned(VOCAB, null, 'unlearned').length === 693);
+check('lọc không sửa mảng gốc', VOCAB.length === 693);
 
 // Trộn thẻ + danh sách từ sai (mới v1.11)
 const shuffled = quiz.shuffleWords(VOCAB, rand);
-check('trộn thẻ giữ đủ 230 từ, không trùng',
-  shuffled.length === 230 && new Set(shuffled.map((w) => w.id)).size === 230);
+check('trộn thẻ giữ đủ 693 từ, không trùng',
+  shuffled.length === 693 && new Set(shuffled.map((w) => w.id)).size === 693);
 check('trộn thẻ không sửa mảng gốc', VOCAB[0].id === 'ni-hao');
 const halfWrong = q10.map((q, i) => (i % 2 === 0 ? q.answerId : 'sai'));
 check('wrongWordIds ra đúng 5 từ sai', quiz.wrongWordIds(q10, halfWrong).length === 5);
@@ -244,7 +244,7 @@ check(
     LANGUAGES.every((l) => typeof t(l.code, k) === 'string' && t(l.code, k).length > 0))
 );
 check(
-  'tên 23 nhóm chủ đề đủ cả 5 tiếng + Hướng dẫn có mục ở cả 5 tiếng',
+  'tên 69 nhóm chủ đề đủ cả 5 tiếng + Hướng dẫn có mục ở cả 5 tiếng',
   TOPICS.every((tp) => LANGUAGES.every((l) => topicName(tp.id, l.code).length > 0))
     && LANGUAGES.every((l) => guideSections(l.code).length >= 12)
 );
@@ -316,10 +316,10 @@ check('countMatchedPairs đếm đúng số cặp đã khớp',
     && game.countMatchedPairs(deck, []) === 0);
 
 // --- Lộ trình theo cấp độ (mới v1.12) ---
-check('lộ trình có 12 cấp', path.LEVELS.length === 12);
+check('lộ trình có 35 cấp', path.LEVELS.length === 35);
 const pathWordIds = path.LEVELS.flatMap((lv) => path.levelWords(lv, VOCAB).map((w) => w.id));
-check('12 cấp phủ đủ 230 từ, mỗi từ đúng 1 lần',
-  pathWordIds.length === 230 && new Set(pathWordIds).size === 230);
+check('35 cấp phủ đủ 693 từ, mỗi từ đúng 1 lần',
+  pathWordIds.length === 693 && new Set(pathWordIds).size === 693);
 check('cấp 1 luôn mở, cấp 2 khóa khi chưa học gì',
   path.isLevelUnlocked(0, VOCAB, {}) === true && path.isLevelUnlocked(1, VOCAB, {}) === false);
 const lv1Words = path.levelWords(path.LEVELS[0], VOCAB);
@@ -353,9 +353,9 @@ const srsMap = {
 };
 const dueIds = srs.dueWordIds(VOCAB, srsMap, TODAY);
 check('đến hạn gồm từ mới + từ quá hạn, loại từ hẹn tương lai',
-  dueIds.includes('mao') && !dueIds.includes('gou') && dueIds.length === 229);
+  dueIds.includes('mao') && !dueIds.includes('gou') && dueIds.length === 692);
 const stats = srs.srsStats(VOCAB, srsMap, TODAY);
-check('thống kê SRS đúng', stats.due === 229 && stats.inReview === 2 && stats.mastered === 0 && stats.total === 230);
+check('thống kê SRS đúng', stats.due === 692 && stats.inReview === 2 && stats.mastered === 0 && stats.total === 693);
 
 // --- Luyện viết nét chữ (mới v1.13) ---
 check('có ít nhất 15 chữ luyện nét', strokes.STROKE_CHARS.length >= 15);
@@ -494,7 +494,7 @@ check('đối chiếu theo từ: 手表 → 手錶',
 check('bộ thủ giản → phồn: 纟→糸, 艹→艸, 钅→金, 马→馬, 门→門',
   toTraditional('纟') === '糸' && toTraditional('艹') === '艸' && toTraditional('钅') === '金'
     && toTraditional('马') === '馬' && toTraditional('门') === '門');
-check('toàn bộ 230 từ: hanziOf phồn thể không còn chữ giản trong bảng đối chiếu',
+check('toàn bộ 693 từ: hanziOf phồn thể không còn chữ giản trong bảng đối chiếu',
   VOCAB.every((w) => {
     const trad = hanziOf(w, 'traditional');
     return trad === toTraditional(w.hanzi) && !/[谢谢请对没关系妈爷头脚发体红蓝绿黄饭面苹鸡鱼猫鸟马猪阳风云树书笔电语国课问试车飞机桥医护农厨画间厅卧灯墙楼卫裤袜镜来个这开欢帮内儿长灵张里兴运动叶爱萝会圆凉给习带们视乐气几骑条买两种厂卖东顶担吗热钱贵场图边参观议办资护]/.test(trad);
@@ -583,7 +583,7 @@ check('bộ thẻ văn bản: đoạn mẫu tách được từ, chữ lạ đư
 
 check('HSK: mọi từ có cấp 1-5, 5 cấp đều có từ, tiến độ tính đúng',
   (() => {
-    const prog = hsk.hskProgress(VOCAB, { 'ni-hao': true, 'wo': true });
+    const prog = hsk.hskProgress(VOCAB, { 'wo': true, 'ni': true });
     const total = prog.reduce((a, p) => a + p.total, 0);
     return total === VOCAB.length && prog.every((p) => p.total > 0)
       && prog[0].learned === 2 && VOCAB.every((w) => hsk.HSK_LEVEL_LIST.includes(hsk.hskOf(w)));
@@ -1424,25 +1424,25 @@ check('chuỗi giao diện v1.18 đủ 5 tiếng + Hướng dẫn 15 đủ 5 ti�
     .every((v) => !premium.PREMIUM_FEATURES.includes(v)));
 
 // ---------- v1.19: chia từ vựng theo cấp HSK 1–5 ----------
-check('HSK v1.19: đủ 230 từ được gắn cấp rõ ràng, phân bổ 79/31/66/35/19, không khóa thừa',
+check('HSK v1.22: đủ 693 từ được gắn cấp rõ ràng, phân bổ 150/150/300/74/19, không khóa thừa',
   (() => {
     const ids = new Set(VOCAB.map((w) => w.id));
     const counts = hsk.HSK_LEVEL_LIST.map((l) => hsk.wordsByHsk(VOCAB, l).length);
     return VOCAB.every((w) => w.id in hsk.HSK_LEVELS)
       && Object.keys(hsk.HSK_LEVELS).every((id) => ids.has(id))
-      && counts.join(',') === '79,31,66,35,19'
-      && counts.reduce((a, b) => a + b, 0) === 230;
+      && counts.join(',') === '150,150,300,74,19'
+      && counts.reduce((a, b) => a + b, 0) === 693;
   })());
-check('HSK v1.19: lọc theo cấp cho màn Từ vựng + tiến độ riêng từng cấp',
+check('HSK v1.22: lọc theo cấp cho màn Từ vựng + tiến độ riêng từng cấp',
   (() => {
     const all = hsk.filterByHsk(VOCAB, 'all');
     const l4 = hsk.filterByHsk(VOCAB, 4);
     const l5 = hsk.filterByHsk(VOCAB, 5);
     const prog = hsk.hskProgress(VOCAB, { 'he-tong': true, 'pu-bu': true, 'ni-hao': true });
-    return all.length === 230 && l4.length === 35 && l5.length === 19
+    return all.length === 693 && l4.length === 74 && l5.length === 19
       && l4.every((w) => hsk.hskOf(w) === 4) && l5.every((w) => hsk.hskOf(w) === 5)
-      && prog.length === 5 && prog[0].learned === 1 && prog[3].learned === 1 && prog[4].learned === 1
-      && prog[3].pct === Math.round((1 / 35) * 100);
+      && prog.length === 5 && prog[0].learned === 0 && prog[3].learned === 2 && prog[4].learned === 1
+      && prog[3].pct === Math.round((2 / 74) * 100);
   })());
 check('HSK v1.19: bài kiểm tra + lộ trình chạy được ở cấp 4 và 5',
   (() => {

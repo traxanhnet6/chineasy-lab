@@ -1,5 +1,31 @@
 # Chineasy Lab — tiến độ
 
+## 2026-11-30 — bản 1.22: đủ từ vựng HSK 1–3 (693 từ, 218 test PASS)
+
+Theo lệnh Bui 16:36 ngày 2026-11-30 "Làm đủ từ của hsk đy": bổ sung đủ danh sách
+HSK 2.0 chính thức cho HSK 1 (150), HSK 2 (150), HSK 3 (300) — đối chiếu 2 nguồn
+độc lập (thepurelanguage + chill-chinese/MDBG); từ 过 có ở cả HSK2/HSK3 chính thức
+nên gắn vào HSK3 để mỗi từ một cấp duy nhất. Thêm 463 từ mới (HSK1 thiếu 87,
+HSK2 thiếu 115, HSK3 thiếu 261), tổng app 693 từ / 69 nhóm chủ đề / lộ trình 35 cấp.
+Phân bổ: HSK 1: 150 · HSK 2: 150 · HSK 3: 300 · HSK 4: 74 · HSK 5: 19 (93 từ cũ
+ngoài danh sách HSK 1–3 gom về cấp 4–5; 18 từ cũ gắn lại cấp cho đúng chuẩn).
+
+- Mỗi từ mới đủ như từ cũ: chữ Hán, Pinyin, nghĩa đủ 5 tiếng, câu ví dụ song ngữ
+  (+ dịch Anh/Hàn/Nhật), câu gợi nhớ tượng hình Việt + Anh, minh họa SVG tự vẽ
+  (463 hình mới, tổng 691 khóa hình). Nội dung tự soạn nguyên bản.
+- 46 nhóm chủ đề mới (Đại từ, Tính từ 1–5, Động từ 1–8, Thể thao, Lượng từ 1–2,
+  Số & lượng, Thời gian 2–3, Phương hướng, Địa điểm, Thời tiết & mùa, Đồ vật 2–4,
+  Ăn uống 2, Sinh hoạt, Học tập 2, Việc & đời sống, Từ chức năng 1–8, Từ hỏi,
+  Cảm xúc & xã hội, Màu sắc 2, Từ khác 1–2) — tên đủ 5 tiếng; lộ trình thêm
+  cấp 13–35 (2 nhóm/cấp), tên cấp đủ 5 tiếng.
+- Bảng phồn thể bổ sung 94 mục cho chữ mới + 3 đối chiếu theo từ cho 发
+  (发现/发电子/发一封 → 發).
+- Test offline 218 PASS / 0 FAIL (cập nhật số đếm 693/69/35 + phân bổ HSK mới);
+  parse JSX toàn bộ Illustration.js hợp lệ; kiểm lại trên bản giải nén sạch.
+- Version 1.22.0 (cây đã ở 1.21.0 sau đợt Video bài học nên bản này là 1.22,
+  không giữ số 1.20 như dự kiến ban đầu). Chưa dựng APK — chờ Bui lệnh riêng.
+  HSK 4–6 làm đợt sau.
+
 ## 2026-11-30 — bản 1.21: Video bài học (8 video dựng bằng mã, 218 test PASS)
 
 Theo lệnh Bui 16:39 ngày 2026-11-30 "Làm cả 3" + 16:40 "Thì ghép vô làm video"
