@@ -1,0 +1,10 @@
+name: Build APK (preview)
+on:
+  push:
+    branches: [main]
+jobs:
+  build:
+    type: build
+    params:
+      platform: android
+      profile: preview
