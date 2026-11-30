@@ -6,6 +6,7 @@ import { COLORS } from '../theme';
 import Illustration from '../components/Illustration';
 import { speakHanzi } from '../speech';
 import { t, meaningOf, exampleOf } from '../i18n';
+import { displayHanzi } from '../data/script';
 
 const QUIZ_SIZE = 10;
 
@@ -19,7 +20,7 @@ const MODE_KEYS = {
 const wordById = {};
 VOCAB.forEach((w) => { wordById[w.id] = w; });
 
-export default function QuizScreen({ onFinish, onReviewWords, lang }) {
+export default function QuizScreen({ onFinish, onReviewWords, lang, script }) {
   const [mode, setMode] = useState('hanzi2vi');
   const [round, setRound] = useState(0);
   const questions = useMemo(() => makeQuiz(VOCAB, QUIZ_SIZE), [round]);
@@ -107,7 +108,7 @@ export default function QuizScreen({ onFinish, onReviewWords, lang }) {
               <View key={w.id} style={styles.wrongRow}>
                 <View style={styles.wrongMid}>
                   <Text style={styles.wrongHanzi}>
-                    {w.hanzi} <Text style={styles.wrongPinyin}>{w.pinyin}</Text>
+                    {displayHanzi(w.hanzi, script)} <Text style={styles.wrongPinyin}>{w.pinyin}</Text>
                   </Text>
                   <Text style={styles.wrongMeaning}>{meaningOf(w, lang)}</Text>
                 </View>
@@ -149,7 +150,7 @@ export default function QuizScreen({ onFinish, onReviewWords, lang }) {
           <Text style={styles.listenHint}>{t(lang, 'listeningHint')}</Text>
         ) : (
           <>
-            <Text style={styles.hanzi}>{q.hanzi}</Text>
+            <Text style={styles.hanzi}>{displayHanzi(q.hanzi, script)}</Text>
             <Text style={styles.pinyin}>{q.pinyin}</Text>
           </>
         )}
@@ -167,7 +168,7 @@ export default function QuizScreen({ onFinish, onReviewWords, lang }) {
           <TouchableOpacity key={o.id} style={st} onPress={() => pick(o.id)}>
             {mode === 'vi2hanzi' ? (
               <Text style={styles.optionText}>
-                <Text style={styles.optionHanzi}>{o.hanzi}</Text>
+                <Text style={styles.optionHanzi}>{displayHanzi(o.hanzi, script)}</Text>
                 <Text style={styles.optionPinyin}>  {o.pinyin}</Text>
               </Text>
             ) : (
@@ -181,11 +182,11 @@ export default function QuizScreen({ onFinish, onReviewWords, lang }) {
           <Text style={styles.feedbackTitle}>
             {correct
               ? t(lang, 'correct')
-              : t(lang, 'wrong', { hanzi: word.hanzi, pinyin: word.pinyin, meaning: meaningOf(word, lang) })}
+              : t(lang, 'wrong', { hanzi: displayHanzi(word.hanzi, script), pinyin: word.pinyin, meaning: meaningOf(word, lang) })}
           </Text>
           {!!word.example && !!word.example.zh && (
             <Text style={styles.feedbackExample}>
-              {t(lang, 'examplePrefix')}{word.example.zh} — {exampleOf(word, lang).text}
+              {t(lang, 'examplePrefix')}{displayHanzi(word.example.zh, script)} — {exampleOf(word, lang).text}
             </Text>
           )}
         </View>

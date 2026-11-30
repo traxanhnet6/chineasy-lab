@@ -6,13 +6,14 @@ import { COLORS } from '../theme';
 import Illustration from '../components/Illustration';
 import { speakHanzi, speakSlow } from '../speech';
 import { t, meaningOf, exampleOf } from '../i18n';
+import { displayHanzi } from '../data/script';
 
 const wordById = {};
 VOCAB.forEach((w) => { wordById[w.id] = w; });
 
 // Luyện nghe: nghe phát âm rồi chọn chữ Hán đúng (chế độ 'hanzi')
 // hoặc chọn Pinyin đúng (chế độ 'pinyin'). 10 câu/lượt, có nghe lại + nghe chậm.
-export default function ListenScreen({ lang, onBack, onReviewWords }) {
+export default function ListenScreen({ lang, script, onBack, onReviewWords }) {
   const [mode, setMode] = useState('hanzi'); // 'hanzi' | 'pinyin'
   const [round, setRound] = useState(0);
   const questions = useMemo(() => makeListenSession(VOCAB, LISTEN_QUESTIONS), [round]);
@@ -109,7 +110,7 @@ export default function ListenScreen({ lang, onBack, onReviewWords }) {
               <View key={w.id} style={styles.wrongRow}>
                 <View style={styles.wrongMid}>
                   <Text style={styles.wrongHanzi}>
-                    {w.hanzi} <Text style={styles.wrongPinyin}>{w.pinyin}</Text>
+                    {displayHanzi(w.hanzi, script)} <Text style={styles.wrongPinyin}>{w.pinyin}</Text>
                   </Text>
                   <Text style={styles.wrongMeaning}>{meaningOf(w, lang)}</Text>
                 </View>
@@ -148,7 +149,7 @@ export default function ListenScreen({ lang, onBack, onReviewWords }) {
         <Illustration icon={word.icon} size={110} />
         {picked ? (
           <>
-            <Text style={styles.hanzi}>{q.hanzi}</Text>
+            <Text style={styles.hanzi}>{displayHanzi(q.hanzi, script)}</Text>
             <Text style={styles.pinyin}>{q.pinyin}</Text>
             <Text style={styles.meaningBig}>{meaningOf(word, lang)}</Text>
           </>
@@ -174,7 +175,7 @@ export default function ListenScreen({ lang, onBack, onReviewWords }) {
         return (
           <TouchableOpacity key={o.id} style={st} onPress={() => pick(o.id)}>
             {mode === 'hanzi' ? (
-              <Text style={styles.optionHanzi}>{o.hanzi}</Text>
+              <Text style={styles.optionHanzi}>{displayHanzi(o.hanzi, script)}</Text>
             ) : (
               <Text style={styles.optionPinyin}>{o.pinyin}</Text>
             )}
@@ -186,11 +187,11 @@ export default function ListenScreen({ lang, onBack, onReviewWords }) {
           <Text style={styles.feedbackTitle}>
             {correct
               ? t(lang, 'correct')
-              : t(lang, 'wrong', { hanzi: word.hanzi, pinyin: word.pinyin, meaning: meaningOf(word, lang) })}
+              : t(lang, 'wrong', { hanzi: displayHanzi(word.hanzi, script), pinyin: word.pinyin, meaning: meaningOf(word, lang) })}
           </Text>
           {!!word.example && !!word.example.zh && (
             <Text style={styles.feedbackExample}>
-              {t(lang, 'examplePrefix')}{word.example.zh} — {exampleOf(word, lang).text}
+              {t(lang, 'examplePrefix')}{displayHanzi(word.example.zh, script)} — {exampleOf(word, lang).text}
             </Text>
           )}
         </View>

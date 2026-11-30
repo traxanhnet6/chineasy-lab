@@ -5,8 +5,9 @@ import Illustration from '../components/Illustration';
 import { speakHanzi, speakSlow } from '../speech';
 import { shuffleWords } from '../data/quiz';
 import { t, meaningOf, exampleOf, hintOf } from '../i18n';
+import { displayHanzi } from '../data/script';
 
-export default function FlashcardScreen({ words, learned, lang, onToggleLearned, onClose }) {
+export default function FlashcardScreen({ words, learned, lang, script, onToggleLearned, onClose }) {
   const [deck, setDeck] = useState(words);
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
@@ -47,7 +48,7 @@ export default function FlashcardScreen({ words, learned, lang, onToggleLearned,
       </Text>
       <TouchableOpacity style={styles.card} activeOpacity={0.9} onPress={() => setFlipped((f) => !f)}>
         <Illustration icon={word.icon} size={150} />
-        <Text style={styles.hanzi}>{word.hanzi}</Text>
+        <Text style={styles.hanzi}>{displayHanzi(word.hanzi, script)}</Text>
         {flipped ? (
           <>
             <Text style={styles.pinyin}>{word.pinyin}</Text>
@@ -56,7 +57,7 @@ export default function FlashcardScreen({ words, learned, lang, onToggleLearned,
             {!!word.example && !!word.example.zh && (
               <View style={styles.exampleBox}>
                 <Text style={styles.exampleLabel}>{t(lang, 'exampleLabel')}</Text>
-                <Text style={styles.exampleZh}>{word.example.zh}</Text>
+                <Text style={styles.exampleZh}>{displayHanzi(word.example.zh, script)}</Text>
                 <Text style={styles.examplePinyin}>{word.example.pinyin}</Text>
                 <Text style={styles.exampleVi}>{exampleOf(word, lang).text}</Text>
               </View>

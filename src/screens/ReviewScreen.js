@@ -6,13 +6,14 @@ import { COLORS } from '../theme';
 import Illustration from '../components/Illustration';
 import { speakHanzi, speakSlow } from '../speech';
 import { t, meaningOf, exampleOf, hintOf } from '../i18n';
+import { displayHanzi } from '../data/script';
 
 const wordById = {};
 VOCAB.forEach((w) => { wordById[w.id] = w; });
 
 // Ôn lặp lại (spaced repetition): xem thẻ, chạm để lật đáp án, chấm Quên / Nhớ khó / Dễ.
 // Hàng đợi gồm các từ đến hạn hôm nay (gồm từ mới chưa vào vòng ôn).
-export default function ReviewScreen({ lang, srs, onGrade, onBack }) {
+export default function ReviewScreen({ lang, script, srs, onGrade, onBack }) {
   const [queue, setQueue] = useState(() => dueWordIds(VOCAB, srs, todayStr()));
   const [index, setIndex] = useState(0);
   const [revealed, setRevealed] = useState(false);
@@ -76,13 +77,13 @@ export default function ReviewScreen({ lang, srs, onGrade, onBack }) {
           </View>
         ) : null}
         <Illustration icon={word.icon} size={130} />
-        <Text style={styles.hanzi}>{word.hanzi}</Text>
+        <Text style={styles.hanzi}>{displayHanzi(word.hanzi, script)}</Text>
         <Text style={styles.pinyin}>{word.pinyin}</Text>
         {revealed ? (
           <View style={styles.answerBox}>
             <Text style={styles.meaning}>{meaningOf(word, lang)}</Text>
             {!!hint && <Text style={styles.hint}>💡 {hint}</Text>}
-            {!!ex && <Text style={styles.example}>{ex.zh}（{ex.pinyin}）— {ex.text}</Text>}
+            {!!ex && <Text style={styles.example}>{displayHanzi(ex.zh, script)}（{ex.pinyin}）— {ex.text}</Text>}
           </View>
         ) : (
           <Text style={styles.revealHint}>{t(lang, 'tapToReveal')}</Text>

@@ -20,6 +20,7 @@ import AccountScreen from './src/screens/AccountScreen';
 import {
   loadLearned, saveLearned, loadQuizStats, recordQuiz,
   loadLang, saveLang, resetProgress,
+  loadScript, saveScript,
   loadSrs, saveSrs,
   loadAccounts, saveAccounts, loadSession, saveSession, deleteAccountData,
 } from './src/storage';
@@ -28,6 +29,7 @@ import {
   validateRegistration, createAccountRecord, findAccount, verifyPassword, publicProfile,
 } from './src/data/accounts';
 import { VOCAB } from './src/data/vocab';
+import { SCRIPT_OPTIONS, DEFAULT_SCRIPT, isSupportedScript } from './src/data/script';
 import { isPremium, activatePremium, featureNeedsPremium, purchaseWithGooglePlay, premiumDaysLeft } from './src/data/premium';
 import { LANGUAGES, DEFAULT_LANG, isSupportedLang, t } from './src/i18n';
 import { COLORS } from './src/theme';
@@ -36,6 +38,7 @@ export default function App() {
   const [tab, setTab] = useState('words');
   const [learnView, setLearnView] = useState(null); // null | 'path' | 'story' | 'blocks' | 'game' | 'review' | 'strokes' | 'speed' | 'listen' | 'exam'
   const [lang, setLang] = useState(DEFAULT_LANG);
+  const [script, setScript] = useState(DEFAULT_SCRIPT); // dạng chữ Hán: giản thể (mặc định) / phồn thể
   const [learned, setLearned] = useState({});
   const [quizStats, setQuizStats] = useState({ plays: 0, correct: 0, total: 0, best: 0 });
   const [srs, setSrs] = useState({});
@@ -51,6 +54,8 @@ export default function App() {
     setLearned(await loadLearned(id));
     setQuizStats(await loadQuizStats(id));
     setSrs(await loadSrs(id));
+    const savedScript = await loadScript(id);
+    setScript(isSupportedScript(savedScript) ? savedScript : DEFAULT_SCRIPT);
   };
 
   useEffect(() => {
@@ -69,6 +74,11 @@ export default function App() {
   const pickLang = (code) => {
     setLang(code);
     saveLang(code);
+  };
+
+  const pickScript = (id) => {
+    setScript(id);
+    saveScript(id, accountId);
   };
 
   const toggleLearned = (id) => {
@@ -181,7 +191,7 @@ export default function App() {
         <View style={styles.headerRow}>
           <View style={styles.headerTitles}>
             <Text style={styles.appName}>Chineasy Lab</Text>
-            <Text style={styles.appSub}>{t(lang, 'subtitle')} · v1.14</Text>
+            <Text style={styles.appSub}>{t(lang, 'subtitle')} · v1.15</Text>
           </View>
           <TouchableOpacity style={styles.accountBtn} onPress={() => setShowAccount(true)}>
             <Text style={styles.accountBtnText}>
@@ -199,6 +209,20 @@ export default function App() {
             >
               <Text style={[styles.langChipText, lang === l.code && styles.langChipTextOn]}>
                 {l.nativeName}
+              </Text>
+            </TouchableOpacity>
+          ))}
+        </ScrollView>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.langRow}>
+          <Text style={styles.langLabel}>{t(lang, 'scriptLabel')}:</Text>
+          {SCRIPT_OPTIONS.map((o) => (
+            <TouchableOpacity
+              key={o.id}
+              style={[styles.langChip, script === o.id && styles.langChipOn]}
+              onPress={() => pickScript(o.id)}
+            >
+              <Text style={[styles.langChipText, script === o.id && styles.langChipTextOn]}>
+                {t(lang, o.labelKey)}
               </Text>
             </TouchableOpacity>
           ))}
@@ -231,6 +255,7 @@ export default function App() {
             words={flashWords}
             learned={learned}
             lang={lang}
+            script={script}
             onToggleLearned={toggleLearned}
             onClose={() => setFlashWords(null)}
           />
@@ -238,6 +263,7 @@ export default function App() {
           <WordListScreen
             learned={learned}
             lang={lang}
+            script={script}
             onToggleLearned={toggleLearned}
             onOpenFlashcards={setFlashWords}
           />
@@ -252,31 +278,32 @@ export default function App() {
               onBack={() => setLearnView(null)}
             />
           ) : learnView === 'story' ? (
-            <StoryScreen lang={lang} onBack={() => setLearnView(null)} />
+            <StoryScreen lang={lang} script={script} onBack={() => setLearnView(null)} />
           ) : learnView === 'blocks' ? (
-            <BlocksScreen lang={lang} onBack={() => setLearnView(null)} />
+            <BlocksScreen lang={lang} script={script} onBack={() => setLearnView(null)} />
           ) : learnView === 'game' ? (
-            <GameScreen lang={lang} learned={learned} onBack={() => setLearnView(null)} />
+            <GameScreen lang={lang} script={script} learned={learned} onBack={() => setLearnView(null)} />
           ) : learnView === 'review' ? (
             <ReviewScreen
               lang={lang}
+              script={script}
               srs={srs}
               onGrade={handleGradeSrs}
               onBack={() => setLearnView(null)}
             />
           ) : learnView === 'strokes' ? (
-            <StrokeScreen lang={lang} onBack={() => setLearnView(null)} />
+            <StrokeScreen lang={lang} script={script} onBack={() => setLearnView(null)} />
           ) : learnView === 'speed' ? (
-            <SpeedScreen lang={lang} onBack={() => setLearnView(null)} />
+            <SpeedScreen lang={lang} script={script} onBack={() => setLearnView(null)} />
           ) : learnView === 'listen' ? (
-            <ListenScreen lang={lang} onBack={() => setLearnView(null)} onReviewWords={setFlashWords} />
+            <ListenScreen lang={lang} script={script} onBack={() => setLearnView(null)} onReviewWords={setFlashWords} />
           ) : learnView === 'exam' ? (
-            <ExamScreen lang={lang} onBack={() => setLearnView(null)} onReviewWords={setFlashWords} />
+            <ExamScreen lang={lang} script={script} onBack={() => setLearnView(null)} onReviewWords={setFlashWords} />
           ) : (
             <LearnHubScreen lang={lang} dueCount={dueCount} premium={premium} onOpen={openLearn} />
           )
         ) : tab === 'quiz' ? (
-          <QuizScreen onFinish={handleQuizFinish} onReviewWords={setFlashWords} lang={lang} />
+          <QuizScreen onFinish={handleQuizFinish} onReviewWords={setFlashWords} lang={lang} script={script} />
         ) : tab === 'guide' ? (
           <GuideScreen lang={lang} />
         ) : (

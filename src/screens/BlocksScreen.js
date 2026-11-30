@@ -6,6 +6,7 @@ import { COLORS } from '../theme';
 import Illustration from '../components/Illustration';
 import { speakHanzi } from '../speech';
 import { t, meaningOf } from '../i18n';
+import { displayHanzi } from '../data/script';
 
 const wordById = {};
 VOCAB.forEach((w) => { wordById[w.id] = w; });
@@ -13,7 +14,7 @@ VOCAB.forEach((w) => { wordById[w.id] = w; });
 const GAME_SIZE = 8;
 
 // Gạch xây chữ: (1) xem các gạch (bộ thủ) + từ chứa gạch đó; (2) trò chơi ghép chữ.
-export default function BlocksScreen({ lang, onBack }) {
+export default function BlocksScreen({ lang, script, onBack }) {
   const [mode, setMode] = useState('browse'); // 'browse' | 'game'
   const [pickedBlock, setPickedBlock] = useState(null);
 
@@ -108,7 +109,7 @@ export default function BlocksScreen({ lang, onBack }) {
               const b = blockById(pid);
               return (
                 <View key={pid + i} style={styles.partBox}>
-                  <Text style={styles.partChar}>{b ? b.char : pid}</Text>
+                  <Text style={styles.partChar}>{b ? displayHanzi(b.char, script) : pid}</Text>
                   <Text style={styles.partMeaning}>{b ? blockMeaning(b, lang) : ''}</Text>
                 </View>
               );
@@ -122,19 +123,19 @@ export default function BlocksScreen({ lang, onBack }) {
           else if (picked && o.id === picked) st = [styles.option, styles.optionBad];
           return (
             <TouchableOpacity key={o.id} style={st} onPress={() => pickOption(o.id)}>
-              <Text style={styles.optionHanzi}>{o.hanzi}</Text>
+              <Text style={styles.optionHanzi}>{displayHanzi(o.hanzi, script)}</Text>
             </TouchableOpacity>
           );
         })}
         {picked ? (
           <View style={[styles.feedback, correct ? styles.feedbackOk : styles.feedbackBad]}>
             <Text style={styles.feedbackTitle}>
-              {correct ? t(lang, 'blockCorrect') : t(lang, 'blockWrong', { hanzi: q.hanzi })}
+              {correct ? t(lang, 'blockCorrect') : t(lang, 'blockWrong', { hanzi: displayHanzi(q.hanzi, script) })}
             </Text>
             <Text style={styles.feedbackNote}>{compoundNote(compObj, lang)}</Text>
             {!!wordById[q.wordId] && (
               <Text style={styles.feedbackWord}>
-                {wordById[q.wordId].hanzi} ({wordById[q.wordId].pinyin}) = {meaningOf(wordById[q.wordId], lang)}
+                {displayHanzi(wordById[q.wordId].hanzi, script)} ({wordById[q.wordId].pinyin}) = {meaningOf(wordById[q.wordId], lang)}
               </Text>
             )}
           </View>
@@ -164,7 +165,7 @@ export default function BlocksScreen({ lang, onBack }) {
               style={[styles.blockCell, on && styles.blockCellOn]}
               onPress={() => setPickedBlock(on ? null : b)}
             >
-              <Text style={styles.blockChar}>{b.char}</Text>
+              <Text style={styles.blockChar}>{displayHanzi(b.char, script)}</Text>
               <Text style={styles.blockMeaning}>{blockMeaning(b, lang)}</Text>
             </TouchableOpacity>
           );
@@ -173,7 +174,7 @@ export default function BlocksScreen({ lang, onBack }) {
       {pickedBlock ? (
         <View style={styles.detailBox}>
           <Text style={styles.detailTitle}>
-            {pickedBlock.char} <Text style={styles.detailPinyin}>{pickedBlock.pinyin}</Text>
+            {displayHanzi(pickedBlock.char, script)} <Text style={styles.detailPinyin}>{pickedBlock.pinyin}</Text>
             {'  '}{blockMeaning(pickedBlock, lang)}
           </Text>
           <Text style={styles.detailSub}>{t(lang, 'blockWordsTitle', { n: pickedBlock.wordIds.length })}</Text>
@@ -185,7 +186,7 @@ export default function BlocksScreen({ lang, onBack }) {
                 <Illustration icon={w.icon} size={44} />
                 <View style={styles.wordMid}>
                   <Text style={styles.wordHanzi}>
-                    {w.hanzi} <Text style={styles.wordPinyin}>{w.pinyin}</Text>
+                    {displayHanzi(w.hanzi, script)} <Text style={styles.wordPinyin}>{w.pinyin}</Text>
                   </Text>
                   <Text style={styles.wordMeaning}>{meaningOf(w, lang)}</Text>
                 </View>

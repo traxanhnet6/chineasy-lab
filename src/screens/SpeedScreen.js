@@ -6,13 +6,14 @@ import { COLORS } from '../theme';
 import Illustration from '../components/Illustration';
 import { speakHanzi } from '../speech';
 import { t, meaningOf } from '../i18n';
+import { displayHanzi } from '../data/script';
 
 const wordById = {};
 VOCAB.forEach((w) => { wordById[w.id] = w; });
 
 // Trò chơi "Đua tốc độ": 30 giây, nhìn chữ Hán chọn nghĩa đúng càng nhanh càng tốt.
 // Mỗi câu đúng 1 điểm; trả lời xong chuyển câu ngay. Kỷ lục giữ trong phiên chơi.
-export default function SpeedScreen({ lang, onBack }) {
+export default function SpeedScreen({ lang, script, onBack }) {
   const [phase, setPhase] = useState('ready'); // 'ready' | 'playing' | 'done'
   const [timeLeft, setTimeLeft] = useState(SPEED_SECONDS);
   const [question, setQuestion] = useState(null);
@@ -112,7 +113,7 @@ export default function SpeedScreen({ lang, onBack }) {
           </View>
           <View style={styles.questionCard}>
             <Illustration icon={answerWord.icon} size={110} />
-            <Text style={styles.hanzi}>{answerWord.hanzi}</Text>
+            <Text style={styles.hanzi}>{displayHanzi(answerWord.hanzi, script)}</Text>
             <Text style={styles.pinyin}>{answerWord.pinyin}</Text>
             <Text style={styles.ask}>{t(lang, 'quizAskH2M')}</Text>
           </View>

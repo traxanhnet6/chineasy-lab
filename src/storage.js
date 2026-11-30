@@ -11,6 +11,7 @@ const KEY_LEARNED = 'chineasylab.learned.v1';
 const KEY_QUIZ = 'chineasylab.quiz.v1';
 const KEY_PREMIUM = 'chineasylab.premiumDemo.v1';
 const KEY_LANG = 'chineasylab.lang.v1';
+const KEY_SCRIPT = 'chineasylab.script.v1';
 const KEY_ACCOUNTS = 'chineasylab.accounts.v1';
 const KEY_SESSION = 'chineasylab.session.v1';
 const KEY_SRS = 'chineasylab.srs.v1';
@@ -27,6 +28,10 @@ function quizKey(accountId) {
 
 function srsKey(accountId) {
   return accountId ? KEY_SRS + '.' + accountId : KEY_SRS;
+}
+
+function scriptKey(accountId) {
+  return accountId ? KEY_SCRIPT + '.' + accountId : KEY_SCRIPT;
 }
 
 // ---------- Tiến độ học (theo tài khoản) ----------
@@ -70,7 +75,7 @@ export async function recordQuiz(correct, total, accountId) {
 }
 
 // Xóa tiến độ học + thống kê trắc nghiệm + lịch ôn lặp lại của tài khoản hiện tại
-// (giữ lựa chọn ngôn ngữ).
+// (giữ lựa chọn ngôn ngữ + dạng chữ).
 export async function resetProgress(accountId) {
   try {
     await AsyncStorage.multiRemove([learnedKey(accountId), quizKey(accountId), srsKey(accountId)]);
@@ -128,6 +133,21 @@ export async function saveLang(lang) {
   } catch (e) {}
 }
 
+// Dạng chữ Hán (giản thể/phồn thể) — lưu bền theo tài khoản, khách dùng khóa gốc.
+export async function loadScript(accountId) {
+  try {
+    return (await AsyncStorage.getItem(scriptKey(accountId))) || '';
+  } catch (e) {
+    return '';
+  }
+}
+
+export async function saveScript(script, accountId) {
+  try {
+    await AsyncStorage.setItem(scriptKey(accountId), script);
+  } catch (e) {}
+}
+
 // ---------- Tài khoản + phiên đăng nhập ----------
 
 export async function loadAccounts() {
@@ -164,6 +184,6 @@ export async function saveSession(accountId) {
 // Xóa hẳn một tài khoản: bản ghi tài khoản + tiến độ riêng của tài khoản đó.
 export async function deleteAccountData(accountId) {
   try {
-    await AsyncStorage.multiRemove([learnedKey(accountId), quizKey(accountId), srsKey(accountId)]);
+    await AsyncStorage.multiRemove([learnedKey(accountId), quizKey(accountId), srsKey(accountId), scriptKey(accountId)]);
   } catch (e) {}
 }

@@ -25,8 +25,10 @@ function check(name, cond) {
 await loadAsEsm('src/i18n/meanings.js', 'meanings.mjs');
 await loadAsEsm('src/i18n/ui.js', 'ui.mjs');
 await loadAsEsm('src/i18n/languages.js', 'languages.mjs');
+const scriptMod = await loadAsEsm('src/data/script.js', 'script.mjs');
 const vocab = await loadAsEsm('src/data/vocab.js', 'vocab.mjs', [
   ["from '../i18n/meanings'", "from './meanings.mjs'"],
+  ["from './script'", "from './script.mjs'"],
 ]);
 const i18n = await loadAsEsm('src/i18n/index.js', 'i18n.mjs', [
   ["from './languages'", "from './languages.mjs'"],
@@ -471,6 +473,42 @@ check('điểm nối CH Play: chưa nối nên trả not-connected (chưa thu ti
 check('tài khoản mới tạo có premiumUntil = null, publicProfile giữ trạng thái Premium',
   accounts.createAccountRecord('testuser', 'matkhau1', 'Test').premiumUntil === null
     && accounts.publicProfile(accPrem).premiumUntil === accPrem.premiumUntil);
+
+// ---------- Dạng chữ giản thể / phồn thể (v1.15) ----------
+const { toTraditional, displayHanzi, hanziOf, isSupportedScript, DEFAULT_SCRIPT } = scriptMod;
+check('dạng chữ mặc định là giản thể, chỉ nhận simplified/traditional',
+  DEFAULT_SCRIPT === 'simplified' && isSupportedScript('simplified') && isSupportedScript('traditional')
+    && !isSupportedScript('') && !isSupportedScript('abc'));
+check('giản thể hiển thị nguyên văn, phồn thể đổi đúng chữ',
+  displayHanzi('谢谢', 'simplified') === '谢谢' && displayHanzi('谢谢', 'traditional') === '謝謝'
+    && displayHanzi('妈妈', 'traditional') === '媽媽' && displayHanzi('汉语', 'traditional') === '漢語'
+    && displayHanzi('飞机', 'traditional') === '飛機' && displayHanzi('面包', 'traditional') === '麵包'
+    && displayHanzi('头发', 'traditional') === '頭髮' && displayHanzi('没关系', 'traditional') === '沒關係'
+    && displayHanzi('钥匙', 'traditional') === '鑰匙' && displayHanzi('中国', 'traditional') === '中國');
+check('chữ giống nhau hai dạng giữ nguyên, câu ví dụ đổi trọn câu',
+  toTraditional('你好') === '你好' && toTraditional('我爱中国') === '我愛中國'
+    && toTraditional('妈妈的头发很长。') === '媽媽的頭髮很長。'
+    && toTraditional('我家有一只小猫。') === '我家有一隻小貓。');
+check('đối chiếu theo từ: 手表 → 手錶',
+  toTraditional('手表') === '手錶' && toTraditional('现在几点？看手表。') === '現在幾點？看手錶。');
+check('bộ thủ giản → phồn: 纟→糸, 艹→艸, 钅→金, 马→馬, 门→門',
+  toTraditional('纟') === '糸' && toTraditional('艹') === '艸' && toTraditional('钅') === '金'
+    && toTraditional('马') === '馬' && toTraditional('门') === '門');
+check('toàn bộ 160 từ: hanziOf phồn thể không còn chữ giản trong bảng đối chiếu',
+  VOCAB.every((w) => {
+    const trad = hanziOf(w, 'traditional');
+    return trad === toTraditional(w.hanzi) && !/[谢谢请对没关系妈爷头脚发体红蓝绿黄饭面苹鸡鱼猫鸟马猪阳风云树书笔电语国课问试车飞机桥医护农厨画间厅卧灯墙楼卫裤袜镜来个这开欢帮内儿长灵张里兴运动叶爱萝会圆凉给习带们视乐气几骑条买两种厂卖东顶担吗热]/.test(trad);
+  }));
+check('tìm kiếm bằng chữ phồn thể ra đúng từ',
+  searchWords('媽媽').some((w) => w.id === 'ma-ma') && searchWords('謝謝').some((w) => w.id === 'xie-xie'));
+check('chuỗi chọn dạng chữ có đủ 5 tiếng + mục Hướng dẫn 11 đủ 5 tiếng',
+  ['vi', 'en', 'zh', 'ko', 'ja'].every((l) => {
+    const s = i18n.t(l, 'scriptLabel');
+    const g = i18n.guideSections(l);
+    return typeof s === 'string' && s.length > 0
+      && i18n.t(l, 'scriptSimplified').includes('简体') && i18n.t(l, 'scriptTraditional').includes('繁體')
+      && g.some((sec) => sec && typeof sec.title === 'string' && sec.title.startsWith('11.'));
+  }));
 
 console.log(`\nKết quả: ${pass} PASS / ${fail} FAIL`);
 if (fail > 0) process.exit(1);

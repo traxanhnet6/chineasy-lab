@@ -1,5 +1,24 @@
 # Chineasy Lab — tiến độ
 
+## 2026-11-30 — bản 1.15: chọn dạng chữ giản thể / phồn thể (chờ Bui thử)
+
+Theo lệnh Bui 12:45 ngày 2026-11-30 "App có thể chọn trung giản thể hay phồn thể
+mặc định trung giản thể":
+
+- **Cài đặt dạng chữ** (src/data/script.js + hàng nút "Dạng chữ" ở đầu màn hình):
+  Giản thể (mặc định) / Phồn thể, lưu bền theo tài khoản (khóa
+  chineasylab.script.v1.<accountId> trong storage.js; khách dùng khóa gốc).
+- **Bảng đối chiếu giản→phồn tự soạn** phủ đủ 160 từ vựng + 160 câu ví dụ +
+  29 bộ thủ + 17 chữ ghép + 19 chữ luyện viết + truyện: đổi từng chữ, có đối
+  chiếu theo từ cho 手表→手錶 và 一只→一隻. Chữ giống nhau hai dạng giữ nguyên.
+- Hiển thị theo dạng đã chọn ở: Từ vựng, thẻ học, trắc nghiệm, luyện nghe, thi
+  thử, đua tốc độ, trò chơi lật thẻ, ôn lặp lại, gạch xây chữ, truyện, luyện viết
+  (chữ + câu ví dụ đổi theo; 19 chữ luyện viết đều viết giống nhau ở hai dạng
+  nên nét vẽ giữ nguyên). **Phát âm giữ nguyên chữ gốc zh-CN.** Tìm kiếm gõ
+  chữ phồn thể cũng ra từ.
+- Chuỗi chọn dạng chữ + mục Hướng dẫn "11. Dạng chữ: Giản thể / Phồn thể" đủ
+  5 tiếng. Test offline 129 PASS / 0 FAIL; Babel parse 40 tệp OK.
+
 ## 2026-11-30 — bản 1.14: thêm 20 từ + luyện nghe + thi thử + gói Premium (chờ Bui thử)
 
 Theo lệnh Bui 11:45 ngày 2026-11-30 "Làm tiếp liên tục" + lệnh gộp 11:49 thêm tính năng

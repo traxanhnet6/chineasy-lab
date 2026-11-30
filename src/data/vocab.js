@@ -6,6 +6,7 @@
 // Nghĩa các tiếng khác (Anh/Trung/Hàn/Nhật) ở src/i18n/meanings.js — tiếng Việt là gốc mặc định.
 
 import { MEANINGS as MEANINGS_I18N } from '../i18n/meanings';
+import { toTraditional } from './script';
 
 export const TOPICS = [
   { id: 'chao-hoi', name: 'Chào hỏi & cơ bản' },
@@ -606,6 +607,7 @@ export function searchWords(query) {
   const qv = qnNoSpace.replace(/v/g, 'u'); // gõ "lv" thay cho "lü"
   return VOCAB.filter((w) => {
     if (w.hanzi.includes(q)) return true;
+    if (toTraditional(w.hanzi).includes(q)) return true; // tìm được cả bằng chữ phồn thể
     const pin = stripMarks(w.pinyin);
     const pinNoSpace = pin.replace(/\s+/g, '');
     if (pin.includes(qn) || pinNoSpace.includes(qnNoSpace) || pinNoSpace.includes(qv)) return true;

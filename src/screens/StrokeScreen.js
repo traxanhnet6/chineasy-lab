@@ -6,13 +6,14 @@ import { STROKE_CHARS, strokeCount, isCorrectNextStroke, isStrokeComplete } from
 import { COLORS } from '../theme';
 import { speakHanzi } from '../speech';
 import { t, meaningOf } from '../i18n';
+import { displayHanzi } from '../data/script';
 
 const wordById = {};
 VOCAB.forEach((w) => { wordById[w.id] = w; });
 
 // Luyện viết nét chữ: 2 chế độ — "Xem nét" (nét hiện theo thứ tự, có tự chạy)
 // và "Tập viết" (chạm các nét theo đúng thứ tự, chạm sai bị đếm lỗi).
-export default function StrokeScreen({ lang, onBack }) {
+export default function StrokeScreen({ lang, script, onBack }) {
   const [charId, setCharId] = useState(STROKE_CHARS[0].id);
   const [mode, setMode] = useState('watch'); // 'watch' | 'practice'
   const [step, setStep] = useState(0); // watch: số nét đã hiện
@@ -98,7 +99,7 @@ export default function StrokeScreen({ lang, onBack }) {
             style={[styles.charChip, c.id === charId && styles.charChipOn]}
             onPress={() => resetFor(c.id)}
           >
-            <Text style={[styles.charChipText, c.id === charId && styles.charChipTextOn]}>{c.hanzi}</Text>
+            <Text style={[styles.charChipText, c.id === charId && styles.charChipTextOn]}>{displayHanzi(c.hanzi, script)}</Text>
           </TouchableOpacity>
         ))}
       </View>
@@ -152,7 +153,7 @@ export default function StrokeScreen({ lang, onBack }) {
       </View>
 
       <View style={styles.infoRow}>
-        <Text style={styles.charInfo}>{char.hanzi} · {char.pinyin} · {meaning}</Text>
+        <Text style={styles.charInfo}>{displayHanzi(char.hanzi, script)} · {char.pinyin} · {meaning}</Text>
         <TouchableOpacity style={styles.listenBtn} onPress={() => speakHanzi(char.hanzi)}>
           <Text style={styles.listenText}>{t(lang, 'listen')}</Text>
         </TouchableOpacity>

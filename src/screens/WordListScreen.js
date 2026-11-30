@@ -5,6 +5,7 @@ import { COLORS } from '../theme';
 import Illustration from '../components/Illustration';
 import { speakHanzi } from '../speech';
 import { t, meaningOf, exampleOf, topicName } from '../i18n';
+import { displayHanzi } from '../data/script';
 
 const LEARNED_FILTERS = [
   { id: 'all', key: 'filterAll' },
@@ -12,7 +13,7 @@ const LEARNED_FILTERS = [
   { id: 'learned', key: 'filterLearned' },
 ];
 
-export default function WordListScreen({ learned, lang, onToggleLearned, onOpenFlashcards }) {
+export default function WordListScreen({ learned, lang, script, onToggleLearned, onOpenFlashcards }) {
   const [topic, setTopic] = useState('all');
   const [query, setQuery] = useState('');
   const [learnedFilter, setLearnedFilter] = useState('all');
@@ -78,12 +79,12 @@ export default function WordListScreen({ learned, lang, onToggleLearned, onOpenF
           <View style={styles.card}>
             <Illustration icon={item.icon} size={56} />
             <View style={styles.cardMid}>
-              <Text style={styles.hanzi}>{item.hanzi}</Text>
+              <Text style={styles.hanzi}>{displayHanzi(item.hanzi, script)}</Text>
               <Text style={styles.pinyin}>{item.pinyin}</Text>
               <Text style={styles.meaning}>{meaningOf(item, lang)}</Text>
               {!!item.example && !!item.example.zh && (
                 <Text style={styles.example}>
-                  {item.example.zh} — {exampleOf(item, lang).text}
+                  {displayHanzi(item.example.zh, script)} — {exampleOf(item, lang).text}
                 </Text>
               )}
             </View>

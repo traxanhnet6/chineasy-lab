@@ -6,6 +6,7 @@ import { COLORS } from '../theme';
 import Illustration from '../components/Illustration';
 import { speakHanzi } from '../speech';
 import { t, meaningOf } from '../i18n';
+import { displayHanzi } from '../data/script';
 
 const wordById = {};
 VOCAB.forEach((w) => { wordById[w.id] = w; });
@@ -14,7 +15,7 @@ const PAIRS = 6;
 
 // Trò chơi lật thẻ nhớ cặp: mỗi cặp = 1 thẻ chữ Hán + 1 thẻ nghĩa của cùng một từ.
 // Ưu tiên lấy từ đã học (đủ 6 từ trở lên), chưa đủ thì lấy tất cả các từ.
-export default function GameScreen({ lang, learned, onBack }) {
+export default function GameScreen({ lang, script, learned, onBack }) {
   const pool = useMemo(() => {
     const done = VOCAB.filter((w) => learned[w.id]);
     return done.length >= PAIRS ? done : VOCAB;
@@ -88,7 +89,7 @@ export default function GameScreen({ lang, learned, onBack }) {
               {isOpen ? (
                 card.kind === 'hanzi' ? (
                   <View style={styles.cardInner}>
-                    <Text style={styles.cardHanzi}>{w.hanzi}</Text>
+                    <Text style={styles.cardHanzi}>{displayHanzi(w.hanzi, script)}</Text>
                     <Text style={styles.cardPinyin}>{w.pinyin}</Text>
                   </View>
                 ) : (

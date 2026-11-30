@@ -6,12 +6,13 @@ import { COLORS } from '../theme';
 import Illustration from '../components/Illustration';
 import { speakHanzi } from '../speech';
 import { t, meaningOf } from '../i18n';
+import { displayHanzi } from '../data/script';
 
 const wordById = {};
 VOCAB.forEach((w) => { wordById[w.id] = w; });
 
 // Học qua câu chuyện: chọn truyện → đọc từng câu, chạm vào từ trong câu để nghe + xem nghĩa.
-export default function StoryScreen({ lang, onBack }) {
+export default function StoryScreen({ lang, script, onBack }) {
   const [story, setStory] = useState(null);
   const [index, setIndex] = useState(0);
   const [pickedWord, setPickedWord] = useState(null);
@@ -57,7 +58,7 @@ export default function StoryScreen({ lang, onBack }) {
         {t(lang, 'sentenceCounter', { i: index + 1, n: story.sentences.length })}
       </Text>
       <View style={styles.sentenceCard}>
-        <Text style={styles.zh}>{sentence.zh}</Text>
+        <Text style={styles.zh}>{displayHanzi(sentence.zh, script)}</Text>
         <Text style={styles.pinyin}>{sentence.pinyin}</Text>
         <Text style={styles.trans}>{sentenceText(sentence, lang)}</Text>
         <TouchableOpacity style={styles.listenBtn} onPress={() => speakHanzi(sentence.zh)}>
@@ -76,7 +77,7 @@ export default function StoryScreen({ lang, onBack }) {
               style={[styles.chip, on && styles.chipOn]}
               onPress={() => { setPickedWord(w); speakHanzi(w.hanzi); }}
             >
-              <Text style={[styles.chipText, on && styles.chipTextOn]}>{w.hanzi}</Text>
+              <Text style={[styles.chipText, on && styles.chipTextOn]}>{displayHanzi(w.hanzi, script)}</Text>
             </TouchableOpacity>
           );
         })}
@@ -86,7 +87,7 @@ export default function StoryScreen({ lang, onBack }) {
           <Illustration icon={pickedWord.icon} size={64} />
           <View style={styles.wordMid}>
             <Text style={styles.wordHanzi}>
-              {pickedWord.hanzi} <Text style={styles.wordPinyin}>{pickedWord.pinyin}</Text>
+              {displayHanzi(pickedWord.hanzi, script)} <Text style={styles.wordPinyin}>{pickedWord.pinyin}</Text>
             </Text>
             <Text style={styles.wordMeaning}>{meaningOf(pickedWord, lang)}</Text>
           </View>
@@ -120,7 +121,7 @@ export default function StoryScreen({ lang, onBack }) {
       <Text style={styles.wordsTitle}>{t(lang, 'storyWords', { n: words.length })}</Text>
       {words.map((w) => (
         <TouchableOpacity key={w.id} style={styles.wordRow} onPress={() => speakHanzi(w.hanzi)}>
-          <Text style={styles.wordRowHanzi}>{w.hanzi}</Text>
+          <Text style={styles.wordRowHanzi}>{displayHanzi(w.hanzi, script)}</Text>
           <Text style={styles.wordRowPinyin}>{w.pinyin}</Text>
           <Text style={styles.wordRowMeaning}>{meaningOf(w, lang)}</Text>
           <Text style={styles.wordRowListen}>🔊</Text>

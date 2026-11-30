@@ -6,6 +6,7 @@ import { COLORS } from '../theme';
 import Illustration from '../components/Illustration';
 import { speakHanzi } from '../speech';
 import { t, meaningOf } from '../i18n';
+import { displayHanzi } from '../data/script';
 
 const wordById = {};
 VOCAB.forEach((w) => { wordById[w.id] = w; });
@@ -32,7 +33,7 @@ const GRADE_KEYS = {
 };
 
 // Thi thử: 20 câu trộn 4 loại, không báo đúng/sai từng câu — chấm điểm cuối bài + xếp loại.
-export default function ExamScreen({ lang, onBack, onReviewWords }) {
+export default function ExamScreen({ lang, script, onBack, onReviewWords }) {
   const [phase, setPhase] = useState('ready'); // 'ready' | 'doing' | 'done'
   const [round, setRound] = useState(0);
   const questions = useMemo(() => makeExam(VOCAB, EXAM_QUESTIONS), [round]);
@@ -113,7 +114,7 @@ export default function ExamScreen({ lang, onBack, onReviewWords }) {
               <View key={w.id} style={styles.wrongRow}>
                 <View style={styles.wrongMid}>
                   <Text style={styles.wrongHanzi}>
-                    {w.hanzi} <Text style={styles.wrongPinyin}>{w.pinyin}</Text>
+                    {displayHanzi(w.hanzi, script)} <Text style={styles.wrongPinyin}>{w.pinyin}</Text>
                   </Text>
                   <Text style={styles.wrongMeaning}>{meaningOf(w, lang)}</Text>
                 </View>
@@ -153,7 +154,7 @@ export default function ExamScreen({ lang, onBack, onReviewWords }) {
           <Text style={styles.listenHint}>{t(lang, 'listeningHint')}</Text>
         ) : (
           <>
-            <Text style={styles.hanzi}>{q.hanzi}</Text>
+            <Text style={styles.hanzi}>{displayHanzi(q.hanzi, script)}</Text>
             <Text style={styles.pinyin}>{q.pinyin}</Text>
           </>
         )}
@@ -168,7 +169,7 @@ export default function ExamScreen({ lang, onBack, onReviewWords }) {
           <TouchableOpacity key={o.id} style={styles.option} onPress={() => pick(o.id)}>
             {q.type === 'm2h' || q.type === 'listenH' ? (
               <Text style={styles.optionText}>
-                <Text style={styles.optionHanzi}>{o.hanzi}</Text>
+                <Text style={styles.optionHanzi}>{displayHanzi(o.hanzi, script)}</Text>
                 <Text style={styles.optionPinyin}>  {o.pinyin}</Text>
               </Text>
             ) : (

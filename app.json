@@ -28,7 +28,7 @@
       "resizeMode": "contain"
     },
     "userInterfaceStyle": "light",
-    "version": "1.14.0",
+    "version": "1.15.0",
     "web": {
       "favicon": "./assets/favicon.png"
     }
