@@ -32,6 +32,7 @@ const KEY_SMARTREMINDER = 'chineasylab.smartreminder.v1';
 const KEY_VIDEOPROGRESS = 'chineasylab.videoprogress.v1';
 const KEY_STORIES = 'chineasylab.mystories.v1';
 const KEY_CHAPTERS = 'chineasylab.chapters.v1';
+const KEY_SYNC = 'chineasylab.sync.v1';
 
 const EMPTY_QUIZ = { plays: 0, correct: 0, total: 0, best: 0 };
 
@@ -586,5 +587,33 @@ export async function loadChapterProgress(accountId) {
 export async function saveChapterProgress(state, accountId) {
   try {
     await AsyncStorage.setItem(chaptersKey(accountId), JSON.stringify(state || { readChapters: 0 }));
+  } catch (e) {}
+}
+
+// ---------- Đồng bộ nhiều thiết bị (cấu hình dịch vụ của người dùng, mới v1.25) ----------
+// Cấu hình gồm nhà cung cấp + địa chỉ + khóa công khai + trạng thái bật/tắt +
+// lần đồng bộ gần nhất + mã thiết bị. Người dùng tự điền bằng tài khoản dịch vụ
+// của mình (Supabase) — app không tự tạo tài khoản dịch vụ.
+
+export async function loadSyncConfig() {
+  try {
+    const raw = await AsyncStorage.getItem(KEY_SYNC);
+    const data = raw ? JSON.parse(raw) : null;
+    return data && typeof data === 'object' ? data : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+export async function saveSyncConfig(config) {
+  try {
+    await AsyncStorage.setItem(KEY_SYNC, JSON.stringify(config || {}));
+  } catch (e) {}
+}
+
+// Ghi thẳng thống kê trắc nghiệm (dùng khi áp dữ liệu đồng bộ về máy).
+export async function saveQuizStats(stats, accountId) {
+  try {
+    await AsyncStorage.setItem(quizKey(accountId), JSON.stringify(stats || Object.assign({}, EMPTY_QUIZ)));
   } catch (e) {}
 }

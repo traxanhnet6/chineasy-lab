@@ -1,5 +1,42 @@
 # Chineasy Lab — tiến độ
 
+## 2026-11-30 — bản 1.25: đủ từ HSK 1–6 (4.990 từ) · ASR chấm phát âm · đồng bộ nhiều thiết bị · in phiếu trực tiếp (246 test PASS)
+
+Theo lệnh Bui 19:21 ngày 2026-11-30 "Mau làm hết tính năng đi" + "Xong build app apk":
+
+- **HSK 5 + HSK 6 đủ theo danh sách HSK 2.0 công khai** (chữ Hán + Pinyin + phồn
+  thể từ danh sách chuẩn; nghĩa tự soạn đủ 5 tiếng): thêm 3.721 từ (HSK 5: 1.228,
+  HSK 6: 2.493) + gán lại cấp 69 từ cho đúng chuẩn. Tổng app **4.990 từ**, phân bổ
+  150/150/299/583/1.308/2.500 (HSK 3/4 thấp hơn số danh sách vì từ thuộc HSK 5–6
+  đã chuyển đúng cấp). 311 nhóm chủ đề mới (chia đều 11–12 từ/nhóm, tên đủ 5
+  tiếng), lộ trình thêm cấp 60–215 (tổng 215 cấp). Ví dụ + gợi nhớ theo mẫu xoay
+  vòng như đợt HSK 4 (giới hạn: câu ví dụ mẫu chung, không phải câu riêng từng từ);
+  hình SVG quay vòng bộ hình sẵn có. Bảng phồn thể bổ sung 644 cặp chữ trích từ
+  danh sách (đã rà tay loại 35 cặp sai khi áp chung + sửa 3 cặp về dạng chuẩn).
+- **ASR chấm phát âm** (expo-speech-recognition 0.3.2): module src/asr.js nạp
+  phòng thủ, chấm theo mức khớp transcript (Dice trên ký tự); tích hợp vào thẻ chữ
+  + màn Luyện nói, hiện transcript nghe được, giữ ghi âm dự phòng. Giới hạn: chỉ
+  chạy bản dựng EAS/dev build (không chạy Expo Go), cần máy có dịch vụ nhận diện
+  zh-CN, chưa kiểm chứng trên máy thật.
+- **Đồng bộ nhiều thiết bị hoàn thiện phía app**: logic thuần mở rộng
+  (validateSyncConfig, dựng yêu cầu Supabase REST đẩy/kéo, quyết định hướng,
+  khóa người dùng theo tài khoản app) + tầng gọi mạng src/syncclient.js (kéo →
+  gộp mới nhất thắng → đẩy bản gộp → áp về máy) + thẻ Đồng bộ trong màn Tiến độ
+  (điền Project URL + anon key, bật/tắt, nút Đồng bộ ngay, SQL tạo bảng gợi ý).
+  KHÔNG tự tạo tài khoản dịch vụ — Bui có tài khoản Supabase là bật được.
+- **Phiếu luyện viết**: thêm nút "In phiếu ngay" (expo-print, nạp phòng thủ;
+  thiếu module thì quay về Chia sẻ).
+- **Nghĩa Hàn/Nhật của 576 từ HSK 4**: thay bản tạm tiếng Anh bằng bản dịch thật
+  (nghĩa + ví dụ theo mẫu).
+- Còn giới hạn (ghi rõ): học nhóm trực tuyến + xếp hạng tuần vẫn trên máy (cần
+  máy chủ); gợi nhớ tượng hình chỉ có Việt + Anh (zh/ko/ja tạm hiện tiếng Việt);
+  ví dụ HSK 5–6 theo mẫu chung; ASR + in trực tiếp chưa kiểm máy thật.
+- Test offline 246 PASS / 0 FAIL. Version 1.25.0.
+
+## 2026-11-30 — bản 1.24: 36 tính năng + lộ trình từ số 0, HSK 4 đủ 600 từ (243 test PASS)
+
+(Chi tiết trong README mục "Tính năng mới v1.24".)
+
 ## 2026-11-30 — bản 1.23: Tạo truyện của tôi · Thẻ chữ & logic chữ · Vòng học 4 phần (SRS là cốt lõi, 225 test PASS)
 
 Theo lệnh Bui 18:42 ngày 2026-11-30 "Xem 2 video tạo giao diện chức năng giống"

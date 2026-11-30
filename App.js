@@ -88,7 +88,11 @@ import {
   loadReminder, saveReminder,
   loadSound, saveSound,
   loadAccounts, saveAccounts, loadSession, saveSession, deleteAccountData,
+  loadSyncConfig, saveSyncConfig, saveQuizStats,
 } from './src/storage';
+import { buildExport } from './src/data/export';
+import { buildSyncPayload, makeUserKey, makeDeviceId, defaultSyncConfig, validateSyncConfig } from './src/data/sync';
+import { syncNow } from './src/syncclient';
 import { dueWordIds, gradeSrs, todayStr } from './src/data/srs';
 import { recordAnswer } from './src/data/mistakes';
 import { emptyActivity, recordActivity, setDailyGoal } from './src/data/activity';
@@ -146,6 +150,8 @@ export default function App() {
   const [accounts, setAccounts] = useState([]);
   const [account, setAccount] = useState(null); // bản ghi tài khoản đang đăng nhập (null = khách)
   const [showAccount, setShowAccount] = useState(false);
+  const [syncConfig, setSyncConfig] = useState(defaultSyncConfig());
+  const [syncStatus, setSyncStatus] = useState('idle'); // idle | busy | ok | fail | not-configured
 
   const accountId = account ? account.id : null;
 
@@ -201,6 +207,11 @@ export default function App() {
       const savedSound = await loadSound();
       setSoundOn(savedSound);
       setSoundEnabled(savedSound);
+      const savedSync = await loadSyncConfig();
+      if (savedSync) {
+        if (!savedSync.deviceId) savedSync.deviceId = makeDeviceId();
+        setSyncConfig(Object.assign(defaultSyncConfig(), savedSync));
+      }
       // Tự cập nhật OTA: kiểm tra bản mới khi mở app, có thì tải + áp dụng (không cần cài lại APK).
       checkForUpdate().then((res) => {
         if (res.ok && res.available) downloadAndApplyUpdate();
@@ -216,6 +227,64 @@ export default function App() {
   const pickScript = (id) => {
     setScript(id);
     saveScript(id, accountId);
+  };
+
+  // ---------- Đồng bộ nhiều thiết bị (v1.25) ----------
+  // Người dùng tự điền cấu hình dịch vụ của mình (Supabase URL + anon key).
+  // Đồng bộ: gom tiến độ hiện tại → kéo bản trên máy chủ → gộp mới nhất thắng
+  // → đẩy bản gộp lên → áp bản gộp vào máy này.
+
+  const handleSaveSyncConfig = (partial) => {
+    setSyncConfig((prev) => {
+      const next = Object.assign({}, prev, partial || {});
+      if (!next.deviceId) next.deviceId = makeDeviceId();
+      saveSyncConfig(next);
+      return next;
+    });
+  };
+
+  const applySyncedData = (data) => {
+    const d = data || {};
+    if (d.learned) { setLearned(d.learned); saveLearned(d.learned, accountId); }
+    if (d.quizStats) { setQuizStats(d.quizStats); saveQuizStats(d.quizStats, accountId); }
+    if (d.srs) { setSrs(d.srs); saveSrs(d.srs, accountId); }
+    if (d.mistakes) { setMistakes(d.mistakes); saveMistakes(d.mistakes, accountId); }
+    if (d.activity) { setActivity(d.activity); saveActivity(d.activity, accountId); }
+    if (Array.isArray(d.notebook)) { setNotebook(d.notebook); saveNotebook(d.notebook, accountId); }
+    if (d.notes) { setNotes(d.notes); saveNotes(d.notes, accountId); }
+    if (d.levelTests) { setLevelTests(d.levelTests); saveLevelTests(d.levelTests, accountId); }
+  };
+
+  const handleSyncNow = async () => {
+    if (syncStatus === 'busy') return;
+    if (!validateSyncConfig(syncConfig).ok || !syncConfig.enabled) {
+      setSyncStatus('not-configured');
+      return;
+    }
+    setSyncStatus('busy');
+    const localExport = buildExport({
+      appVersion: '1.25.0',
+      account: account ? { username: account.username, displayName: account.displayName } : null,
+      lang,
+      script,
+      learned,
+      quizStats,
+      srs,
+      mistakes,
+      activity,
+      notebook,
+      notes,
+      levelTests,
+    });
+    const localPayload = buildSyncPayload(localExport);
+    const res = await syncNow(syncConfig, makeUserKey(account), localPayload);
+    if (res.ok && res.merged) {
+      applySyncedData(res.merged.data);
+      handleSaveSyncConfig({ lastSyncAt: new Date().toISOString() });
+      setSyncStatus('ok');
+    } else {
+      setSyncStatus(res.reason === 'not-configured' || res.reason === 'disabled' ? 'not-configured' : 'fail');
+    }
   };
 
   // ---------- Lặp lại ngắt quãng (cốt lõi): mọi từ đã học đều vào lịch ôn ----------
@@ -942,6 +1011,10 @@ export default function App() {
             onSetSmartReminder={handleSetSmartReminder}
             onPickLang={pickLang}
             onPickScript={pickScript}
+            syncConfig={syncConfig}
+            syncStatus={syncStatus}
+            onSaveSyncConfig={handleSaveSyncConfig}
+            onSyncNow={handleSyncNow}
           />
         )}
       </View>

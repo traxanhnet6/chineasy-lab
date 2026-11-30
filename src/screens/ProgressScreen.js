@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Alert, ScrollView, Share, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Alert, ScrollView, Share, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { TOPICS, VOCAB, wordsByTopic } from '../data/vocab';
 import { answerStats, weakestWords } from '../data/mistakes';
 import { GOAL_OPTIONS, currentStreak, bestStreak, last7Days, activityTotals, todayGoalProgress } from '../data/activity';
@@ -28,7 +28,18 @@ export default function ProgressScreen({
   srs, notebook, notes, levelTests, account, dueReminder, smartReminder,
   onOpenPremium, onResetProgress, onSetGoal, onSetReminder, onSetSound, onSetDueReminder, onSetSmartReminder,
   onPickLang, onPickScript,
+  syncConfig, syncStatus, onSaveSyncConfig, onSyncNow,
 }) {
+  const [syncUrlDraft, setSyncUrlDraft] = useState(null);
+  const [syncKeyDraft, setSyncKeyDraft] = useState(null);
+  const syncCfg = syncConfig || {};
+  const syncUrlVal = syncUrlDraft === null ? (syncCfg.url || '') : syncUrlDraft;
+  const syncKeyVal = syncKeyDraft === null ? (syncCfg.anonKey || '') : syncKeyDraft;
+  const saveSyncDraft = () => {
+    if (onSaveSyncConfig) onSaveSyncConfig({ url: syncUrlVal.trim(), anonKey: syncKeyVal.trim() });
+    setSyncUrlDraft(null);
+    setSyncKeyDraft(null);
+  };
   const [updateMsg, setUpdateMsg] = useState('');
   const [updateBusy, setUpdateBusy] = useState(false);
 
@@ -87,7 +98,7 @@ export default function ProgressScreen({
   // Xuất tiến độ: gom toàn bộ tiến độ của tài khoản hiện tại thành JSON rồi chia sẻ.
   const handleExport = async () => {
     const exportObj = buildExport({
-      appVersion: '1.22.0',
+      appVersion: '1.25.0',
       account: account ? { username: account.username, displayName: account.displayName } : null,
       lang,
       script,
@@ -342,6 +353,51 @@ export default function ProgressScreen({
         <Text style={styles.note}>{t(lang, 'exportNote')}</Text>
       </View>
 
+      <View style={styles.card}>
+        <Text style={styles.title}>{t(lang, 'syncTitle')}</Text>
+        <Text style={styles.note}>{t(lang, 'syncNote')}</Text>
+        <Text style={styles.subTitle}>{t(lang, 'syncUrlLabel')}</Text>
+        <TextInput
+          style={styles.input}
+          value={syncUrlVal}
+          onChangeText={setSyncUrlDraft}
+          onBlur={saveSyncDraft}
+          placeholder="https://xxxx.supabase.co"
+          placeholderTextColor={COLORS.muted}
+          autoCapitalize="none"
+          autoCorrect={false}
+        />
+        <Text style={styles.subTitle}>{t(lang, 'syncKeyLabel')}</Text>
+        <TextInput
+          style={styles.input}
+          value={syncKeyVal}
+          onChangeText={setSyncKeyDraft}
+          onBlur={saveSyncDraft}
+          placeholder={t(lang, 'syncKeyPlaceholder')}
+          placeholderTextColor={COLORS.muted}
+          autoCapitalize="none"
+          autoCorrect={false}
+          secureTextEntry
+        />
+        <TouchableOpacity
+          style={[styles.premiumBtn, syncCfg.enabled && styles.offBtn]}
+          onPress={() => onSaveSyncConfig && onSaveSyncConfig({ enabled: !syncCfg.enabled })}
+        >
+          <Text style={styles.premiumBtnText}>{syncCfg.enabled ? t(lang, 'syncOff') : t(lang, 'syncOn')}</Text>
+        </TouchableOpacity>
+        <TouchableOpacity style={styles.updateBtn} onPress={() => onSyncNow && onSyncNow()} disabled={syncStatus === 'busy'}>
+          <Text style={styles.updateBtnText}>{'☁️ ' + t(lang, 'syncNowBtn')}</Text>
+        </TouchableOpacity>
+        {syncStatus === 'busy' ? <Text style={styles.line}>{t(lang, 'syncBusy')}</Text> : null}
+        {syncStatus === 'ok' ? <Text style={styles.line}>{t(lang, 'syncOk')}</Text> : null}
+        {syncStatus === 'fail' ? <Text style={styles.line}>{t(lang, 'syncFail')}</Text> : null}
+        {syncStatus === 'not-configured' ? <Text style={styles.line}>{t(lang, 'syncNotConfigured')}</Text> : null}
+        {syncCfg.lastSyncAt ? (
+          <Text style={styles.note}>{t(lang, 'syncLastLine', { time: String(syncCfg.lastSyncAt).slice(0, 16).replace('T', ' ') })}</Text>
+        ) : null}
+        <Text style={styles.note}>{t(lang, 'syncSqlHint')}</Text>
+      </View>
+
       <TouchableOpacity style={styles.resetBtn} onPress={confirmReset}>
         <Text style={styles.resetText}>{t(lang, 'resetProgress')}</Text>
       </TouchableOpacity>
@@ -396,6 +452,10 @@ const styles = StyleSheet.create({
     alignItems: 'center', marginTop: 4,
   },
   updateBtnText: { color: '#FFFFFF', fontSize: 16, fontWeight: 'bold' },
+  input: {
+    backgroundColor: COLORS.bg, borderRadius: 12, borderWidth: 1, borderColor: COLORS.border,
+    paddingHorizontal: 14, paddingVertical: 11, fontSize: 15, color: COLORS.text, marginBottom: 4,
+  },
   resetBtn: {
     borderWidth: 1, borderColor: COLORS.bad, borderRadius: 14,
     paddingVertical: 12, alignItems: 'center', marginBottom: 24,

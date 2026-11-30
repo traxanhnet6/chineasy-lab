@@ -96,15 +96,52 @@ export function makeSpeakSession(words, weakIds, learned, count, rand) {
   return picked;
 }
 
-// ---------- Nhận diện giọng nói ASR (mới v1.24) ----------
-// Thiết bị chưa có ASR tiếng Trung tích hợp trong app: chấm phát âm hiện tại
-// dựa trên thời lượng + âm lượng ghi âm (scoreSpeaking). Khi nối được ASR của
-// thiết bị (SpeechRecognizer / SFSpeechRecognizer), hàm này sẽ trả true và
-// màn hình luyện nói sẽ chấm theo chữ nhận diện được. GIỚI HẠN đã ghi rõ trong giao diện.
+// ---------- Nhận diện giọng nói ASR (nối ở v1.25) ----------
+// App đã nối ASR của thiết bị qua gói expo-speech-recognition (Android
+// SpeechRecognizer / iOS SFSpeechRecognizer) — tầng native nằm ở src/asr.js
+// (nạp phòng thủ: thiếu module native thì tự quay về chấm ghi âm).
+// Phần chấm theo chữ nhận diện được là logic thuần ở đây, kiểm thử offline được:
+// so chữ Hán mục tiêu với transcript ASR nghe được.
+// GIỚI HẠN: ASR chỉ chạy trong bản dựng EAS/dev build (không chạy trong Expo Go),
+// và cần thiết bị có dịch vụ nhận diện tiếng Trung (zh-CN) — không có thì app
+// tự dùng cách chấm ghi âm theo thời lượng + âm lượng như trước.
 
-export function asrAvailable() {
-  return false;
+// Chuẩn hóa transcript: bỏ khoảng trắng + dấu câu, chỉ giữ ký tự chữ Hán/số/chữ cái.
+export function normalizeTranscript(text) {
+  return String(text || '').replace(/[\s，。！？、；：「」『』（）()【】\[\]·…—,.!?;:'"“”‘’]/g, '');
 }
 
-export const ASR_NOTE_VI = 'Chấm phát âm hiện dựa trên thời lượng và âm lượng ghi âm. Nhận diện giọng nói (ASR) tiếng Trung chưa nối được trên thiết bị này.';
-export const ASR_NOTE_EN = 'Pronunciation scoring currently uses recording length and volume. Chinese speech recognition (ASR) is not connected on this device yet.';
+// Chấm một lần nói theo transcript ASR: điểm 0–100.
+// - Trùng khớp hoàn toàn chữ mục tiêu: 100 điểm.
+// - Còn lại: hệ số Dice trên đa tập ký tự (đếm ký tự chung theo số lần xuất hiện)
+//   nhân 100 — nói đúng càng nhiều chữ càng cao; nói thừa/thiếu đều bị trừ.
+export function scoreTranscript(targetHanzi, transcript) {
+  const target = normalizeTranscript(targetHanzi);
+  const heard = normalizeTranscript(transcript);
+  if (!target) return { score: 0, matched: 0, total: 0, grade: speakingGrade(0), exact: false };
+  if (!heard) return { score: 0, matched: 0, total: target.length, grade: speakingGrade(0), exact: false };
+  if (target === heard) {
+    return { score: 100, matched: target.length, total: target.length, grade: speakingGrade(100), exact: true };
+  }
+  const count = {};
+  for (const ch of target) count[ch] = (count[ch] || 0) + 1;
+  let matched = 0;
+  for (const ch of heard) {
+    if (count[ch] > 0) {
+      matched += 1;
+      count[ch] -= 1;
+    }
+  }
+  const dice = (2 * matched) / (target.length + heard.length);
+  const score = Math.round(dice * 100);
+  return { score, matched, total: target.length, grade: speakingGrade(score), exact: false };
+}
+
+// App đã hỗ trợ chấm bằng ASR (logic chấm + tầng native ở src/asr.js).
+// Thiết bị cụ thể có ASR zh-CN hay không do src/asr.js kiểm tra lúc chạy.
+export function asrAvailable() {
+  return true;
+}
+
+export const ASR_NOTE_VI = 'Khi thiết bị hỗ trợ, app dùng nhận diện giọng nói (ASR) tiếng Trung để chấm theo chữ nghe được; không hỗ trợ thì chấm theo thời lượng và âm lượng ghi âm.';
+export const ASR_NOTE_EN = 'When the device supports it, the app uses Chinese speech recognition (ASR) to score what it hears; otherwise it scores recording length and volume.';

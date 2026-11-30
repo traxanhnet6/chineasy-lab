@@ -1,25 +1,32 @@
 import React, { useMemo, useState } from 'react';
 import { ScrollView, Share, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { VOCAB } from '../data/vocab';
-import { buildWorksheetText, pickWorksheetWords } from '../data/worksheet';
+import { buildWorksheetText, buildWorksheetHtml, pickWorksheetWords } from '../data/worksheet';
 import { COLORS } from '../theme';
 import { t, meaningOf } from '../i18n';
 import { displayHanzi } from '../data/script';
+import { printAvailable, printHtml } from '../print';
 
-// Phiếu in luyện viết (mới v1.24): chọn chữ (ưu tiên chữ đã học) → xem phiếu →
-// chia sẻ để in. App chưa có thư viện in gốc nên dùng nút Chia sẻ của hệ điều hành.
+// Phiếu in luyện viết (mới v1.24, nút in trực tiếp v1.25): chọn chữ (ưu tiên
+// chữ đã học) → xem phiếu → in trực tiếp qua expo-print hoặc chia sẻ để in.
 export default function WorksheetScreen({ lang, script, learned, onBack }) {
   const [count, setCount] = useState(8);
   const words = useMemo(() => pickWorksheetWords(VOCAB, learned, count), [learned, count]);
-  const sheetText = useMemo(
-    () => buildWorksheetText(words.map((w) => ({ hanzi: displayHanzi(w.hanzi, script), pinyin: w.pinyin, meaning: meaningOf(w, lang) }))),
+  const sheetWords = useMemo(
+    () => words.map((w) => ({ hanzi: displayHanzi(w.hanzi, script), pinyin: w.pinyin, meaning: meaningOf(w, lang) })),
     [words, script, lang],
   );
+  const sheetText = useMemo(() => buildWorksheetText(sheetWords), [sheetWords]);
 
   const share = async () => {
     try {
       await Share.share({ message: sheetText, title: t(lang, 'worksheetTitle') });
     } catch (e) {}
+  };
+
+  const printSheet = async () => {
+    const res = await printHtml(buildWorksheetHtml(sheetWords, { title: t(lang, 'worksheetTitle') }));
+    if (!res.ok) share();
   };
 
   return (
@@ -73,7 +80,12 @@ export default function WorksheetScreen({ lang, script, learned, onBack }) {
         ))}
       </View>
 
-      <TouchableOpacity style={styles.mainBtn} onPress={share}>
+      {printAvailable() ? (
+        <TouchableOpacity style={styles.mainBtn} onPress={printSheet}>
+          <Text style={styles.mainBtnText}>{t(lang, 'worksheetPrint')}</Text>
+        </TouchableOpacity>
+      ) : null}
+      <TouchableOpacity style={[styles.mainBtn, printAvailable() && styles.secondBtn]} onPress={share}>
         <Text style={styles.mainBtnText}>{t(lang, 'worksheetShare')}</Text>
       </TouchableOpacity>
       <Text style={styles.note}>{t(lang, 'worksheetNote')}</Text>
@@ -103,6 +115,7 @@ const styles = StyleSheet.create({
   cellText: { fontSize: 26, color: '#333' },
   cellFade: { fontSize: 26, color: '#ccc' },
   mainBtn: { backgroundColor: COLORS.accent, borderRadius: 12, paddingVertical: 12, alignItems: 'center' },
+  secondBtn: { marginTop: 10 },
   mainBtnText: { color: '#fff', fontWeight: '800', fontSize: 15 },
   note: { color: COLORS.muted, fontSize: 13, lineHeight: 19, marginTop: 10 },
 });

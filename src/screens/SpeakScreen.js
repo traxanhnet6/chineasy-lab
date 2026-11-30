@@ -3,7 +3,8 @@ import { Animated, ScrollView, StyleSheet, Text, TouchableOpacity, View } from '
 import { Audio } from 'expo-av';
 import { VOCAB } from '../data/vocab';
 import { DIALOGS, dialogTitle, dialogLineText } from '../data/dialogs';
-import { makeSpeakSession, scoreSpeaking, estimateSampleMs, normalizeMeter } from '../data/speaking';
+import { makeSpeakSession, scoreSpeaking, scoreTranscript, normalizeTranscript, estimateSampleMs, normalizeMeter } from '../data/speaking';
+import { asrSupported, requestAsrPermissions, recognizeOnce, stopAsr } from '../asr';
 import { wordSyllables } from '../data/extra';
 import { COLORS } from '../theme';
 import Illustration from '../components/Illustration';
@@ -16,9 +17,9 @@ VOCAB.forEach((w) => { wordById[w.id] = w; });
 
 // Luyện phát âm theo tình huống (kiểu app mẫu, nội dung tự soạn):
 // cảnh minh họa SVG của app (có chuyển động nhẹ) + câu ví dụ (chữ Hán + Pinyin + nghĩa)
-// → nghe mẫu → đọc theo (ghi âm) → chấm điểm trên máy + tô màu âm tiết yếu + sóng âm.
-// GIỚI HẠN: máy không nhận diện giọng nói thật — điểm dựa trên thời lượng + âm lượng
-// từng âm tiết so với mẫu ước lượng, chỉ để tham khảo khi tự luyện.
+// → nghe mẫu → đọc theo → chấm điểm trên máy + tô màu âm tiết yếu + sóng âm.
+// Thiết bị hỗ trợ ASR tiếng Trung (src/asr.js): chấm theo chữ nhận diện được.
+// Không hỗ trợ: ghi âm rồi chấm theo thời lượng + âm lượng từng âm tiết như trước.
 export default function SpeakScreen({ lang, script, learned, mistakes, onAnswer, onSession, onRecordSpeaking, onBack }) {
   const [mode, setMode] = useState('dialog'); // 'dialog' | 'word'
   const [dialogIdx, setDialogIdx] = useState(0);
@@ -36,8 +37,11 @@ export default function SpeakScreen({ lang, script, learned, mistakes, onAnswer,
 
   const [recording, setRecording] = useState(null);
   const [sound, setSound] = useState(null);
-  const [result, setResult] = useState(null); // {score, grade, perSyllable:[{text,tone,score}], samples:[0..1]}
+  const [result, setResult] = useState(null); // {score, grade, perSyllable:[{text,tone,score}], samples:[0..1], transcript?}
   const [denied, setDenied] = useState(false);
+  const [listening, setListening] = useState(false);
+  const [asrFailed, setAsrFailed] = useState(false);
+  const canAsr = asrSupported();
   const [scores, setScores] = useState([]);
   const [done, setDone] = useState(false);
   const [sessionRecorded, setSessionRecorded] = useState(false);
@@ -61,6 +65,7 @@ export default function SpeakScreen({ lang, script, learned, mistakes, onAnswer,
   useEffect(() => () => {
     if (recording) recording.stopAndUnloadAsync().catch(() => {});
     if (sound) sound.unloadAsync().catch(() => {});
+    stopAsr();
   }, []);
 
   useEffect(() => {
@@ -89,7 +94,58 @@ export default function SpeakScreen({ lang, script, learned, mistakes, onAnswer,
   const resetItem = () => {
     setResult(null);
     setDenied(false);
+    setAsrFailed(false);
+    stopAsr();
+    setListening(false);
     if (sound) { sound.unloadAsync().catch(() => {}); setSound(null); }
+  };
+
+  // Áp một kết quả chấm (từ ghi âm hoặc ASR) vào tiến độ + thống kê phát âm.
+  const applyScore = (score, grade, perSyllable, extra) => {
+    setResult({ score, grade, perSyllable, samples: (extra && extra.samples) || [], transcript: extra && extra.transcript });
+    setScores((prev) => prev.concat([score]));
+    const ok = score >= 50;
+    target.wordIds.forEach((id) => { if (onAnswer) onAnswer(id, ok); });
+    if (onRecordSpeaking) {
+      const today = new Date().toISOString().slice(0, 10);
+      target.wordIds.forEach((id) => {
+        const w = wordById[id];
+        if (!w) return;
+        const wSyllables = wordSyllables(w);
+        const wPer = wSyllables.map((syl) => {
+          const found = perSyllable.find((p) => p.text === syl.text && p.tone === syl.tone);
+          return { text: syl.text, tone: syl.tone, score: found ? found.score : score };
+        });
+        onRecordSpeaking({ wordId: id, hanzi: w.hanzi, pinyin: w.pinyin, score, syllables: wPer, date: today });
+      });
+    }
+  };
+
+  // Nói để ASR nghe: chấm theo chữ nhận diện được so với chữ mục tiêu.
+  const startAsr = async () => {
+    if (!target) return;
+    setAsrFailed(false);
+    const ok = await requestAsrPermissions();
+    if (!ok) { setDenied(true); return; }
+    setListening(true);
+    try {
+      const { transcript } = await recognizeOnce({ lang: 'zh-CN', timeoutMs: 12000 });
+      const scored = scoreTranscript(target.hanzi, transcript);
+      // Tô màu từng âm tiết: chữ Hán tương ứng có trong transcript thì điểm cao.
+      const heardChars = normalizeTranscript(transcript).split('');
+      const targetChars = normalizeTranscript(target.hanzi).split('');
+      const perSyllable = syllables.map((syl, i) => {
+        const ch = targetChars[i];
+        const hit = ch && heardChars.includes(ch);
+        return { text: syl.text, tone: syl.tone, score: hit ? 90 : 30 };
+      });
+      applyScore(scored.score, scored.grade, perSyllable, { transcript });
+    } catch (e) {
+      if (e && e.code === 'not-allowed') setDenied(true);
+      else setAsrFailed(true);
+    } finally {
+      setListening(false);
+    }
   };
 
   const startRecording = async () => {
@@ -136,29 +192,7 @@ export default function SpeakScreen({ lang, script, learned, mistakes, onAnswer,
         const score = Math.round(100 * Math.min(1, level / 0.45));
         return { text: syl.text, tone: syl.tone, score };
       });
-      setResult({
-        score: base.score,
-        grade: base.grade,
-        perSyllable,
-        samples: samples.map((s) => normalizeMeter(s.db)),
-      });
-      setScores((prev) => prev.concat([base.score]));
-      const ok = base.score >= 50;
-      target.wordIds.forEach((id) => { if (onAnswer) onAnswer(id, ok); });
-      // Ghi thống kê phát âm theo âm tiết (v1.18): mỗi từ trong câu một bản ghi.
-      if (onRecordSpeaking) {
-        const today = new Date().toISOString().slice(0, 10);
-        target.wordIds.forEach((id) => {
-          const w = wordById[id];
-          if (!w) return;
-          const wSyllables = wordSyllables(w);
-          const wPer = wSyllables.map((syl) => {
-            const found = perSyllable.find((p) => p.text === syl.text && p.tone === syl.tone);
-            return { text: syl.text, tone: syl.tone, score: found ? found.score : base.score };
-          });
-          onRecordSpeaking({ wordId: id, hanzi: w.hanzi, pinyin: w.pinyin, score: base.score, syllables: wPer, date: today });
-        });
-      }
+      applyScore(base.score, base.grade, perSyllable, { samples: samples.map((s) => normalizeMeter(s.db)) });
       if (uri) {
         const { sound: snd } = await Audio.Sound.createAsync({ uri });
         setSound(snd);
@@ -275,6 +309,19 @@ export default function SpeakScreen({ lang, script, learned, mistakes, onAnswer,
           </View>
 
           {denied ? <Text style={styles.denied}>{t(lang, 'speakMicDenied')}</Text> : null}
+          {asrFailed ? <Text style={styles.denied}>{t(lang, 'asrFailed')}</Text> : null}
+
+          {canAsr ? (
+            listening ? (
+              <TouchableOpacity style={[styles.btn, styles.btnStop]} onPress={() => { stopAsr(); setListening(false); }}>
+                <Text style={styles.btnText}>{t(lang, 'asrListening')}</Text>
+              </TouchableOpacity>
+            ) : (
+              <TouchableOpacity style={[styles.btn, styles.btnRecord]} onPress={startAsr}>
+                <Text style={styles.btnText}>{t(lang, 'asrSpeak')}</Text>
+              </TouchableOpacity>
+            )
+          ) : null}
 
           {!recording ? (
             <TouchableOpacity style={[styles.btn, styles.btnRecord]} onPress={startRecording}>
@@ -290,6 +337,9 @@ export default function SpeakScreen({ lang, script, learned, mistakes, onAnswer,
             <View style={styles.resultBox}>
               <Text style={styles.scoreText}>{t(lang, 'speakScore', { n: result.score })}</Text>
               <Text style={styles.gradeText}>{t(lang, gradeKey)}</Text>
+              {result.transcript ? (
+                <Text style={styles.note}>{t(lang, 'asrHeard', { text: result.transcript })}</Text>
+              ) : null}
               <View style={styles.waveRow}>
                 {result.samples.slice(0, 48).map((v, i) => (
                   <View key={i} style={[styles.waveBar, { height: 4 + Math.round(v * 36) }]} />
@@ -300,7 +350,7 @@ export default function SpeakScreen({ lang, script, learned, mistakes, onAnswer,
                   <Text style={styles.smallBtnText}>{t(lang, 'speakPlayMine')}</Text>
                 </TouchableOpacity>
               ) : null}
-              <Text style={styles.note}>{t(lang, 'speakNote')}</Text>
+              <Text style={styles.note}>{t(lang, result.transcript ? 'asrNote' : 'speakNote')}</Text>
               <TouchableOpacity style={styles.btn} onPress={nextItem}>
                 <Text style={styles.btnText}>{t(lang, 'speakNext')}</Text>
               </TouchableOpacity>

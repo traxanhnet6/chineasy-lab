@@ -1,4 +1,22 @@
-# Chineasy Lab v1.24
+# Chineasy Lab v1.25
+
+## Tính năng mới v1.25 (đủ từ HSK 1–6 · ASR chấm phát âm · đồng bộ · in phiếu)
+
+- **Từ vựng đủ HSK 1–6 theo HSK 2.0**: tổng **4.990 từ** (HSK 1: 150 · HSK 2: 150 ·
+  HSK 3: 299 · HSK 4: 583 · HSK 5: 1.308 · HSK 6: 2.500 — HSK 3/4 thấp hơn số
+  danh sách vì 69 từ đã gán lại đúng cấp theo danh sách chuẩn), 428 nhóm chủ đề,
+  lộ trình 215 cấp. 3.721 từ HSK 5–6 mới đủ nghĩa 5 tiếng tự soạn, ví dụ + gợi nhớ
+  theo mẫu, hình SVG quay vòng bộ hình sẵn có; bảng phồn thể bổ sung 644 cặp chữ.
+- **ASR chấm phát âm** (expo-speech-recognition): nói tiếng Trung, app nghe và
+  chấm theo mức khớp transcript; ghi âm dự phòng vẫn giữ. Chỉ chạy trên bản dựng
+  EAS/dev build + máy có dịch vụ nhận diện zh-CN — chưa kiểm chứng máy thật.
+- **Đồng bộ nhiều thiết bị** (phía app hoàn thiện): điền Supabase Project URL +
+  anon key trong Tiến độ → Đồng bộ, tạo bảng theo SQL gợi ý, bấm Đồng bộ ngay
+  (kéo → gộp mới nhất thắng → đẩy). App không tự tạo tài khoản dịch vụ.
+- **In phiếu luyện viết trực tiếp** (expo-print): nút "In phiếu ngay" mở hộp thoại
+  in của máy; bản thiếu module thì tự quay về nút Chia sẻ.
+- Nghĩa Hàn/Nhật của 576 từ HSK 4 nay là bản dịch thật (trước tạm dùng tiếng Anh).
+- Test offline: `node test/run-tests.mjs` — 246 PASS.
 
 Ứng dụng Android học tiếng Trung qua hình ảnh — React Native + Expo.
 **Đường học chính Việt → Trung dành cho người Việt** (có thêm tiếng Anh, Trung, Hàn, Nhật).

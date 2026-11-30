@@ -4,3 +4,7 @@ dist/
 web-build/
 *.log
 .DS_Store
+.hsk-work/
+.hsk4-work/
+.hsk4koja-work/
+.hsk56-work/
