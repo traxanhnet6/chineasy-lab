@@ -1,13 +1,13 @@
-# Chineasy Lab v1.12
+# Chineasy Lab v1.13
 
 Ứng dụng Android học tiếng Trung qua hình ảnh — React Native + Expo.
 **Đường học chính Việt → Trung dành cho người Việt** (có thêm tiếng Anh, Trung, Hàn, Nhật).
 Mã nguồn, hình minh họa và dữ liệu từ vựng đều tự làm, không dùng tài sản bản quyền của Chineasy.
 
-## Tính năng v1.12
+## Tính năng v1.13
 
-- **Tab "Học thêm" — 5 cách học kiểu Chineasy (nội dung tự soạn):**
-  - **Lộ trình theo cấp độ**: 6 cấp (mỗi cấp 2 nhóm, 20 từ), học đủ 80% cấp trước mới
+- **Tab "Học thêm" — 7 cách học kiểu Chineasy (nội dung tự soạn):**
+  - **Lộ trình theo cấp độ**: 7 cấp (mỗi cấp 2 nhóm, 20 từ), học đủ 80% cấp trước mới
     mở cấp sau; thanh tiến độ từng cấp, chạm cấp đã mở để học thẻ của cấp đó.
   - **Học qua câu chuyện**: 6 truyện ngắn tự soạn nối các từ đã học; đọc từng câu
     (chữ Hán + Pinyin + bản dịch), nghe cả câu, chạm vào từng từ để nghe + xem nghĩa.
@@ -19,6 +19,11 @@ Mã nguồn, hình minh họa và dữ liệu từ vựng đều tự làm, khô
   - **Ôn lặp lại (SRS)**: lịch lặp lại ngắt quãng kiểu SM-2 rút gọn — chấm
     Quên / Nhớ khó / Dễ sau mỗi thẻ, ứng dụng hẹn ngày ôn lại ngay trước khi quên;
     lịch ôn lưu riêng theo từng tài khoản.
+  - **Luyện viết nét chữ** (mới v1.13): 19 chữ cơ bản (一 二 三 十 人 大 天 山 木 日 月
+    口 手 心 女 子 好 明 水), xem các nét hiện theo đúng thứ tự viết (tự chạy hoặc
+    Trước/Sau), rồi tự chạm các nét theo đúng thứ tự — chạm sai bị đếm lỗi.
+  - **Đua tốc độ** (mới v1.13): 30 giây nhìn chữ Hán chọn nghĩa đúng càng nhanh càng
+    tốt, mỗi câu đúng 1 điểm, có kỷ lục trong phiên chơi.
 - **Tài khoản người dùng**: đăng ký / đăng nhập / đăng xuất / xóa tài khoản; mật khẩu lưu
   dạng băm SHA-256 kèm salt (không lưu chữ rõ); **tiến độ học lưu riêng theo từng tài khoản**
   trên máy; chưa đăng nhập thì học với tư cách khách.
@@ -26,9 +31,9 @@ Mã nguồn, hình minh họa và dữ liệu từ vựng đều tự làm, khô
     bằng tài khoản dịch vụ của chủ app — cấu trúc dữ liệu đã sẵn, chỉ thay tầng lưu trữ.
 - **5 thứ tiếng**: Tiếng Việt (mặc định), English (bản tiếng Anh học tiếng Trung đầy đủ),
   中文, 한국어, 日本語 — giao diện + nghĩa + câu ví dụ đổi theo tiếng đã chọn.
-- 120 từ vựng cơ bản theo 12 nhóm chủ đề (mỗi nhóm 10 từ): Chào hỏi & cơ bản, Số đếm, Gia đình,
+- 140 từ vựng cơ bản theo 14 nhóm chủ đề (mỗi nhóm 10 từ): Chào hỏi & cơ bản, Số đếm, Gia đình,
   Cơ thể, Màu sắc, Đồ ăn & uống, Động vật, Thiên nhiên & thời tiết, Đồ vật hằng ngày, Hành động,
-  Thời gian, Trường học. Mỗi từ có chữ Hán + Pinyin + nghĩa + câu gợi nhớ tượng hình +
+  Thời gian, Trường học, Giao thông, Nghề nghiệp. Mỗi từ có chữ Hán + Pinyin + nghĩa + câu gợi nhớ tượng hình +
   **câu ví dụ song ngữ** (chữ Hán + Pinyin + bản dịch).
 - Tìm kiếm theo chữ Hán / Pinyin / nghĩa mọi tiếng, **gõ không dấu vẫn tìm được** (gõ "lao shi"
   ra 老师, "meo" ra 猫); lọc theo nhóm chủ đề và theo trạng thái **Tất cả / Chưa học / Đã học**.
@@ -41,7 +46,7 @@ Mã nguồn, hình minh họa và dữ liệu từ vựng đều tự làm, khô
 - Phát âm tiếng Trung bằng Expo Speech (zh-CN), có chế độ nghe chậm.
 - Tiến độ học + thống kê trắc nghiệm lưu bằng AsyncStorage theo từng tài khoản;
   có nút **Xóa tiến độ học** (có xác nhận).
-- 118 minh họa tượng hình tự vẽ (SVG), phong cách chibi mềm, bảng màu tươi sáng, dấu ấn riêng
+- 138 minh họa tượng hình tự vẽ (SVG), phong cách chibi mềm, bảng màu tươi sáng, dấu ấn riêng
   khăn cam sao vàng; các chữ tượng hình cổ điển vẽ gợi lại nét chữ (山 ba đỉnh núi, 水 dòng nước,
   木 cái cây, 看 tay che mắt, 家 mái nhà + con lợn...).
 - Bản cao cấp (mô phỏng): chỉ mô phỏng giao diện miễn phí/cao cấp, không thu tiền thật.
@@ -51,18 +56,20 @@ Mã nguồn, hình minh họa và dữ liệu từ vựng đều tự làm, khô
 
 ```
 App.js                          Màn hình chính + thanh tab + trạng thái tài khoản
-src/data/vocab.js               Dữ liệu 120 từ + gợi nhớ + câu ví dụ + tìm kiếm/lọc
+src/data/vocab.js               Dữ liệu 140 từ + gợi nhớ + câu ví dụ + tìm kiếm/lọc
 src/data/quiz.js                Logic trắc nghiệm 4 lựa chọn + trộn thẻ + từ sai
 src/data/stories.js             6 truyện ngắn tự soạn nối các từ đã học
 src/data/blocks.js              29 gạch xây chữ (bộ thủ) + 17 chữ ghép + trò ghép chữ
 src/data/game.js                Trò chơi lật thẻ nhớ cặp
-src/data/path.js                Lộ trình 6 cấp độ, mở khóa theo tiến độ
+src/data/path.js                Lộ trình 7 cấp độ, mở khóa theo tiến độ
 src/data/srs.js                 Ôn lặp lại ngắt quãng (SM-2 rút gọn)
+src/data/strokes.js             Luyện viết nét chữ: 19 chữ, nét vẽ theo thứ tự viết
+src/data/speed.js               Trò chơi đua tốc độ 30 giây
 src/data/accounts.js            Logic tài khoản (băm SHA-256, kiểm tra đăng ký)
 src/i18n/                       5 thứ tiếng: giao diện + nghĩa + câu ví dụ + gợi nhớ
-src/components/Illustration.js  Minh họa vector tự vẽ (118 hình)
+src/components/Illustration.js  Minh họa vector tự vẽ (138 hình)
 src/screens/                    WordList / Flashcard / LearnHub / Path / Story / Blocks /
-                                Game / Review / Quiz / Progress / Guide / Account
+                                Game / Review / Stroke / Speed / Quiz / Progress / Guide / Account
 src/storage.js                  Lưu tiến độ + lịch ôn theo tài khoản (AsyncStorage)
 src/speech.js                   Phát âm Expo Speech (zh-CN, thường + chậm)
 src/theme.js                    Bảng màu
@@ -90,17 +97,17 @@ test/run-tests.mjs              Kiểm thử offline (node test/run-tests.mjs)
 node test/run-tests.mjs
 ```
 
-Kiểm tra: đủ 120 từ/12 nhóm, không trùng id/chữ Hán, tìm kiếm đúng (kể cả gõ không dấu),
+Kiểm tra: đủ 140 từ/14 nhóm, không trùng id/chữ Hán, tìm kiếm đúng (kể cả gõ không dấu),
 lọc đã học/chưa học, trắc nghiệm đủ 4 đáp án + chấm điểm + danh sách từ sai, trộn thẻ,
 tài khoản (băm SHA-256 đúng vector chuẩn, đăng ký/đăng nhập, không lộ mật khẩu),
 truyện (mọi từ trong truyện tồn tại), gạch xây chữ + trò ghép chữ, trò lật thẻ,
-lộ trình 6 cấp phủ đủ 120 từ + mở khóa 80%, ôn lặp lại SRS (chấm Quên/Khó/Dễ, đến hạn),
+lộ trình 7 cấp phủ đủ 140 từ + mở khóa 80%, ôn lặp lại SRS (chấm Quên/Khó/Dễ, đến hạn),
+luyện viết nét chữ (nét SVG hợp lệ, chạm đúng thứ tự), đua tốc độ (câu hỏi + chấm điểm),
 mọi từ có gợi nhớ + câu ví dụ song ngữ, mọi icon đều có hình, chuỗi giao diện đủ 5 tiếng.
 
 ## Lộ trình tiếp theo
 
 - Đồng bộ tài khoản qua máy chủ (cần tài khoản dịch vụ của chủ app) + bản cao cấp thật.
-- Luyện viết chữ Hán, thứ tự nét.
 - Học theo ngày, nhắc học, chuỗi ngày học, thống kê chi tiết.
 - Bài nghe (nghe câu, chọn đáp án).
 - Gợi nhớ tượng hình cho tiếng Trung/Hàn/Nhật (hiện tạm hiện tiếng Việt).

@@ -8,6 +8,8 @@ import StoryScreen from './src/screens/StoryScreen';
 import BlocksScreen from './src/screens/BlocksScreen';
 import GameScreen from './src/screens/GameScreen';
 import ReviewScreen from './src/screens/ReviewScreen';
+import StrokeScreen from './src/screens/StrokeScreen';
+import SpeedScreen from './src/screens/SpeedScreen';
 import QuizScreen from './src/screens/QuizScreen';
 import ProgressScreen from './src/screens/ProgressScreen';
 import GuideScreen from './src/screens/GuideScreen';
@@ -28,7 +30,7 @@ import { COLORS } from './src/theme';
 
 export default function App() {
   const [tab, setTab] = useState('words');
-  const [learnView, setLearnView] = useState(null); // null | 'path' | 'story' | 'blocks' | 'game' | 'review'
+  const [learnView, setLearnView] = useState(null); // null | 'path' | 'story' | 'blocks' | 'game' | 'review' | 'strokes' | 'speed'
   const [lang, setLang] = useState(DEFAULT_LANG);
   const [learned, setLearned] = useState({});
   const [quizStats, setQuizStats] = useState({ plays: 0, correct: 0, total: 0, best: 0 });
@@ -161,7 +163,7 @@ export default function App() {
         <View style={styles.headerRow}>
           <View style={styles.headerTitles}>
             <Text style={styles.appName}>Chineasy Lab</Text>
-            <Text style={styles.appSub}>{t(lang, 'subtitle')} · v1.12</Text>
+            <Text style={styles.appSub}>{t(lang, 'subtitle')} · v1.13</Text>
           </View>
           <TouchableOpacity style={styles.accountBtn} onPress={() => setShowAccount(true)}>
             <Text style={styles.accountBtnText}>
@@ -234,6 +236,10 @@ export default function App() {
               onGrade={handleGradeSrs}
               onBack={() => setLearnView(null)}
             />
+          ) : learnView === 'strokes' ? (
+            <StrokeScreen lang={lang} onBack={() => setLearnView(null)} />
+          ) : learnView === 'speed' ? (
+            <SpeedScreen lang={lang} onBack={() => setLearnView(null)} />
           ) : (
             <LearnHubScreen lang={lang} dueCount={dueCount} onOpen={setLearnView} />
           )

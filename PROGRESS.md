@@ -1,5 +1,28 @@
 # Chineasy Lab — tiến độ
 
+## 2026-11-30 — bản 1.13: thêm 20 từ + luyện viết nét chữ + đua tốc độ (chờ Bui thử)
+
+Theo lệnh Bui 11:23 ngày 2026-11-30 "Làm tiếp đi": đã đẩy v1.12 lên kho GitHub
+traxanhnet6/chineasy-lab (commit 4a9dc39, đối chiếu khớp), rồi phát triển tiếp:
+
+- **2 nhóm từ mới (20 từ, tổng 140 từ / 14 nhóm)**: Giao thông (车 自行车 公共汽车 飞机
+  火车 船 路 桥 司机 票) + Nghề nghiệp (医生 护士 警察 农民 工人 厨师 画家 歌手 商人 作家).
+  Mỗi từ đủ: nghĩa + gợi nhớ + câu ví dụ song ngữ (Việt gốc), nghĩa 4 tiếng còn lại,
+  bản dịch câu ví dụ en/ko/ja, gợi nhớ tiếng Anh, 20 minh họa SVG mới tự vẽ
+  (tổng 138 hình). Lộ trình thêm **Cấp 7 · Giao thông & nghề nghiệp** (tổng 7 cấp).
+- **Luyện viết nét chữ** (src/data/strokes.js + StrokeScreen): 19 chữ cơ bản, nét vẽ
+  giản lược tự soạn theo thứ tự viết chuẩn; chế độ Xem nét (tự chạy/Trước/Sau) +
+  Tập viết (chạm nét theo đúng thứ tự, chạm sai đếm lỗi).
+- **Đua tốc độ** (src/data/speed.js + SpeedScreen): 30 giây nhìn chữ Hán chọn nghĩa
+  đúng, mỗi câu đúng 1 điểm, kỷ lục trong phiên.
+- Chuỗi giao diện mới + mục Hướng dẫn "8. Luyện viết nét chữ & Đua tốc độ" đủ 5 tiếng.
+
+Kiểm tra: test offline **102 PASS / 0 FAIL**; esbuild parse JSX toàn bộ tệp sửa OK;
+render 20 hình mới ra PNG soi đạt (hình rõ nghĩa). Đã đóng gói
+`chineasy-lab-v1.13-source-2026-11-30.zip` + ảnh xem trước, đẩy lên GitHub kho riêng.
+Chưa chạy trên điện thoại thật; APK thật vẫn cần tài khoản Expo của Bui + EAS Build
+(anh đã đăng ký Expo bằng GitHub traxanhnet6 lúc 10:59, đã đăng nhập thành công 11:22).
+
 ## 2026-11-30 — bản 1.2 dựng xong (chờ Bui thử)
 
 Theo lệnh Bui 08:16 ngày 2026-11-30 "Ok làm đy", tiếp nhận dự án từ tài liệu bàn giao ChatGPT

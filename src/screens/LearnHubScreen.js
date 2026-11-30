@@ -3,8 +3,8 @@ import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-nati
 import { COLORS } from '../theme';
 import { t } from '../i18n';
 
-// Trung tâm "Học thêm": 5 cách học kiểu Chineasy (nội dung tự soạn).
-// onOpen(view): 'path' | 'story' | 'blocks' | 'game' | 'review'
+// Trung tâm "Học thêm": 7 cách học kiểu Chineasy (nội dung tự soạn).
+// onOpen(view): 'path' | 'story' | 'blocks' | 'game' | 'review' | 'strokes' | 'speed'
 // dueCount: số từ đến hạn ôn lặp lại hôm nay (hiện huy hiệu ở mục Ôn lặp lại).
 const ITEMS = [
   { view: 'path', title: 'learnPath', desc: 'learnPathDesc' },
@@ -12,6 +12,8 @@ const ITEMS = [
   { view: 'blocks', title: 'learnBlocks', desc: 'learnBlocksDesc' },
   { view: 'game', title: 'learnGame', desc: 'learnGameDesc' },
   { view: 'review', title: 'learnReview', desc: 'learnReviewDesc' },
+  { view: 'strokes', title: 'learnStrokes', desc: 'learnStrokesDesc' },
+  { view: 'speed', title: 'learnSpeed', desc: 'learnSpeedDesc' },
 ];
 
 export default function LearnHubScreen({ lang, dueCount, onOpen }) {

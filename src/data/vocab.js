@@ -1,5 +1,5 @@
 // Dữ liệu từ vựng Chineasy Lab — tự soạn, không dùng tài sản của Chineasy.
-// 120 từ cơ bản, 12 nhóm chủ đề × 10 từ. Song ngữ Trung – Việt: mỗi từ có chữ Hán,
+// 140 từ cơ bản, 14 nhóm chủ đề × 10 từ. Song ngữ Trung – Việt: mỗi từ có chữ Hán,
 // Pinyin, nghĩa tiếng Việt, câu gợi nhớ tượng hình tiếng Việt và câu ví dụ song ngữ
 // (chữ Hán + Pinyin + dịch tiếng Việt).
 // icon: khóa minh họa vector tự vẽ (xem src/components/Illustration.js)
@@ -20,6 +20,8 @@ export const TOPICS = [
   { id: 'hanh-dong', name: 'Hành động' },
   { id: 'thoi-gian', name: 'Thời gian' },
   { id: 'truong-hoc', name: 'Trường học' },
+  { id: 'giao-thong', name: 'Giao thông' },
+  { id: 'nghe-nghiep', name: 'Nghề nghiệp' },
 ];
 
 export const VOCAB = [
@@ -166,6 +168,30 @@ export const VOCAB = [
   { id: 'zuo-ye', hanzi: '作业', pinyin: 'zuò yè', meaning: 'Bài tập', topic: 'truong-hoc', icon: 'homework' },
   { id: 'wen-ti', hanzi: '问题', pinyin: 'wèn tí', meaning: 'Câu hỏi / vấn đề', topic: 'truong-hoc', icon: 'question' },
   { id: 'kao-shi', hanzi: '考试', pinyin: 'kǎo shì', meaning: 'Kỳ thi', topic: 'truong-hoc', icon: 'exam' },
+
+  // --- Giao thông ---
+  { id: 'che', hanzi: '车', pinyin: 'chē', meaning: 'Xe (ô tô)', topic: 'giao-thong', icon: 'car' },
+  { id: 'zi-xing-che', hanzi: '自行车', pinyin: 'zì xíng chē', meaning: 'Xe đạp', topic: 'giao-thong', icon: 'bicycle' },
+  { id: 'gong-gong-qi-che', hanzi: '公共汽车', pinyin: 'gōng gòng qì chē', meaning: 'Xe buýt', topic: 'giao-thong', icon: 'bus' },
+  { id: 'fei-ji', hanzi: '飞机', pinyin: 'fēi jī', meaning: 'Máy bay', topic: 'giao-thong', icon: 'airplane' },
+  { id: 'huo-che', hanzi: '火车', pinyin: 'huǒ chē', meaning: 'Tàu hỏa', topic: 'giao-thong', icon: 'train' },
+  { id: 'chuan', hanzi: '船', pinyin: 'chuán', meaning: 'Thuyền', topic: 'giao-thong', icon: 'boat' },
+  { id: 'lu', hanzi: '路', pinyin: 'lù', meaning: 'Đường', topic: 'giao-thong', icon: 'road' },
+  { id: 'qiao', hanzi: '桥', pinyin: 'qiáo', meaning: 'Cầu', topic: 'giao-thong', icon: 'bridge' },
+  { id: 'si-ji', hanzi: '司机', pinyin: 'sī jī', meaning: 'Tài xế', topic: 'giao-thong', icon: 'driver' },
+  { id: 'piao', hanzi: '票', pinyin: 'piào', meaning: 'Vé', topic: 'giao-thong', icon: 'ticket' },
+
+  // --- Nghề nghiệp ---
+  { id: 'yi-sheng', hanzi: '医生', pinyin: 'yī shēng', meaning: 'Bác sĩ', topic: 'nghe-nghiep', icon: 'doctor' },
+  { id: 'hu-shi', hanzi: '护士', pinyin: 'hù shi', meaning: 'Y tá', topic: 'nghe-nghiep', icon: 'nurse' },
+  { id: 'jing-cha', hanzi: '警察', pinyin: 'jǐng chá', meaning: 'Cảnh sát', topic: 'nghe-nghiep', icon: 'police' },
+  { id: 'nong-min', hanzi: '农民', pinyin: 'nóng mín', meaning: 'Nông dân', topic: 'nghe-nghiep', icon: 'farmer' },
+  { id: 'gong-ren', hanzi: '工人', pinyin: 'gōng rén', meaning: 'Công nhân', topic: 'nghe-nghiep', icon: 'worker' },
+  { id: 'chu-shi', hanzi: '厨师', pinyin: 'chú shī', meaning: 'Đầu bếp', topic: 'nghe-nghiep', icon: 'cook' },
+  { id: 'hua-jia', hanzi: '画家', pinyin: 'huà jiā', meaning: 'Họa sĩ', topic: 'nghe-nghiep', icon: 'painter' },
+  { id: 'ge-shou', hanzi: '歌手', pinyin: 'gē shǒu', meaning: 'Ca sĩ', topic: 'nghe-nghiep', icon: 'singer' },
+  { id: 'shang-ren', hanzi: '商人', pinyin: 'shāng rén', meaning: 'Thương nhân', topic: 'nghe-nghiep', icon: 'merchant' },
+  { id: 'zuo-jia', hanzi: '作家', pinyin: 'zuò jiā', meaning: 'Nhà văn', topic: 'nghe-nghiep', icon: 'writer' },
 ];
 
 // Gợi nhớ tượng hình: một câu ngắn nối hình vẽ với chữ Hán (tự soạn).
@@ -290,6 +316,26 @@ const HINTS = {
   'zuo-ye': 'Tờ bài tập có bút và dấu tích xanh. Chữ 作 là làm, 业 là việc — việc phải làm là bài tập 作业.',
   'wen-ti': 'Bong bóng thoại có dấu hỏi lớn. Chữ 问 là bộ 口 (miệng) trong 门 (cửa) — mở miệng hỏi là 问题 (câu hỏi).',
   'kao-shi': 'Tờ bài thi có điểm A khoanh đỏ. Chữ 考 là kiểm tra, 试 là thử — kỳ thi là 考试.',
+  'che': 'Chiếc xe ô tô đỏ chạy trên đường. Chữ 车 là chiếc xe nhìn từ trên xuống: khung xe, hai bánh hai bên, nét sổ ở giữa là trục xe — hình chính là chữ 车.',
+  'zi-xing-che': 'Xe đạp hai bánh, người đạp đi học. 自行 = tự đi: xe đạp phải tự đạp mới đi được — 自行车.',
+  'gong-gong-qi-che': 'Xe buýt dài chở nhiều hành khách. 公共 = công cộng: xe chở nhiều người cùng đi là xe buýt 公共汽车.',
+  'fei-ji': 'Máy bay bay trên mây. 飞 = bay, 机 = máy: máy biết bay là máy bay 飞机. Chữ 飞 có nét cong như cánh chim đang bay.',
+  'huo-che': 'Đoàn tàu chạy trên ray, đầu tàu phun khói. 火 = lửa: tàu ngày xưa chạy bằng hơi nước đun lửa nên gọi là 火车 (tàu hỏa).',
+  'chuan': 'Thuyền buồm trôi trên sóng nước. Chữ 船 có bộ 舟 (thuyền) bên trái — thuyền đi trên nước là 船.',
+  'lu': 'Con đường uốn lượn qua đồi, có biển chỉ đường. Chữ 路 có bộ 足 (chân) bên trái — đường là nơi bàn chân đi qua: 路.',
+  'qiao': 'Cây cầu cong bắc qua sông. Chữ 桥 có bộ 木 (gỗ) bên trái — cầu ngày xưa làm bằng gỗ bắc qua sông: 桥.',
+  'si-ji': 'Tài xế đội mũ ngồi sau vô lăng. 司 = quản lý, 机 = máy: người quản lý chiếc máy (xe) là tài xế 司机.',
+  'piao': 'Tờ vé có dấu sao vàng. Chữ 票 có chữ 示 (chỉ cho xem) ở dưới — vé là tờ giấy đưa ra cho người ta xem: 票.',
+  'yi-sheng': 'Bác sĩ đeo ống nghe khám bệnh. 医 = chữa bệnh, 生 = người: người chữa bệnh là bác sĩ 医生.',
+  'hu-shi': 'Y tá đội mũ trắng cầm khay thuốc. 护 = bảo vệ, chăm sóc: người chăm sóc bệnh nhân là y tá 护士.',
+  'jing-cha': 'Cảnh sát đội mũ, đeo huy hiệu sao. 警 = cảnh báo, 察 = xem xét: người giữ trật tự là cảnh sát 警察.',
+  'nong-min': 'Nông dân đội nón lá gánh lúa. 农 = ruộng đồng, 民 = người dân: người dân làm ruộng là nông dân 农民.',
+  'gong-ren': 'Công nhân đội mũ bảo hộ cầm cờ lê. 工 = việc, 人 = người: người làm việc trong nhà máy là công nhân 工人. Chữ 工 là cây thước của thợ.',
+  'chu-shi': 'Đầu bếp đội mũ cao cầm muôi, nồi bốc khói. 厨 = nhà bếp, 师 = thầy: thầy trong bếp là đầu bếp 厨师.',
+  'hua-jia': 'Họa sĩ cầm cọ vẽ tranh trên giá vẽ. 画 = vẽ, 家 = chuyên gia: người vẽ tranh là họa sĩ 画家.',
+  'ge-shou': 'Ca sĩ cầm micro hát, nốt nhạc bay. 歌 = bài hát, 手 = tay (người giỏi việc): người hát hay là ca sĩ 歌手.',
+  'shang-ren': 'Thương nhân đứng bên sạp hàng. 商 = buôn bán, 人 = người: người buôn bán là thương nhân 商人.',
+  'zuo-jia': 'Nhà văn ngồi viết sách, bút lông trên tay. 作 = sáng tác, 家 = chuyên gia: người sáng tác sách là nhà văn 作家.',
 };
 
 VOCAB.forEach((w) => {
@@ -430,6 +476,28 @@ const EXAMPLES = {
   'zuo-ye': { zh: '我做作业。', pinyin: 'Wǒ zuò zuòyè.', vi: 'Tôi làm bài tập.' },
   'wen-ti': { zh: '我有一个问题。', pinyin: 'Wǒ yǒu yí gè wèntí.', vi: 'Tôi có một câu hỏi.' },
   'kao-shi': { zh: '明天有考试。', pinyin: 'Míngtiān yǒu kǎoshì.', vi: 'Ngày mai có kỳ thi.' },
+  // --- Giao thông ---
+  'che': { zh: '爸爸开车去上班。', pinyin: 'Bàba kāi chē qù shàngbān.', vi: 'Bố lái xe đi làm.' },
+  'zi-xing-che': { zh: '我骑自行车去学校。', pinyin: 'Wǒ qí zìxíngchē qù xuéxiào.', vi: 'Tôi đạp xe đi học.' },
+  'gong-gong-qi-che': { zh: '我坐公共汽车回家。', pinyin: 'Wǒ zuò gōnggòng qìchē huí jiā.', vi: 'Tôi đi xe buýt về nhà.' },
+  'fei-ji': { zh: '飞机在天上飞。', pinyin: 'Fēijī zài tiān shàng fēi.', vi: 'Máy bay đang bay trên trời.' },
+  'huo-che': { zh: '火车很快。', pinyin: 'Huǒchē hěn kuài.', vi: 'Tàu hỏa rất nhanh.' },
+  'chuan': { zh: '小船在河上。', pinyin: 'Xiǎo chuán zài hé shàng.', vi: 'Thuyền nhỏ ở trên sông.' },
+  'lu': { zh: '这条路很长。', pinyin: 'Zhè tiáo lù hěn cháng.', vi: 'Con đường này rất dài.' },
+  'qiao': { zh: '桥在河上。', pinyin: 'Qiáo zài hé shàng.', vi: 'Cầu ở trên sông.' },
+  'si-ji': { zh: '司机开车很慢。', pinyin: 'Sījī kāi chē hěn màn.', vi: 'Tài xế lái xe rất chậm.' },
+  'piao': { zh: '我买了两张票。', pinyin: 'Wǒ mǎi le liǎng zhāng piào.', vi: 'Tôi đã mua hai vé.' },
+  // --- Nghề nghiệp ---
+  'yi-sheng': { zh: '医生在医院工作。', pinyin: 'Yīshēng zài yīyuàn gōngzuò.', vi: 'Bác sĩ làm việc ở bệnh viện.' },
+  'hu-shi': { zh: '护士很友好。', pinyin: 'Hùshi hěn yǒuhǎo.', vi: 'Y tá rất thân thiện.' },
+  'jing-cha': { zh: '警察在路上。', pinyin: 'Jǐngchá zài lù shàng.', vi: 'Cảnh sát ở trên đường.' },
+  'nong-min': { zh: '农民在种地。', pinyin: 'Nóngmín zài zhòng dì.', vi: 'Nông dân đang trồng trọt.' },
+  'gong-ren': { zh: '工人在工厂工作。', pinyin: 'Gōngrén zài gōngchǎng gōngzuò.', vi: 'Công nhân làm việc trong nhà máy.' },
+  'chu-shi': { zh: '厨师做饭很好吃。', pinyin: 'Chúshī zuò fàn hěn hǎochī.', vi: 'Đầu bếp nấu ăn rất ngon.' },
+  'hua-jia': { zh: '画家画了一只猫。', pinyin: 'Huàjiā huà le yì zhī māo.', vi: 'Họa sĩ đã vẽ một con mèo.' },
+  'ge-shou': { zh: '歌手在唱歌。', pinyin: 'Gēshǒu zài chànggē.', vi: 'Ca sĩ đang hát.' },
+  'shang-ren': { zh: '商人在卖东西。', pinyin: 'Shāngrén zài mài dōngxi.', vi: 'Thương nhân đang bán hàng.' },
+  'zuo-jia': { zh: '作家写了一本书。', pinyin: 'Zuòjiā xiě le yì běn shū.', vi: 'Nhà văn đã viết một cuốn sách.' },
 };
 
 VOCAB.forEach((w) => {

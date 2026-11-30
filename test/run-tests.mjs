@@ -1,4 +1,4 @@
-// Kiểm thử offline: dữ liệu 120 từ + logic quiz. Chạy: node test/run-tests.mjs
+// Kiểm thử offline: dữ liệu 140 từ + logic quiz. Chạy: node test/run-tests.mjs
 import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
@@ -40,13 +40,15 @@ const blocks = await loadAsEsm('src/data/blocks.js', 'blocks.mjs');
 const game = await loadAsEsm('src/data/game.js', 'game.mjs');
 const path = await loadAsEsm('src/data/path.js', 'path.mjs');
 const srs = await loadAsEsm('src/data/srs.js', 'srs.mjs');
+const strokes = await loadAsEsm('src/data/strokes.js', 'strokes.mjs');
+const speed = await loadAsEsm('src/data/speed.js', 'speed.mjs');
 const { VOCAB, TOPICS, wordsByTopic, searchWords, filterByLearned } = vocab;
 
-check('đủ 120 từ', VOCAB.length === 120);
-check('đủ 12 nhóm chủ đề', TOPICS.length === 12);
+check('đủ 140 từ', VOCAB.length === 140);
+check('đủ 14 nhóm chủ đề', TOPICS.length === 14);
 check('mỗi nhóm đúng 10 từ', TOPICS.every((t) => wordsByTopic(t.id).length === 10));
-check('id không trùng', new Set(VOCAB.map((w) => w.id)).size === 120);
-check('chữ Hán không trùng', new Set(VOCAB.map((w) => w.hanzi)).size === 120);
+check('id không trùng', new Set(VOCAB.map((w) => w.id)).size === 140);
+check('chữ Hán không trùng', new Set(VOCAB.map((w) => w.hanzi)).size === 140);
 check(
   'mọi từ đủ chữ Hán + Pinyin + nghĩa + icon',
   VOCAB.every((w) => w.hanzi && w.pinyin && w.meaning && w.icon && w.topic)
@@ -58,8 +60,8 @@ check(
 check('tìm theo nghĩa "mèo" ra 猫', searchWords('mèo').some((w) => w.hanzi === '猫'));
 check('tìm theo Pinyin "xie" ra 谢谢', searchWords('xie').some((w) => w.hanzi === '谢谢'));
 check('tìm theo chữ Hán "水" ra nước', searchWords('水').some((w) => w.meaning === 'Nước'));
-check('tìm rỗng trả đủ 120', searchWords('').length === 120);
-check('wordsByTopic all = 120', wordsByTopic('all').length === 120);
+check('tìm rỗng trả đủ 140', searchWords('').length === 140);
+check('wordsByTopic all = 140', wordsByTopic('all').length === 140);
 check('tìm theo nghĩa "Việt Nam" ra 越南', searchWords('Việt Nam').some((w) => w.hanzi === '越南'));
 check('tìm theo Pinyin "lao shi" ra 老师', searchWords('lao shi').some((w) => w.hanzi === '老师'));
 
@@ -91,16 +93,16 @@ check('quiz nhóm nhỏ tự kẹp số câu = 10', qSmall.length === 10);
 // Lọc theo trạng thái đã học (mới v1.11)
 const fakeLearned = { mao: true, gou: true, shui: true };
 check('lọc "đã học" ra đúng 3 từ', filterByLearned(VOCAB, fakeLearned, 'learned').length === 3);
-check('lọc "chưa học" ra 117 từ', filterByLearned(VOCAB, fakeLearned, 'unlearned').length === 117);
-check('lọc "tất cả" ra 120 từ', filterByLearned(VOCAB, fakeLearned, 'all').length === 120);
+check('lọc "chưa học" ra 137 từ', filterByLearned(VOCAB, fakeLearned, 'unlearned').length === 137);
+check('lọc "tất cả" ra 140 từ', filterByLearned(VOCAB, fakeLearned, 'all').length === 140);
 check('lọc với learned rỗng không vỡ', filterByLearned(VOCAB, {}, 'learned').length === 0
-  && filterByLearned(VOCAB, null, 'unlearned').length === 120);
-check('lọc không sửa mảng gốc', VOCAB.length === 120);
+  && filterByLearned(VOCAB, null, 'unlearned').length === 140);
+check('lọc không sửa mảng gốc', VOCAB.length === 140);
 
 // Trộn thẻ + danh sách từ sai (mới v1.11)
 const shuffled = quiz.shuffleWords(VOCAB, rand);
-check('trộn thẻ giữ đủ 120 từ, không trùng',
-  shuffled.length === 120 && new Set(shuffled.map((w) => w.id)).size === 120);
+check('trộn thẻ giữ đủ 140 từ, không trùng',
+  shuffled.length === 140 && new Set(shuffled.map((w) => w.id)).size === 140);
 check('trộn thẻ không sửa mảng gốc', VOCAB[0].id === 'ni-hao');
 const halfWrong = q10.map((q, i) => (i % 2 === 0 ? q.answerId : 'sai'));
 check('wrongWordIds ra đúng 5 từ sai', quiz.wrongWordIds(q10, halfWrong).length === 5);
@@ -151,7 +153,7 @@ check(
   'mọi icon của từ đều có hình trong Illustration.js',
   VOCAB.every((w) => iconKeys.has(w.icon))
 );
-check('Illustration.js có ít nhất 117 khóa hình', iconKeys.size >= 117);
+check('Illustration.js có ít nhất 137 khóa hình', iconKeys.size >= 137);
 
 // Câu ví dụ song ngữ: mọi từ đều có câu ví dụ chữ Hán + Pinyin + dịch tiếng Việt,
 // và câu ví dụ phải chứa chính chữ Hán của từ đó.
@@ -218,11 +220,16 @@ check(
     'buildAsk', 'blockCorrect', 'blockWrong', 'blockScore', 'playBlockGame',
     'gameTitle', 'gameIntro', 'flips', 'pairsDone', 'gameWin', 'playAgain', 'newGame',
     'reviewTitle', 'dueLine', 'noDue', 'gradeAgain', 'gradeHard', 'gradeEasy', 'reviewDone',
-    'reviewAgain', 'tapToReveal', 'newWordTag', 'masteredLine'].every((k) =>
+    'reviewAgain', 'tapToReveal', 'newWordTag', 'masteredLine',
+    'learnStrokes', 'learnStrokesDesc', 'learnSpeed', 'learnSpeedDesc', 'strokesTitle',
+    'strokePickChar', 'strokeWatch', 'strokePractice', 'strokePlay', 'strokeStop',
+    'strokeCounter', 'strokeTapHint', 'strokeMistakes', 'strokeAllDone', 'strokeWrong',
+    'speedTitle', 'speedIntro', 'speedStart', 'speedTimeLeft', 'speedScore', 'speedResult',
+    'speedBest', 'speedPlayAgain'].every((k) =>
     LANGUAGES.every((l) => typeof t(l.code, k) === 'string' && t(l.code, k).length > 0))
 );
 check(
-  'tên 12 nhóm chủ đề đủ cả 5 tiếng + Hướng dẫn có mục ở cả 5 tiếng',
+  'tên 14 nhóm chủ đề đủ cả 5 tiếng + Hướng dẫn có mục ở cả 5 tiếng',
   TOPICS.every((tp) => LANGUAGES.every((l) => topicName(tp.id, l.code).length > 0))
     && LANGUAGES.every((l) => guideSections(l.code).length >= 7)
 );
@@ -294,10 +301,10 @@ check('countMatchedPairs đếm đúng số cặp đã khớp',
     && game.countMatchedPairs(deck, []) === 0);
 
 // --- Lộ trình theo cấp độ (mới v1.12) ---
-check('lộ trình có 6 cấp', path.LEVELS.length === 6);
+check('lộ trình có 7 cấp', path.LEVELS.length === 7);
 const pathWordIds = path.LEVELS.flatMap((lv) => path.levelWords(lv, VOCAB).map((w) => w.id));
-check('6 cấp phủ đủ 120 từ, mỗi từ đúng 1 lần',
-  pathWordIds.length === 120 && new Set(pathWordIds).size === 120);
+check('7 cấp phủ đủ 140 từ, mỗi từ đúng 1 lần',
+  pathWordIds.length === 140 && new Set(pathWordIds).size === 140);
 check('cấp 1 luôn mở, cấp 2 khóa khi chưa học gì',
   path.isLevelUnlocked(0, VOCAB, {}) === true && path.isLevelUnlocked(1, VOCAB, {}) === false);
 const lv1Words = path.levelWords(path.LEVELS[0], VOCAB);
@@ -307,7 +314,7 @@ check('học đủ 80% cấp 1 (16/20) thì cấp 2 mở khóa',
   path.isLevelUnlocked(1, VOCAB, learned16) === true
     && path.levelProgress(path.LEVELS[0], VOCAB, learned16).ratio === 0.8);
 check('cấp hiện tại khi chưa học gì là cấp 1', path.currentLevelIndex(VOCAB, {}) === 0);
-check('tên 6 cấp đủ cả 5 tiếng',
+check('tên 7 cấp đủ cả 5 tiếng',
   path.LEVELS.every((lv) => LANGUAGES.every((l) => path.levelName(lv.id, l.code).length > 0)));
 
 // --- Ôn lặp lại SRS (mới v1.12) ---
@@ -331,9 +338,53 @@ const srsMap = {
 };
 const dueIds = srs.dueWordIds(VOCAB, srsMap, TODAY);
 check('đến hạn gồm từ mới + từ quá hạn, loại từ hẹn tương lai',
-  dueIds.includes('mao') && !dueIds.includes('gou') && dueIds.length === 119);
+  dueIds.includes('mao') && !dueIds.includes('gou') && dueIds.length === 139);
 const stats = srs.srsStats(VOCAB, srsMap, TODAY);
-check('thống kê SRS đúng', stats.due === 119 && stats.inReview === 2 && stats.mastered === 0 && stats.total === 120);
+check('thống kê SRS đúng', stats.due === 139 && stats.inReview === 2 && stats.mastered === 0 && stats.total === 140);
+
+// --- Luyện viết nét chữ (mới v1.13) ---
+check('có ít nhất 15 chữ luyện nét', strokes.STROKE_CHARS.length >= 15);
+check(
+  'mọi chữ luyện nét đủ hanzi + pinyin + vi + en và có ít nhất 1 nét',
+  strokes.STROKE_CHARS.every((c) => c.hanzi && c.pinyin && c.vi && c.en && strokes.strokeCount(c) >= 1)
+);
+check(
+  'mọi nét là đường SVG bắt đầu bằng M',
+  strokes.STROKE_CHARS.every((c) => c.strokes.every((d) => typeof d === 'string' && d.trim().startsWith('M')))
+);
+check(
+  'wordId của chữ luyện nét (nếu có) đều tồn tại trong VOCAB',
+  strokes.STROKE_CHARS.every((c) => !c.wordId || vocabIds.has(c.wordId))
+);
+check('id chữ luyện nét không trùng',
+  new Set(strokes.STROKE_CHARS.map((c) => c.id)).size === strokes.STROKE_CHARS.length);
+const haoChar = strokes.strokeCharById('hao');
+check('chữ 好 có 6 nét, strokeCharById tra đúng',
+  haoChar && strokes.strokeCount(haoChar) === 6 && strokes.strokeCharById('khong-co') === null);
+check('isCorrectNextStroke: chỉ nét kế tiếp mới đúng',
+  strokes.isCorrectNextStroke(0, 0) === true && strokes.isCorrectNextStroke(0, 1) === false
+    && strokes.isCorrectNextStroke(3, 3) === true && strokes.isCorrectNextStroke(3, 2) === false);
+check('isStrokeComplete: đủ nét mới hoàn thành',
+  strokes.isStrokeComplete(haoChar, 6) === true && strokes.isStrokeComplete(haoChar, 5) === false);
+
+// --- Đua tốc độ (mới v1.13) ---
+check('thời gian đua là 30 giây', speed.SPEED_SECONDS === 30);
+const sq = speed.makeSpeedQuestion(VOCAB, [], rand);
+check('câu đua tốc độ có 4 lựa chọn, chứa đáp án đúng, không trùng id',
+  sq && sq.options.length === 4 && sq.options.some((o) => o.id === sq.answerId)
+    && new Set(sq.options.map((o) => o.id)).size === 4);
+check('câu đua tốc độ không lấy lại từ đã dùng trong lượt',
+  (() => {
+    const used = [sq.wordId];
+    const q2 = speed.makeSpeedQuestion(VOCAB, used, rand);
+    return q2 && q2.wordId !== sq.wordId;
+  })());
+check('hết từ chưa dùng thì dùng lại được (không vỡ)',
+  speed.makeSpeedQuestion(VOCAB, VOCAB.map((w) => w.id), rand) !== null);
+check('không đủ từ thì trả null', speed.makeSpeedQuestion(VOCAB.slice(0, 3), [], rand) === null);
+check('speedResult chấm điểm đúng',
+  speed.speedResult(7, 10).score === 7 && speed.speedResult(7, 10).pct === 70
+    && speed.speedResult(0, 0).pct === 0);
 
 console.log(`\nKết quả: ${pass} PASS / ${fail} FAIL`);
 process.exit(fail > 0 ? 1 : 0);
