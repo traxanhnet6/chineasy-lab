@@ -4,10 +4,12 @@ import { VOCAB } from '../data/vocab';
 import { LEVELS, levelName, levelWords, levelProgress, isLevelUnlocked, currentLevelIndex } from '../data/path';
 import { COLORS } from '../theme';
 import { t, topicName } from '../i18n';
+import { levelNeedsPremium } from '../data/premium';
 
-// Lộ trình học theo cấp độ: 6 cấp, mỗi cấp 2 nhóm chủ đề (20 từ).
+// Lộ trình học theo cấp độ: 8 cấp, mỗi cấp 2 nhóm chủ đề (20 từ).
 // Cấp sau mở khóa khi cấp trước đã học đủ 80%. Chạm cấp đã mở để học thẻ của cấp đó.
-export default function PathScreen({ lang, learned, onOpenFlashcards, onBack }) {
+// Cấp 4–8 là nội dung Premium: bản miễn phí thấy khóa Premium, chạm vào mở màn hình gói.
+export default function PathScreen({ lang, learned, premium, onOpenPremium, onOpenFlashcards, onBack }) {
   const current = currentLevelIndex(VOCAB, learned);
   return (
     <ScrollView style={styles.wrap} contentContainerStyle={styles.content}>
@@ -19,7 +21,8 @@ export default function PathScreen({ lang, learned, onOpenFlashcards, onBack }) 
       </View>
       {LEVELS.map((lv, i) => {
         const prog = levelProgress(lv, VOCAB, learned);
-        const unlocked = isLevelUnlocked(i, VOCAB, learned);
+        const premLocked = levelNeedsPremium(i) && !premium;
+        const unlocked = isLevelUnlocked(i, VOCAB, learned) && !premLocked;
         const doneAll = prog.ratio >= 1;
         return (
           <View key={lv.id} style={[styles.card, !unlocked && styles.cardLocked]}>
@@ -49,6 +52,10 @@ export default function PathScreen({ lang, learned, onOpenFlashcards, onBack }) 
                 onPress={() => onOpenFlashcards(levelWords(lv, VOCAB))}
               >
                 <Text style={styles.studyBtnText}>{t(lang, 'studyLevel')}</Text>
+              </TouchableOpacity>
+            ) : premLocked ? (
+              <TouchableOpacity style={styles.premiumBtn} onPress={onOpenPremium}>
+                <Text style={styles.premiumBtnText}>{'⭐ ' + t(lang, 'levelPremium')}</Text>
               </TouchableOpacity>
             ) : (
               <Text style={styles.lockText}>{t(lang, 'levelLocked')}</Text>
@@ -86,4 +93,9 @@ const styles = StyleSheet.create({
   },
   studyBtnText: { color: '#FFFFFF', fontSize: 16, fontWeight: 'bold' },
   lockText: { fontSize: 14, color: COLORS.muted, marginTop: 10 },
+  premiumBtn: {
+    backgroundColor: COLORS.accent, borderRadius: 14, paddingVertical: 11,
+    alignItems: 'center', marginTop: 12,
+  },
+  premiumBtnText: { color: '#4A2C17', fontSize: 15, fontWeight: 'bold' },
 });

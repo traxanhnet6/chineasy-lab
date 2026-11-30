@@ -114,6 +114,7 @@ export function createAccountRecord(username, password, displayName, rand) {
     salt,
     passHash: hashPassword(password, salt),
     createdAt: new Date().toISOString(),
+    premiumUntil: null, // hạn Premium (ISO) — null = chưa có Premium
   };
 }
 
@@ -130,5 +131,6 @@ export function publicProfile(account) {
     username: account.username,
     displayName: account.displayName,
     createdAt: account.createdAt,
+    premiumUntil: account.premiumUntil || null,
   };
 }

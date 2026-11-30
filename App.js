@@ -10,12 +10,15 @@ import GameScreen from './src/screens/GameScreen';
 import ReviewScreen from './src/screens/ReviewScreen';
 import StrokeScreen from './src/screens/StrokeScreen';
 import SpeedScreen from './src/screens/SpeedScreen';
+import ListenScreen from './src/screens/ListenScreen';
+import ExamScreen from './src/screens/ExamScreen';
+import PremiumScreen from './src/screens/PremiumScreen';
 import QuizScreen from './src/screens/QuizScreen';
 import ProgressScreen from './src/screens/ProgressScreen';
 import GuideScreen from './src/screens/GuideScreen';
 import AccountScreen from './src/screens/AccountScreen';
 import {
-  loadLearned, saveLearned, loadQuizStats, recordQuiz, loadPremiumDemo, savePremiumDemo,
+  loadLearned, saveLearned, loadQuizStats, recordQuiz,
   loadLang, saveLang, resetProgress,
   loadSrs, saveSrs,
   loadAccounts, saveAccounts, loadSession, saveSession, deleteAccountData,
@@ -25,17 +28,18 @@ import {
   validateRegistration, createAccountRecord, findAccount, verifyPassword, publicProfile,
 } from './src/data/accounts';
 import { VOCAB } from './src/data/vocab';
+import { isPremium, activatePremium, featureNeedsPremium, purchaseWithGooglePlay, premiumDaysLeft } from './src/data/premium';
 import { LANGUAGES, DEFAULT_LANG, isSupportedLang, t } from './src/i18n';
 import { COLORS } from './src/theme';
 
 export default function App() {
   const [tab, setTab] = useState('words');
-  const [learnView, setLearnView] = useState(null); // null | 'path' | 'story' | 'blocks' | 'game' | 'review' | 'strokes' | 'speed'
+  const [learnView, setLearnView] = useState(null); // null | 'path' | 'story' | 'blocks' | 'game' | 'review' | 'strokes' | 'speed' | 'listen' | 'exam'
   const [lang, setLang] = useState(DEFAULT_LANG);
   const [learned, setLearned] = useState({});
   const [quizStats, setQuizStats] = useState({ plays: 0, correct: 0, total: 0, best: 0 });
   const [srs, setSrs] = useState({});
-  const [premiumDemo, setPremiumDemo] = useState(false);
+  const [showPremium, setShowPremium] = useState(false);
   const [flashWords, setFlashWords] = useState(null);
   const [accounts, setAccounts] = useState([]);
   const [account, setAccount] = useState(null); // bản ghi tài khoản đang đăng nhập (null = khách)
@@ -51,7 +55,6 @@ export default function App() {
 
   useEffect(() => {
     (async () => {
-      setPremiumDemo(await loadPremiumDemo());
       const saved = await loadLang();
       if (isSupportedLang(saved)) setLang(saved);
       const list = await loadAccounts();
@@ -76,9 +79,24 @@ export default function App() {
     });
   };
 
-  const togglePremium = (on) => {
-    setPremiumDemo(on);
-    savePremiumDemo(on);
+  // ---------- Premium (chưa thu tiền thật — điểm nối CH Play ở data/premium.js) ----------
+  const premium = isPremium(account);
+
+  const openLearn = (view) => {
+    if (featureNeedsPremium(view) && !premium) setShowPremium(true);
+    else setLearnView(view);
+  };
+
+  const handleBuyPremium = (planId) => purchaseWithGooglePlay(planId);
+
+  // Nút dùng thử: kích hoạt Premium ngay trên máy theo tài khoản (không qua thanh toán).
+  const handleTrialPremium = async (planId) => {
+    if (!account) return;
+    const updated = activatePremium(account, planId);
+    const next = accounts.map((a) => (a.id === account.id ? updated : a));
+    setAccounts(next);
+    setAccount(updated);
+    await saveAccounts(next);
   };
 
   const handleQuizFinish = async (correct, total) => {
@@ -163,7 +181,7 @@ export default function App() {
         <View style={styles.headerRow}>
           <View style={styles.headerTitles}>
             <Text style={styles.appName}>Chineasy Lab</Text>
-            <Text style={styles.appSub}>{t(lang, 'subtitle')} · v1.13</Text>
+            <Text style={styles.appSub}>{t(lang, 'subtitle')} · v1.14</Text>
           </View>
           <TouchableOpacity style={styles.accountBtn} onPress={() => setShowAccount(true)}>
             <Text style={styles.accountBtnText}>
@@ -187,7 +205,15 @@ export default function App() {
         </ScrollView>
       </View>
       <View style={styles.body}>
-        {showAccount ? (
+        {showPremium ? (
+          <PremiumScreen
+            lang={lang}
+            account={publicProfile(account)}
+            onBuy={handleBuyPremium}
+            onTrial={handleTrialPremium}
+            onBack={() => setShowPremium(false)}
+          />
+        ) : showAccount ? (
           <AccountScreen
             lang={lang}
             account={publicProfile(account)}
@@ -220,6 +246,8 @@ export default function App() {
             <PathScreen
               lang={lang}
               learned={learned}
+              premium={premium}
+              onOpenPremium={() => setShowPremium(true)}
               onOpenFlashcards={setFlashWords}
               onBack={() => setLearnView(null)}
             />
@@ -240,8 +268,12 @@ export default function App() {
             <StrokeScreen lang={lang} onBack={() => setLearnView(null)} />
           ) : learnView === 'speed' ? (
             <SpeedScreen lang={lang} onBack={() => setLearnView(null)} />
+          ) : learnView === 'listen' ? (
+            <ListenScreen lang={lang} onBack={() => setLearnView(null)} onReviewWords={setFlashWords} />
+          ) : learnView === 'exam' ? (
+            <ExamScreen lang={lang} onBack={() => setLearnView(null)} onReviewWords={setFlashWords} />
           ) : (
-            <LearnHubScreen lang={lang} dueCount={dueCount} onOpen={setLearnView} />
+            <LearnHubScreen lang={lang} dueCount={dueCount} premium={premium} onOpen={openLearn} />
           )
         ) : tab === 'quiz' ? (
           <QuizScreen onFinish={handleQuizFinish} onReviewWords={setFlashWords} lang={lang} />
@@ -251,14 +283,15 @@ export default function App() {
           <ProgressScreen
             learned={learned}
             quizStats={quizStats}
-            premiumDemo={premiumDemo}
+            premium={premium}
+            premiumDays={premiumDaysLeft(account)}
             lang={lang}
-            onTogglePremium={togglePremium}
+            onOpenPremium={() => setShowPremium(true)}
             onResetProgress={handleResetProgress}
           />
         )}
       </View>
-      {!flashWords && !showAccount && (
+      {!flashWords && !showAccount && !showPremium && (
         <View style={styles.tabbar}>
           {tabs.map((tb) => (
             <TouchableOpacity

@@ -2508,6 +2508,285 @@ const ICONS = {
     </G>,
     {shadow: [50, 88, 24] }
   ),
+
+  // ---------- Nhà ở & phòng (mới v1.14) ----------
+  room: scene(
+    <G>
+      <Rect x="18" y="26" width="64" height="52" rx="4" fill="#FFFFFF" stroke={INK} strokeWidth="2.6" />
+      <Rect x="24" y="32" width="22" height="20" rx="3" fill="#BFE8FF" stroke={INK} strokeWidth="2.2" />
+      <Path d="M35 32 L35 52 M24 42 L46 42" stroke={INK} strokeWidth="2" />
+      <Rect x="52" y="58" width="24" height="8" rx="3" fill={PINK} stroke={INK} strokeWidth="2" />
+      <Rect x="52" y="52" width="24" height="7" rx="3" fill={BLUE} stroke={INK} strokeWidth="2" />
+      <Path d="M56 66 L56 72 M72 66 L72 72" stroke={INK} strokeWidth="2.4" strokeLinecap="round" />
+      <Circle cx="58" cy="38" r="3" fill={YEL} stroke={INK} strokeWidth="1.8" />
+      <Path d="M58 41 L58 48" stroke={INK} strokeWidth="2" strokeLinecap="round" />
+      <Path d="M24 72 L76 72" stroke={WOODD} strokeWidth="2.6" strokeLinecap="round" />
+    </G>,
+    {shadow: [50, 80, 32] }
+  ),
+  kitchen: scene(
+    <G>
+      <Rect x="20" y="34" width="34" height="40" rx="4" fill="#FFFFFF" stroke={INK} strokeWidth="2.6" />
+      <Rect x="24" y="38" width="12" height="10" rx="2" fill={GRAY} stroke={INK} strokeWidth="2" />
+      <Rect x="40" y="38" width="10" height="10" rx="2" fill={GRAY} stroke={INK} strokeWidth="2" />
+      <Path d="M26 58 L48 58" stroke={INK} strokeWidth="2.4" strokeLinecap="round" />
+      <Path d="M28 48 Q26 42 30 38 Q34 42 32 48" fill="none" stroke={BLUE} strokeWidth="2" strokeLinecap="round" />
+      <Rect x="60" y="26" width="20" height="48" rx="4" fill="#DFF3FF" stroke={INK} strokeWidth="2.6" />
+      <Path d="M60 42 L80 42" stroke={INK} strokeWidth="2.2" />
+      <Path d="M76 34 L76 38 M76 48 L76 54" stroke={INK} strokeWidth="2.4" strokeLinecap="round" />
+      <Path d="M34 32 Q32 26 36 24 Q40 26 38 32" fill="none" stroke={INK} strokeWidth="2" strokeLinecap="round" opacity="0.55" />
+    </G>,
+    {shadow: [50, 78, 32] }
+  ),
+  livingRoom: scene(
+    <G>
+      <Rect x="28" y="26" width="44" height="30" rx="4" fill={INKD} stroke={INK} strokeWidth="2.6" />
+      <Rect x="33" y="31" width="34" height="20" rx="2" fill="#BFE8FF" />
+      <Path d="M38 44 L48 36 L56 42 L62 38" fill="none" stroke={GREEND} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+      <Circle cx="58" cy="36" r="3" fill={YEL} />
+      <Path d="M50 56 L50 62 M40 62 L60 62" stroke={INK} strokeWidth="2.6" strokeLinecap="round" />
+      <Path d="M22 74 Q20 62 30 62 L70 62 Q80 62 78 74 L76 78 L24 78 Z" fill={RED} stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
+      <Path d="M30 68 L70 68" stroke={REDD} strokeWidth="2.2" strokeLinecap="round" />
+      <Rect x="32" y="63" width="12" height="8" rx="3" fill={YEL} stroke={INK} strokeWidth="1.8" />
+      <Rect x="56" y="63" width="12" height="8" rx="3" fill={YEL} stroke={INK} strokeWidth="1.8" />
+    </G>,
+    {shadow: [50, 82, 32] }
+  ),
+  bedroom: scene(
+    <G>
+      <Path d="M16 78 L16 52 Q16 46 22 46 L30 46 L30 78" fill={WOOD} stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
+      <Rect x="28" y="58" width="56" height="14" rx="5" fill={BLUE} stroke={INK} strokeWidth="2.6" />
+      <Rect x="30" y="50" width="22" height="12" rx="5" fill="#FFFFFF" stroke={INK} strokeWidth="2.2" />
+      <Path d="M52 62 Q64 56 84 62" fill="none" stroke={BLUED} strokeWidth="2.2" strokeLinecap="round" />
+      <Path d="M20 78 L84 78" stroke={INK} strokeWidth="2.6" strokeLinecap="round" />
+      <Circle cx="72" cy="34" r="6" fill={YEL} stroke={INK} strokeWidth="2.2" />
+      <Path d="M66 40 L78 40 L76 46 L68 46 Z" fill={ORANGE} stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+      <Path d="M72 46 L72 56 M66 56 L78 56" stroke={INK} strokeWidth="2.4" strokeLinecap="round" />
+    </G>,
+    {night: true, shadow: [50, 82, 34] }
+  ),
+  bed: scene(
+    <G>
+      <Path d="M14 80 L14 48 Q14 42 20 42 L28 42 L28 80" fill={WOOD} stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
+      <Rect x="26" y="60" width="60" height="14" rx="5" fill={PINK} stroke={INK} strokeWidth="2.6" />
+      <Rect x="28" y="50" width="24" height="13" rx="5" fill="#FFFFFF" stroke={INK} strokeWidth="2.2" />
+      <Path d="M54 64 Q68 58 86 64" fill="none" stroke={PINKD} strokeWidth="2.2" strokeLinecap="round" />
+      <Path d="M14 80 L86 80" stroke={INK} strokeWidth="2.6" strokeLinecap="round" />
+      <Path d="M22 80 L22 86 M80 80 L80 86" stroke={INK} strokeWidth="2.6" strokeLinecap="round" />
+      {spark(82, 30, 3.2)}
+    </G>,
+    {shadow: [50, 88, 36] }
+  ),
+  lamp: scene(
+    <G>
+      <Path d="M36 24 L64 24 L72 46 L28 46 Z" fill={YEL} stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
+      <Path d="M50 46 L50 70" stroke={INK} strokeWidth="3" strokeLinecap="round" />
+      <Path d="M38 74 Q50 68 62 74 L62 78 L38 78 Z" fill={INKD} stroke={INK} strokeWidth="2.2" strokeLinejoin="round" />
+      <Circle cx="50" cy="38" r="5" fill="#FFF3B8" />
+      <G stroke={AMB} strokeWidth="2.4" strokeLinecap="round">
+        <Path d="M20 30 L26 34" />
+        <Path d="M80 30 L74 34" />
+        <Path d="M18 48 L26 46" />
+        <Path d="M82 48 L74 46" />
+      </G>
+      {spark(18, 20, 3)}
+      {spark(84, 18, 2.6)}
+    </G>,
+    {shadow: [50, 82, 26] }
+  ),
+  wall: scene(
+    <G>
+      <Rect x="14" y="24" width="72" height="54" rx="3" fill="#F2C9A0" stroke={INK} strokeWidth="2.6" />
+      <Path d="M14 38 L86 38 M14 52 L86 52 M14 66 L86 66" stroke={WOODD} strokeWidth="2" />
+      <Path d="M32 24 L32 38 M56 24 L56 38 M44 38 L44 52 M68 38 L68 52 M32 52 L32 66 M56 52 L56 66 M44 66 L44 78 M68 66 L68 78" stroke={WOODD} strokeWidth="2" />
+      <Rect x="38" y="32" width="24" height="20" rx="2" fill="#FFFFFF" stroke={INK} strokeWidth="2.4" />
+      <Path d="M42 46 L50 38 L56 44 L60 40" fill="none" stroke={GREEND} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+      <Circle cx="46" cy="37" r="2.6" fill={YEL} />
+      <Path d="M50 32 L50 28" stroke={INK} strokeWidth="2" strokeLinecap="round" />
+    </G>,
+    {shadow: [50, 82, 34] }
+  ),
+  building: scene(
+    <G>
+      <Rect x="30" y="16" width="40" height="64" rx="3" fill="#FFE3B3" stroke={INK} strokeWidth="2.6" />
+      <Path d="M26 16 L74 16" stroke={REDD} strokeWidth="4" strokeLinecap="round" />
+      <G fill="#BFE8FF" stroke={INK} strokeWidth="1.8">
+        <Rect x="37" y="24" width="9" height="9" rx="1.5" />
+        <Rect x="54" y="24" width="9" height="9" rx="1.5" />
+        <Rect x="37" y="38" width="9" height="9" rx="1.5" />
+        <Rect x="54" y="38" width="9" height="9" rx="1.5" />
+        <Rect x="37" y="52" width="9" height="9" rx="1.5" />
+        <Rect x="54" y="52" width="9" height="9" rx="1.5" />
+      </G>
+      <Rect x="45" y="66" width="10" height="14" rx="2" fill={WOOD} stroke={INK} strokeWidth="2" />
+      <Path d="M20 80 L80 80" stroke={INK} strokeWidth="2.6" strokeLinecap="round" />
+      <Circle cx="24" cy="70" r="5" fill={GREEN} stroke={INK} strokeWidth="2" />
+      <Circle cx="77" cy="70" r="5" fill={GREEN} stroke={INK} strokeWidth="2" />
+    </G>,
+    {shadow: [50, 84, 30] }
+  ),
+  yard: scene(
+    <G>
+      <Path d="M10 66 L90 66" stroke={WOODD} strokeWidth="3" strokeLinecap="round" />
+      <G stroke={WOODD} strokeWidth="3" strokeLinecap="round">
+        <Path d="M16 56 L16 72" />
+        <Path d="M28 56 L28 72" />
+        <Path d="M40 56 L40 72" />
+        <Path d="M60 56 L60 72" />
+        <Path d="M72 56 L72 72" />
+        <Path d="M84 56 L84 72" />
+      </G>
+      <Path d="M10 60 L90 60" stroke={WOODD} strokeWidth="2.4" strokeLinecap="round" />
+      <Path d="M50 56 L50 40" stroke={WOODD} strokeWidth="4" strokeLinecap="round" />
+      <Circle cx="50" cy="32" r="13" fill={GREEN} stroke={INK} strokeWidth="2.4" />
+      <Circle cx="40" cy="38" r="8" fill={GREEN} stroke={INK} strokeWidth="2.2" />
+      <Circle cx="60" cy="38" r="8" fill={GREEN} stroke={INK} strokeWidth="2.2" />
+      <Circle cx="46" cy="30" r="2.4" fill={RED} />
+      <Circle cx="55" cy="36" r="2.4" fill={RED} />
+      {miniFlower(26, 82)}
+      {miniFlower(74, 84, '#FFFFFF')}
+    </G>,
+    {shadow: [50, 86, 34] }
+  ),
+  bathroom: scene(
+    <G>
+      <Rect x="30" y="16" width="40" height="34" rx="4" fill="#DFF3FF" stroke={INK} strokeWidth="2.6" />
+      <Path d="M38 42 L48 26 M46 44 L56 28" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" opacity="0.8" />
+      <Path d="M44 56 Q44 62 50 62 Q56 62 56 56 L56 52" fill="none" stroke={INK} strokeWidth="2.6" strokeLinecap="round" />
+      <Path d="M50 62 L50 66" stroke={BLUE} strokeWidth="2.6" strokeLinecap="round" />
+      <Path d="M24 70 Q24 66 30 66 L70 66 Q76 66 76 70 Q76 80 62 80 L38 80 Q24 80 24 70 Z" fill="#FFFFFF" stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
+      <Path d="M44 80 L44 86 M56 80 L56 86" stroke={INK} strokeWidth="2.6" strokeLinecap="round" />
+      <Circle cx="72" cy="58" r="3" fill={BLUE} opacity="0.7" />
+      <Circle cx="28" cy="60" r="2.4" fill={BLUE} opacity="0.7" />
+    </G>,
+    {shadow: [50, 90, 30] }
+  ),
+
+  // ---------- Quần áo (mới v1.14) ----------
+  clothes: scene(
+    <G>
+      <Path d="M50 12 L50 20" stroke={INK} strokeWidth="2.6" strokeLinecap="round" />
+      <Path d="M50 20 L28 34 L72 34 Z" fill="none" stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
+      <Path d="M36 34 L28 46 L38 50 L38 74 L62 74 L62 50 L72 46 L64 34 Q50 42 36 34 Z" fill={RED} stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
+      <Path d="M38 66 L62 66" stroke={REDD} strokeWidth="2.2" strokeLinecap="round" />
+      {star5(50, 56, 5, YEL)}
+      <Path d="M30 84 L70 84" stroke={INK} strokeWidth="2.4" strokeLinecap="round" />
+    </G>,
+    {shadow: [50, 88, 28] }
+  ),
+  pants: scene(
+    <G>
+      <Path d="M36 20 L64 20 L68 78 L56 78 L50 44 L44 78 L32 78 Z" fill="#5E8FD8" stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
+      <Rect x="36" y="20" width="28" height="8" fill="#3D6FB5" stroke={INK} strokeWidth="2.2" />
+      <Path d="M50 28 L50 36" stroke={INK} strokeWidth="2" strokeLinecap="round" />
+      <Path d="M38 36 Q44 40 46 36 M62 36 Q56 40 54 36" fill="none" stroke={INK} strokeWidth="2" strokeLinecap="round" />
+      <Path d="M34 72 L43 72 M57 72 L66 72" stroke="#3D6FB5" strokeWidth="2.4" strokeLinecap="round" />
+    </G>,
+    {shadow: [50, 84, 24] }
+  ),
+  skirt: scene(
+    <G>
+      <Path d="M38 22 L62 22 L76 70 Q50 80 24 70 Z" fill={PINK} stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
+      <Rect x="38" y="22" width="24" height="7" fill={PINKD} stroke={INK} strokeWidth="2.2" />
+      <Path d="M42 30 L36 68 M50 30 L50 72 M58 30 L64 68" stroke={PINKD} strokeWidth="2" strokeLinecap="round" />
+      <Path d="M44 25 L38 19 M56 25 L62 19" stroke={REDD} strokeWidth="2.4" strokeLinecap="round" />
+      <Circle cx="50" cy="25" r="3" fill={REDD} stroke={INK} strokeWidth="1.6" />
+      {miniFlower(30, 84)}
+      {miniFlower(70, 86, '#FFFFFF')}
+    </G>,
+    {shadow: [50, 82, 28] }
+  ),
+  shoes: scene(
+    <G>
+      <Path d="M14 66 Q14 58 24 56 L40 50 Q52 46 58 54 L58 66 Q58 70 52 70 L20 70 Q14 70 14 66 Z" fill={RED} stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
+      <Path d="M14 70 L58 70 L58 75 L14 75 Z" fill="#FFFFFF" stroke={INK} strokeWidth="2.2" strokeLinejoin="round" />
+      <Path d="M32 54 L40 58 M38 51 L46 55 M44 49 L51 53" stroke="#FFFFFF" strokeWidth="2.2" strokeLinecap="round" />
+      <Path d="M42 76 Q42 70 50 68 L64 63 Q76 60 82 67 L82 76 Q82 80 76 80 L48 80 Q42 80 42 76 Z" fill={BLUE} stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
+      <Path d="M42 80 L82 80 L82 85 L42 85 Z" fill="#FFFFFF" stroke={INK} strokeWidth="2.2" strokeLinejoin="round" />
+      <Path d="M58 66 L66 70 M64 64 L71 68" stroke="#FFFFFF" strokeWidth="2.2" strokeLinecap="round" />
+    </G>,
+    {shadow: [50, 89, 34] }
+  ),
+  hat: scene(
+    <G>
+      <Path d="M28 56 Q30 30 50 28 Q70 30 72 56 Z" fill={BLUE} stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
+      <Path d="M20 56 L80 56 Q86 56 86 62 Q86 67 80 67 L20 67 Q14 67 14 62 Q14 56 20 56 Z" fill={BLUED} stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
+      <Circle cx="50" cy="27" r="4" fill={YEL} stroke={INK} strokeWidth="2" />
+      <Path d="M50 31 L50 56" stroke={BLUED} strokeWidth="2" strokeLinecap="round" />
+      {star5(50, 45, 5, YEL)}
+      {spark(16, 24, 2.8)}
+      {spark(86, 22, 3)}
+    </G>,
+    {shadow: [50, 74, 30] }
+  ),
+  socks: scene(
+    <G>
+      <Path d="M34 18 L50 18 L50 44 Q50 52 58 58 Q66 64 62 72 Q58 80 48 78 L34 72 Q28 70 28 62 L28 18 Z" fill="#FFFFFF" stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
+      <Path d="M28 26 L50 26 M28 32 L50 32" stroke={RED} strokeWidth="3" strokeLinecap="round" />
+      <Path d="M58 18 L72 18 L72 40 Q72 47 79 52 Q86 57 83 64 Q80 71 71 69 L59 64 Q54 62 54 55 L54 18 Z" fill="#FFFFFF" stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
+      <Path d="M54 25 L72 25 M54 30 L72 30" stroke={BLUE} strokeWidth="3" strokeLinecap="round" />
+      <Path d="M34 68 Q40 74 48 74" fill="none" stroke={GRAY} strokeWidth="2" strokeLinecap="round" />
+    </G>,
+    {shadow: [52, 84, 30] }
+  ),
+  glasses: scene(
+    <G>
+      <Circle cx="33" cy="52" r="14" fill="#DFF3FF" stroke={INKD} strokeWidth="3.2" />
+      <Circle cx="67" cy="52" r="14" fill="#DFF3FF" stroke={INKD} strokeWidth="3.2" />
+      <Path d="M47 50 Q50 45 53 50" fill="none" stroke={INKD} strokeWidth="3.2" strokeLinecap="round" />
+      <Path d="M19 50 L10 44 M81 50 L90 44" stroke={INKD} strokeWidth="3.2" strokeLinecap="round" />
+      <Path d="M27 58 L36 46 M61 58 L70 46" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" opacity="0.85" />
+      <Circle cx="33" cy="52" r="3" fill={INKD} />
+      <Circle cx="67" cy="52" r="3" fill={INKD} />
+      {spark(16, 24, 3)}
+      {spark(84, 22, 2.6)}
+    </G>,
+    {shadow: [50, 74, 32] }
+  ),
+  bag: scene(
+    <G>
+      <Path d="M38 34 Q38 20 50 20 Q62 20 62 34" fill="none" stroke={INKD} strokeWidth="3.4" strokeLinecap="round" />
+      <Path d="M26 36 L74 36 L78 72 Q78 78 72 78 L28 78 Q22 78 22 72 Z" fill={PINK} stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
+      <Path d="M26 46 L74 46" stroke={PINKD} strokeWidth="2.4" strokeLinecap="round" />
+      <Rect x="44" y="42" width="12" height="9" rx="3" fill={YEL} stroke={INK} strokeWidth="2" />
+      {star5(50, 64, 6, '#FFFFFF')}
+      {spark(16, 26, 2.8)}
+      {spark(86, 24, 3)}
+    </G>,
+    {shadow: [50, 84, 30] }
+  ),
+  watch: scene(
+    <G>
+      <Path d="M42 12 L58 12 L56 32 L44 32 Z" fill={WOOD} stroke={INK} strokeWidth="2.4" strokeLinejoin="round" />
+      <Path d="M44 68 L56 68 L58 88 L42 88 Z" fill={WOOD} stroke={INK} strokeWidth="2.4" strokeLinejoin="round" />
+      <Circle cx="50" cy="50" r="20" fill="#FFFFFF" stroke={INKD} strokeWidth="3.4" />
+      <Circle cx="50" cy="50" r="16" fill="#FFF8EC" stroke={GRAY} strokeWidth="1.6" />
+      <Path d="M50 50 L50 39 M50 50 L58 55" stroke={INKD} strokeWidth="3" strokeLinecap="round" />
+      <Circle cx="50" cy="50" r="2.6" fill={REDD} />
+      <G fill={INKD}>
+        <Circle cx="50" cy="37" r="1.6" />
+        <Circle cx="63" cy="50" r="1.6" />
+        <Circle cx="50" cy="63" r="1.6" />
+        <Circle cx="37" cy="50" r="1.6" />
+      </G>
+      <Rect x="70" y="46" width="5" height="8" rx="2" fill={GRAY} stroke={INK} strokeWidth="1.8" />
+    </G>,
+    {shadow: [50, 92, 24] }
+  ),
+  coat: scene(
+    <G>
+      <Path d="M50 12 L50 20" stroke={INK} strokeWidth="2.6" strokeLinecap="round" />
+      <Path d="M50 20 L28 34 L72 34 Z" fill="none" stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
+      <Path d="M40 34 L30 44 L38 50 L38 80 L62 80 L62 50 L70 44 L60 34 L50 44 Z" fill={PURPLE} stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
+      <Path d="M50 44 L50 80" stroke="#8A6FD6" strokeWidth="2.4" strokeLinecap="round" />
+      <Circle cx="50" cy="54" r="2.2" fill={YEL} stroke={INK} strokeWidth="1.4" />
+      <Circle cx="50" cy="64" r="2.2" fill={YEL} stroke={INK} strokeWidth="1.4" />
+      <Circle cx="50" cy="74" r="2.2" fill={YEL} stroke={INK} strokeWidth="1.4" />
+      <Path d="M38 74 L62 74" stroke="#8A6FD6" strokeWidth="2.2" strokeLinecap="round" />
+      <Path d="M42 38 L50 46 L58 38" fill="none" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+    </G>,
+    {shadow: [50, 86, 28] }
+  ),
 };
 
 export default function Illustration({ icon, size }) {

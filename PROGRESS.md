@@ -1,5 +1,41 @@
 # Chineasy Lab — tiến độ
 
+## 2026-11-30 — bản 1.14: thêm 20 từ + luyện nghe + thi thử + gói Premium (chờ Bui thử)
+
+Theo lệnh Bui 11:45 ngày 2026-11-30 "Làm tiếp liên tục" + lệnh gộp 11:49 thêm tính năng
+trả phí:
+
+- **2 nhóm từ mới (20 từ, tổng 160 từ / 16 nhóm)**: Nhà ở & phòng (房间 厨房 客厅 卧室
+  床 灯 墙 楼 院子 卫生间) + Quần áo (衣服 裤子 裙子 鞋 帽子 袜子 眼镜 包 手表 外套).
+  Mỗi từ đủ: nghĩa + gợi nhớ + câu ví dụ song ngữ (Việt gốc), nghĩa 4 tiếng còn lại,
+  bản dịch câu ví dụ en/ko/ja, gợi nhớ tiếng Anh, 20 minh họa SVG mới tự vẽ
+  (tổng 158 hình). Lộ trình thêm **Cấp 8 · Nhà ở & quần áo** (tổng 8 cấp).
+- **Luyện nghe** (src/data/listening.js + ListenScreen): nghe phát âm chọn chữ Hán
+  hoặc Pinyin đúng (2 chế độ, 10 câu/lượt), nghe lại + nghe chậm, từ nghe sai ôn lại
+  bằng thẻ học.
+- **Thi thử** (src/data/exam.js + ExamScreen): 20 câu trộn 4 loại, không báo đúng/sai
+  từng câu, cuối bài chấm điểm + xếp loại Giỏi/Khá/Trung bình/Cần cố gắng + liệt kê
+  từ sai để ôn lại.
+- **Gói Premium** (src/data/premium.js + PremiumScreen): 2 gói cước (tháng 49.000đ /
+  năm 399.000đ), trạng thái Premium theo tài khoản (premiumUntil trong bản ghi tài
+  khoản). Miễn phí: cấp 1–3, thẻ học, trắc nghiệm, gạch xây chữ, trò chơi lật thẻ, ôn
+  lặp lại. Premium mở khóa: cấp 4–8, truyện, luyện viết nét, luyện nghe, thi thử, đua
+  tốc độ (huy hiệu Premium ở Học thêm + khóa ở lộ trình). **Chưa thu tiền thật**: nút
+  mua gọi điểm nối CH Play `purchaseWithGooglePlay()` hiện trả "chưa nối" (đã để sẵn
+  productId chineasy_premium_monthly/yearly); có nút "Bật Premium dùng thử" kích hoạt
+  ngay trên máy để Bui xem trạng thái mở khóa. Nút mô phỏng cũ ở Tiến độ đã thay bằng
+  trạng thái thật + nút mở màn hình gói.
+- Chuỗi giao diện mới + mục Hướng dẫn "9. Luyện nghe & Thi thử" và "10. Gói Premium"
+  đủ 5 tiếng.
+
+Kiểm tra: test offline **121 PASS / 0 FAIL**; Babel parse JSX 39 tệp OK; render 20 hình
+mới ra PNG soi đạt (hình rõ nghĩa). Đã đóng gói
+`chineasy-lab-v1.14-source-2026-11-30.zip` + ảnh xem trước, đẩy lên GitHub kho riêng.
+Chưa chạy trên điện thoại thật; APK thật vẫn cần EAS Build bằng tài khoản Expo của Bui.
+Lưu ý: thư mục node_modules trong cây dự án đã biến mất trong lúc làm (không rõ nguyên
+nhân) — cần chạy `npm install` lại trước khi build; gói zip nguồn không chứa
+node_modules nên không ảnh hưởng.
+
 ## 2026-11-30 — bản 1.13: thêm 20 từ + luyện viết nét chữ + đua tốc độ (chờ Bui thử)
 
 Theo lệnh Bui 11:23 ngày 2026-11-30 "Làm tiếp đi": đã đẩy v1.12 lên kho GitHub

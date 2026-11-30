@@ -1,4 +1,4 @@
-// Kiểm thử offline: dữ liệu 140 từ + logic quiz. Chạy: node test/run-tests.mjs
+// Kiểm thử offline: dữ liệu 160 từ + logic quiz. Chạy: node test/run-tests.mjs
 import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
@@ -42,13 +42,16 @@ const path = await loadAsEsm('src/data/path.js', 'path.mjs');
 const srs = await loadAsEsm('src/data/srs.js', 'srs.mjs');
 const strokes = await loadAsEsm('src/data/strokes.js', 'strokes.mjs');
 const speed = await loadAsEsm('src/data/speed.js', 'speed.mjs');
+const listening = await loadAsEsm('src/data/listening.js', 'listening.mjs');
+const exam = await loadAsEsm('src/data/exam.js', 'exam.mjs');
+const premium = await loadAsEsm('src/data/premium.js', 'premium.mjs');
 const { VOCAB, TOPICS, wordsByTopic, searchWords, filterByLearned } = vocab;
 
-check('đủ 140 từ', VOCAB.length === 140);
-check('đủ 14 nhóm chủ đề', TOPICS.length === 14);
+check('đủ 160 từ', VOCAB.length === 160);
+check('đủ 16 nhóm chủ đề', TOPICS.length === 16);
 check('mỗi nhóm đúng 10 từ', TOPICS.every((t) => wordsByTopic(t.id).length === 10));
-check('id không trùng', new Set(VOCAB.map((w) => w.id)).size === 140);
-check('chữ Hán không trùng', new Set(VOCAB.map((w) => w.hanzi)).size === 140);
+check('id không trùng', new Set(VOCAB.map((w) => w.id)).size === 160);
+check('chữ Hán không trùng', new Set(VOCAB.map((w) => w.hanzi)).size === 160);
 check(
   'mọi từ đủ chữ Hán + Pinyin + nghĩa + icon',
   VOCAB.every((w) => w.hanzi && w.pinyin && w.meaning && w.icon && w.topic)
@@ -60,8 +63,8 @@ check(
 check('tìm theo nghĩa "mèo" ra 猫', searchWords('mèo').some((w) => w.hanzi === '猫'));
 check('tìm theo Pinyin "xie" ra 谢谢', searchWords('xie').some((w) => w.hanzi === '谢谢'));
 check('tìm theo chữ Hán "水" ra nước', searchWords('水').some((w) => w.meaning === 'Nước'));
-check('tìm rỗng trả đủ 140', searchWords('').length === 140);
-check('wordsByTopic all = 140', wordsByTopic('all').length === 140);
+check('tìm rỗng trả đủ 160', searchWords('').length === 160);
+check('wordsByTopic all = 160', wordsByTopic('all').length === 160);
 check('tìm theo nghĩa "Việt Nam" ra 越南', searchWords('Việt Nam').some((w) => w.hanzi === '越南'));
 check('tìm theo Pinyin "lao shi" ra 老师', searchWords('lao shi').some((w) => w.hanzi === '老师'));
 
@@ -93,16 +96,16 @@ check('quiz nhóm nhỏ tự kẹp số câu = 10', qSmall.length === 10);
 // Lọc theo trạng thái đã học (mới v1.11)
 const fakeLearned = { mao: true, gou: true, shui: true };
 check('lọc "đã học" ra đúng 3 từ', filterByLearned(VOCAB, fakeLearned, 'learned').length === 3);
-check('lọc "chưa học" ra 137 từ', filterByLearned(VOCAB, fakeLearned, 'unlearned').length === 137);
-check('lọc "tất cả" ra 140 từ', filterByLearned(VOCAB, fakeLearned, 'all').length === 140);
+check('lọc "chưa học" ra 157 từ', filterByLearned(VOCAB, fakeLearned, 'unlearned').length === 157);
+check('lọc "tất cả" ra 160 từ', filterByLearned(VOCAB, fakeLearned, 'all').length === 160);
 check('lọc với learned rỗng không vỡ', filterByLearned(VOCAB, {}, 'learned').length === 0
-  && filterByLearned(VOCAB, null, 'unlearned').length === 140);
-check('lọc không sửa mảng gốc', VOCAB.length === 140);
+  && filterByLearned(VOCAB, null, 'unlearned').length === 160);
+check('lọc không sửa mảng gốc', VOCAB.length === 160);
 
 // Trộn thẻ + danh sách từ sai (mới v1.11)
 const shuffled = quiz.shuffleWords(VOCAB, rand);
-check('trộn thẻ giữ đủ 140 từ, không trùng',
-  shuffled.length === 140 && new Set(shuffled.map((w) => w.id)).size === 140);
+check('trộn thẻ giữ đủ 160 từ, không trùng',
+  shuffled.length === 160 && new Set(shuffled.map((w) => w.id)).size === 160);
 check('trộn thẻ không sửa mảng gốc', VOCAB[0].id === 'ni-hao');
 const halfWrong = q10.map((q, i) => (i % 2 === 0 ? q.answerId : 'sai'));
 check('wrongWordIds ra đúng 5 từ sai', quiz.wrongWordIds(q10, halfWrong).length === 5);
@@ -153,7 +156,7 @@ check(
   'mọi icon của từ đều có hình trong Illustration.js',
   VOCAB.every((w) => iconKeys.has(w.icon))
 );
-check('Illustration.js có ít nhất 137 khóa hình', iconKeys.size >= 137);
+check('Illustration.js có ít nhất 157 khóa hình', iconKeys.size >= 157);
 
 // Câu ví dụ song ngữ: mọi từ đều có câu ví dụ chữ Hán + Pinyin + dịch tiếng Việt,
 // và câu ví dụ phải chứa chính chữ Hán của từ đó.
@@ -225,11 +228,21 @@ check(
     'strokePickChar', 'strokeWatch', 'strokePractice', 'strokePlay', 'strokeStop',
     'strokeCounter', 'strokeTapHint', 'strokeMistakes', 'strokeAllDone', 'strokeWrong',
     'speedTitle', 'speedIntro', 'speedStart', 'speedTimeLeft', 'speedScore', 'speedResult',
-    'speedBest', 'speedPlayAgain'].every((k) =>
+    'speedBest', 'speedPlayAgain',
+    'learnListen', 'learnListenDesc', 'learnExam', 'learnExamDesc', 'listenTitle', 'listenModeHanzi',
+    'listenModePinyin', 'listenAskHanzi', 'listenAskPinyin',
+    'examTitle', 'examIntro', 'examStart', 'examAgain', 'examNote', 'examGradeExcellent',
+    'examGradeGood', 'examGradeFair', 'examGradeKeepGoing',
+    'premiumTitle', 'premiumStatus', 'premiumActive', 'premiumFree', 'premiumNeedLogin',
+    'premiumBenefits', 'benefitLevels', 'benefitStories', 'benefitStrokes', 'benefitListen',
+    'benefitExam', 'benefitSpeed', 'premiumPlans', 'planMonthly', 'planYearly', 'planPerMonth',
+    'planPerYear', 'planSaveNote', 'premiumBuy', 'premiumBought', 'premiumNotConnected',
+    'premiumTrial', 'premiumTrialNote', 'premiumTrialOn', 'premiumBadge', 'premiumOpen',
+    'levelPremium'].every((k) =>
     LANGUAGES.every((l) => typeof t(l.code, k) === 'string' && t(l.code, k).length > 0))
 );
 check(
-  'tên 14 nhóm chủ đề đủ cả 5 tiếng + Hướng dẫn có mục ở cả 5 tiếng',
+  'tên 16 nhóm chủ đề đủ cả 5 tiếng + Hướng dẫn có mục ở cả 5 tiếng',
   TOPICS.every((tp) => LANGUAGES.every((l) => topicName(tp.id, l.code).length > 0))
     && LANGUAGES.every((l) => guideSections(l.code).length >= 7)
 );
@@ -301,10 +314,10 @@ check('countMatchedPairs đếm đúng số cặp đã khớp',
     && game.countMatchedPairs(deck, []) === 0);
 
 // --- Lộ trình theo cấp độ (mới v1.12) ---
-check('lộ trình có 7 cấp', path.LEVELS.length === 7);
+check('lộ trình có 8 cấp', path.LEVELS.length === 8);
 const pathWordIds = path.LEVELS.flatMap((lv) => path.levelWords(lv, VOCAB).map((w) => w.id));
-check('7 cấp phủ đủ 140 từ, mỗi từ đúng 1 lần',
-  pathWordIds.length === 140 && new Set(pathWordIds).size === 140);
+check('8 cấp phủ đủ 160 từ, mỗi từ đúng 1 lần',
+  pathWordIds.length === 160 && new Set(pathWordIds).size === 160);
 check('cấp 1 luôn mở, cấp 2 khóa khi chưa học gì',
   path.isLevelUnlocked(0, VOCAB, {}) === true && path.isLevelUnlocked(1, VOCAB, {}) === false);
 const lv1Words = path.levelWords(path.LEVELS[0], VOCAB);
@@ -314,7 +327,7 @@ check('học đủ 80% cấp 1 (16/20) thì cấp 2 mở khóa',
   path.isLevelUnlocked(1, VOCAB, learned16) === true
     && path.levelProgress(path.LEVELS[0], VOCAB, learned16).ratio === 0.8);
 check('cấp hiện tại khi chưa học gì là cấp 1', path.currentLevelIndex(VOCAB, {}) === 0);
-check('tên 7 cấp đủ cả 5 tiếng',
+check('tên 8 cấp đủ cả 5 tiếng',
   path.LEVELS.every((lv) => LANGUAGES.every((l) => path.levelName(lv.id, l.code).length > 0)));
 
 // --- Ôn lặp lại SRS (mới v1.12) ---
@@ -338,9 +351,9 @@ const srsMap = {
 };
 const dueIds = srs.dueWordIds(VOCAB, srsMap, TODAY);
 check('đến hạn gồm từ mới + từ quá hạn, loại từ hẹn tương lai',
-  dueIds.includes('mao') && !dueIds.includes('gou') && dueIds.length === 139);
+  dueIds.includes('mao') && !dueIds.includes('gou') && dueIds.length === 159);
 const stats = srs.srsStats(VOCAB, srsMap, TODAY);
-check('thống kê SRS đúng', stats.due === 139 && stats.inReview === 2 && stats.mastered === 0 && stats.total === 140);
+check('thống kê SRS đúng', stats.due === 159 && stats.inReview === 2 && stats.mastered === 0 && stats.total === 160);
 
 // --- Luyện viết nét chữ (mới v1.13) ---
 check('có ít nhất 15 chữ luyện nét', strokes.STROKE_CHARS.length >= 15);
@@ -386,5 +399,78 @@ check('speedResult chấm điểm đúng',
   speed.speedResult(7, 10).score === 7 && speed.speedResult(7, 10).pct === 70
     && speed.speedResult(0, 0).pct === 0);
 
+
+// --- Luyện nghe (mới v1.14) ---
+check('LISTEN_QUESTIONS là 10', listening.LISTEN_QUESTIONS === 10);
+const lq = listening.makeListenSession(VOCAB, 10);
+check('câu luyện nghe: 10 câu, 4 lựa chọn, chứa đáp án, không trùng từ, không trùng Pinyin trong 1 câu',
+  lq.length === 10
+    && lq.every((q) => q.options.length === 4 && q.options.some((o) => o.id === q.answerId)
+      && new Set(q.options.map((o) => o.id)).size === 4
+      && new Set(q.options.map((o) => o.pinyin)).size === 4)
+    && new Set(lq.map((q) => q.wordId)).size === 10);
+const lqAns = lq.map((q) => q.answerId);
+check('scoreListen chấm đúng + wrongListenWordIds rỗng khi đúng hết',
+  listening.scoreListen(lq, lqAns).correct === 10
+    && listening.wrongListenWordIds(lq, lqAns).length === 0
+    && listening.scoreListen(lq, lqAns.map(() => 'khong-co')).correct === 0);
+check('makeListenQuestion không đủ từ thì trả null',
+  listening.makeListenQuestion(VOCAB.slice(0, 3), []) === null);
+
+// --- Thi thử (mới v1.14) ---
+check('EXAM_QUESTIONS là 20', exam.EXAM_QUESTIONS === 20);
+const exq = exam.makeExam(VOCAB, 20);
+check('đề thi thử: 20 câu trộn đủ 4 loại (5 câu mỗi loại), 4 lựa chọn, chứa đáp án, không trùng từ',
+  exq.length === 20
+    && exam.EXAM_TYPES.every((t) => exq.filter((q) => q.type === t).length === 5)
+    && exq.every((q) => q.options.length === 4 && q.options.some((o) => o.id === q.answerId))
+    && new Set(exq.map((q) => q.wordId)).size === 20);
+check('examGrade xếp loại đúng theo phần trăm',
+  exam.examGrade(100) === 'excellent' && exam.examGrade(90) === 'excellent'
+    && exam.examGrade(75) === 'good' && exam.examGrade(50) === 'fair'
+    && exam.examGrade(20) === 'keepGoing');
+const exRes = exam.scoreExam(exq, exq.map((q) => q.answerId));
+check('scoreExam đúng hết: pct 100, excellent, không từ sai',
+  exRes.correct === 20 && exRes.pct === 100 && exRes.grade === 'excellent' && exRes.wrongIds.length === 0);
+check('makeExam không đủ từ thì trả mảng rỗng', exam.makeExam(VOCAB.slice(0, 3)).length === 0);
+
+
+// --- Gói Premium (mới v1.14, chưa thu tiền thật) ---
+check('có 2 gói cước tháng/năm với productId CH Play',
+  premium.PREMIUM_PLANS.length === 2
+    && premium.PREMIUM_PLANS.every((p) => p.productId && p.days > 0 && p.priceVnd > 0));
+const nowIso = '2026-11-30T00:00:00.000Z';
+const accFree = { id: 'a1', premiumUntil: null };
+check('tài khoản chưa mua thì không phải Premium, khách cũng không',
+  premium.isPremium(accFree, nowIso) === false && premium.isPremium(null, nowIso) === false);
+const accPrem = premium.activatePremium(accFree, 'monthly', nowIso);
+check('kích hoạt gói tháng: Premium 30 ngày, bản ghi gốc không bị sửa',
+  premium.isPremium(accPrem, nowIso) === true
+    && premium.premiumDaysLeft(accPrem, nowIso) === 30
+    && accFree.premiumUntil === null);
+const accExt = premium.activatePremium(accPrem, 'yearly', '2026-12-15T00:00:00.000Z');
+check('gia hạn khi còn hạn thì cộng dồn vào hạn cũ',
+  premium.premiumDaysLeft(accExt, '2026-12-15T00:00:00.000Z') === 15 + 365);
+check('hết hạn thì không còn Premium',
+  premium.isPremium(accPrem, '2027-01-15T00:00:00.000Z') === false
+    && premium.premiumDaysLeft(accPrem, '2027-01-15T00:00:00.000Z') === 0);
+check('cấp 1–3 miễn phí, cấp 4–8 cần Premium',
+  premium.levelNeedsPremium(0) === false && premium.levelNeedsPremium(2) === false
+    && premium.levelNeedsPremium(3) === true && premium.levelNeedsPremium(7) === true);
+check('tính năng Premium: truyện/viết nét/luyện nghe/thi thử/đua tốc độ cần Premium; thẻ/trắc nghiệm/gạch/trò chơi/ôn thì không',
+  ['story', 'strokes', 'listen', 'exam', 'speed'].every((v) => premium.featureNeedsPremium(v) === true)
+    && ['path', 'blocks', 'game', 'review'].every((v) => premium.featureNeedsPremium(v) === false));
+check('canUseFeature: miễn phí bị chặn tính năng Premium, có Premium thì dùng được',
+  premium.canUseFeature('listen', accFree, nowIso) === false
+    && premium.canUseFeature('listen', accPrem, nowIso) === true
+    && premium.canUseFeature('blocks', accFree, nowIso) === true);
+check('điểm nối CH Play: chưa nối nên trả not-connected (chưa thu tiền thật)',
+  premium.purchaseWithGooglePlay('monthly').ok === false
+    && premium.purchaseWithGooglePlay('monthly').reason === 'not-connected'
+    && premium.purchaseWithGooglePlay('khong-co').reason === 'unknown-plan');
+check('tài khoản mới tạo có premiumUntil = null, publicProfile giữ trạng thái Premium',
+  accounts.createAccountRecord('testuser', 'matkhau1', 'Test').premiumUntil === null
+    && accounts.publicProfile(accPrem).premiumUntil === accPrem.premiumUntil);
+
 console.log(`\nKết quả: ${pass} PASS / ${fail} FAIL`);
-process.exit(fail > 0 ? 1 : 0);
+if (fail > 0) process.exit(1);

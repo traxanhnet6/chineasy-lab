@@ -2,9 +2,10 @@ import React from 'react';
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { COLORS } from '../theme';
 import { t } from '../i18n';
+import { featureNeedsPremium } from '../data/premium';
 
-// Trung tâm "Học thêm": 7 cách học kiểu Chineasy (nội dung tự soạn).
-// onOpen(view): 'path' | 'story' | 'blocks' | 'game' | 'review' | 'strokes' | 'speed'
+// Trung tâm "Học thêm": 9 cách học kiểu Chineasy (nội dung tự soạn).
+// onOpen(view): 'path' | 'story' | 'blocks' | 'game' | 'review' | 'strokes' | 'speed' | 'listen' | 'exam'
 // dueCount: số từ đến hạn ôn lặp lại hôm nay (hiện huy hiệu ở mục Ôn lặp lại).
 const ITEMS = [
   { view: 'path', title: 'learnPath', desc: 'learnPathDesc' },
@@ -14,19 +15,27 @@ const ITEMS = [
   { view: 'review', title: 'learnReview', desc: 'learnReviewDesc' },
   { view: 'strokes', title: 'learnStrokes', desc: 'learnStrokesDesc' },
   { view: 'speed', title: 'learnSpeed', desc: 'learnSpeedDesc' },
+  { view: 'listen', title: 'learnListen', desc: 'learnListenDesc' },
+  { view: 'exam', title: 'learnExam', desc: 'learnExamDesc' },
 ];
 
-export default function LearnHubScreen({ lang, dueCount, onOpen }) {
+export default function LearnHubScreen({ lang, dueCount, premium, onOpen }) {
   return (
     <ScrollView style={styles.wrap} contentContainerStyle={styles.content}>
       <Text style={styles.title}>{t(lang, 'learnTitle')}</Text>
-      {ITEMS.map((it) => (
+      {ITEMS.map((it) => {
+        const locked = featureNeedsPremium(it.view) && !premium;
+        return (
         <TouchableOpacity key={it.view} style={styles.card} onPress={() => onOpen(it.view)}>
           <View style={styles.cardMid}>
             <Text style={styles.cardTitle}>{t(lang, it.title)}</Text>
             <Text style={styles.cardDesc}>{t(lang, it.desc)}</Text>
           </View>
-          {it.view === 'review' && dueCount > 0 ? (
+          {locked ? (
+            <View style={styles.lockBadge}>
+              <Text style={styles.lockText}>{'⭐ ' + t(lang, 'premiumBadge')}</Text>
+            </View>
+          ) : it.view === 'review' && dueCount > 0 ? (
             <View style={styles.badge}>
               <Text style={styles.badgeText}>{t(lang, 'dueBadge', { n: dueCount })}</Text>
             </View>
@@ -34,7 +43,8 @@ export default function LearnHubScreen({ lang, dueCount, onOpen }) {
             <Text style={styles.arrow}>›</Text>
           )}
         </TouchableOpacity>
-      ))}
+        );
+      })}
     </ScrollView>
   );
 }
@@ -57,4 +67,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10, paddingVertical: 5, marginLeft: 8,
   },
   badgeText: { color: '#FFFFFF', fontSize: 12, fontWeight: 'bold' },
+  lockBadge: {
+    backgroundColor: COLORS.accent, borderRadius: 999,
+    paddingHorizontal: 10, paddingVertical: 5, marginLeft: 8,
+  },
+  lockText: { color: '#4A2C17', fontSize: 12, fontWeight: 'bold' },
 });

@@ -1,4 +1,4 @@
-// Lộ trình học theo cấp độ: 7 cấp, mỗi cấp gồm 2 nhóm chủ đề (20 từ).
+// Lộ trình học theo cấp độ: 8 cấp, mỗi cấp gồm 2 nhóm chủ đề (20 từ).
 // Cấp sau mở khóa khi cấp trước đã học đủ ngưỡng (mặc định 80% số từ của cấp trước).
 // Logic thuần JS, kiểm thử offline được bằng node. Tên cấp đủ 5 thứ tiếng.
 
@@ -12,6 +12,7 @@ export const LEVELS = [
   { id: 'level-5', topics: ['do-vat', 'hanh-dong'] },
   { id: 'level-6', topics: ['thoi-gian', 'truong-hoc'] },
   { id: 'level-7', topics: ['giao-thong', 'nghe-nghiep'] },
+  { id: 'level-8', topics: ['nha-o', 'quan-ao'] },
 ];
 
 export const LEVEL_NAMES = {
@@ -20,30 +21,35 @@ export const LEVEL_NAMES = {
     'level-3': 'Cấp 3 · Màu sắc & ăn uống', 'level-4': 'Cấp 4 · Động vật & thiên nhiên',
     'level-5': 'Cấp 5 · Đồ vật & hành động', 'level-6': 'Cấp 6 · Thời gian & trường học',
     'level-7': 'Cấp 7 · Giao thông & nghề nghiệp',
+    'level-8': 'Cấp 8 · Nhà ở & quần áo',
   },
   en: {
     'level-1': 'Level 1 · First Steps', 'level-2': 'Level 2 · Family & Body',
     'level-3': 'Level 3 · Colors & Food', 'level-4': 'Level 4 · Animals & Nature',
     'level-5': 'Level 5 · Objects & Actions', 'level-6': 'Level 6 · Time & School',
     'level-7': 'Level 7 · Transport & Jobs',
+    'level-8': 'Level 8 · Home & Clothes',
   },
   zh: {
     'level-1': '第1级 · 入门', 'level-2': '第2级 · 家庭与身体',
     'level-3': '第3级 · 颜色与饮食', 'level-4': '第4级 · 动物与自然',
     'level-5': '第5级 · 物品与动作', 'level-6': '第6级 · 时间与学校',
     'level-7': '第7级 · 交通与职业',
+    'level-8': '第8级 · 房屋与衣服',
   },
   ko: {
     'level-1': '1단계 · 첫걸음', 'level-2': '2단계 · 가족과 몸',
     'level-3': '3단계 · 색깔과 음식', 'level-4': '4단계 · 동물과 자연',
     'level-5': '5단계 · 물건과 동작', 'level-6': '6단계 · 시간과 학교',
     'level-7': '7단계 · 교통과 직업',
+    'level-8': '8단계 · 집과 옷',
   },
   ja: {
     'level-1': 'レベル1 · はじめの一歩', 'level-2': 'レベル2 · 家族と体',
     'level-3': 'レベル3 · 色と食べ物', 'level-4': 'レベル4 · 動物と自然',
     'level-5': 'レベル5 · 物と動作', 'level-6': 'レベル6 · 時間と学校',
     'level-7': 'レベル7 · 交通と職業',
+    'level-8': 'レベル8 · 家と服',
   },
 };
 

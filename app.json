@@ -1,1 +1,36 @@
-{"expo":{"android":{"adaptiveIcon":{"backgroundColor":"#FFF8EC","foregroundImage":"./assets/adaptive-icon.png"},"package":"com.chineasylab.app"},"extra":{"note":"Ứng dụng học tiếng Trung độc lập. Mã nguồn, hình minh họa và dữ liệu từ vựng đều tự làm, không dùng tài sản bản quyền của Chineasy."},"icon":"./assets/icon.png","ios":{"bundleIdentifier":"com.chineasylab.app","supportsTablet":false},"name":"Chineasy Lab","orientation":"portrait","scheme":"chineasylab","slug":"chineasy-lab","splash":{"backgroundColor":"#FFF8EC","image":"./assets/splash.png","resizeMode":"contain"},"userInterfaceStyle":"light","version":"1.12.0","web":{"favicon":"./assets/favicon.png"}}}
+{
+  "expo": {
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#FFF8EC",
+        "foregroundImage": "./assets/adaptive-icon.png"
+      },
+      "package": "com.chineasylab.app"
+    },
+    "extra": {
+      "note": "Ứng dụng học tiếng Trung độc lập. Mã nguồn, hình minh họa và dữ liệu từ vựng đều tự làm, không dùng tài sản bản quyền của Chineasy.",
+      "eas": {
+        "projectId": "740ba8ec-af54-48fc-a7a6-01409bccdb61"
+      }
+    },
+    "icon": "./assets/icon.png",
+    "ios": {
+      "bundleIdentifier": "com.chineasylab.app",
+      "supportsTablet": false
+    },
+    "name": "Chineasy Lab",
+    "orientation": "portrait",
+    "scheme": "chineasylab",
+    "slug": "chineasy-lab",
+    "splash": {
+      "backgroundColor": "#FFF8EC",
+      "image": "./assets/splash.png",
+      "resizeMode": "contain"
+    },
+    "userInterfaceStyle": "light",
+    "version": "1.14.0",
+    "web": {
+      "favicon": "./assets/favicon.png"
+    }
+  }
+}

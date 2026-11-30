@@ -1,10 +1,10 @@
 import React from 'react';
-import { Alert, ScrollView, StyleSheet, Switch, Text, TouchableOpacity, View } from 'react-native';
+import { Alert, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { TOPICS, VOCAB, wordsByTopic } from '../data/vocab';
 import { COLORS } from '../theme';
 import { t, topicName } from '../i18n';
 
-export default function ProgressScreen({ learned, quizStats, premiumDemo, lang, onTogglePremium, onResetProgress }) {
+export default function ProgressScreen({ learned, quizStats, premium, premiumDays, lang, onOpenPremium, onResetProgress }) {
   const learnedCount = VOCAB.filter((w) => learned[w.id]).length;
   const pct = Math.round((learnedCount / VOCAB.length) * 100);
 
@@ -50,10 +50,13 @@ export default function ProgressScreen({ learned, quizStats, premiumDemo, lang, 
       </View>
 
       <View style={styles.card}>
-        <View style={styles.row}>
-          <Text style={styles.rowName}>{t(lang, 'premiumName')}</Text>
-          <Switch value={premiumDemo} onValueChange={onTogglePremium} />
-        </View>
+        <Text style={styles.title}>{t(lang, 'premiumName')}</Text>
+        <Text style={styles.line}>
+          {premium ? t(lang, 'premiumActive', { n: premiumDays }) : t(lang, 'premiumFree')}
+        </Text>
+        <TouchableOpacity style={styles.premiumBtn} onPress={onOpenPremium}>
+          <Text style={styles.premiumBtnText}>{'⭐ ' + t(lang, 'premiumOpen')}</Text>
+        </TouchableOpacity>
         <Text style={styles.note}>{t(lang, 'premiumNote')}</Text>
       </View>
 
@@ -80,6 +83,11 @@ const styles = StyleSheet.create({
   rowVal: { fontSize: 15, color: COLORS.brown, fontWeight: 'bold' },
   line: { fontSize: 15, color: COLORS.text, paddingVertical: 3 },
   note: { fontSize: 13, color: COLORS.muted, marginTop: 8 },
+  premiumBtn: {
+    backgroundColor: COLORS.accent, borderRadius: 14, paddingVertical: 11,
+    alignItems: 'center', marginTop: 10,
+  },
+  premiumBtnText: { color: '#4A2C17', fontSize: 15, fontWeight: 'bold' },
   resetBtn: {
     borderWidth: 1, borderColor: COLORS.bad, borderRadius: 14,
     paddingVertical: 12, alignItems: 'center', marginBottom: 24,

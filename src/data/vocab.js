@@ -1,5 +1,5 @@
 // Dữ liệu từ vựng Chineasy Lab — tự soạn, không dùng tài sản của Chineasy.
-// 140 từ cơ bản, 14 nhóm chủ đề × 10 từ. Song ngữ Trung – Việt: mỗi từ có chữ Hán,
+// 160 từ cơ bản, 16 nhóm chủ đề × 10 từ. Song ngữ Trung – Việt: mỗi từ có chữ Hán,
 // Pinyin, nghĩa tiếng Việt, câu gợi nhớ tượng hình tiếng Việt và câu ví dụ song ngữ
 // (chữ Hán + Pinyin + dịch tiếng Việt).
 // icon: khóa minh họa vector tự vẽ (xem src/components/Illustration.js)
@@ -22,6 +22,8 @@ export const TOPICS = [
   { id: 'truong-hoc', name: 'Trường học' },
   { id: 'giao-thong', name: 'Giao thông' },
   { id: 'nghe-nghiep', name: 'Nghề nghiệp' },
+  { id: 'nha-o', name: 'Nhà ở & phòng' },
+  { id: 'quan-ao', name: 'Quần áo' },
 ];
 
 export const VOCAB = [
@@ -192,6 +194,30 @@ export const VOCAB = [
   { id: 'ge-shou', hanzi: '歌手', pinyin: 'gē shǒu', meaning: 'Ca sĩ', topic: 'nghe-nghiep', icon: 'singer' },
   { id: 'shang-ren', hanzi: '商人', pinyin: 'shāng rén', meaning: 'Thương nhân', topic: 'nghe-nghiep', icon: 'merchant' },
   { id: 'zuo-jia', hanzi: '作家', pinyin: 'zuò jiā', meaning: 'Nhà văn', topic: 'nghe-nghiep', icon: 'writer' },
+
+  // --- Nhà ở & phòng ---
+  { id: 'fang-jian', hanzi: '房间', pinyin: 'fáng jiān', meaning: 'Phòng', topic: 'nha-o', icon: 'room' },
+  { id: 'chu-fang', hanzi: '厨房', pinyin: 'chú fáng', meaning: 'Nhà bếp', topic: 'nha-o', icon: 'kitchen' },
+  { id: 'ke-ting', hanzi: '客厅', pinyin: 'kè tīng', meaning: 'Phòng khách', topic: 'nha-o', icon: 'livingRoom' },
+  { id: 'wo-shi', hanzi: '卧室', pinyin: 'wò shì', meaning: 'Phòng ngủ', topic: 'nha-o', icon: 'bedroom' },
+  { id: 'chuang', hanzi: '床', pinyin: 'chuáng', meaning: 'Giường', topic: 'nha-o', icon: 'bed' },
+  { id: 'deng', hanzi: '灯', pinyin: 'dēng', meaning: 'Đèn', topic: 'nha-o', icon: 'lamp' },
+  { id: 'qiang', hanzi: '墙', pinyin: 'qiáng', meaning: 'Tường', topic: 'nha-o', icon: 'wall' },
+  { id: 'lou', hanzi: '楼', pinyin: 'lóu', meaning: 'Tòa nhà / lầu', topic: 'nha-o', icon: 'building' },
+  { id: 'yuan-zi', hanzi: '院子', pinyin: 'yuàn zi', meaning: 'Sân', topic: 'nha-o', icon: 'yard' },
+  { id: 'wei-sheng-jian', hanzi: '卫生间', pinyin: 'wèi shēng jiān', meaning: 'Nhà vệ sinh', topic: 'nha-o', icon: 'bathroom' },
+
+  // --- Quần áo ---
+  { id: 'yi-fu', hanzi: '衣服', pinyin: 'yī fu', meaning: 'Quần áo', topic: 'quan-ao', icon: 'clothes' },
+  { id: 'ku-zi', hanzi: '裤子', pinyin: 'kù zi', meaning: 'Quần', topic: 'quan-ao', icon: 'pants' },
+  { id: 'qun-zi', hanzi: '裙子', pinyin: 'qún zi', meaning: 'Váy', topic: 'quan-ao', icon: 'skirt' },
+  { id: 'xie-shoe', hanzi: '鞋', pinyin: 'xié', meaning: 'Giày', topic: 'quan-ao', icon: 'shoes' },
+  { id: 'mao-zi', hanzi: '帽子', pinyin: 'mào zi', meaning: 'Mũ', topic: 'quan-ao', icon: 'hat' },
+  { id: 'wa-zi', hanzi: '袜子', pinyin: 'wà zi', meaning: 'Tất (vớ)', topic: 'quan-ao', icon: 'socks' },
+  { id: 'yan-jing-glasses', hanzi: '眼镜', pinyin: 'yǎn jìng', meaning: 'Kính mắt', topic: 'quan-ao', icon: 'glasses' },
+  { id: 'bao', hanzi: '包', pinyin: 'bāo', meaning: 'Túi xách', topic: 'quan-ao', icon: 'bag' },
+  { id: 'shou-biao', hanzi: '手表', pinyin: 'shǒu biǎo', meaning: 'Đồng hồ đeo tay', topic: 'quan-ao', icon: 'watch' },
+  { id: 'wai-tao', hanzi: '外套', pinyin: 'wài tào', meaning: 'Áo khoác', topic: 'quan-ao', icon: 'coat' },
 ];
 
 // Gợi nhớ tượng hình: một câu ngắn nối hình vẽ với chữ Hán (tự soạn).
@@ -336,6 +362,26 @@ const HINTS = {
   'ge-shou': 'Ca sĩ cầm micro hát, nốt nhạc bay. 歌 = bài hát, 手 = tay (người giỏi việc): người hát hay là ca sĩ 歌手.',
   'shang-ren': 'Thương nhân đứng bên sạp hàng. 商 = buôn bán, 人 = người: người buôn bán là thương nhân 商人.',
   'zuo-jia': 'Nhà văn ngồi viết sách, bút lông trên tay. 作 = sáng tác, 家 = chuyên gia: người sáng tác sách là nhà văn 作家.',
+  'fang-jian': 'Căn phòng có cửa sổ và giường nhỏ. Chữ 房 có bộ 户 (cửa) — căn phòng có cửa ra vào là 房间.',
+  'chu-fang': 'Bếp có nồi bốc khói, tủ lạnh bên cạnh. Chữ 厨 là nhà bếp — nơi nấu ăn là 厨房.',
+  'ke-ting': 'Phòng khách có ghế sô-pha và ti vi. 客 = khách, 厅 = sảnh: sảnh đón khách là phòng khách 客厅.',
+  'wo-shi': 'Phòng ngủ có giường và gối. 卧 = nằm, 室 = phòng: phòng để nằm ngủ là phòng ngủ 卧室.',
+  'chuang': 'Cái giường có chăn gối. Chữ 床 là khung giường nhìn nghiêng: mái che ở trên, ván giường ở dưới — 床.',
+  'deng': 'Đèn bàn tỏa sáng. Chữ 灯 có bộ 火 (lửa) bên trái — đèn thắp lửa cho sáng là 灯.',
+  'qiang': 'Bức tường gạch có bức tranh treo. Chữ 墙 có bộ 土 (đất) bên trái — tường xây bằng đất gạch là 墙.',
+  'lou': 'Tòa nhà nhiều tầng có cửa sổ. Chữ 楼 có bộ 木 (gỗ) — nhà lầu ngày xưa dựng bằng gỗ là 楼.',
+  'yuan-zi': 'Sân có cây và hàng rào. Chữ 院 có bộ 阝 (đất cao) — khoảnh đất trống trước nhà là sân 院子.',
+  'wei-sheng-jian': 'Nhà vệ sinh có bồn rửa tay. 卫生 = vệ sinh, 间 = phòng: phòng vệ sinh là 卫生间.',
+  'yi-fu': 'Áo và quần treo trên móc. Chữ 衣 là chiếc áo: nét trên là cổ áo, hai nét phẩy là tay áo — quần áo là 衣服.',
+  'ku-zi': 'Cái quần dài hai ống. Chữ 裤 có bộ 衤 (vải) bên trái — quần may bằng vải là 裤子.',
+  'qun-zi': 'Váy xòe hồng có nơ. Chữ 裙 có bộ 衤 (vải) — váy may bằng vải là 裙子.',
+  'xie-shoe': 'Đôi giày thể thao. Chữ 鞋 có bộ 革 (da) bên trái — giày ngày xưa làm bằng da là 鞋.',
+  'mao-zi': 'Mũ lưỡi trai đội trên đầu. Chữ 帽 có bộ 巾 (khăn) — mũ đội trên đầu như khăn quấn là 帽子.',
+  'wa-zi': 'Đôi tất sọc. Chữ 袜 có bộ 衤 (vải) — tất may bằng vải là 袜子.',
+  'yan-jing-glasses': 'Kính mắt hai tròng. 眼 = mắt, 镜 = gương/kính: kính đeo trước mắt là 眼镜.',
+  'bao': 'Túi xách có quai. Chữ 包 là vật được gói lại: nét cong ôm trọn bên trong — túi gói đồ là 包.',
+  'shou-biao': 'Đồng hồ đeo trên cổ tay. 手 = tay, 表 = mặt số: đồng hồ đeo ở tay là 手表.',
+  'wai-tao': 'Áo khoác dày treo trên móc. 外 = bên ngoài, 套 = mặc chồng: áo mặc ngoài cùng là áo khoác 外套.',
 };
 
 VOCAB.forEach((w) => {
@@ -498,6 +544,28 @@ const EXAMPLES = {
   'ge-shou': { zh: '歌手在唱歌。', pinyin: 'Gēshǒu zài chànggē.', vi: 'Ca sĩ đang hát.' },
   'shang-ren': { zh: '商人在卖东西。', pinyin: 'Shāngrén zài mài dōngxi.', vi: 'Thương nhân đang bán hàng.' },
   'zuo-jia': { zh: '作家写了一本书。', pinyin: 'Zuòjiā xiě le yì běn shū.', vi: 'Nhà văn đã viết một cuốn sách.' },
+  // --- Nhà ở & phòng ---
+  'fang-jian': { zh: '这是我的房间。', pinyin: 'Zhè shì wǒ de fángjiān.', vi: 'Đây là phòng của tôi.' },
+  'chu-fang': { zh: '妈妈在厨房做饭。', pinyin: 'Māma zài chúfáng zuò fàn.', vi: 'Mẹ đang nấu cơm trong bếp.' },
+  'ke-ting': { zh: '客厅里有电视。', pinyin: 'Kètīng lǐ yǒu diànshì.', vi: 'Trong phòng khách có ti vi.' },
+  'wo-shi': { zh: '我的卧室很小。', pinyin: 'Wǒ de wòshì hěn xiǎo.', vi: 'Phòng ngủ của tôi rất nhỏ.' },
+  'chuang': { zh: '床上有一只猫。', pinyin: 'Chuáng shàng yǒu yì zhī māo.', vi: 'Trên giường có một con mèo.' },
+  'deng': { zh: '请开灯。', pinyin: 'Qǐng kāi dēng.', vi: 'Xin hãy bật đèn.' },
+  'qiang': { zh: '墙上有一幅画。', pinyin: 'Qiáng shàng yǒu yì fú huà.', vi: 'Trên tường có một bức tranh.' },
+  'lou': { zh: '这座楼很高。', pinyin: 'Zhè zuò lóu hěn gāo.', vi: 'Tòa nhà này rất cao.' },
+  'yuan-zi': { zh: '院子里有花。', pinyin: 'Yuànzi lǐ yǒu huā.', vi: 'Trong sân có hoa.' },
+  'wei-sheng-jian': { zh: '卫生间在哪儿？', pinyin: 'Wèishēngjiān zài nǎr?', vi: 'Nhà vệ sinh ở đâu?' },
+  // --- Quần áo ---
+  'yi-fu': { zh: '这件衣服很漂亮。', pinyin: 'Zhè jiàn yīfu hěn piàoliang.', vi: 'Bộ quần áo này rất đẹp.' },
+  'ku-zi': { zh: '这条裤子太长了。', pinyin: 'Zhè tiáo kùzi tài cháng le.', vi: 'Cái quần này dài quá.' },
+  'qun-zi': { zh: '她穿红裙子。', pinyin: 'Tā chuān hóng qúnzi.', vi: 'Cô ấy mặc váy đỏ.' },
+  'xie-shoe': { zh: '我的鞋是新的。', pinyin: 'Wǒ de xié shì xīn de.', vi: 'Giày của tôi là giày mới.' },
+  'mao-zi': { zh: '他戴了一顶帽子。', pinyin: 'Tā dài le yì dǐng màozi.', vi: 'Anh ấy đội một chiếc mũ.' },
+  'wa-zi': { zh: '袜子在床上。', pinyin: 'Wàzi zài chuáng shàng.', vi: 'Tất ở trên giường.' },
+  'yan-jing-glasses': { zh: '爸爸戴眼镜看书。', pinyin: 'Bàba dài yǎnjìng kàn shū.', vi: 'Bố đeo kính đọc sách.' },
+  'bao': { zh: '包里有一本书。', pinyin: 'Bāo lǐ yǒu yì běn shū.', vi: 'Trong túi có một cuốn sách.' },
+  'shou-biao': { zh: '现在几点？看手表。', pinyin: 'Xiànzài jǐ diǎn? Kàn shǒubiǎo.', vi: 'Bây giờ mấy giờ? Xem đồng hồ đeo tay.' },
+  'wai-tao': { zh: '天冷，穿外套吧。', pinyin: 'Tiān lěng, chuān wàitào ba.', vi: 'Trời lạnh, mặc áo khoác vào nhé.' },
 };
 
 VOCAB.forEach((w) => {
