@@ -1,5 +1,30 @@
 # Chineasy Lab — tiến độ
 
+## 2026-11-30 — bản 1.23: Tạo truyện của tôi · Thẻ chữ & logic chữ · Vòng học 4 phần (SRS là cốt lõi, 225 test PASS)
+
+Theo lệnh Bui 18:42 ngày 2026-11-30 "Xem 2 video tạo giao diện chức năng giống"
+(video Chineasy Story Builder + video review app Chineasy) và nhấn mạnh 18:46
+"Phương pháp học lặp lại ngắt quãng" — làm 3 tính năng KIỂU tương tự bằng nội
+dung/hình tự soạn nguyên bản, không chép tài sản Chineasy:
+
+- **Tạo truyện của tôi** (src/data/storybuilder.js + StoryBuilderScreen): chạm
+  chữ đã học ghép thành truyện ngắn (4 truyện mẫu tự soạn), đổi chỗ/bỏ chữ,
+  xem chữ Hán + Pinyin + nghĩa từng chữ, nghe đọc, lưu theo tài khoản
+  (khóa chineasylab.mystories.v1, tối đa 50 truyện, reset tiến độ không xóa).
+- **Thẻ chữ & logic chữ** (src/data/charcard.js + CharCardScreen): chữ lớn +
+  hình tượng hình + khối "Logic của chữ" (thành phần từ Gạch xây chữ + Bộ thủ
+  nâng cao, cấu trúc ghép), nút nghe + luyện nói ghi âm chấm điểm ngay trên thẻ
+  (component SpeakPractice dùng chung); bộ thẻ từ đã học xếp từ đến hạn ôn trước.
+- **Vòng học 4 phần** (src/data/flow.js + FlowScreen): Học → Ôn → Kiểm tra →
+  Luyện nói, mỗi vòng 5 từ. **SRS là cốt lõi**: từ đến hạn ôn học trước (huy
+  hiệu ⏰ + dòng nhắc), ôn xong mới học từ mới; kết quả kiểm tra + nói từng từ
+  đổi thành mức chấm SRS (sai → 'again' ôn lại ngay, đúng nhưng nói yếu →
+  'hard', tốt → 'easy') cập nhật lịch ôn ngay khi xong vòng.
+- Chuỗi giao diện mới + Hướng dẫn mục 18 đủ 5 tiếng; 3 tính năng miễn phí.
+- Test offline 225 PASS / 0 FAIL; esbuild parse JSX các màn hình mới OK.
+- Version 1.23.0 (số tiếp sau v1.22 HSK đã commit). Chưa dựng APK — chờ Bui
+  lệnh riêng.
+
 ## 2026-11-30 — bản 1.22: đủ từ vựng HSK 1–3 (693 từ, 218 test PASS)
 
 Theo lệnh Bui 16:36 ngày 2026-11-30 "Làm đủ từ của hsk đy": bổ sung đủ danh sách

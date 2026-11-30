@@ -30,6 +30,7 @@ const KEY_HSKTEST = 'chineasylab.hsktest.v1';
 const KEY_SPEAKSTATS = 'chineasylab.speakstats.v1';
 const KEY_SMARTREMINDER = 'chineasylab.smartreminder.v1';
 const KEY_VIDEOPROGRESS = 'chineasylab.videoprogress.v1';
+const KEY_STORIES = 'chineasylab.mystories.v1';
 
 const EMPTY_QUIZ = { plays: 0, correct: 0, total: 0, best: 0 };
 
@@ -91,6 +92,10 @@ function speakStatsKey(accountId) {
 
 function videoProgressKey(accountId) {
   return accountId ? KEY_VIDEOPROGRESS + '.' + accountId : KEY_VIDEOPROGRESS;
+}
+
+function storiesKey(accountId) {
+  return accountId ? KEY_STORIES + '.' + accountId : KEY_STORIES;
 }
 
 // ---------- Tiến độ học (theo tài khoản) ----------
@@ -368,6 +373,26 @@ export async function saveVideoProgress(map, accountId) {
   } catch (e) {}
 }
 
+// ---------- Truyện của tôi — Story Builder (theo tài khoản) ----------
+// Danh sách truyện người học tự ghép. Nội dung người dùng tự viết:
+// resetProgress KHÔNG xóa; chỉ xóa khi xóa hẳn tài khoản (deleteAccountData).
+
+export async function loadStories(accountId) {
+  try {
+    const raw = await AsyncStorage.getItem(storiesKey(accountId));
+    const list = raw ? JSON.parse(raw) : [];
+    return Array.isArray(list) ? list : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+export async function saveStories(list, accountId) {
+  try {
+    await AsyncStorage.setItem(storiesKey(accountId), JSON.stringify(list || []));
+  } catch (e) {}
+}
+
 // ---------- Nhắc ôn thông minh theo giờ học quen thuộc (cài đặt chung) ----------
 
 export async function loadSmartReminder() {
@@ -537,6 +562,6 @@ export async function saveSession(accountId) {
 // Xóa hẳn một tài khoản: bản ghi tài khoản + tiến độ riêng của tài khoản đó.
 export async function deleteAccountData(accountId) {
   try {
-    await AsyncStorage.multiRemove([learnedKey(accountId), quizKey(accountId), srsKey(accountId), scriptKey(accountId), mistakesKey(accountId), activityKey(accountId), notebookKey(accountId), levelTestKey(accountId), notesKey(accountId), grammarNotebookKey(accountId), writingKey(accountId), weeklyTestKey(accountId), hskTestKey(accountId), speakStatsKey(accountId), videoProgressKey(accountId)]);
+    await AsyncStorage.multiRemove([learnedKey(accountId), quizKey(accountId), srsKey(accountId), scriptKey(accountId), mistakesKey(accountId), activityKey(accountId), notebookKey(accountId), levelTestKey(accountId), notesKey(accountId), grammarNotebookKey(accountId), writingKey(accountId), weeklyTestKey(accountId), hskTestKey(accountId), speakStatsKey(accountId), videoProgressKey(accountId), storiesKey(accountId)]);
   } catch (e) {}
 }

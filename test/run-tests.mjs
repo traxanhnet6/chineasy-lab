@@ -47,6 +47,17 @@ const speed = await loadAsEsm('src/data/speed.js', 'speed.mjs');
 const listening = await loadAsEsm('src/data/listening.js', 'listening.mjs');
 const exam = await loadAsEsm('src/data/exam.js', 'exam.mjs');
 const premium = await loadAsEsm('src/data/premium.js', 'premium.mjs');
+const radicals = await loadAsEsm('src/data/radicals.js', 'radicals.mjs');
+const storybuilder = await loadAsEsm('src/data/storybuilder.js', 'storybuilder.mjs');
+const charcard = await loadAsEsm('src/data/charcard.js', 'charcard.mjs', [
+  ["from './blocks'", "from './blocks.mjs'"],
+  ["from './radicals'", "from './radicals.mjs'"],
+  ["from './srs'", "from './srs.mjs'"],
+]);
+const flow = await loadAsEsm('src/data/flow.js', 'flow.mjs', [
+  ["from './quiz'", "from './quiz.mjs'"],
+  ["from './srs'", "from './srs.mjs'"],
+]);
 const { VOCAB, TOPICS, wordsByTopic, searchWords, filterByLearned } = vocab;
 
 check('đủ 693 từ', VOCAB.length === 693);
@@ -1458,6 +1469,131 @@ check('chuỗi giao diện v1.19 đủ 5 tiếng + Hướng dẫn 16 đủ 5 ti�
     'hskFilterAll', 'hskProgressLine', 'hskQuizLevel', 'hskLevelLabel',
   ].every((k) => typeof i18n.t(l, k) === 'string' && i18n.t(l, k).length > 0)
     && i18n.guideSections(l).some((sec) => sec && typeof sec.title === 'string' && sec.title.startsWith('16.'))));
+
+// ---------- v1.23: Tạo truyện của tôi · Thẻ chữ & logic chữ · Vòng học 4 phần ----------
+check('Story Builder v1.23: thêm/bỏ/đổi chỗ chữ + kiểm tra tối thiểu + văn bản truyện nối đúng',
+  (() => {
+    const byId = {};
+    VOCAB.forEach((w) => { byId[w.id] = w; });
+    let s = storybuilder.emptyStory();
+    s = storybuilder.addWord(s, 'ni-hao');
+    s = storybuilder.addWord(s, 'wo');
+    s = storybuilder.addWord(s, 'xue-xi');
+    const shortOk = storybuilder.validateStory(storybuilder.addWord(storybuilder.emptyStory(), 'wo')).ok === false;
+    const okNow = storybuilder.validateStory(s).ok === true;
+    const moved = storybuilder.moveWord(s, 2, -1);
+    const removed = storybuilder.removeWordAt(moved, 0);
+    const txt = storybuilder.storyText(s, byId);
+    return shortOk && okNow
+      && moved.wordIds.join(',') === 'ni-hao,xue-xi,wo'
+      && removed.wordIds.join(',') === 'xue-xi,wo'
+      && txt.zh === '你好我学习'
+      && txt.pinyin === 'nǐ hǎo wǒ xué xí'
+      && txt.gloss.split(' · ').length === 3
+      && storybuilder.moveWord(s, 0, -1).wordIds.join(',') === s.wordIds.join(',');
+  })());
+check('Story Builder v1.23: lưu truyện cấp id + cập nhật tại chỗ + trần 50 + xóa + chuẩn hóa dữ liệu hỏng',
+  (() => {
+    let seq = 0;
+    const gen = () => 'test-' + (++seq);
+    let list = [];
+    const s1 = Object.assign(storybuilder.emptyStory(), { title: 'Truyện 1', wordIds: ['wo', 'qu', 'xue-xiao'] });
+    list = storybuilder.saveStory(list, s1, '2026-11-30T00:00:00.000Z', gen);
+    const id1 = list[0].id;
+    list = storybuilder.saveStory(list, Object.assign({}, list[0], { title: 'Truyện 1 sửa' }), '2026-11-30T01:00:00.000Z', gen);
+    const updatedOk = list.length === 1 && list[0].id === id1 && list[0].title === 'Truyện 1 sửa'
+      && list[0].createdAt === '2026-11-30T00:00:00.000Z' && list[0].updatedAt === '2026-11-30T01:00:00.000Z';
+    let big = [];
+    for (let i = 0; i < 55; i++) {
+      big = storybuilder.saveStory(big, Object.assign(storybuilder.emptyStory(), { wordIds: ['wo', 'qu', 'xue-xiao'] }), '2026-11-30T00:00:00.000Z', gen);
+    }
+    const norm = storybuilder.normalizeStories([null, { id: 5 }, { id: 'a', title: 9, wordIds: ['wo', 7, 'qu'] }, 'x']);
+    return updatedOk
+      && big.length === storybuilder.STORY_MAX_SAVED
+      && storybuilder.deleteStory(list, id1).length === 0
+      && norm.length === 1 && norm[0].id === 'a' && norm[0].title === '' && norm[0].wordIds.join(',') === 'wo,qu';
+  })());
+check('Story Builder v1.23: truyện mẫu chỉ dùng từ có thật + gợi ý ưu tiên từ đã học',
+  (() => {
+    const ids = new Set(VOCAB.map((w) => w.id));
+    const startersOk = storybuilder.STORY_STARTERS.length >= 3
+      && storybuilder.STORY_STARTERS.every((st) => st.wordIds.length >= storybuilder.STORY_MIN_WORDS
+        && st.wordIds.every((id) => ids.has(id)) && st.titleVi && st.titleEn);
+    const sug = storybuilder.suggestWords(VOCAB, { 'ni-hao': true, wo: true, 'xue-xi': true }, 3, rand);
+    return startersOk && sug.length === 3 && sug.every((w) => ['ni-hao', 'wo', 'xue-xi'].includes(w.id));
+  })());
+check('Thẻ chữ v1.23: logic của chữ lấy đúng gạch/chữ ghép/chữ phức tạp + dòng giải thích Việt/Anh',
+  (() => {
+    const niHao = VOCAB.find((w) => w.id === 'ni-hao');
+    const xieXie = VOCAB.find((w) => w.id === 'xie-xie');
+    const logic1 = charcard.charLogicForWord(niHao);
+    const logic2 = charcard.charLogicForWord(xieXie);
+    const linesVi = charcard.logicLines(niHao, 'vi');
+    const linesEn = charcard.logicLines(niHao, 'en');
+    const parts = charcard.advancedParts(xieXie, 'vi');
+    return logic1.hasLogic && logic1.compound && logic1.compound.hanzi === '好'
+      && logic1.blocks.some((b) => b.id === 'nu')
+      && logic2.advanced && logic2.advanced.char === '谢'
+      && charcard.advancedStructure(xieXie) === 'left-right'
+      && parts.length === 3 && parts[0].char === '言'
+      && linesVi.length >= 2 && linesVi[0].includes('好') === false && linesVi[0].includes('女')
+      && linesEn.length === linesVi.length && linesEn[0] !== linesVi[0]
+      && charcard.charLogicForWord(null).hasLogic === false;
+  })());
+check('Thẻ chữ v1.23: bộ thẻ theo từ đã học / theo chủ đề / toàn bộ + từ đến hạn ôn xếp trước',
+  (() => {
+    const learnedDeck = charcard.cardDeck(VOCAB, { 'ni-hao': true, wo: true }, 'learned');
+    const emptyLearnedDeck = charcard.cardDeck(VOCAB, {}, 'learned');
+    const topicDeck = charcard.cardDeck(VOCAB, {}, 'chao-hoi');
+    const srsMap = {
+      'ni-hao': { reps: 2, interval: 3, ease: 2.5, due: '2026-12-05', lapses: 0 },
+      wo: { reps: 1, interval: 1, ease: 2.5, due: '2026-11-29', lapses: 0 },
+    };
+    const dueFirst = charcard.cardDeck(VOCAB, { 'ni-hao': true, wo: true }, 'learned', srsMap, '2026-11-30');
+    return learnedDeck.length === 2
+      && emptyLearnedDeck.length === VOCAB.length
+      && topicDeck.length > 0 && topicDeck.every((w) => w.topic === 'chao-hoi')
+      && dueFirst.length === 2 && dueFirst[0].id === 'wo' && dueFirst[1].id === 'ni-hao';
+  })());
+check('Vòng học 4 phần v1.23 (SRS là cốt lõi): từ đến hạn ôn trước, ôn xong mới học mới + chấm SRS theo kết quả',
+  (() => {
+    const today = '2026-11-30';
+    const learnedMap = {};
+    VOCAB.slice(0, 100).forEach((w) => { learnedMap[w.id] = true; });
+    const srsMap = {};
+    VOCAB.slice(0, 100).forEach((w, i) => {
+      srsMap[w.id] = { reps: 1, interval: 1, ease: 2.5, due: i < 3 ? '2026-11-29' : '2026-12-10', lapses: 0 };
+    });
+    const dueIds = VOCAB.slice(0, 3).map((w) => w.id);
+    const f = flow.buildFlow(VOCAB, learnedMap, srsMap, today, 5, rand);
+    const firstThree = f.words.slice(0, 3).map((w) => w.id).sort().join(',');
+    const g = flow.gradeFlow(4, 5, [80, 90, 100]);
+    return f.words.length === 5
+      && firstThree === dueIds.slice().sort().join(',')
+      && f.words.slice(3).every((w) => !learnedMap[w.id])
+      && f.dueWordIds.length === 3 && f.dueWordIds.every((id) => dueIds.includes(id))
+      && f.quiz.length === 5
+      && f.quiz.every((q) => q.options.length === 4 && q.options.some((o) => o.id === q.answerId))
+      && flow.nextPhase('learn') === 'review' && flow.nextPhase('review') === 'quiz'
+      && flow.nextPhase('quiz') === 'speak' && flow.nextPhase('speak') === null
+      && flow.phaseNumber('quiz') === 3 && flow.phaseNumber('la') === 0
+      && g.quizPct === 80 && g.avgSpeak === 90 && g.grade === 'great'
+      && flow.gradeFlow(1, 5, []).grade === 'retry'
+      && flow.flowWordGrade(false, 100) === 'again'
+      && flow.flowWordGrade(true, 30) === 'hard'
+      && flow.flowWordGrade(true, 80) === 'easy'
+      && flow.flowWordGrade(true, undefined) === 'easy';
+  })());
+check('chuỗi giao diện v1.23 đủ 5 tiếng + Hướng dẫn 18 đủ 5 tiếng + 3 tính năng mới không khóa Premium',
+  ['vi', 'en', 'zh', 'ko', 'ja'].every((l) => [
+    'learnFlow', 'learnCharCard', 'learnStoryBuilder',
+    'sbTitle', 'sbWordBank', 'sbYourStory', 'sbSave', 'sbMyStories', 'sbListenStory',
+    'ccTitle', 'ccLogicTitle', 'ccSpeakTitle', 'ccRecord', 'ccScore',
+    'flowTitle', 'flowPhaseLearn', 'flowPhaseReview', 'flowPhaseQuiz', 'flowPhaseSpeak', 'flowDoneTitle',
+    'flowDueBadge', 'flowDueLine',
+  ].every((k) => typeof i18n.t(l, k) === 'string' && i18n.t(l, k).length > 0)
+    && i18n.guideSections(l).some((sec) => sec && typeof sec.title === 'string' && sec.title.startsWith('18.')))
+  && ['storybuilder', 'charcard', 'flow'].every((v) => !premium.PREMIUM_FEATURES.includes(v)));
 
 console.log(`\nKết quả: ${pass} PASS / ${fail} FAIL`);
 if (fail > 0) process.exit(1);

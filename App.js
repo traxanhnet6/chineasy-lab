@@ -5,6 +5,9 @@ import FlashcardScreen from './src/screens/FlashcardScreen';
 import LearnHubScreen from './src/screens/LearnHubScreen';
 import PathScreen from './src/screens/PathScreen';
 import StoryScreen from './src/screens/StoryScreen';
+import StoryBuilderScreen from './src/screens/StoryBuilderScreen';
+import CharCardScreen from './src/screens/CharCardScreen';
+import FlowScreen from './src/screens/FlowScreen';
 import BlocksScreen from './src/screens/BlocksScreen';
 import GameScreen from './src/screens/GameScreen';
 import ReviewScreen from './src/screens/ReviewScreen';
@@ -71,6 +74,7 @@ import {
   loadWeeklyTest, saveWeeklyTest,
   loadHskTests, saveHskTests,
   loadSpeakStats, saveSpeakStats,
+  loadStories, saveStories,
   loadSmartReminder, saveSmartReminder,
   loadProfileSummaries,
   loadReminder, saveReminder,
@@ -87,6 +91,7 @@ import { setNote } from './src/data/notes';
 import { normalizeDueReminder, applyDueReminder, dueCountOn } from './src/data/duereminder';
 import { normalizeSmartReminder, applySmartReminder } from './src/data/smarthour';
 import { recordHskTest } from './src/data/hsk';
+import { normalizeStories } from './src/data/storybuilder';
 import { recordSpeakingAttempt } from './src/data/speakstats';
 import { weekScore } from './src/data/weekly';
 import { currentStreak, activityTotals } from './src/data/activity';
@@ -121,6 +126,7 @@ export default function App() {
   const [weeklyTest, setWeeklyTest] = useState(null);
   const [hskTests, setHskTests] = useState({});
   const [speakStats, setSpeakStats] = useState([]);
+  const [myStories, setMyStories] = useState([]);
   const [familyProfiles, setFamilyProfiles] = useState([]);
   const [reminder, setReminder] = useState(normalizeReminder(null));
   const [soundOn, setSoundOn] = useState(true);
@@ -151,6 +157,7 @@ export default function App() {
     setWeeklyTest(await loadWeeklyTest(id));
     setHskTests(await loadHskTests(id));
     setSpeakStats(await loadSpeakStats(id));
+    setMyStories(normalizeStories(await loadStories(id)));
     const savedScript = await loadScript(id);
     setScript(isSupportedScript(savedScript) ? savedScript : DEFAULT_SCRIPT);
     return { learned: freshLearned, srs: freshSrs };
@@ -271,6 +278,20 @@ export default function App() {
     });
   };
 
+  // Vòng học 4 phần (SRS là cốt lõi): từ mới được đánh dấu đã học + vào lịch ôn theo
+  // mức chấm từ kết quả kiểm tra/nói ('again' | 'hard' | 'easy'). Từ đã học rồi thì
+  // lịch ôn đã được cập nhật ngay khi trả lời kiểm tra (handleAnswer) nên bỏ qua.
+  const handleMarkLearnedGrade = (id, grade) => {
+    setLearned((prev) => {
+      if (prev[id]) return prev;
+      const next = Object.assign({}, prev, { [id]: true });
+      saveLearned(next, accountId);
+      bumpActivity({ words: 1 });
+      scheduleWord(id, grade || 'easy');
+      return next;
+    });
+  };
+
   const handleSetGoal = (goal) => {
     setActivity((prev) => {
       const next = setDailyGoal(prev, goal);
@@ -355,6 +376,12 @@ export default function App() {
     });
   };
 
+  // Truyện của tôi (Story Builder): lưu danh sách truyện tự ghép theo tài khoản.
+  const handleSaveStories = (list) => {
+    setMyStories(list);
+    saveStories(list, accountId);
+  };
+
   const handleRecordSpeaking = (attempt) => {
     setSpeakStats((prev) => {
       const next = recordSpeakingAttempt(prev, attempt);
@@ -406,7 +433,7 @@ export default function App() {
   }).length;
 
   // Học mới: còn mục đến hạn ôn thì nhắc rõ ôn trước (vẫn cho học tiếp nếu người học chọn).
-  const NEW_LEARNING_VIEWS = ['lesson', 'path', 'speak', 'typing', 'story', 'dialog', 'song', 'blocks', 'strokes', 'handwrite', 'grammar', 'tones', 'textdeck', 'hsk', 'notebook', 'quick', 'duel', 'leveltest', 'film', 'dictation', 'sentence', 'radicals', 'kids', 'confusables', 'longdict', 'news', 'grammarnote', 'sentencerace', 'writing', 'weeklytest', 'nbflash'];
+  const NEW_LEARNING_VIEWS = ['lesson', 'path', 'speak', 'typing', 'story', 'dialog', 'song', 'blocks', 'strokes', 'handwrite', 'grammar', 'tones', 'textdeck', 'hsk', 'notebook', 'quick', 'duel', 'leveltest', 'film', 'dictation', 'sentence', 'radicals', 'kids', 'confusables', 'longdict', 'news', 'grammarnote', 'sentencerace', 'writing', 'weeklytest', 'nbflash', 'flow', 'charcard'];
   const openLearn = (view) => {
     if (view === 'family') loadFamilyProfiles();
     if (featureNeedsPremium(view) && !premium) { setShowPremium(true); return; }
@@ -534,7 +561,7 @@ export default function App() {
         <View style={styles.headerRow}>
           <View style={styles.headerTitles}>
             <Text style={styles.appName}>Chineasy Lab</Text>
-            <Text style={styles.appSub}>{t(lang, 'subtitle')} · v1.22</Text>
+            <Text style={styles.appSub}>{t(lang, 'subtitle')} · v1.23</Text>
           </View>
           <TouchableOpacity style={styles.accountBtn} onPress={() => setShowAccount(true)}>
             <Text style={styles.accountBtnText}>
@@ -685,6 +712,37 @@ export default function App() {
             <DuelScreen lang={lang} script={script} onAnswer={handleAnswer} onSession={handleSession} onBack={() => setLearnView(null)} />
           ) : learnView === 'story' ? (
             <StoryScreen lang={lang} script={script} onSession={handleSession} onScheduleWords={handleScheduleWords} onBack={() => setLearnView(null)} />
+          ) : learnView === 'storybuilder' ? (
+            <StoryBuilderScreen
+              lang={lang}
+              script={script}
+              learned={learned}
+              stories={myStories}
+              onSaveStories={handleSaveStories}
+              onSession={handleSession}
+              onBack={() => setLearnView(null)}
+            />
+          ) : learnView === 'charcard' ? (
+            <CharCardScreen
+              lang={lang}
+              script={script}
+              learned={learned}
+              srs={srs}
+              onToggleLearned={toggleLearned}
+              onAnswer={handleAnswer}
+              onBack={() => setLearnView(null)}
+            />
+          ) : learnView === 'flow' ? (
+            <FlowScreen
+              lang={lang}
+              script={script}
+              learned={learned}
+              srs={srs}
+              onMarkLearnedGrade={handleMarkLearnedGrade}
+              onAnswer={handleAnswer}
+              onSession={handleSession}
+              onBack={() => setLearnView(null)}
+            />
           ) : learnView === 'blocks' ? (
             <BlocksScreen lang={lang} script={script} onAnswer={handleAnswer} onBack={() => setLearnView(null)} />
           ) : learnView === 'game' ? (

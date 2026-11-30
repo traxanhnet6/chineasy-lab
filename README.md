@@ -1,4 +1,4 @@
-# Chineasy Lab v1.21
+# Chineasy Lab v1.23
 
 Ứng dụng Android học tiếng Trung qua hình ảnh — React Native + Expo.
 **Đường học chính Việt → Trung dành cho người Việt** (có thêm tiếng Anh, Trung, Hàn, Nhật).
@@ -26,6 +26,25 @@ phục vụ vòng **học → ôn ngắt quãng**. Phương pháp đầy đủ:
 
 Mọi bài học đều đi theo vòng: **xem hình/câu chuyện → nghe → tự nhớ → luyện →
 kiểm tra → ôn lại theo lịch**. (Trong ứng dụng: Hướng dẫn mục 12, đủ 5 tiếng.)
+
+## Tính năng mới v1.23 (Tạo truyện · Thẻ chữ & logic chữ · Vòng học 4 phần — đều miễn phí)
+
+Ba tính năng mới trong Học thêm, học theo kiểu xem hình → nghe → tự nhớ → luyện →
+kiểm tra, với **lặp lại ngắt quãng (SRS) làm cốt lõi**:
+
+- **Tạo truyện của tôi** (kiểu Story Builder): chạm các chữ đã học để ghép thành
+  truyện ngắn của riêng bạn (có 4 truyện mẫu tự soạn), đổi chỗ/bỏ chữ, xem chữ Hán
+  + Pinyin + nghĩa từng chữ, nghe cả truyện đọc, đặt tên và lưu theo tài khoản
+  (tối đa 50 truyện) để mở lại bất cứ lúc nào.
+- **Thẻ chữ & logic chữ**: mỗi thẻ hiện chữ thật lớn + hình tượng hình + khối
+  "Logic của chữ" giải thích chữ gồm những thành phần nào và ghép ra sao
+  (dữ liệu Gạch xây chữ + Bộ thủ nâng cao tự soạn), kèm nút nghe và luyện nói
+  ghi âm chấm điểm ngay trên thẻ; bộ thẻ "Từ đã học" xếp từ đến hạn ôn trước.
+- **Vòng học 4 phần**: mỗi vòng 5 từ đi qua Học (thẻ + logic chữ) → Ôn (lật thẻ)
+  → Kiểm tra (trắc nghiệm) → Luyện nói (ghi âm chấm điểm). **Từ đến hạn ôn luôn
+  học trước, ôn xong mới học từ mới**; kết quả kiểm tra + nói của từng từ được
+  đổi thành mức chấm SRS (sai → ôn lại ngay, đúng nhưng nói yếu → nhớ khó,
+  tốt → dễ) để cập nhật lịch ôn.
 
 ## Tính năng mới v1.21 (Video bài học — đều miễn phí)
 

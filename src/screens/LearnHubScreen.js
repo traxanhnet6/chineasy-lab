@@ -20,12 +20,15 @@ import { displayHanzi } from '../data/script';
 //               | 'radicals' | 'report' | 'kids' | 'confusables'
 // dueCount: số từ đến hạn ôn lặp lại hôm nay (hiện huy hiệu ở mục Ôn lặp lại).
 const ITEMS = [
+  { view: 'flow', title: 'learnFlow', desc: 'learnFlowDesc' },
+  { view: 'charcard', title: 'learnCharCard', desc: 'learnCharCardDesc' },
   { view: 'lesson', title: 'learnLesson', desc: 'learnLessonDesc' },
   { view: 'path', title: 'learnPath', desc: 'learnPathDesc' },
   { view: 'speak', title: 'learnSpeak', desc: 'learnSpeakDesc' },
   { view: 'typing', title: 'learnTyping', desc: 'learnTypingDesc' },
   { view: 'smart', title: 'learnSmart', desc: 'learnSmartDesc' },
   { view: 'story', title: 'learnStory', desc: 'learnStoryDesc' },
+  { view: 'storybuilder', title: 'learnStoryBuilder', desc: 'learnStoryBuilderDesc' },
   { view: 'dialog', title: 'learnDialog', desc: 'learnDialogDesc' },
   { view: 'song', title: 'learnSong', desc: 'learnSongDesc' },
   { view: 'blocks', title: 'learnBlocks', desc: 'learnBlocksDesc' },
