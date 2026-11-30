@@ -175,3 +175,39 @@ export function wordSyllables(word) {
   if (!word || !word.pinyin) return [];
   return word.pinyin.trim().split(/\s+/).map((text) => ({ text, tone: syllableTone(text) }));
 }
+
+// ---------- Đấu trí nhớ 2 người cùng một máy (mới v1.24) ----------
+// Hai người chơi luân phiên lật thẻ trên cùng thiết bị: lật đúng một cặp được
+// đi tiếp và ghi điểm, lật sai thì chuyển lượt. Logic thuần JS.
+
+export const DUEL2P_PAIRS = 6;
+
+export function newDuel2PState() {
+  return { turn: 0, scores: [0, 0], moves: [0, 0], matched: [] };
+}
+
+// Xử lý một lượt lật cặp: pairFound = hai thẻ vừa lật có phải một cặp không.
+// Trả trạng thái mới (không sửa trạng thái cũ).
+export function duel2PTurn(state, pairFound, pairKey) {
+  const s = state || newDuel2PState();
+  const scores = s.scores.slice();
+  const moves = s.moves.slice();
+  const matched = (s.matched || []).slice();
+  moves[s.turn] += 1;
+  let turn = s.turn;
+  if (pairFound) {
+    scores[s.turn] += 1;
+    if (pairKey && !matched.includes(pairKey)) matched.push(pairKey);
+  } else {
+    turn = s.turn === 0 ? 1 : 0;
+  }
+  return { turn, scores, moves, matched };
+}
+
+export function duel2PWinner(state, totalPairs) {
+  const s = state || newDuel2PState();
+  if ((s.matched || []).length < (totalPairs || DUEL2P_PAIRS)) return null;
+  if (s.scores[0] > s.scores[1]) return 0;
+  if (s.scores[1] > s.scores[0]) return 1;
+  return 'draw';
+}

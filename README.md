@@ -1,4 +1,4 @@
-# Chineasy Lab v1.23
+# Chineasy Lab v1.24
 
 Ứng dụng Android học tiếng Trung qua hình ảnh — React Native + Expo.
 **Đường học chính Việt → Trung dành cho người Việt** (có thêm tiếng Anh, Trung, Hàn, Nhật).
@@ -26,6 +26,22 @@ phục vụ vòng **học → ôn ngắt quãng**. Phương pháp đầy đủ:
 
 Mọi bài học đều đi theo vòng: **xem hình/câu chuyện → nghe → tự nhớ → luyện →
 kiểm tra → ôn lại theo lịch**. (Trong ứng dụng: Hướng dẫn mục 12, đủ 5 tiếng.)
+
+## Tính năng mới v1.24 (36 tính năng học từ đầu đến chuyên sâu — đều miễn phí)
+
+**Lộ trình từ số 0** (7 chặng: Pinyin → chữ cơ bản → câu → đọc → HSK 2–4 →
+chuyên sâu) kèm mẹo dễ đọc dễ nhớ; **gia sư hỏi đáp** trả lời từ dữ liệu trong
+app; **trò chơi đời sống** (đi chợ, nhà hàng, du lịch); **truyện dài theo cấp
+HSK 1–4** + **truyện nhiều chương** đọc mỗi ngày + **truyện tranh** (chạm từ
+tra nghĩa ngay); **phiếu in luyện viết** (chia sẻ để in); **nhập thẻ
+Anki/Quizlet** vào sổ tay; **thi thử HSK có giờ**; **từ điển tra theo nét/bộ
+thủ**; **gõ Pinyin chọn chữ**; **chấm thứ tự nét viết tay**; **báo cáo kiểm
+tra cuối tuần**; **đấu trí nhớ 2 người cùng máy**; **phòng học nhóm trên máy**;
+**tin ngắn gắn cấp HSK**; **2 bài hát thiếu nhi** mới; **đồng bộ nhiều thiết
+bị** (cấu trúc sẵn, chờ tài khoản dịch vụ). **Từ vựng HSK 4 đủ 600 từ chuẩn**
+(tổng 1.269 từ); HSK 5 (1.300) + HSK 6 (2.500) đang soạn thêm. Chấm phát âm
+hiện dựa trên thời lượng/âm lượng ghi âm — ASR tiếng Trung chưa nối được
+(ghi rõ trong app). Test offline: `node test/run-tests.mjs` — 243 PASS.
 
 ## Tính năng mới v1.23 (Tạo truyện · Thẻ chữ & logic chữ · Vòng học 4 phần — đều miễn phí)
 

@@ -51,6 +51,13 @@ import SentenceRaceScreen from './src/screens/SentenceRaceScreen';
 import WritingScreen from './src/screens/WritingScreen';
 import WeeklyTestScreen from './src/screens/WeeklyTestScreen';
 import NbFlashScreen from './src/screens/NbFlashScreen';
+import TutorScreen from './src/screens/TutorScreen';
+import ImportScreen from './src/screens/ImportScreen';
+import WorksheetScreen from './src/screens/WorksheetScreen';
+import LifeGameScreen from './src/screens/LifeGameScreen';
+import LongStoryScreen from './src/screens/LongStoryScreen';
+import ComicScreen from './src/screens/ComicScreen';
+import StartPathScreen from './src/screens/StartPathScreen';
 import SpeakStatsScreen from './src/screens/SpeakStatsScreen';
 import FamilyScreen from './src/screens/FamilyScreen';
 import PremiumScreen from './src/screens/PremiumScreen';
@@ -75,6 +82,7 @@ import {
   loadHskTests, saveHskTests,
   loadSpeakStats, saveSpeakStats,
   loadStories, saveStories,
+  loadChapterProgress, saveChapterProgress,
   loadSmartReminder, saveSmartReminder,
   loadProfileSummaries,
   loadReminder, saveReminder,
@@ -127,6 +135,7 @@ export default function App() {
   const [hskTests, setHskTests] = useState({});
   const [speakStats, setSpeakStats] = useState([]);
   const [myStories, setMyStories] = useState([]);
+  const [chapterProgress, setChapterProgress] = useState({ readChapters: 0 });
   const [familyProfiles, setFamilyProfiles] = useState([]);
   const [reminder, setReminder] = useState(normalizeReminder(null));
   const [soundOn, setSoundOn] = useState(true);
@@ -158,6 +167,7 @@ export default function App() {
     setHskTests(await loadHskTests(id));
     setSpeakStats(await loadSpeakStats(id));
     setMyStories(normalizeStories(await loadStories(id)));
+    setChapterProgress(await loadChapterProgress(id));
     const savedScript = await loadScript(id);
     setScript(isSupportedScript(savedScript) ? savedScript : DEFAULT_SCRIPT);
     return { learned: freshLearned, srs: freshSrs };
@@ -368,6 +378,11 @@ export default function App() {
     saveWeeklyTest(state, accountId);
   };
 
+  const handleSaveChapterProgress = (state) => {
+    setChapterProgress(state);
+    saveChapterProgress(state, accountId);
+  };
+
   const handleRecordHskTest = (level, result) => {
     setHskTests((prev) => {
       const next = recordHskTest(prev, level, result);
@@ -433,7 +448,7 @@ export default function App() {
   }).length;
 
   // Học mới: còn mục đến hạn ôn thì nhắc rõ ôn trước (vẫn cho học tiếp nếu người học chọn).
-  const NEW_LEARNING_VIEWS = ['lesson', 'path', 'speak', 'typing', 'story', 'dialog', 'song', 'blocks', 'strokes', 'handwrite', 'grammar', 'tones', 'textdeck', 'hsk', 'notebook', 'quick', 'duel', 'leveltest', 'film', 'dictation', 'sentence', 'radicals', 'kids', 'confusables', 'longdict', 'news', 'grammarnote', 'sentencerace', 'writing', 'weeklytest', 'nbflash', 'flow', 'charcard'];
+  const NEW_LEARNING_VIEWS = ['lesson', 'path', 'speak', 'typing', 'story', 'dialog', 'song', 'blocks', 'strokes', 'handwrite', 'grammar', 'tones', 'textdeck', 'hsk', 'notebook', 'quick', 'duel', 'leveltest', 'film', 'dictation', 'sentence', 'radicals', 'kids', 'confusables', 'longdict', 'news', 'grammarnote', 'sentencerace', 'writing', 'weeklytest', 'nbflash', 'flow', 'charcard', 'tutor', 'importcards', 'worksheet', 'lifegame', 'longstory', 'comic', 'startpath'];
   const openLearn = (view) => {
     if (view === 'family') loadFamilyProfiles();
     if (featureNeedsPremium(view) && !premium) { setShowPremium(true); return; }
@@ -871,6 +886,27 @@ export default function App() {
               onOpenAccount={() => setShowAccount(true)}
               onBack={() => setLearnView(null)}
             />
+          ) : learnView === 'tutor' ? (
+            <TutorScreen lang={lang} script={script} onBack={() => setLearnView(null)} />
+          ) : learnView === 'importcards' ? (
+            <ImportScreen lang={lang} script={script} notebook={notebook} onSaveNotebook={handleSaveNotebook} onBack={() => setLearnView(null)} />
+          ) : learnView === 'worksheet' ? (
+            <WorksheetScreen lang={lang} script={script} learned={learned} onBack={() => setLearnView(null)} />
+          ) : learnView === 'lifegame' ? (
+            <LifeGameScreen lang={lang} script={script} onSession={handleSession} onScheduleWords={handleScheduleWords} onBack={() => setLearnView(null)} />
+          ) : learnView === 'longstory' ? (
+            <LongStoryScreen
+              lang={lang}
+              script={script}
+              chapterProgress={chapterProgress}
+              onSaveChapterProgress={handleSaveChapterProgress}
+              onSession={handleSession}
+              onBack={() => setLearnView(null)}
+            />
+          ) : learnView === 'comic' ? (
+            <ComicScreen lang={lang} script={script} onSession={handleSession} onScheduleWords={handleScheduleWords} onBack={() => setLearnView(null)} />
+          ) : learnView === 'startpath' ? (
+            <StartPathScreen lang={lang} learned={learned} onOpen={openLearn} onBack={() => setLearnView(null)} />
           ) : (
             <LearnHubScreen lang={lang} script={script} dueCount={dueCount} dueReview={dueReviewCount} premium={premium} activity={activity} onOpen={openLearn} />
           )

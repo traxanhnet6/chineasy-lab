@@ -29,7 +29,7 @@
       "resizeMode": "contain"
     },
     "userInterfaceStyle": "light",
-    "version": "1.23.0",
+    "version": "1.24.0",
     "runtimeVersion": { "policy": "appVersion" },
     "updates": { "url": "https://u.expo.dev/740ba8ec-af54-48fc-a7a6-01409bccdb61" },
     "plugins": ["expo-notifications"],

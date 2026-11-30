@@ -36,6 +36,26 @@ export const SONGS = [
       { zh: '颜色真漂亮！', pinyin: 'Yánsè zhēn piàoliang!', vi: 'Màu sắc thật đẹp!', en: 'The colors are so pretty!', ms: 2400, wordIds: [] },
     ],
   },
+  {
+    id: 'con-vat-nho',
+    titleVi: 'Bài hát con vật nhỏ', titleEn: 'The Little Animals Song',
+    lines: [
+      { zh: '小猫小猫喵喵叫，', pinyin: 'Xiǎo māo xiǎo māo miāo miāo jiào,', vi: 'Mèo con mèo con kêu meo meo,', en: 'Little cat, little cat, meow meow,', ms: 2400, wordIds: ['mao'] },
+      { zh: '小狗小狗汪汪叫，', pinyin: 'Xiǎo gǒu xiǎo gǒu wāng wāng jiào,', vi: 'Chó con chó con kêu gâu gâu,', en: 'Little dog, little dog, woof woof,', ms: 2400, wordIds: ['gou'] },
+      { zh: '小鸟小鸟唱歌了，', pinyin: 'Xiǎo niǎo xiǎo niǎo chàng gē le,', vi: 'Chim nhỏ chim nhỏ hót rồi,', en: 'Little bird, little bird, sings a song,', ms: 2400, wordIds: ['niao'] },
+      { zh: '小鱼小鱼游呀游！', pinyin: 'Xiǎo yú xiǎo yú yóu ya yóu!', vi: 'Cá nhỏ cá nhỏ bơi bơi!', en: 'Little fish, little fish, swims and swims!', ms: 2400, wordIds: ['yu'] },
+    ],
+  },
+  {
+    id: 'chao-buoi-sang',
+    titleVi: 'Chào buổi sáng', titleEn: 'Good Morning Song',
+    lines: [
+      { zh: '早上好，早上好，', pinyin: 'Zǎoshang hǎo, zǎoshang hǎo,', vi: 'Chào buổi sáng, chào buổi sáng,', en: 'Good morning, good morning,', ms: 2400, wordIds: ['zao-shang'] },
+      { zh: '太阳出来了，', pinyin: 'Tàiyáng chūlái le,', vi: 'Mặt trời mọc rồi,', en: 'The sun is out,', ms: 2200, wordIds: ['tai-yang'] },
+      { zh: '我们一起去学校，', pinyin: 'Wǒmen yìqǐ qù xuéxiào,', vi: 'Chúng ta cùng đến trường,', en: 'Let us go to school together,', ms: 2400, wordIds: ['xue-xiao'] },
+      { zh: '开开心心学汉语！', pinyin: 'Kāikāixīnxīn xué Hànyǔ!', vi: 'Vui vẻ học tiếng Trung!', en: 'Happily learning Chinese!', ms: 2400, wordIds: ['han-yu'] },
+    ],
+  },
 ];
 
 export function songById(id) {

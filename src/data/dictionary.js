@@ -40,3 +40,38 @@ export function wordDetail(word) {
     c.wordId === word.id || word.hanzi.includes(c.hanzi));
   return { blocks, compounds };
 }
+
+// ---------- Tra từ điển theo nét / bộ thủ (mới v1.24) ----------
+// - Theo số nét: lọc các chữ có dữ liệu nét (strokes.js) theo số nét.
+// - Theo bộ thủ/thành phần: tìm từ chứa một gạch xây chữ hoặc thành phần nâng cao.
+
+import { STROKE_CHARS } from './strokes';
+import { COMPONENTS } from './radicals';
+
+export function charsByStrokeCount(n) {
+  return STROKE_CHARS.filter((c) => (c.strokes || []).length === n);
+}
+
+export function strokeCountRange() {
+  const counts = STROKE_CHARS.map((c) => (c.strokes || []).length);
+  return { min: Math.min(...counts), max: Math.max(...counts) };
+}
+
+// Tìm từ chứa thành phần (bộ thủ) cho trước: khớp khi chữ Hán của từ chứa ký tự thành phần.
+export function wordsByRadical(words, radicalChar) {
+  const r = String(radicalChar || '').trim();
+  if (!r) return [];
+  return (words || []).filter((w) => w.hanzi.includes(r));
+}
+
+// Danh sách bộ thủ/thành phần để chọn lọc (gạch cơ bản + thành phần nâng cao).
+export function radicalChoices() {
+  const basic = BLOCKS.map((b) => ({ char: b.char, pinyin: b.pinyin, vi: b.vi, en: b.en }));
+  const adv = COMPONENTS.map((c) => ({ char: c.char, pinyin: c.pinyin, vi: c.vi, en: c.en }));
+  const seen = new Set();
+  return basic.concat(adv).filter((x) => {
+    if (seen.has(x.char)) return false;
+    seen.add(x.char);
+    return true;
+  });
+}

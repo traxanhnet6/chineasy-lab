@@ -132,3 +132,30 @@ export function handwritingGrade(score) {
 export function handwritingChars() {
   return STROKE_CHARS.slice();
 }
+
+// ---------- Chấm thứ tự nét viết tay (mới v1.24) ----------
+// Ngoài điểm hình nét (scoreHandwriting), chấm thêm THỨ TỰ nét:
+// người học vẽ nét theo thứ tự nào, so với thứ tự chuẩn của chữ.
+
+export function strokeOrderScore(char, userStrokes) {
+  const expected = (char && char.strokes) || [];
+  const drawn = userStrokes || [];
+  if (!expected.length) return { score: 0, correctOrder: 0, total: 0 };
+  const expectedPts = expected.map((d) => resampleStroke(parsePathPoints(d), 12));
+  let correctOrder = 0;
+  const total = Math.min(drawn.length, expected.length);
+  for (let i = 0; i < total; i += 1) {
+    const userPts = resampleStroke(drawn[i], 12);
+    const dHere = strokeDistance(userPts, expectedPts[i]);
+    // Nét thứ i đúng thứ tự khi nó gần nét mẫu thứ i hơn mọi nét mẫu khác.
+    let bestIdx = 0;
+    let bestDist = Infinity;
+    expectedPts.forEach((ep, j) => {
+      const d = strokeDistance(userPts, ep);
+      if (d < bestDist) { bestDist = d; bestIdx = j; }
+    });
+    if (bestIdx === i && dHere < 60) correctOrder += 1;
+  }
+  const score = expected.length ? Math.round((correctOrder / expected.length) * 100) : 0;
+  return { score, correctOrder, total: expected.length };
+}

@@ -31,6 +31,7 @@ const KEY_SPEAKSTATS = 'chineasylab.speakstats.v1';
 const KEY_SMARTREMINDER = 'chineasylab.smartreminder.v1';
 const KEY_VIDEOPROGRESS = 'chineasylab.videoprogress.v1';
 const KEY_STORIES = 'chineasylab.mystories.v1';
+const KEY_CHAPTERS = 'chineasylab.chapters.v1';
 
 const EMPTY_QUIZ = { plays: 0, correct: 0, total: 0, best: 0 };
 
@@ -96,6 +97,10 @@ function videoProgressKey(accountId) {
 
 function storiesKey(accountId) {
   return accountId ? KEY_STORIES + '.' + accountId : KEY_STORIES;
+}
+
+function chaptersKey(accountId) {
+  return accountId ? KEY_CHAPTERS + '.' + accountId : KEY_CHAPTERS;
 }
 
 // ---------- Tiến độ học (theo tài khoản) ----------
@@ -563,5 +568,23 @@ export async function saveSession(accountId) {
 export async function deleteAccountData(accountId) {
   try {
     await AsyncStorage.multiRemove([learnedKey(accountId), quizKey(accountId), srsKey(accountId), scriptKey(accountId), mistakesKey(accountId), activityKey(accountId), notebookKey(accountId), levelTestKey(accountId), notesKey(accountId), grammarNotebookKey(accountId), writingKey(accountId), weeklyTestKey(accountId), hskTestKey(accountId), speakStatsKey(accountId), videoProgressKey(accountId), storiesKey(accountId)]);
+  } catch (e) {}
+}
+
+// ---------- Tiến độ truyện nhiều chương (theo tài khoản, mới v1.24) ----------
+
+export async function loadChapterProgress(accountId) {
+  try {
+    const raw = await AsyncStorage.getItem(chaptersKey(accountId));
+    const data = raw ? JSON.parse(raw) : null;
+    return data && typeof data === 'object' ? data : { readChapters: 0 };
+  } catch (e) {
+    return { readChapters: 0 };
+  }
+}
+
+export async function saveChapterProgress(state, accountId) {
+  try {
+    await AsyncStorage.setItem(chaptersKey(accountId), JSON.stringify(state || { readChapters: 0 }));
   } catch (e) {}
 }

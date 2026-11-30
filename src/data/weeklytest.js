@@ -102,3 +102,24 @@ export function recordWeeklyTest(state, result, dateStr) {
     plays: (s.plays || 0) + 1,
   };
 }
+
+// ---------- Báo cáo kiểm tra cuối tuần (mới v1.24) ----------
+// Từ kết quả các lần kiểm tra cuối tuần (recordWeeklyTest), tổng hợp báo cáo:
+// điểm từng kỹ năng, xu hướng so với lần trước, kỹ năng yếu nhất cần luyện thêm.
+
+export function weeklyTestReport(history) {
+  const list = (history || []).filter(Boolean);
+  if (!list.length) return { count: 0, latest: null, trend: 0, weakest: null, average: 0 };
+  const latest = list[list.length - 1];
+  const prev = list.length > 1 ? list[list.length - 2] : null;
+  const trend = prev ? (latest.overall || 0) - (prev.overall || 0) : 0;
+  const average = Math.round(list.reduce((s, x) => s + (x.overall || 0), 0) / list.length);
+  const skills = latest.skills || {};
+  let weakest = null;
+  let weakestPct = Infinity;
+  for (const [k, v] of Object.entries(skills)) {
+    const pct = typeof v === 'number' ? v : (v && v.pct) || 0;
+    if (pct < weakestPct) { weakestPct = pct; weakest = k; }
+  }
+  return { count: list.length, latest, trend, weakest, weakestPct: weakest ? weakestPct : 0, average };
+}

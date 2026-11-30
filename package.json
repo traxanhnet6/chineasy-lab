@@ -23,5 +23,5 @@
     "start": "expo start",
     "test": "node test/run-tests.mjs"
   },
-  "version": "1.23.0"
+  "version": "1.24.0"
 }

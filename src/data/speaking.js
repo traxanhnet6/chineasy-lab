@@ -95,3 +95,16 @@ export function makeSpeakSession(words, weakIds, learned, count, rand) {
   });
   return picked;
 }
+
+// ---------- Nhận diện giọng nói ASR (mới v1.24) ----------
+// Thiết bị chưa có ASR tiếng Trung tích hợp trong app: chấm phát âm hiện tại
+// dựa trên thời lượng + âm lượng ghi âm (scoreSpeaking). Khi nối được ASR của
+// thiết bị (SpeechRecognizer / SFSpeechRecognizer), hàm này sẽ trả true và
+// màn hình luyện nói sẽ chấm theo chữ nhận diện được. GIỚI HẠN đã ghi rõ trong giao diện.
+
+export function asrAvailable() {
+  return false;
+}
+
+export const ASR_NOTE_VI = 'Chấm phát âm hiện dựa trên thời lượng và âm lượng ghi âm. Nhận diện giọng nói (ASR) tiếng Trung chưa nối được trên thiết bị này.';
+export const ASR_NOTE_EN = 'Pronunciation scoring currently uses recording length and volume. Chinese speech recognition (ASR) is not connected on this device yet.';

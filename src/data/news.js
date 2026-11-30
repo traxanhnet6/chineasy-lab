@@ -5,7 +5,7 @@
 
 export const NEWS_ARTICLES = [
   {
-    id: 'tin-thoi-tiet',
+    id: 'tin-thoi-tiet', hsk: 1,
     titleVi: 'Thời tiết cuối tuần',
     titleEn: 'Weekend Weather',
     icon: 'sun',
@@ -32,7 +32,7 @@ export const NEWS_ARTICLES = [
     ],
   },
   {
-    id: 'tin-truong-hoc',
+    id: 'tin-truong-hoc', hsk: 2,
     titleVi: 'Ngày hội ở trường',
     titleEn: 'School Festival Day',
     icon: 'school',
@@ -59,7 +59,7 @@ export const NEWS_ARTICLES = [
     ],
   },
   {
-    id: 'tin-thanh-pho',
+    id: 'tin-thanh-pho', hsk: 2,
     titleVi: 'Thành phố mới',
     titleEn: 'The New City',
     icon: 'city',
@@ -86,7 +86,7 @@ export const NEWS_ARTICLES = [
     ],
   },
   {
-    id: 'tin-cong-nghe',
+    id: 'tin-cong-nghe', hsk: 3,
     titleVi: 'Điện thoại mới',
     titleEn: 'The New Phone',
     icon: 'mobile',
@@ -113,7 +113,7 @@ export const NEWS_ARTICLES = [
     ],
   },
   {
-    id: 'tin-suc-khoe',
+    id: 'tin-suc-khoe', hsk: 3,
     titleVi: 'Giữ gìn sức khỏe',
     titleEn: 'Staying Healthy',
     icon: 'health',
@@ -140,7 +140,7 @@ export const NEWS_ARTICLES = [
     ],
   },
   {
-    id: 'tin-du-lich',
+    id: 'tin-du-lich', hsk: 4,
     titleVi: 'Chuyến đi biển',
     titleEn: 'A Trip to the Sea',
     icon: 'beach',
@@ -212,4 +212,10 @@ export function scoreNewsQuestions(article, answers) {
     if ((answers || [])[i] === q.answer) correct += 1;
   });
   return { correct, total: qs.length, pct: qs.length > 0 ? Math.round((correct / qs.length) * 100) : 0 };
+}
+
+// Lọc tin ngắn theo cấp HSK (mới v1.24): level 0/'all' → tất cả.
+export function newsByHsk(level) {
+  if (!level || level === 'all') return NEWS_ARTICLES.slice();
+  return NEWS_ARTICLES.filter((a) => (a.hsk || 1) === level);
 }

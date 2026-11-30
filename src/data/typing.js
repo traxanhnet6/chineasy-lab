@@ -103,3 +103,71 @@ export function wrongTypingWordIds(questions, answers) {
   });
   return out;
 }
+
+// ---------- Luyện gõ chữ Hán bằng Pinyin — chế độ chọn chữ (mới v1.24) ----------
+// Hiện Pinyin, người học chọn đúng chữ Hán trong các lựa chọn (giống bộ gõ thật:
+// gõ âm → chọn chữ). Ưu tiên nhiễu là từ có Pinyin gần giống.
+
+export const HANZI_CHOICE_OPTIONS = 4;
+
+export function makeHanziChoiceQuestion(word, pool, rand) {
+  if (!word) return null;
+  const r = rand || Math.random;
+  const base = normalizePinyin(word.pinyin);
+  const others = (pool || []).filter((w) => w.id !== word.id);
+  const near = others.filter((w) => {
+    const b = normalizePinyin(w.pinyin);
+    return b && base && (b.startsWith(base.slice(0, 2)) || base.startsWith(b.slice(0, 2)));
+  });
+  const rest = others.filter((w) => !near.includes(w));
+  const pick = (arr, n) => {
+    const a = arr.slice();
+    const out = [];
+    while (a.length && out.length < n) {
+      out.push(a.splice(Math.floor(r() * a.length), 1)[0]);
+    }
+    return out;
+  };
+  const distractors = pick(near, HANZI_CHOICE_OPTIONS - 1);
+  if (distractors.length < HANZI_CHOICE_OPTIONS - 1) {
+    distractors.push(...pick(rest, HANZI_CHOICE_OPTIONS - 1 - distractors.length));
+  }
+  const options = [word, ...distractors];
+  for (let i = options.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(r() * (i + 1));
+    const t = options[i]; options[i] = options[j]; options[j] = t;
+  }
+  return {
+    wordId: word.id,
+    pinyin: word.pinyin,
+    meaning: word.meaning,
+    options: options.map((w) => ({ id: w.id, hanzi: w.hanzi })),
+    answerId: word.id,
+  };
+}
+
+export function makeHanziChoiceSession(words, count, rand) {
+  const list = (words || []).slice();
+  const r = rand || Math.random;
+  const out = [];
+  const used = new Set();
+  while (list.length && out.length < (count || 10)) {
+    const w = list.splice(Math.floor(r() * list.length), 1)[0];
+    if (used.has(w.id)) continue;
+    used.add(w.id);
+    const q = makeHanziChoiceQuestion(w, words, r);
+    if (q) out.push(q);
+  }
+  return out;
+}
+
+export function scoreHanziChoice(questions, answers) {
+  let correct = 0;
+  const wrongIds = [];
+  (questions || []).forEach((q, i) => {
+    if ((answers || [])[i] === q.answerId) correct += 1;
+    else wrongIds.push(q.wordId);
+  });
+  const total = (questions || []).length;
+  return { correct, total, pct: total ? Math.round((correct / total) * 100) : 0, wrongIds };
+}

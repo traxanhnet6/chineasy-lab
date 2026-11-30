@@ -72,3 +72,27 @@ export function scoreExam(questions, answers) {
   const pct = total ? Math.round((correct / total) * 100) : 0;
   return { correct, total, pct, grade: examGrade(pct), wrongIds, byType };
 }
+
+// ---------- Thi thử HSK có giờ (mới v1.24) ----------
+// Bài thi theo cấp HSK với đồng hồ đếm ngược: hết giờ tự nộp bài.
+// Thời gian gợi ý: mỗi câu 45 giây (số tạm đội đặt, chờ Bui phán).
+
+export const EXAM_SECONDS_PER_QUESTION = 45;
+
+export function examTimeLimit(count) {
+  return Math.max(60, (count || EXAM_QUESTIONS) * EXAM_SECONDS_PER_QUESTION);
+}
+
+// Tạo bài thi có giờ từ danh sách từ đã lọc theo cấp HSK (màn hình lọc bằng wordsByHsk).
+export function makeTimedExam(words, count, rand) {
+  const questions = makeExam(words, count || EXAM_QUESTIONS, rand);
+  return { questions, timeLimitSec: examTimeLimit(questions.length) };
+}
+
+// Định dạng đồng hồ mm:ss cho màn hình thi.
+export function formatExamClock(sec) {
+  const s = Math.max(0, Math.floor(sec || 0));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+}

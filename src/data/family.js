@@ -30,3 +30,39 @@ export function familySummary(profiles) {
     leader: board.length > 0 ? board[0] : null,
   };
 }
+
+// ---------- Phòng học nhóm trên máy (mới v1.24) ----------
+// Phòng học mô phỏng trên cùng thiết bị: tạo phòng bằng mã, các hồ sơ trên máy
+// tham gia, cùng làm một bộ câu hỏi (cùng mã = cùng đề), bảng xếp hạng trong phòng.
+// Học nhóm trực tuyến thật cần máy chủ — ghi rõ giới hạn trong giao diện.
+
+export function makeGroupRoom(code, hostName) {
+  return {
+    code: String(code || '').trim().toUpperCase(),
+    host: hostName || '',
+    members: hostName ? [{ name: hostName, score: 0, done: false }] : [],
+    started: false,
+  };
+}
+
+export function joinGroupRoom(room, name) {
+  const r = room || makeGroupRoom('', '');
+  const n = String(name || '').trim();
+  if (!n) return r;
+  if ((r.members || []).some((m) => m.name === n)) return r;
+  return { ...r, members: [...(r.members || []), { name: n, score: 0, done: false }] };
+}
+
+export function recordGroupScore(room, name, score) {
+  const r = room || makeGroupRoom('', '');
+  return {
+    ...r,
+    members: (r.members || []).map((m) => (m.name === name ? { ...m, score: score || 0, done: true } : m)),
+  };
+}
+
+export function groupRoomLeaderboard(room) {
+  const members = ((room && room.members) || []).slice();
+  members.sort((a, b) => (b.score || 0) - (a.score || 0));
+  return members.map((m, i) => ({ ...m, rank: i + 1 }));
+}
