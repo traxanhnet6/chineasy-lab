@@ -253,3 +253,33 @@ chưa chạy thử trên điện thoại thật (phát âm zh-CN phụ thuộc g
 - Version 1.11.0; test offline 60 PASS / 0 FAIL (thêm 16 kiểm tra lọc/trộn/từ sai/
   tài khoản/SHA-256 + khóa giao diện mới đủ 5 tiếng); esbuild parse JSX toàn bộ OK;
   render lại 118 hình ra PNG soi 4 tờ — đạt. Đã dựng, chờ Bui thử trên máy thật.
+
+## 2026-11-30 — bản 1.12: chức năng học kiểu Chineasy (chờ Bui thử)
+
+Theo lệnh Bui 10:55 ngày 2026-11-30 "Chức năng làm giống chineasy": bổ sung 5 cách học
+đặc trưng của kiểu Chineasy bằng nội dung tự soạn nguyên bản (không chép nội dung/hình
+của Chineasy). Tab mới "Học thêm" gồm:
+
+- **Lộ trình học theo cấp độ** (src/data/path.js + PathScreen): 6 cấp, mỗi cấp 2 nhóm
+  chủ đề (20 từ); học đủ 80% cấp trước mới mở cấp sau; thanh tiến độ từng cấp, huy hiệu
+  cấp đang học; chạm cấp đã mở để học thẻ của cấp đó.
+- **Học qua câu chuyện** (src/data/stories.js + StoryScreen): 6 truyện ngắn tự soạn
+  (Buổi sáng của Tiểu Minh, Con mèo nhỏ, Đi chợ với mẹ, Ngày mưa, Gia đình tôi,
+  Ở trường học), mỗi truyện 6 câu chữ Hán + Pinyin + dịch Việt/Anh, nối các từ trong
+  bộ 120 từ; đọc từng câu, nghe cả câu, chạm vào từng từ để nghe + xem nghĩa + hình.
+- **Gạch xây chữ** (src/data/blocks.js + BlocksScreen): 29 gạch thành phần/bộ thủ
+  (女, 木, 口, 日, 月, 氵, 言, 犭, 艹, 钅, 目, 心, 亻...) kèm nghĩa Việt/Anh và các từ
+  chứa gạch đó; 17 chữ ghép (好 = 女+子, 明 = 日+月, 看 = 手+目, 家 = 宀+豕...) kèm
+  ghi chú cách ghép; trò chơi ghép chữ: cho các gạch, chọn chữ ghép đúng trong 4 lựa chọn.
+- **Trò chơi lật thẻ nhớ cặp** (src/data/game.js + GameScreen): lật tìm cặp thẻ chữ Hán
+  + nghĩa của cùng một từ (6 cặp = 12 thẻ), đếm số lần lật + số cặp đã khớp, thắng
+  hiện lời khen; ưu tiên từ đã học khi đủ 6 từ.
+- **Ôn lặp lại SRS** (src/data/srs.js + ReviewScreen): lịch lặp lại ngắt quãng kiểu
+  SM-2 rút gọn — chấm Quên / Nhớ khó / Dễ sau mỗi thẻ, hệ số dễ 1,3–2,8, khoảng ôn
+  1 → 3 → nhân hệ số dễ; hàng đợi gồm từ đến hạn + từ mới; lịch ôn lưu theo từng
+  tài khoản (khóa chineasylab.srs.v1), xóa tiến độ/xóa tài khoản cũng xóa lịch ôn;
+  huy hiệu số từ đến hạn hiện ở mục Ôn lặp lại trong tab Học thêm.
+- Chuỗi giao diện mới đủ 5 thứ tiếng + mục Hướng dẫn "7. Học thêm" cả 5 tiếng.
+- Version 1.12.0; test offline 88 PASS / 0 FAIL (thêm 28 kiểm tra truyện/gạch/trò chơi/
+  lộ trình/SRS + khóa giao diện mới đủ 5 tiếng); esbuild parse JSX toàn bộ OK.
+  Đã dựng, chờ Bui thử trên máy thật.

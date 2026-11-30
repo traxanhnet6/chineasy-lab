@@ -1,0 +1,89 @@
+import React from 'react';
+import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { VOCAB } from '../data/vocab';
+import { LEVELS, levelName, levelWords, levelProgress, isLevelUnlocked, currentLevelIndex } from '../data/path';
+import { COLORS } from '../theme';
+import { t, topicName } from '../i18n';
+
+// Lộ trình học theo cấp độ: 6 cấp, mỗi cấp 2 nhóm chủ đề (20 từ).
+// Cấp sau mở khóa khi cấp trước đã học đủ 80%. Chạm cấp đã mở để học thẻ của cấp đó.
+export default function PathScreen({ lang, learned, onOpenFlashcards, onBack }) {
+  const current = currentLevelIndex(VOCAB, learned);
+  return (
+    <ScrollView style={styles.wrap} contentContainerStyle={styles.content}>
+      <View style={styles.headRow}>
+        <TouchableOpacity style={styles.backBtn} onPress={onBack}>
+          <Text style={styles.backText}>‹ {t(lang, 'back')}</Text>
+        </TouchableOpacity>
+        <Text style={styles.title}>{t(lang, 'pathTitle')}</Text>
+      </View>
+      {LEVELS.map((lv, i) => {
+        const prog = levelProgress(lv, VOCAB, learned);
+        const unlocked = isLevelUnlocked(i, VOCAB, learned);
+        const doneAll = prog.ratio >= 1;
+        return (
+          <View key={lv.id} style={[styles.card, !unlocked && styles.cardLocked]}>
+            <View style={styles.cardHead}>
+              <Text style={styles.levelName}>
+                {unlocked ? (doneAll ? '🏆 ' : '⭐ ') : '🔒 '}{levelName(lv.id, lang)}
+              </Text>
+              {i === current && unlocked && !doneAll ? (
+                <View style={styles.currentBadge}>
+                  <Text style={styles.currentBadgeText}>{t(lang, 'currentLevel')}</Text>
+                </View>
+              ) : null}
+            </View>
+            <Text style={styles.topics}>
+              {lv.topics.map((tp) => topicName(tp, lang)).join(' · ')}
+            </Text>
+            <View style={styles.barBg}>
+              <View style={[styles.barFill, { width: Math.round(prog.ratio * 100) + '%' }]} />
+            </View>
+            <Text style={styles.progText}>
+              {t(lang, 'learnedLine', { done: prog.done, total: prog.total, pct: Math.round(prog.ratio * 100) })}
+              {doneAll ? ' · ' + t(lang, 'levelDone') : ''}
+            </Text>
+            {unlocked ? (
+              <TouchableOpacity
+                style={styles.studyBtn}
+                onPress={() => onOpenFlashcards(levelWords(lv, VOCAB))}
+              >
+                <Text style={styles.studyBtnText}>{t(lang, 'studyLevel')}</Text>
+              </TouchableOpacity>
+            ) : (
+              <Text style={styles.lockText}>{t(lang, 'levelLocked')}</Text>
+            )}
+          </View>
+        );
+      })}
+    </ScrollView>
+  );
+}
+
+const styles = StyleSheet.create({
+  wrap: { flex: 1, backgroundColor: COLORS.bg },
+  content: { padding: 16 },
+  headRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 14 },
+  backBtn: { paddingVertical: 6, paddingRight: 12 },
+  backText: { fontSize: 16, color: COLORS.brown, fontWeight: 'bold' },
+  title: { fontSize: 24, color: COLORS.brownDark, fontWeight: 'bold' },
+  card: {
+    backgroundColor: COLORS.card, borderRadius: 18, borderWidth: 1, borderColor: COLORS.border,
+    padding: 16, marginBottom: 12,
+  },
+  cardLocked: { opacity: 0.55 },
+  cardHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  levelName: { fontSize: 18, color: COLORS.brownDark, fontWeight: 'bold', flex: 1 },
+  currentBadge: { backgroundColor: COLORS.accent, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4 },
+  currentBadgeText: { color: '#FFFFFF', fontSize: 12, fontWeight: 'bold' },
+  topics: { fontSize: 14, color: COLORS.muted, marginTop: 6 },
+  barBg: { height: 10, backgroundColor: COLORS.accentSoft, borderRadius: 999, marginTop: 10, overflow: 'hidden' },
+  barFill: { height: 10, backgroundColor: COLORS.ok, borderRadius: 999 },
+  progText: { fontSize: 14, color: COLORS.text, marginTop: 8 },
+  studyBtn: {
+    backgroundColor: COLORS.brown, borderRadius: 14, paddingVertical: 11,
+    alignItems: 'center', marginTop: 12,
+  },
+  studyBtnText: { color: '#FFFFFF', fontSize: 16, fontWeight: 'bold' },
+  lockText: { fontSize: 14, color: COLORS.muted, marginTop: 10 },
+});

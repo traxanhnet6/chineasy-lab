@@ -2,6 +2,12 @@ import React, { useEffect, useState } from 'react';
 import { ScrollView, StatusBar, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import WordListScreen from './src/screens/WordListScreen';
 import FlashcardScreen from './src/screens/FlashcardScreen';
+import LearnHubScreen from './src/screens/LearnHubScreen';
+import PathScreen from './src/screens/PathScreen';
+import StoryScreen from './src/screens/StoryScreen';
+import BlocksScreen from './src/screens/BlocksScreen';
+import GameScreen from './src/screens/GameScreen';
+import ReviewScreen from './src/screens/ReviewScreen';
 import QuizScreen from './src/screens/QuizScreen';
 import ProgressScreen from './src/screens/ProgressScreen';
 import GuideScreen from './src/screens/GuideScreen';
@@ -9,8 +15,10 @@ import AccountScreen from './src/screens/AccountScreen';
 import {
   loadLearned, saveLearned, loadQuizStats, recordQuiz, loadPremiumDemo, savePremiumDemo,
   loadLang, saveLang, resetProgress,
+  loadSrs, saveSrs,
   loadAccounts, saveAccounts, loadSession, saveSession, deleteAccountData,
 } from './src/storage';
+import { dueWordIds, gradeSrs, todayStr } from './src/data/srs';
 import {
   validateRegistration, createAccountRecord, findAccount, verifyPassword, publicProfile,
 } from './src/data/accounts';
@@ -20,9 +28,11 @@ import { COLORS } from './src/theme';
 
 export default function App() {
   const [tab, setTab] = useState('words');
+  const [learnView, setLearnView] = useState(null); // null | 'path' | 'story' | 'blocks' | 'game' | 'review'
   const [lang, setLang] = useState(DEFAULT_LANG);
   const [learned, setLearned] = useState({});
   const [quizStats, setQuizStats] = useState({ plays: 0, correct: 0, total: 0, best: 0 });
+  const [srs, setSrs] = useState({});
   const [premiumDemo, setPremiumDemo] = useState(false);
   const [flashWords, setFlashWords] = useState(null);
   const [accounts, setAccounts] = useState([]);
@@ -34,6 +44,7 @@ export default function App() {
   const loadProgressFor = async (id) => {
     setLearned(await loadLearned(id));
     setQuizStats(await loadQuizStats(id));
+    setSrs(await loadSrs(id));
   };
 
   useEffect(() => {
@@ -77,6 +88,15 @@ export default function App() {
     const fresh = await resetProgress(accountId);
     setLearned(fresh.learned);
     setQuizStats(fresh.quizStats);
+    setSrs(fresh.srs || {});
+  };
+
+  // Chấm ôn lặp lại một từ: 'again' | 'hard' | 'easy' → cập nhật lịch + lưu theo tài khoản.
+  const handleGradeSrs = (wordId, grade) => {
+    const next = Object.assign({}, srs);
+    next[wordId] = gradeSrs(srs[wordId], grade, todayStr());
+    setSrs(next);
+    saveSrs(next, accountId);
   };
 
   // ---------- Tài khoản ----------
@@ -125,12 +145,14 @@ export default function App() {
 
   const tabs = [
     { id: 'words', name: t(lang, 'tabWords') },
+    { id: 'learn', name: t(lang, 'tabLearn') },
     { id: 'quiz', name: t(lang, 'tabQuiz') },
     { id: 'progress', name: t(lang, 'tabProgress') },
     { id: 'guide', name: t(lang, 'tabGuide') },
   ];
 
   const learnedCount = VOCAB.filter((w) => learned[w.id]).length;
+  const dueCount = dueWordIds(VOCAB, srs, todayStr()).length;
 
   return (
     <View style={styles.root}>
@@ -139,7 +161,7 @@ export default function App() {
         <View style={styles.headerRow}>
           <View style={styles.headerTitles}>
             <Text style={styles.appName}>Chineasy Lab</Text>
-            <Text style={styles.appSub}>{t(lang, 'subtitle')} · v1.11</Text>
+            <Text style={styles.appSub}>{t(lang, 'subtitle')} · v1.12</Text>
           </View>
           <TouchableOpacity style={styles.accountBtn} onPress={() => setShowAccount(true)}>
             <Text style={styles.accountBtnText}>
@@ -191,6 +213,30 @@ export default function App() {
             onToggleLearned={toggleLearned}
             onOpenFlashcards={setFlashWords}
           />
+        ) : tab === 'learn' ? (
+          learnView === 'path' ? (
+            <PathScreen
+              lang={lang}
+              learned={learned}
+              onOpenFlashcards={setFlashWords}
+              onBack={() => setLearnView(null)}
+            />
+          ) : learnView === 'story' ? (
+            <StoryScreen lang={lang} onBack={() => setLearnView(null)} />
+          ) : learnView === 'blocks' ? (
+            <BlocksScreen lang={lang} onBack={() => setLearnView(null)} />
+          ) : learnView === 'game' ? (
+            <GameScreen lang={lang} learned={learned} onBack={() => setLearnView(null)} />
+          ) : learnView === 'review' ? (
+            <ReviewScreen
+              lang={lang}
+              srs={srs}
+              onGrade={handleGradeSrs}
+              onBack={() => setLearnView(null)}
+            />
+          ) : (
+            <LearnHubScreen lang={lang} dueCount={dueCount} onOpen={setLearnView} />
+          )
         ) : tab === 'quiz' ? (
           <QuizScreen onFinish={handleQuizFinish} onReviewWords={setFlashWords} lang={lang} />
         ) : tab === 'guide' ? (

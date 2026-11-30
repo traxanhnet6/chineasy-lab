@@ -1,11 +1,24 @@
-# Chineasy Lab v1.11
+# Chineasy Lab v1.12
 
 Ứng dụng Android học tiếng Trung qua hình ảnh — React Native + Expo.
 **Đường học chính Việt → Trung dành cho người Việt** (có thêm tiếng Anh, Trung, Hàn, Nhật).
 Mã nguồn, hình minh họa và dữ liệu từ vựng đều tự làm, không dùng tài sản bản quyền của Chineasy.
 
-## Tính năng v1.11
+## Tính năng v1.12
 
+- **Tab "Học thêm" — 5 cách học kiểu Chineasy (nội dung tự soạn):**
+  - **Lộ trình theo cấp độ**: 6 cấp (mỗi cấp 2 nhóm, 20 từ), học đủ 80% cấp trước mới
+    mở cấp sau; thanh tiến độ từng cấp, chạm cấp đã mở để học thẻ của cấp đó.
+  - **Học qua câu chuyện**: 6 truyện ngắn tự soạn nối các từ đã học; đọc từng câu
+    (chữ Hán + Pinyin + bản dịch), nghe cả câu, chạm vào từng từ để nghe + xem nghĩa.
+  - **Gạch xây chữ**: 29 gạch thành phần/bộ thủ (女, 木, 口, 日...) kèm nghĩa và các từ
+    chứa gạch; 17 chữ ghép kèm ghi chú cách ghép (好 = 女+子, 明 = 日+月...); trò chơi
+    ghép chữ: cho các gạch, chọn chữ ghép đúng.
+  - **Trò chơi lật thẻ nhớ cặp**: lật tìm cặp thẻ chữ Hán + nghĩa giống nhau
+    (6 cặp = 12 thẻ), đếm số lần lật, ưu tiên từ đã học.
+  - **Ôn lặp lại (SRS)**: lịch lặp lại ngắt quãng kiểu SM-2 rút gọn — chấm
+    Quên / Nhớ khó / Dễ sau mỗi thẻ, ứng dụng hẹn ngày ôn lại ngay trước khi quên;
+    lịch ôn lưu riêng theo từng tài khoản.
 - **Tài khoản người dùng**: đăng ký / đăng nhập / đăng xuất / xóa tài khoản; mật khẩu lưu
   dạng băm SHA-256 kèm salt (không lưu chữ rõ); **tiến độ học lưu riêng theo từng tài khoản**
   trên máy; chưa đăng nhập thì học với tư cách khách.
@@ -40,11 +53,17 @@ Mã nguồn, hình minh họa và dữ liệu từ vựng đều tự làm, khô
 App.js                          Màn hình chính + thanh tab + trạng thái tài khoản
 src/data/vocab.js               Dữ liệu 120 từ + gợi nhớ + câu ví dụ + tìm kiếm/lọc
 src/data/quiz.js                Logic trắc nghiệm 4 lựa chọn + trộn thẻ + từ sai
+src/data/stories.js             6 truyện ngắn tự soạn nối các từ đã học
+src/data/blocks.js              29 gạch xây chữ (bộ thủ) + 17 chữ ghép + trò ghép chữ
+src/data/game.js                Trò chơi lật thẻ nhớ cặp
+src/data/path.js                Lộ trình 6 cấp độ, mở khóa theo tiến độ
+src/data/srs.js                 Ôn lặp lại ngắt quãng (SM-2 rút gọn)
 src/data/accounts.js            Logic tài khoản (băm SHA-256, kiểm tra đăng ký)
 src/i18n/                       5 thứ tiếng: giao diện + nghĩa + câu ví dụ + gợi nhớ
 src/components/Illustration.js  Minh họa vector tự vẽ (118 hình)
-src/screens/                    WordList / Flashcard / Quiz / Progress / Guide / Account
-src/storage.js                  Lưu tiến độ theo tài khoản + tài khoản/phiên (AsyncStorage)
+src/screens/                    WordList / Flashcard / LearnHub / Path / Story / Blocks /
+                                Game / Review / Quiz / Progress / Guide / Account
+src/storage.js                  Lưu tiến độ + lịch ôn theo tài khoản (AsyncStorage)
 src/speech.js                   Phát âm Expo Speech (zh-CN, thường + chậm)
 src/theme.js                    Bảng màu
 test/run-tests.mjs              Kiểm thử offline (node test/run-tests.mjs)
@@ -74,12 +93,14 @@ node test/run-tests.mjs
 Kiểm tra: đủ 120 từ/12 nhóm, không trùng id/chữ Hán, tìm kiếm đúng (kể cả gõ không dấu),
 lọc đã học/chưa học, trắc nghiệm đủ 4 đáp án + chấm điểm + danh sách từ sai, trộn thẻ,
 tài khoản (băm SHA-256 đúng vector chuẩn, đăng ký/đăng nhập, không lộ mật khẩu),
+truyện (mọi từ trong truyện tồn tại), gạch xây chữ + trò ghép chữ, trò lật thẻ,
+lộ trình 6 cấp phủ đủ 120 từ + mở khóa 80%, ôn lặp lại SRS (chấm Quên/Khó/Dễ, đến hạn),
 mọi từ có gợi nhớ + câu ví dụ song ngữ, mọi icon đều có hình, chuỗi giao diện đủ 5 tiếng.
 
 ## Lộ trình tiếp theo
 
 - Đồng bộ tài khoản qua máy chủ (cần tài khoản dịch vụ của chủ app) + bản cao cấp thật.
 - Luyện viết chữ Hán, thứ tự nét.
-- Cấp độ, học theo ngày, nhắc học, chuỗi ngày học, thống kê chi tiết.
+- Học theo ngày, nhắc học, chuỗi ngày học, thống kê chi tiết.
 - Bài nghe (nghe câu, chọn đáp án).
 - Gợi nhớ tượng hình cho tiếng Trung/Hàn/Nhật (hiện tạm hiện tiếng Việt).

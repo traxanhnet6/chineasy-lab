@@ -13,6 +13,7 @@ const KEY_PREMIUM = 'chineasylab.premiumDemo.v1';
 const KEY_LANG = 'chineasylab.lang.v1';
 const KEY_ACCOUNTS = 'chineasylab.accounts.v1';
 const KEY_SESSION = 'chineasylab.session.v1';
+const KEY_SRS = 'chineasylab.srs.v1';
 
 const EMPTY_QUIZ = { plays: 0, correct: 0, total: 0, best: 0 };
 
@@ -22,6 +23,10 @@ function learnedKey(accountId) {
 
 function quizKey(accountId) {
   return accountId ? KEY_QUIZ + '.' + accountId : KEY_QUIZ;
+}
+
+function srsKey(accountId) {
+  return accountId ? KEY_SRS + '.' + accountId : KEY_SRS;
 }
 
 // ---------- Tiến độ học (theo tài khoản) ----------
@@ -64,12 +69,33 @@ export async function recordQuiz(correct, total, accountId) {
   return s;
 }
 
-// Xóa tiến độ học + thống kê trắc nghiệm của tài khoản hiện tại (giữ lựa chọn ngôn ngữ).
+// Xóa tiến độ học + thống kê trắc nghiệm + lịch ôn lặp lại của tài khoản hiện tại
+// (giữ lựa chọn ngôn ngữ).
 export async function resetProgress(accountId) {
   try {
-    await AsyncStorage.multiRemove([learnedKey(accountId), quizKey(accountId)]);
+    await AsyncStorage.multiRemove([learnedKey(accountId), quizKey(accountId), srsKey(accountId)]);
   } catch (e) {}
-  return { learned: {}, quizStats: Object.assign({}, EMPTY_QUIZ) };
+  return { learned: {}, quizStats: Object.assign({}, EMPTY_QUIZ), srs: {} };
+}
+
+// ---------- Ôn lặp lại (SRS, theo tài khoản) ----------
+
+export async function loadSrs(accountId) {
+  try {
+    const raw = await AsyncStorage.getItem(srsKey(accountId));
+    const map = raw ? JSON.parse(raw) : {};
+    return map && typeof map === 'object' ? map : {};
+  } catch (e) {
+    return {};
+  }
+}
+
+export async function saveSrs(map, accountId) {
+  try {
+    await AsyncStorage.setItem(srsKey(accountId), JSON.stringify(map || {}));
+  } catch (e) {
+    // bỏ qua lỗi lưu — app vẫn chạy
+  }
 }
 
 // ---------- Cài đặt chung ----------
@@ -138,6 +164,6 @@ export async function saveSession(accountId) {
 // Xóa hẳn một tài khoản: bản ghi tài khoản + tiến độ riêng của tài khoản đó.
 export async function deleteAccountData(accountId) {
   try {
-    await AsyncStorage.multiRemove([learnedKey(accountId), quizKey(accountId)]);
+    await AsyncStorage.multiRemove([learnedKey(accountId), quizKey(accountId), srsKey(accountId)]);
   } catch (e) {}
 }

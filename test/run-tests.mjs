@@ -35,6 +35,11 @@ const i18n = await loadAsEsm('src/i18n/index.js', 'i18n.mjs', [
 ]);
 const quiz = await loadAsEsm('src/data/quiz.js', 'quiz.mjs');
 const accounts = await loadAsEsm('src/data/accounts.js', 'accounts.mjs');
+const stories = await loadAsEsm('src/data/stories.js', 'stories.mjs');
+const blocks = await loadAsEsm('src/data/blocks.js', 'blocks.mjs');
+const game = await loadAsEsm('src/data/game.js', 'game.mjs');
+const path = await loadAsEsm('src/data/path.js', 'path.mjs');
+const srs = await loadAsEsm('src/data/srs.js', 'srs.mjs');
 const { VOCAB, TOPICS, wordsByTopic, searchWords, filterByLearned } = vocab;
 
 check('đủ 120 từ', VOCAB.length === 120);
@@ -204,7 +209,16 @@ check(
     'displayName', 'usernamePlaceholder', 'passwordPlaceholder', 'displayNamePlaceholder',
     'guestMode', 'accountNote', 'memberSince', 'deleteAccount', 'deleteAccountTitle',
     'deleteAccountBody', 'deleteConfirm', 'errFillAll', 'errUsernameShort', 'errUsernameChars',
-    'errPasswordShort', 'errPasswordMismatch', 'errUsernameTaken', 'errWrongLogin'].every((k) =>
+    'errPasswordShort', 'errPasswordMismatch', 'errUsernameTaken', 'errWrongLogin',
+    'tabLearn', 'learnTitle', 'learnPath', 'learnPathDesc', 'learnStory', 'learnStoryDesc',
+    'learnBlocks', 'learnBlocksDesc', 'learnGame', 'learnGameDesc', 'learnReview', 'learnReviewDesc',
+    'dueBadge', 'pathTitle', 'levelLocked', 'levelDone', 'studyLevel', 'currentLevel',
+    'storyTitle', 'storyWords', 'sentenceCounter', 'storyTapWord', 'storyDone', 'readAgain',
+    'listenSentence', 'storyLevel', 'blocksTitle', 'blocksBrowse', 'blocksGame', 'blockWordsTitle',
+    'buildAsk', 'blockCorrect', 'blockWrong', 'blockScore', 'playBlockGame',
+    'gameTitle', 'gameIntro', 'flips', 'pairsDone', 'gameWin', 'playAgain', 'newGame',
+    'reviewTitle', 'dueLine', 'noDue', 'gradeAgain', 'gradeHard', 'gradeEasy', 'reviewDone',
+    'reviewAgain', 'tapToReveal', 'newWordTag', 'masteredLine'].every((k) =>
     LANGUAGES.every((l) => typeof t(l.code, k) === 'string' && t(l.code, k).length > 0))
 );
 check(
@@ -216,6 +230,110 @@ check(
   'tìm kiếm được bằng nghĩa tiếng Anh và tiếng Hàn',
   searchWords('cat').some((w) => w.id === 'mao') && searchWords('고양이').some((w) => w.id === 'mao')
 );
+
+// --- Học qua câu chuyện (mới v1.12) ---
+const vocabIds = new Set(VOCAB.map((w) => w.id));
+check('có ít nhất 5 truyện tự soạn', stories.STORIES.length >= 5);
+check('mỗi truyện có ít nhất 4 câu', stories.STORIES.every((s) => s.sentences.length >= 4));
+check(
+  'mọi câu đủ zh + pinyin + vi + en và wordIds đều tồn tại trong VOCAB',
+  stories.STORIES.every((s) => s.sentences.every((sn) =>
+    sn.zh && sn.pinyin && sn.vi && sn.en
+    && (sn.wordIds || []).every((id) => vocabIds.has(id))))
+);
+check(
+  'tiêu đề truyện đủ tiếng Việt + tiếng Anh, từ trong truyện không trùng',
+  stories.STORIES.every((s) => s.titleVi && s.titleEn
+    && new Set(stories.storyWordIds(s)).size === stories.storyWordIds(s).length)
+);
+check(
+  'sentenceText: en trả bản dịch Anh, tiếng khác trả bản dịch Việt',
+  stories.sentenceText(stories.STORIES[0].sentences[0], 'en') === stories.STORIES[0].sentences[0].en
+    && stories.sentenceText(stories.STORIES[0].sentences[0], 'vi') === stories.STORIES[0].sentences[0].vi
+);
+
+// --- Gạch xây chữ (mới v1.12) ---
+check('có ít nhất 20 gạch xây chữ', blocks.BLOCKS.length >= 20);
+check(
+  'mọi gạch đủ chữ + pinyin + nghĩa vi/en và wordIds đều tồn tại trong VOCAB',
+  blocks.BLOCKS.every((b) => b.char && b.pinyin && b.vi && b.en
+    && b.wordIds.every((id) => vocabIds.has(id)))
+);
+check(
+  'mọi chữ ghép: parts đều là gạch có thật, wordId tồn tại, có ghi chú vi/en',
+  blocks.COMPOUNDS.every((c) => vocabIds.has(c.wordId) && c.noteVi && c.noteEn
+    && c.parts.every((p) => blocks.blockById(p)))
+);
+const bq = blocks.makeBlockQuestion(blocks.COMPOUNDS[0], rand);
+check(
+  'câu ghép chữ có 4 lựa chọn, chứa đáp án đúng, không trùng id',
+  bq.options.length === 4 && bq.options.some((o) => o.id === bq.answerId)
+    && new Set(bq.options.map((o) => o.id)).size === 4
+);
+const bgame = blocks.makeBlockGame(8, rand);
+check('lượt ghép chữ 8 câu không trùng chữ ghép',
+  bgame.length === 8 && new Set(bgame.map((q) => q.compoundId)).size === 8);
+
+// --- Trò chơi lật thẻ nhớ cặp (mới v1.12) ---
+const deck = game.makeMemoryDeck(VOCAB, 6, rand);
+check('bộ thẻ 6 cặp = 12 thẻ, key không trùng',
+  deck.length === 12 && new Set(deck.map((c) => c.key)).size === 12);
+check(
+  'mỗi từ trong bộ thẻ có đúng 1 thẻ chữ Hán + 1 thẻ nghĩa',
+  [...new Set(deck.map((c) => c.wordId))].every((id) => {
+    const cs = deck.filter((c) => c.wordId === id);
+    return cs.length === 2 && cs.some((c) => c.kind === 'hanzi') && cs.some((c) => c.kind === 'meaning');
+  })
+);
+check('isPair: cùng từ khác loại = cặp, cùng thẻ = không phải cặp',
+  game.isPair(deck[0], deck.find((c) => c.wordId === deck[0].wordId && c.key !== deck[0].key)) === true
+    && game.isPair(deck[0], deck[0]) === false);
+check('countMatchedPairs đếm đúng số cặp đã khớp',
+  game.countMatchedPairs(deck, deck.slice(0, 4).map((c) => c.key)) >= 0
+    && game.countMatchedPairs(deck, deck.map((c) => c.key)) === 6
+    && game.countMatchedPairs(deck, []) === 0);
+
+// --- Lộ trình theo cấp độ (mới v1.12) ---
+check('lộ trình có 6 cấp', path.LEVELS.length === 6);
+const pathWordIds = path.LEVELS.flatMap((lv) => path.levelWords(lv, VOCAB).map((w) => w.id));
+check('6 cấp phủ đủ 120 từ, mỗi từ đúng 1 lần',
+  pathWordIds.length === 120 && new Set(pathWordIds).size === 120);
+check('cấp 1 luôn mở, cấp 2 khóa khi chưa học gì',
+  path.isLevelUnlocked(0, VOCAB, {}) === true && path.isLevelUnlocked(1, VOCAB, {}) === false);
+const lv1Words = path.levelWords(path.LEVELS[0], VOCAB);
+const learned16 = {};
+lv1Words.slice(0, 16).forEach((w) => { learned16[w.id] = true; });
+check('học đủ 80% cấp 1 (16/20) thì cấp 2 mở khóa',
+  path.isLevelUnlocked(1, VOCAB, learned16) === true
+    && path.levelProgress(path.LEVELS[0], VOCAB, learned16).ratio === 0.8);
+check('cấp hiện tại khi chưa học gì là cấp 1', path.currentLevelIndex(VOCAB, {}) === 0);
+check('tên 6 cấp đủ cả 5 tiếng',
+  path.LEVELS.every((lv) => LANGUAGES.every((l) => path.levelName(lv.id, l.code).length > 0)));
+
+// --- Ôn lặp lại SRS (mới v1.12) ---
+const TODAY = '2026-11-30';
+check('addDays cộng đúng qua tháng', srs.addDays('2026-11-30', 1) === '2026-12-01'
+  && srs.addDays(TODAY, 0) === TODAY);
+const stAgain = srs.gradeSrs(null, 'again', TODAY);
+check('chấm Quên: reps=0, đến hạn hôm nay, lapses=1',
+  stAgain.reps === 0 && stAgain.due === TODAY && stAgain.lapses === 1);
+const stEasy1 = srs.gradeSrs(null, 'easy', TODAY);
+check('chấm Dễ lần đầu: interval 1 ngày', stEasy1.interval === 1 && stEasy1.due === '2026-12-01');
+const stEasy2 = srs.gradeSrs(stEasy1, 'easy', '2026-12-01');
+check('chấm Dễ lần 2: interval 3 ngày', stEasy2.interval === 3 && stEasy2.due === '2026-12-04');
+const stEasy3 = srs.gradeSrs(stEasy2, 'easy', '2026-12-04');
+check('chấm Dễ lần 3: interval nhân hệ số dễ (> 3)', stEasy3.interval > 3 && stEasy3.reps === 3);
+const stHard = srs.gradeSrs(stEasy2, 'hard', '2026-12-04');
+check('chấm Nhớ khó: interval tăng chậm hơn Dễ', stHard.interval === 4 && stHard.interval < stEasy3.interval);
+const srsMap = {
+  mao: { reps: 2, interval: 3, ease: 2.5, due: '2026-11-29', lapses: 0 },
+  gou: { reps: 2, interval: 3, ease: 2.5, due: '2026-12-05', lapses: 0 },
+};
+const dueIds = srs.dueWordIds(VOCAB, srsMap, TODAY);
+check('đến hạn gồm từ mới + từ quá hạn, loại từ hẹn tương lai',
+  dueIds.includes('mao') && !dueIds.includes('gou') && dueIds.length === 119);
+const stats = srs.srsStats(VOCAB, srsMap, TODAY);
+check('thống kê SRS đúng', stats.due === 119 && stats.inReview === 2 && stats.mastered === 0 && stats.total === 120);
 
 console.log(`\nKết quả: ${pass} PASS / ${fail} FAIL`);
 process.exit(fail > 0 ? 1 : 0);
