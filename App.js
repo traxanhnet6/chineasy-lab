@@ -108,6 +108,7 @@ import { recordSpeakingAttempt } from './src/data/speakstats';
 import { weekScore } from './src/data/weekly';
 import { currentStreak, activityTotals } from './src/data/activity';
 import { checkForUpdate, downloadAndApplyUpdate } from './src/updates';
+import { APP_VERSION } from './src/version';
 import { setSoundEnabled, playCorrect, playWrong } from './src/sound';
 import {
   validateRegistration, createAccountRecord, findAccount, verifyPassword, publicProfile,
@@ -263,7 +264,7 @@ export default function App() {
     }
     setSyncStatus('busy');
     const localExport = buildExport({
-      appVersion: '1.25.0',
+      appVersion: APP_VERSION,
       account: account ? { username: account.username, displayName: account.displayName } : null,
       lang,
       script,

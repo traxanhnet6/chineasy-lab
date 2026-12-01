@@ -355,3 +355,10 @@ mọi từ có gợi nhớ + câu ví dụ song ngữ, mọi icon đều có hì
 - Học theo ngày, nhắc học, chuỗi ngày học, thống kê chi tiết.
 - Bài nghe (nghe câu, chọn đáp án).
 - Gợi nhớ tượng hình cho tiếng Trung/Hàn/Nhật (hiện tạm hiện tiếng Việt).
+
+## Tự cập nhật qua app (OTA — EAS Update)
+
+- Cấu hình: `app.json` → `updates.url = https://u.expo.dev/<projectId>`, `runtimeVersion.policy = "appVersion"`; `eas.json` gắn channel `preview` (APK) / `production` (AAB).
+- Trong app: tab **Tiến độ** → thẻ **Tự cập nhật** (ngay dưới Cài đặt) hiện phiên bản hiện tại + kênh/runtime; bấm **Kiểm tra cập nhật** để tải và áp dụng bản mới. Mở app cũng tự kiểm tra một lần.
+- Phát hành bản OTA: push `main` sẽ chạy workflow `.eas/workflows/publish-update.yml` (channel `preview`); hoặc chạy tay `eas update --channel preview`.
+- Giới hạn: OTA chỉ đổi nội dung/giao diện (JS) cho APK có **cùng runtimeVersion** (tức cùng số `version`). Đổi thư viện gốc (native) hoặc đổi số phiên bản thì phải dựng + cài APK mới. Muốn bản sửa JS tới được máy đã cài thì giữ nguyên `version` và chỉ publish EAS Update.

@@ -1,0 +1,10 @@
+name: Publish OTA update (preview)
+on:
+  push:
+    branches: [main]
+jobs:
+  update:
+    type: update
+    params:
+      channel: preview
+      message: "OTA update (preview)"

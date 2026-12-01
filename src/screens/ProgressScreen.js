@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Alert, ScrollView, Share, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { TOPICS, VOCAB, wordsByTopic } from '../data/vocab';
 import { answerStats, weakestWords } from '../data/mistakes';
@@ -8,7 +8,8 @@ import { REMINDER_HOURS } from '../data/reminder';
 import { habitualHour, smartReminderTime } from '../data/smarthour';
 import { todayStr } from '../data/srs';
 import { buildExport, serializeExport, exportSummary, exportFileName } from '../data/export';
-import { checkForUpdate, downloadAndApplyUpdate } from '../updates';
+import { checkForUpdate, downloadAndApplyUpdate, getUpdateInfo } from '../updates';
+import { APP_VERSION } from '../version';
 import { COLORS } from '../theme';
 import { t, topicName, meaningOf, LANGUAGES } from '../i18n';
 import { displayHanzi, SCRIPT_OPTIONS } from '../data/script';
@@ -42,6 +43,15 @@ export default function ProgressScreen({
   };
   const [updateMsg, setUpdateMsg] = useState('');
   const [updateBusy, setUpdateBusy] = useState(false);
+  const [updateInfo, setUpdateInfo] = useState(null);
+
+  useEffect(() => {
+    let alive = true;
+    getUpdateInfo()
+      .then((info) => { if (alive) setUpdateInfo(info); })
+      .catch(() => {});
+    return () => { alive = false; };
+  }, []);
 
   const learnedCount = VOCAB.filter((w) => learned[w.id]).length;
   const pct = Math.round((learnedCount / VOCAB.length) * 100);
@@ -75,14 +85,20 @@ export default function ProgressScreen({
   const handleCheckUpdate = async () => {
     if (updateBusy) return;
     setUpdateBusy(true);
-    setUpdateMsg('');
+    setUpdateMsg(t(lang, 'updateChecking'));
     const res = await checkForUpdate();
     if (res.ok && res.available) {
       setUpdateMsg(t(lang, 'updateAvailable'));
       const applied = await downloadAndApplyUpdate();
       if (!applied.applied) setUpdateMsg(t(lang, 'updateApplying'));
-    } else {
+    } else if (res.ok) {
       setUpdateMsg(t(lang, 'updateNone'));
+    } else if (res.reason === 'disabled') {
+      setUpdateMsg(t(lang, 'updateDisabled'));
+    } else if (res.reason === 'unavailable') {
+      setUpdateMsg(t(lang, 'updateUnavailable'));
+    } else {
+      setUpdateMsg(t(lang, 'updateError'));
     }
     setUpdateBusy(false);
   };
@@ -98,7 +114,7 @@ export default function ProgressScreen({
   // Xuất tiến độ: gom toàn bộ tiến độ của tài khoản hiện tại thành JSON rồi chia sẻ.
   const handleExport = async () => {
     const exportObj = buildExport({
-      appVersion: '1.25.0',
+      appVersion: APP_VERSION,
       account: account ? { username: account.username, displayName: account.displayName } : null,
       lang,
       script,
@@ -173,6 +189,24 @@ export default function ProgressScreen({
             </TouchableOpacity>
           ))}
         </View>
+      </View>
+
+      <View style={styles.card}>
+        <Text style={styles.title}>{t(lang, 'updateTitle')}</Text>
+        <Text style={styles.line}>{t(lang, 'updateVersionLine', { version: APP_VERSION })}</Text>
+        {updateInfo && (updateInfo.channel || updateInfo.runtimeVersion) ? (
+          <Text style={styles.line}>
+            {t(lang, 'updateChannelLine', {
+              channel: updateInfo.channel || '—',
+              runtime: updateInfo.runtimeVersion || '—',
+            })}
+          </Text>
+        ) : null}
+        <TouchableOpacity style={styles.updateBtn} onPress={handleCheckUpdate} disabled={updateBusy}>
+          <Text style={styles.updateBtnText}>{'🔄 ' + (updateBusy ? t(lang, 'updateChecking') : t(lang, 'updateCheck'))}</Text>
+        </TouchableOpacity>
+        {updateMsg ? <Text style={styles.line}>{updateMsg}</Text> : null}
+        <Text style={styles.note}>{t(lang, 'updateNote')}</Text>
       </View>
 
       <View style={styles.card}>
@@ -279,15 +313,6 @@ export default function ProgressScreen({
         >
           <Text style={styles.premiumBtnText}>{soundOn ? t(lang, 'soundOff') : t(lang, 'soundOn')}</Text>
         </TouchableOpacity>
-      </View>
-
-      <View style={styles.card}>
-        <Text style={styles.title}>{t(lang, 'updateTitle')}</Text>
-        <TouchableOpacity style={styles.updateBtn} onPress={handleCheckUpdate} disabled={updateBusy}>
-          <Text style={styles.updateBtnText}>{'🔄 ' + t(lang, 'updateCheck')}</Text>
-        </TouchableOpacity>
-        {updateMsg ? <Text style={styles.line}>{updateMsg}</Text> : null}
-        <Text style={styles.note}>{t(lang, 'updateNote')}</Text>
       </View>
 
       <View style={styles.card}>

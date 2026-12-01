@@ -1797,5 +1797,30 @@ check('chuỗi giao diện v1.24 đủ 5 tiếng + Hướng dẫn 19 đủ 5 ti�
     && i18n.guideSections(l).some((sec) => sec && typeof sec.title === 'string' && sec.title.startsWith('19.')))
   && ['tutor', 'importcards', 'worksheet', 'lifegame', 'longstory', 'comic', 'startpath'].every((v) => !premium.PREMIUM_FEATURES.includes(v)));
 
+// --- Tự cập nhật OTA v1.27: version khớp app.json, updates.js an toàn ngoài thiết bị, chuỗi 5 tiếng ---
+const versionMod = await loadAsEsm('src/version.js', 'version.mjs');
+const updatesMod = await loadAsEsm('src/updates.js', 'updates.mjs', [
+  ["from './version'", "from './version.mjs'"],
+]);
+check('tự cập nhật v1.27: APP_VERSION khớp version trong app.json + package.json', (() => {
+  const appJson = JSON.parse(readFileSync(join(root, 'app.json'), 'utf8'));
+  const pkgJson = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
+  return versionMod.APP_VERSION === appJson.expo.version
+    && versionMod.APP_VERSION === pkgJson.version
+    && appJson.expo.updates.url === 'https://u.expo.dev/' + appJson.expo.extra.eas.projectId
+    && appJson.expo.runtimeVersion.policy === 'appVersion';
+})());
+check('tự cập nhật v1.27: ngoài thiết bị (node) checkForUpdate trả unavailable, không ném lỗi', await (async () => {
+  const res = await updatesMod.checkForUpdate();
+  const info = await updatesMod.getUpdateInfo();
+  return res.ok === false && res.reason === 'unavailable'
+    && info.version === versionMod.APP_VERSION && info.available === false;
+})());
+check('tự cập nhật v1.27: chuỗi trạng thái cập nhật đủ 5 tiếng',
+  ['vi', 'en', 'zh', 'ko', 'ja'].every((l) => [
+    'updateTitle', 'updateCheck', 'updateAvailable', 'updateNone', 'updateApplying', 'updateNote',
+    'updateVersionLine', 'updateChannelLine', 'updateChecking', 'updateDisabled', 'updateUnavailable', 'updateError',
+  ].every((k) => typeof i18n.t(l, k) === 'string' && i18n.t(l, k).length > 0)));
+
 console.log(`\nKết quả: ${pass} PASS / ${fail} FAIL`);
 if (fail > 0) process.exit(1);
