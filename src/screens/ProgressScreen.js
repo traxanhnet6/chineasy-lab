@@ -9,6 +9,7 @@ import { habitualHour, smartReminderTime } from '../data/smarthour';
 import { todayStr } from '../data/srs';
 import { buildExport, serializeExport, exportSummary, exportFileName } from '../data/export';
 import { checkForUpdate, downloadAndApplyUpdate, getUpdateInfo } from '../updates';
+import { loadBootLog, loadCrashLog, clearLogs } from '../bootlog';
 import { APP_VERSION } from '../version';
 import { COLORS } from '../theme';
 import { t, topicName, meaningOf, LANGUAGES } from '../i18n';
@@ -20,6 +21,41 @@ const BADGE_KEY = {
   streak7: 'badgeStreak7', streak30: 'badgeStreak30', answers100: 'badgeAnswers100',
   accuracy90: 'badgeAccuracy90', goal7: 'badgeGoal7', sessions10: 'badgeSessions10',
 };
+
+// Nhật ký khởi động (v1.29): hiện mốc khởi động + lỗi gần nhất để chụp màn hình gửi hỗ trợ.
+function BootLogCard({ lang }) {
+  const [boot, setBoot] = useState([]);
+  const [crash, setCrash] = useState([]);
+  const reload = () => {
+    loadBootLog().then(setBoot).catch(() => {});
+    loadCrashLog().then(setCrash).catch(() => {});
+  };
+  useEffect(reload, []);
+  const lastBoot = boot.slice(-8);
+  const lastCrash = crash.slice(-5);
+  return (
+    <View style={styles.card}>
+      <Text style={styles.cardTitle}>{t(lang, 'bootLogTitle')}</Text>
+      <Text style={styles.note}>{t(lang, 'bootLogHint')}</Text>
+      {lastBoot.map((line, i) => (
+        <Text key={'b' + i} style={styles.logLine}>{line}</Text>
+      ))}
+      {lastCrash.length ? <Text style={styles.cardTitle}>{t(lang, 'crashLogTitle')}</Text> : null}
+      {lastCrash.map((line, i) => (
+        <Text key={'c' + i} style={styles.logLine}>{line}</Text>
+      ))}
+      <TouchableOpacity style={styles.updateBtn} onPress={reload}>
+        <Text style={styles.updateBtnText}>{t(lang, 'bootLogReload')}</Text>
+      </TouchableOpacity>
+      <TouchableOpacity
+        style={styles.updateBtn}
+        onPress={() => { clearLogs().then(reload).catch(() => {}); }}
+      >
+        <Text style={styles.updateBtnText}>{t(lang, 'bootLogClear')}</Text>
+      </TouchableOpacity>
+    </View>
+  );
+}
 
 // Màn hình Tiến độ: tổng quan + thống kê chi tiết (độ chính xác, từ hay sai, 7 ngày,
 // huy hiệu) + mục tiêu ngày + nhắc học hằng ngày + nút Tự cập nhật (OTA).
@@ -423,6 +459,8 @@ export default function ProgressScreen({
         <Text style={styles.note}>{t(lang, 'syncSqlHint')}</Text>
       </View>
 
+      <BootLogCard lang={lang} />
+
       <TouchableOpacity style={styles.resetBtn} onPress={confirmReset}>
         <Text style={styles.resetText}>{t(lang, 'resetProgress')}</Text>
       </TouchableOpacity>
@@ -466,6 +504,7 @@ const styles = StyleSheet.create({
   rowVal: { fontSize: 15, color: COLORS.brown, fontWeight: 'bold' },
   line: { fontSize: 15, color: COLORS.text, paddingVertical: 3 },
   note: { fontSize: 13, color: COLORS.muted, marginTop: 8, lineHeight: 19 },
+  logLine: { fontSize: 11, color: COLORS.text, marginTop: 4, lineHeight: 15 },
   premiumBtn: {
     backgroundColor: COLORS.accent, borderRadius: 14, paddingVertical: 11,
     alignItems: 'center', marginTop: 10,

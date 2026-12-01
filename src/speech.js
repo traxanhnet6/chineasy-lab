@@ -1,7 +1,19 @@
-import * as Speech from 'expo-speech';
+// Đọc chữ Hán bằng giọng máy (expo-speech).
+// v1.29: nạp lười trong từng hàm — không import tĩnh ở đường khởi động,
+// thiết bị thiếu module/giọng zh-CN thì bỏ qua lặng lẽ.
+function loadSpeech() {
+  try {
+    // eslint-disable-next-line global-require
+    return require('expo-speech');
+  } catch (e) {
+    return null;
+  }
+}
 
 export function speakHanzi(hanzi) {
   try {
+    const Speech = loadSpeech();
+    if (!Speech) return;
     Speech.stop();
     Speech.speak(hanzi, { language: 'zh-CN', rate: 0.85 });
   } catch (e) {
@@ -12,6 +24,8 @@ export function speakHanzi(hanzi) {
 // Nghe chậm để nghe rõ từng âm (tốc độ 0.5).
 export function speakSlow(hanzi) {
   try {
+    const Speech = loadSpeech();
+    if (!Speech) return;
     Speech.stop();
     Speech.speak(hanzi, { language: 'zh-CN', rate: 0.5 });
   } catch (e) {
@@ -23,6 +37,8 @@ export function speakSlow(hanzi) {
 // hanzi là chữ Hán của từ (mỗi chữ thường là một âm tiết).
 export function speakSyllables(hanzi) {
   try {
+    const Speech = loadSpeech();
+    if (!Speech) return;
     Speech.stop();
     const chars = Array.from(String(hanzi || ''));
     chars.forEach((ch, i) => {

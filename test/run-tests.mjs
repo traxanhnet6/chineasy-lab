@@ -1822,5 +1822,31 @@ check('tự cập nhật v1.27: chuỗi trạng thái cập nhật đủ 5 tiế
     'updateVersionLine', 'updateChannelLine', 'updateChecking', 'updateDisabled', 'updateUnavailable', 'updateError',
   ].every((k) => typeof i18n.t(l, k) === 'string' && i18n.t(l, k).length > 0)));
 
+// --- Nhật ký khởi động v1.29 (điều tra crash mở app lần 3) ---
+const bootlogMod = await loadAsEsm('src/bootlog.js', 'bootlog.mjs');
+check('nhật ký khởi động v1.29: appendEntry giữ tối đa 60 dòng cuối', (() => {
+  let list = [];
+  for (let i = 0; i < 70; i++) list = bootlogMod.appendEntry(list, 'e' + i);
+  return list.length === 60 && list[0] === 'e10' && list[59] === 'e69'
+    && bootlogMod.appendEntry(null, 'x').length === 1;
+})());
+check('nhật ký khởi động v1.29: formatEntry + ghi/đọc/xóa an toàn ngoài thiết bị', await (async () => {
+  bootlogMod.bootCheckpoint('test-boot');
+  bootlogMod.logCrash('test-crash', new Error('loi thu'));
+  await new Promise((r) => setTimeout(r, 30));
+  const boot = await bootlogMod.loadBootLog();
+  const crash = await bootlogMod.loadCrashLog();
+  const ok = bootlogMod.formatEntry('boot', 'abc', 'T') === 'T [boot] abc'
+    && boot.some((l) => l.includes('[boot] test-boot'))
+    && crash.some((l) => l.includes('[test-crash] loi thu'));
+  await bootlogMod.clearLogs();
+  const after = await bootlogMod.loadBootLog();
+  return ok && after.length === 0;
+})());
+check('nhật ký khởi động v1.29: chuỗi nhật ký đủ 5 tiếng',
+  ['vi', 'en', 'zh', 'ko', 'ja'].every((l) => [
+    'bootLogTitle', 'bootLogHint', 'crashLogTitle', 'bootLogReload', 'bootLogClear',
+  ].every((k) => typeof i18n.t(l, k) === 'string' && i18n.t(l, k).length > 0)));
+
 console.log(`\nKết quả: ${pass} PASS / ${fail} FAIL`);
 if (fail > 0) process.exit(1);

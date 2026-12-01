@@ -1,70 +1,96 @@
 import React, { useEffect, useState } from 'react';
 import { Alert, StatusBar, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import WordListScreen from './src/screens/WordListScreen';
-import FlashcardScreen from './src/screens/FlashcardScreen';
-import LearnHubScreen from './src/screens/LearnHubScreen';
-import PathScreen from './src/screens/PathScreen';
-import StoryScreen from './src/screens/StoryScreen';
-import StoryBuilderScreen from './src/screens/StoryBuilderScreen';
-import CharCardScreen from './src/screens/CharCardScreen';
-import FlowScreen from './src/screens/FlowScreen';
-import BlocksScreen from './src/screens/BlocksScreen';
-import GameScreen from './src/screens/GameScreen';
-import ReviewScreen from './src/screens/ReviewScreen';
-import StrokeScreen from './src/screens/StrokeScreen';
-import SpeedScreen from './src/screens/SpeedScreen';
-import ListenScreen from './src/screens/ListenScreen';
-import ExamScreen from './src/screens/ExamScreen';
-import GrammarScreen from './src/screens/GrammarScreen';
-import ToneScreen from './src/screens/ToneScreen';
-import TextDeckScreen from './src/screens/TextDeckScreen';
-import HskScreen from './src/screens/HskScreen';
-import LessonScreen from './src/screens/LessonScreen';
-import SpeakScreen from './src/screens/SpeakScreen';
-import TypingScreen from './src/screens/TypingScreen';
-import SmartReviewScreen from './src/screens/SmartReviewScreen';
-import WeeklyScreen from './src/screens/WeeklyScreen';
-import HandwriteScreen from './src/screens/HandwriteScreen';
-import DialogScreen from './src/screens/DialogScreen';
-import SongScreen from './src/screens/SongScreen';
-import NotebookScreen from './src/screens/NotebookScreen';
-import QuickScreen from './src/screens/QuickScreen';
-import DuelScreen from './src/screens/DuelScreen';
-import LevelTestScreen from './src/screens/LevelTestScreen';
-import PinyinScreen from './src/screens/PinyinScreen';
-import PlacementScreen from './src/screens/PlacementScreen';
-import CultureScreen from './src/screens/CultureScreen';
-import AnkiScreen from './src/screens/AnkiScreen';
-import FilmScreen from './src/screens/FilmScreen';
-import VideoScreen from './src/screens/VideoScreen';
-import DictationScreen from './src/screens/DictationScreen';
-import SentenceScreen from './src/screens/SentenceScreen';
-import DictionaryScreen from './src/screens/DictionaryScreen';
-import RadicalScreen from './src/screens/RadicalScreen';
-import ReportScreen from './src/screens/ReportScreen';
-import KidsScreen from './src/screens/KidsScreen';
-import ConfusableScreen from './src/screens/ConfusableScreen';
-import LongDictScreen from './src/screens/LongDictScreen';
-import NewsScreen from './src/screens/NewsScreen';
-import GrammarNoteScreen from './src/screens/GrammarNoteScreen';
-import SentenceRaceScreen from './src/screens/SentenceRaceScreen';
-import WritingScreen from './src/screens/WritingScreen';
-import WeeklyTestScreen from './src/screens/WeeklyTestScreen';
-import NbFlashScreen from './src/screens/NbFlashScreen';
-import TutorScreen from './src/screens/TutorScreen';
-import ImportScreen from './src/screens/ImportScreen';
-import WorksheetScreen from './src/screens/WorksheetScreen';
-import LifeGameScreen from './src/screens/LifeGameScreen';
-import LongStoryScreen from './src/screens/LongStoryScreen';
-import ComicScreen from './src/screens/ComicScreen';
-import StartPathScreen from './src/screens/StartPathScreen';
-import SpeakStatsScreen from './src/screens/SpeakStatsScreen';
-import FamilyScreen from './src/screens/FamilyScreen';
-import PremiumScreen from './src/screens/PremiumScreen';
-import QuizScreen from './src/screens/QuizScreen';
-import ProgressScreen from './src/screens/ProgressScreen';
-import GuideScreen from './src/screens/GuideScreen';
-import AccountScreen from './src/screens/AccountScreen';
+import ErrorBoundary from './src/components/ErrorBoundary';
+import { bootCheckpoint, logCrash } from './src/bootlog';
+
+// v1.29 (điều tra crash mở app lần 3): mọi màn hình trừ màn đầu tiên đều nạp lười —
+// require() chỉ chạy khi màn hình được mở lần đầu, nên lỗi ở tầng module của một
+// màn hình phụ không còn làm sập lúc mở app, và đường khởi động nhẹ nhất có thể.
+function lazyScreen(loader) {
+  let Comp = null;
+  return function LazyScreen(props) {
+    if (!Comp) Comp = loader();
+    return React.createElement(Comp, props);
+  };
+}
+const FlashcardScreen = lazyScreen(() => require('./src/screens/FlashcardScreen').default);
+const LearnHubScreen = lazyScreen(() => require('./src/screens/LearnHubScreen').default);
+const PathScreen = lazyScreen(() => require('./src/screens/PathScreen').default);
+const StoryScreen = lazyScreen(() => require('./src/screens/StoryScreen').default);
+const StoryBuilderScreen = lazyScreen(() => require('./src/screens/StoryBuilderScreen').default);
+const CharCardScreen = lazyScreen(() => require('./src/screens/CharCardScreen').default);
+const FlowScreen = lazyScreen(() => require('./src/screens/FlowScreen').default);
+const BlocksScreen = lazyScreen(() => require('./src/screens/BlocksScreen').default);
+const GameScreen = lazyScreen(() => require('./src/screens/GameScreen').default);
+const ReviewScreen = lazyScreen(() => require('./src/screens/ReviewScreen').default);
+const StrokeScreen = lazyScreen(() => require('./src/screens/StrokeScreen').default);
+const SpeedScreen = lazyScreen(() => require('./src/screens/SpeedScreen').default);
+const ListenScreen = lazyScreen(() => require('./src/screens/ListenScreen').default);
+const ExamScreen = lazyScreen(() => require('./src/screens/ExamScreen').default);
+const GrammarScreen = lazyScreen(() => require('./src/screens/GrammarScreen').default);
+const ToneScreen = lazyScreen(() => require('./src/screens/ToneScreen').default);
+const TextDeckScreen = lazyScreen(() => require('./src/screens/TextDeckScreen').default);
+const HskScreen = lazyScreen(() => require('./src/screens/HskScreen').default);
+const LessonScreen = lazyScreen(() => require('./src/screens/LessonScreen').default);
+const SpeakScreen = lazyScreen(() => require('./src/screens/SpeakScreen').default);
+const TypingScreen = lazyScreen(() => require('./src/screens/TypingScreen').default);
+const SmartReviewScreen = lazyScreen(() => require('./src/screens/SmartReviewScreen').default);
+const WeeklyScreen = lazyScreen(() => require('./src/screens/WeeklyScreen').default);
+const HandwriteScreen = lazyScreen(() => require('./src/screens/HandwriteScreen').default);
+const DialogScreen = lazyScreen(() => require('./src/screens/DialogScreen').default);
+const SongScreen = lazyScreen(() => require('./src/screens/SongScreen').default);
+const NotebookScreen = lazyScreen(() => require('./src/screens/NotebookScreen').default);
+const QuickScreen = lazyScreen(() => require('./src/screens/QuickScreen').default);
+const DuelScreen = lazyScreen(() => require('./src/screens/DuelScreen').default);
+const LevelTestScreen = lazyScreen(() => require('./src/screens/LevelTestScreen').default);
+const PinyinScreen = lazyScreen(() => require('./src/screens/PinyinScreen').default);
+const PlacementScreen = lazyScreen(() => require('./src/screens/PlacementScreen').default);
+const CultureScreen = lazyScreen(() => require('./src/screens/CultureScreen').default);
+const AnkiScreen = lazyScreen(() => require('./src/screens/AnkiScreen').default);
+const FilmScreen = lazyScreen(() => require('./src/screens/FilmScreen').default);
+const VideoScreen = lazyScreen(() => require('./src/screens/VideoScreen').default);
+const DictationScreen = lazyScreen(() => require('./src/screens/DictationScreen').default);
+const SentenceScreen = lazyScreen(() => require('./src/screens/SentenceScreen').default);
+const DictionaryScreen = lazyScreen(() => require('./src/screens/DictionaryScreen').default);
+const RadicalScreen = lazyScreen(() => require('./src/screens/RadicalScreen').default);
+const ReportScreen = lazyScreen(() => require('./src/screens/ReportScreen').default);
+const KidsScreen = lazyScreen(() => require('./src/screens/KidsScreen').default);
+const ConfusableScreen = lazyScreen(() => require('./src/screens/ConfusableScreen').default);
+const LongDictScreen = lazyScreen(() => require('./src/screens/LongDictScreen').default);
+const NewsScreen = lazyScreen(() => require('./src/screens/NewsScreen').default);
+const GrammarNoteScreen = lazyScreen(() => require('./src/screens/GrammarNoteScreen').default);
+const SentenceRaceScreen = lazyScreen(() => require('./src/screens/SentenceRaceScreen').default);
+const WritingScreen = lazyScreen(() => require('./src/screens/WritingScreen').default);
+const WeeklyTestScreen = lazyScreen(() => require('./src/screens/WeeklyTestScreen').default);
+const NbFlashScreen = lazyScreen(() => require('./src/screens/NbFlashScreen').default);
+const TutorScreen = lazyScreen(() => require('./src/screens/TutorScreen').default);
+const ImportScreen = lazyScreen(() => require('./src/screens/ImportScreen').default);
+const WorksheetScreen = lazyScreen(() => require('./src/screens/WorksheetScreen').default);
+const LifeGameScreen = lazyScreen(() => require('./src/screens/LifeGameScreen').default);
+const LongStoryScreen = lazyScreen(() => require('./src/screens/LongStoryScreen').default);
+const ComicScreen = lazyScreen(() => require('./src/screens/ComicScreen').default);
+const StartPathScreen = lazyScreen(() => require('./src/screens/StartPathScreen').default);
+const SpeakStatsScreen = lazyScreen(() => require('./src/screens/SpeakStatsScreen').default);
+const FamilyScreen = lazyScreen(() => require('./src/screens/FamilyScreen').default);
+const PremiumScreen = lazyScreen(() => require('./src/screens/PremiumScreen').default);
+const QuizScreen = lazyScreen(() => require('./src/screens/QuizScreen').default);
+const ProgressScreen = lazyScreen(() => require('./src/screens/ProgressScreen').default);
+const GuideScreen = lazyScreen(() => require('./src/screens/GuideScreen').default);
+const AccountScreen = lazyScreen(() => require('./src/screens/AccountScreen').default);
+
+// Nhật ký khởi động v1.29: mốc đầu tiên + bắt lỗi JS toàn cục để lần sau có log.
+bootCheckpoint('app-module-loaded');
+try {
+  const ErrorUtils = global.ErrorUtils;
+  if (ErrorUtils && ErrorUtils.setGlobalHandler) {
+    const prevHandler = ErrorUtils.getGlobalHandler && ErrorUtils.getGlobalHandler();
+    ErrorUtils.setGlobalHandler((error, isFatal) => {
+      logCrash(isFatal ? 'js-fatal' : 'js-error', error);
+      if (prevHandler) prevHandler(error, isFatal);
+    });
+  }
+} catch (e) {}
 import {
   loadLearned, saveLearned, loadQuizStats, recordQuiz,
   loadLang, saveLang, resetProgress,
@@ -181,6 +207,7 @@ export default function App() {
   };
 
   useEffect(() => {
+    bootCheckpoint('app-mounted');
     (async () => {
      try {
       const saved = await loadLang();
@@ -214,11 +241,13 @@ export default function App() {
         if (!savedSync.deviceId) savedSync.deviceId = makeDeviceId();
         setSyncConfig(Object.assign(defaultSyncConfig(), savedSync));
       }
+      bootCheckpoint('storage-loaded');
       // Tự cập nhật OTA: kiểm tra bản mới khi mở app, có thì tải + áp dụng (không cần cài lại APK).
       checkForUpdate().then((res) => {
         if (res.ok && res.available) downloadAndApplyUpdate();
       }).catch(() => {});
      } catch (e) {
+      logCrash('boot-load', e);
       // Phòng thủ khởi động (v1.28): lỗi tải dữ liệu/thông báo lúc mở app
       // không được làm sập màn hình đầu tiên — app vẫn mở với dữ liệu mặc định.
      }
@@ -645,6 +674,7 @@ export default function App() {
   const dueCount = dueWordIds(VOCAB, srs, todayStr()).length;
 
   return (
+    <ErrorBoundary>
     <View style={styles.root}>
       <StatusBar barStyle="dark-content" />
       <View style={styles.header}>
@@ -1038,6 +1068,7 @@ export default function App() {
         </View>
       )}
     </View>
+    </ErrorBoundary>
   );
 }
 
