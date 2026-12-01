@@ -212,6 +212,13 @@ check(
   VOCAB.every((w) => hintOf(w, 'en').trim().length > 0 && hintOf(w, 'vi') === w.hint)
 );
 check(
+  'mọi từ có gợi nhớ riêng đủ zh/ko/ja, khác bản tiếng Việt',
+  VOCAB.every((w) => ['zh', 'ko', 'ja'].every((l) => {
+    const h = hintOf(w, l);
+    return h.trim().length > 0 && h !== w.hint;
+  }))
+);
+check(
   'chuỗi giao diện đủ mọi khóa ở cả 5 tiếng',
   ['subtitle', 'tabWords', 'tabQuiz', 'tabProgress', 'tabGuide', 'language', 'searchPlaceholder',
     'allTopics', 'learnGroup', 'emptyGroup', 'back', 'tapToSee', 'exampleLabel', 'prev', 'next',
@@ -966,12 +973,12 @@ check('phim ngắn: tách phụ đề ghép lại đúng nguyên văn, từ tron
   })());
 
 // 2b) Video bài học dựng bằng mã (Pinyin / HSK / truyện, nhân vật sprite diễn)
-check('video: có 8 video (3 Pinyin + 3 HSK + 2 truyện), tệp mp4 + ảnh bìa đều có trên đĩa',
+check('video: có 10 video (3 Pinyin + 5 HSK + 2 truyện), tệp mp4 + ảnh bìa đều có trên đĩa',
   (() => {
     const hasFile = (rel) => { try { return readFileSync(join(root, rel)).length > 1000; } catch (e) { return false; } };
-    return videosMod.VIDEOS.length === 8
+    return videosMod.VIDEOS.length === 10
       && videosMod.videosByCategory('pinyin').length === 3
-      && videosMod.videosByCategory('hsk').length === 3
+      && videosMod.videosByCategory('hsk').length === 5
       && videosMod.videosByCategory('story').length === 2
       && videosMod.VIDEOS.every((v) => hasFile('assets/videos/' + v.id + '.mp4') && hasFile('assets/videos/' + v.id + '.jpg'));
   })());

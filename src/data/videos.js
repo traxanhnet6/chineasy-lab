@@ -1155,6 +1155,258 @@ export const VIDEOS = [
   ]
  },
  {
+  "id": "hsk-4",
+  "titleVi": "HSK 4: Từ vựng trung cấp",
+  "titleEn": "HSK 4: Intermediate Words",
+  "category": "hsk",
+  "durationMs": 55800,
+  "chars": "Thầy giáo (thu-sinh bang 1 o5) + học sinh (thu-sinh bang 1 o1)",
+  "segments": [
+   {
+    "startMs": 0,
+    "endMs": 4200,
+    "kind": "title",
+    "zh": "",
+    "pinyin": "",
+    "vi": "Chào bạn! HSK bốn là cấp trung cấp: bạn nói về xã hội, kinh tế, giao thông, nghề nghiệp và an toàn. Cùng học tám từ tiêu biểu nhé!",
+    "en": "",
+    "wordIds": []
+   },
+   {
+    "startMs": 4200,
+    "endMs": 10200,
+    "kind": "word",
+    "zh": "饺子",
+    "pinyin": "jiǎo zi",
+    "vi": "Sủi cảo / bánh chẻo",
+    "en": "",
+    "wordIds": [
+     "jiao-zi"
+    ]
+   },
+   {
+    "startMs": 10200,
+    "endMs": 16200,
+    "kind": "word",
+    "zh": "安全",
+    "pinyin": "ān quán",
+    "vi": "An toàn",
+    "en": "",
+    "wordIds": [
+     "an-quan"
+    ]
+   },
+   {
+    "startMs": 16200,
+    "endMs": 22200,
+    "kind": "word",
+    "zh": "经济",
+    "pinyin": "jīng jì",
+    "vi": "Kinh tế",
+    "en": "",
+    "wordIds": [
+     "jing-ji"
+    ]
+   },
+   {
+    "startMs": 22200,
+    "endMs": 28200,
+    "kind": "word",
+    "zh": "社会",
+    "pinyin": "shè huì",
+    "vi": "Xã hội",
+    "en": "",
+    "wordIds": [
+     "she-hui"
+    ]
+   },
+   {
+    "startMs": 28200,
+    "endMs": 34200,
+    "kind": "word",
+    "zh": "交通",
+    "pinyin": "jiāo tōng",
+    "vi": "Giao thông",
+    "en": "",
+    "wordIds": [
+     "jiao-tong"
+    ]
+   },
+   {
+    "startMs": 34200,
+    "endMs": 40200,
+    "kind": "word",
+    "zh": "质量",
+    "pinyin": "zhì liàng",
+    "vi": "Chất lượng",
+    "en": "",
+    "wordIds": [
+     "zhi-liang"
+    ]
+   },
+   {
+    "startMs": 40200,
+    "endMs": 46200,
+    "kind": "word",
+    "zh": "职业",
+    "pinyin": "zhí yè",
+    "vi": "Nghề nghiệp",
+    "en": "",
+    "wordIds": [
+     "zhi-ye"
+    ]
+   },
+   {
+    "startMs": 46200,
+    "endMs": 52200,
+    "kind": "word",
+    "zh": "成功",
+    "pinyin": "chéng gōng",
+    "vi": "Thành công",
+    "en": "",
+    "wordIds": [
+     "cheng-gong"
+    ]
+   },
+   {
+    "startMs": 52200,
+    "endMs": 55800,
+    "kind": "closing",
+    "zh": "",
+    "pinyin": "",
+    "vi": "Học tiếp các từ HSK 4 trong app nhé!",
+    "en": "",
+    "wordIds": []
+   }
+  ]
+ },
+ {
+  "id": "hsk-5",
+  "titleVi": "HSK 5: Từ vựng nâng cao",
+  "titleEn": "HSK 5: Advanced Words",
+  "category": "hsk",
+  "durationMs": 55800,
+  "chars": "Thầy giáo (thu-sinh bang 1 o5) + học sinh (thu-sinh bang 1 o1)",
+  "segments": [
+   {
+    "startMs": 0,
+    "endMs": 4200,
+    "kind": "title",
+    "zh": "",
+    "pinyin": "",
+    "vi": "Chào bạn! HSK năm là cấp nâng cao: từ vựng trừu tượng về giá trị, văn minh, tự do và sáng tạo. Cùng học tám từ tiêu biểu nhé!",
+    "en": "",
+    "wordIds": []
+   },
+   {
+    "startMs": 4200,
+    "endMs": 10200,
+    "kind": "word",
+    "zh": "爱心",
+    "pinyin": "ài xīn",
+    "vi": "tình yêu thương; lòng nhân ái",
+    "en": "",
+    "wordIds": [
+     "ai-xin"
+    ]
+   },
+   {
+    "startMs": 10200,
+    "endMs": 16200,
+    "kind": "word",
+    "zh": "安慰",
+    "pinyin": "ān wèi",
+    "vi": "an ủi; dỗ dành",
+    "en": "",
+    "wordIds": [
+     "an-wei"
+    ]
+   },
+   {
+    "startMs": 16200,
+    "endMs": 22200,
+    "kind": "word",
+    "zh": "保险",
+    "pinyin": "bǎo xiǎn",
+    "vi": "bảo hiểm; an toàn",
+    "en": "",
+    "wordIds": [
+     "bao-xian"
+    ]
+   },
+   {
+    "startMs": 22200,
+    "endMs": 28200,
+    "kind": "word",
+    "zh": "创造",
+    "pinyin": "chuàng zào",
+    "vi": "sáng tạo",
+    "en": "",
+    "wordIds": [
+     "chuang-zao"
+    ]
+   },
+   {
+    "startMs": 28200,
+    "endMs": 34200,
+    "kind": "word",
+    "zh": "改革",
+    "pinyin": "gǎi gé",
+    "vi": "cải cách",
+    "en": "",
+    "wordIds": [
+     "gai-ge"
+    ]
+   },
+   {
+    "startMs": 34200,
+    "endMs": 40200,
+    "kind": "word",
+    "zh": "价值",
+    "pinyin": "jià zhí",
+    "vi": "giá trị",
+    "en": "",
+    "wordIds": [
+     "jia-zhi"
+    ]
+   },
+   {
+    "startMs": 40200,
+    "endMs": 46200,
+    "kind": "word",
+    "zh": "文明",
+    "pinyin": "wén míng",
+    "vi": "văn minh",
+    "en": "",
+    "wordIds": [
+     "wen-ming"
+    ]
+   },
+   {
+    "startMs": 46200,
+    "endMs": 52200,
+    "kind": "word",
+    "zh": "自由",
+    "pinyin": "zì yóu",
+    "vi": "tự do",
+    "en": "",
+    "wordIds": [
+     "zi-you"
+    ]
+   },
+   {
+    "startMs": 52200,
+    "endMs": 55800,
+    "kind": "closing",
+    "zh": "",
+    "pinyin": "",
+    "vi": "Học tiếp các từ HSK 5 trong app nhé!",
+    "en": "",
+    "wordIds": []
+   }
+  ]
+ },
+ {
   "id": "truyen-di-hoc",
   "titleVi": "Truyện: Buổi sáng đi học",
   "titleEn": "Story: Going to School in the Morning",

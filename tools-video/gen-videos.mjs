@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dir = join(root, 'tools-video', 'timelines');
-const order = ['pinyin-1-thanh-mau', 'pinyin-2-van-mau', 'pinyin-3-thanh-dieu', 'hsk-1', 'hsk-2', 'hsk-3', 'truyen-di-hoc', 'truyen-di-cho'];
+const order = ['pinyin-1-thanh-mau', 'pinyin-2-van-mau', 'pinyin-3-thanh-dieu', 'hsk-1', 'hsk-2', 'hsk-3', 'hsk-4', 'hsk-5', 'truyen-di-hoc', 'truyen-di-cho'];
 
 const files = readdirSync(dir).filter((f) => f.endsWith('.json'));
 const byId = {};

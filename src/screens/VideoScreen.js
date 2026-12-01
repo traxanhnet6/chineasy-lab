@@ -24,6 +24,8 @@ const VIDEO_SOURCES = {
   'hsk-1': require('../../assets/videos/hsk-1.mp4'),
   'hsk-2': require('../../assets/videos/hsk-2.mp4'),
   'hsk-3': require('../../assets/videos/hsk-3.mp4'),
+  'hsk-4': require('../../assets/videos/hsk-4.mp4'),
+  'hsk-5': require('../../assets/videos/hsk-5.mp4'),
   'truyen-di-hoc': require('../../assets/videos/truyen-di-hoc.mp4'),
   'truyen-di-cho': require('../../assets/videos/truyen-di-cho.mp4'),
 };
@@ -34,6 +36,8 @@ const VIDEO_POSTERS = {
   'hsk-1': require('../../assets/videos/hsk-1.jpg'),
   'hsk-2': require('../../assets/videos/hsk-2.jpg'),
   'hsk-3': require('../../assets/videos/hsk-3.jpg'),
+  'hsk-4': require('../../assets/videos/hsk-4.jpg'),
+  'hsk-5': require('../../assets/videos/hsk-5.jpg'),
   'truyen-di-hoc': require('../../assets/videos/truyen-di-hoc.jpg'),
   'truyen-di-cho': require('../../assets/videos/truyen-di-cho.jpg'),
 };

@@ -617,6 +617,12 @@ HSK_VIDEOS = {
     3: ("HSK 3: Từ vựng mở rộng", "HSK 3: Expanding Words",
         "Chào bạn! Ở HSK ba, bạn bắt đầu nói được nhiều tình huống hơn: gia đình, thiên nhiên, học tập, du lịch và sức khỏe.",
         ["ye-ye", "tai-yang", "xiong-mao", "kao-shi", "lv-xing", "jiu-dian", "jian-kang", "shi-chang"]),
+    4: ("HSK 4: Từ vựng trung cấp", "HSK 4: Intermediate Words",
+        "Chào bạn! HSK bốn là cấp trung cấp: bạn nói về xã hội, kinh tế, giao thông, nghề nghiệp và an toàn. Cùng học tám từ tiêu biểu nhé!",
+        ["jiao-zi", "an-quan", "jing-ji", "she-hui", "jiao-tong", "zhi-liang", "zhi-ye", "cheng-gong"]),
+    5: ("HSK 5: Từ vựng nâng cao", "HSK 5: Advanced Words",
+        "Chào bạn! HSK năm là cấp nâng cao: từ vựng trừu tượng về giá trị, văn minh, tự do và sáng tạo. Cùng học tám từ tiêu biểu nhé!",
+        ["ai-xin", "an-wei", "bao-xian", "chuang-zao", "gai-ge", "jia-zhi", "wen-ming", "zi-you"]),
 }
 
 def _word_seg(w, level):
@@ -803,6 +809,8 @@ BUILDERS = {
     "hsk-1": lambda: build_hsk(1),
     "hsk-2": lambda: build_hsk(2),
     "hsk-3": lambda: build_hsk(3),
+    "hsk-4": lambda: build_hsk(4),
+    "hsk-5": lambda: build_hsk(5),
     "truyen-di-hoc": build_story_di_hoc,
     "truyen-di-cho": build_story_di_cho,
 }

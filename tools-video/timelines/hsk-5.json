@@ -1,0 +1,126 @@
+{
+ "id": "hsk-5",
+ "titleVi": "HSK 5: Từ vựng nâng cao",
+ "titleEn": "HSK 5: Advanced Words",
+ "category": "hsk",
+ "durationMs": 55800,
+ "chars": "Thầy giáo (thu-sinh bang 1 o5) + học sinh (thu-sinh bang 1 o1)",
+ "segments": [
+  {
+   "startMs": 0,
+   "endMs": 4200,
+   "kind": "title",
+   "zh": "",
+   "pinyin": "",
+   "vi": "Chào bạn! HSK năm là cấp nâng cao: từ vựng trừu tượng về giá trị, văn minh, tự do và sáng tạo. Cùng học tám từ tiêu biểu nhé!",
+   "en": "",
+   "wordIds": []
+  },
+  {
+   "startMs": 4200,
+   "endMs": 10200,
+   "kind": "word",
+   "zh": "爱心",
+   "pinyin": "ài xīn",
+   "vi": "tình yêu thương; lòng nhân ái",
+   "en": "",
+   "wordIds": [
+    "ai-xin"
+   ]
+  },
+  {
+   "startMs": 10200,
+   "endMs": 16200,
+   "kind": "word",
+   "zh": "安慰",
+   "pinyin": "ān wèi",
+   "vi": "an ủi; dỗ dành",
+   "en": "",
+   "wordIds": [
+    "an-wei"
+   ]
+  },
+  {
+   "startMs": 16200,
+   "endMs": 22200,
+   "kind": "word",
+   "zh": "保险",
+   "pinyin": "bǎo xiǎn",
+   "vi": "bảo hiểm; an toàn",
+   "en": "",
+   "wordIds": [
+    "bao-xian"
+   ]
+  },
+  {
+   "startMs": 22200,
+   "endMs": 28200,
+   "kind": "word",
+   "zh": "创造",
+   "pinyin": "chuàng zào",
+   "vi": "sáng tạo",
+   "en": "",
+   "wordIds": [
+    "chuang-zao"
+   ]
+  },
+  {
+   "startMs": 28200,
+   "endMs": 34200,
+   "kind": "word",
+   "zh": "改革",
+   "pinyin": "gǎi gé",
+   "vi": "cải cách",
+   "en": "",
+   "wordIds": [
+    "gai-ge"
+   ]
+  },
+  {
+   "startMs": 34200,
+   "endMs": 40200,
+   "kind": "word",
+   "zh": "价值",
+   "pinyin": "jià zhí",
+   "vi": "giá trị",
+   "en": "",
+   "wordIds": [
+    "jia-zhi"
+   ]
+  },
+  {
+   "startMs": 40200,
+   "endMs": 46200,
+   "kind": "word",
+   "zh": "文明",
+   "pinyin": "wén míng",
+   "vi": "văn minh",
+   "en": "",
+   "wordIds": [
+    "wen-ming"
+   ]
+  },
+  {
+   "startMs": 46200,
+   "endMs": 52200,
+   "kind": "word",
+   "zh": "自由",
+   "pinyin": "zì yóu",
+   "vi": "tự do",
+   "en": "",
+   "wordIds": [
+    "zi-you"
+   ]
+  },
+  {
+   "startMs": 52200,
+   "endMs": 55800,
+   "kind": "closing",
+   "zh": "",
+   "pinyin": "",
+   "vi": "Học tiếp các từ HSK 5 trong app nhé!",
+   "en": "",
+   "wordIds": []
+  }
+ ]
+}

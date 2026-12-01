@@ -1,4 +1,36 @@
-# Chineasy Lab v1.25
+# Chineasy Lab v1.26
+
+## Tính năng mới v1.26 (sửa crash mở app · gợi nhớ đủ 5 tiếng · video HSK 4–5)
+
+- **Sửa crash "tiếp tục dừng" khi mở app (bản 1.25.0)**: module nhận diện giọng
+  nói (expo-speech-recognition) và in phiếu (expo-print) trước đây được nạp ngay
+  lúc mở app (App.js → màn Luyện nói / Phiếu luyện viết → src/asr.js, src/print.js).
+  Nay cả hai chỉ nạp lười khi người học thật sự dùng tính năng — mở app không còn
+  chạm module native. Kèm sửa lỗi treo chờ trong recognizeOnce (nhận diện kết
+  thúc không kết quả thì trả lỗi ngay, không đợi hết 10 giây).
+- **Gợi nhớ tượng hình đủ 5 tiếng**: thêm bản Trung/Hàn/Nhật tự soạn cho toàn bộ
+  4.990 từ (trước 3 tiếng này tạm hiện tiếng Việt).
+- **Video bài học HSK 4 + HSK 5** (dựng bằng mã như v1.21, 720p): màn Video bài
+  học nay có 10 video (3 Pinyin + 5 HSK + 2 truyện ngắn).
+- Test offline: `node test/run-tests.mjs` — 247 PASS.
+
+### Checklist kiểm chứng máy thật (cho Bui — chưa kiểm được từ máy dựng)
+
+1. **Mở app**: cài APK 1.26.0, mở app — phải vào được màn hình chính, không còn
+   báo "tiếp tục dừng". Nếu vẫn dừng: chụp màn hình + cho biết hãng/model máy +
+   phiên bản Android (Cài đặt → Giới thiệu điện thoại).
+2. **ASR chấm phát âm**: vào Thẻ chữ hoặc Luyện nói → bấm nút micro → cấp quyền
+   micro khi được hỏi → đọc to một từ tiếng Trung (vd 你好) → app hiện chữ nghe
+   được + điểm khớp. Nếu báo lỗi "không nghe được": kiểm tra máy có dịch vụ
+   nhận diện giọng nói tiếng Trung (Google app / Bixby) và có mạng hay gói ngôn
+   ngữ offline zh-CN.
+3. **In phiếu**: vào Phiếu luyện viết → chọn từ → bấm "In phiếu ngay" → hộp
+   thoại in của máy hiện lên (chọn máy in hoặc Lưu PDF). Nếu không hiện: thử nút
+   Chia sẻ dự phòng.
+4. **Video HSK 4–5**: vào Video bài học → mục HSK → mở "HSK 4" và "HSK 5" →
+   video phát có tiếng đọc + phụ đề chạy.
+5. **Gợi nhớ 5 tiếng**: đổi ngôn ngữ giao diện sang 中文/한국어/日本語 → mở thẻ
+   từ bất kỳ → phần gợi nhớ hiện đúng tiếng đã chọn.
 
 ## Tính năng mới v1.25 (đủ từ HSK 1–6 · ASR chấm phát âm · đồng bộ · in phiếu)
 

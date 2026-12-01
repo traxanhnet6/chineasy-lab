@@ -1,5 +1,29 @@
 # Chineasy Lab — tiến độ
 
+## 2026-12-01 — bản 1.26: sửa crash mở app · gợi nhớ đủ 5 tiếng · video HSK 4–5 (247 test PASS)
+
+Theo lệnh Bui 13:27 ngày 2026-12-01 "3 cái cuối trước" + báo khẩn 13:29 APK 1.25.0
+cài xong không mở được ("Chineasy Lab tiếp tục dừng"):
+
+- **Sửa crash lúc mở app**: nguyên nhân khả nghi nhất là module nhận diện giọng
+  nói expo-speech-recognition 0.3.2 (mới thêm ở v1.25) được nạp ngay lúc khởi
+  động — App.js import mọi màn hình, SpeakScreen → src/asr.js require gói ở module
+  scope → native module được tạo ngay khi mở app. Đã chuyển cả ASR (src/asr.js)
+  và in phiếu (src/print.js) sang nạp lười: chỉ require khi người học dùng tính
+  năng. Kèm sửa recognizeOnce: nghe sự kiện 'end' để trả lỗi ngay thay vì treo
+  10 giây. Chưa kiểm chứng được trên máy thật từ máy dựng — chờ Bui cài 1.26.0
+  (checklist trong README). Nếu vẫn dừng, cần: model máy + phiên bản Android +
+  ảnh chụp màn hình (và nếu được, logcat).
+- **Gợi nhớ tượng hình zh/ko/ja**: tự soạn cho toàn bộ 4.990 từ (13 lô dịch,
+  kiểm khớp 100%: thiếu 0, rỗng 0), gộp vào src/i18n/meanings.js
+  (HINTS_ZH/KO/JA), hintOf dùng đúng tiếng, thiếu thì rơi về Việt. Test mới phủ
+  zh/ko/ja khác bản Việt.
+- **Video HSK 4 + HSK 5**: dựng bằng mã như v1.21 (1280×720, 24fps, ~56 giây,
+  10 mốc phụ đề, Piper TTS zh+vi, sprite thầy/học sinh). HSK 4: 饺子 安全 经济
+  社会 交通 质量 职业 成功; HSK 5: 爱心 安慰 保险 创造 改革 价值 文明 自由.
+  Màn Video bài học nay 10 video. Đã kiểm ffprobe + khung hình mẫu.
+- Test offline 247 PASS / 0 FAIL. Version 1.26.0.
+
 ## 2026-11-30 — bản 1.25: đủ từ HSK 1–6 (4.990 từ) · ASR chấm phát âm · đồng bộ nhiều thiết bị · in phiếu trực tiếp (246 test PASS)
 
 Theo lệnh Bui 19:21 ngày 2026-11-30 "Mau làm hết tính năng đi" + "Xong build app apk":

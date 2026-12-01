@@ -2,7 +2,7 @@
 // Thiếu khóa ở một tiếng → rơi về tiếng Việt (mặc định), không vỡ giao diện.
 import { LANGUAGES, DEFAULT_LANG, isSupportedLang } from './languages';
 import { UI, TOPIC_NAMES } from './ui';
-import { MEANINGS, EXAMPLES_I18N, HINTS_EN } from './meanings';
+import { MEANINGS, EXAMPLES_I18N, HINTS_EN, HINTS_ZH, HINTS_KO, HINTS_JA } from './meanings';
 
 export { LANGUAGES, DEFAULT_LANG, isSupportedLang };
 
@@ -40,9 +40,12 @@ export function exampleOf(word, lang) {
   return { zh: ex.zh, pinyin: ex.pinyin, text };
 }
 
-// Gợi nhớ: tiếng Anh có bản riêng; tiếng Việt là gốc; các tiếng khác tạm hiện tiếng Việt.
+// Gợi nhớ: mỗi tiếng có bản riêng (en/zh/ko/ja ở meanings.js); tiếng Việt là
+// gốc; tiếng nào thiếu bản dịch thì rơi về tiếng Việt.
+const HINT_TABLES = { en: HINTS_EN, zh: HINTS_ZH, ko: HINTS_KO, ja: HINTS_JA };
 export function hintOf(word, lang) {
-  if (lang === 'en' && HINTS_EN[word.id]) return HINTS_EN[word.id];
+  const table = HINT_TABLES[lang];
+  if (table && table[word.id]) return table[word.id];
   return word.hint || '';
 }
 
