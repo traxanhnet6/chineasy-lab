@@ -96,10 +96,11 @@ export function makeSpeakSession(words, weakIds, learned, count, rand) {
   return picked;
 }
 
-// ---------- Nhận diện giọng nói ASR (nối ở v1.25) ----------
-// App đã nối ASR của thiết bị qua gói expo-speech-recognition (Android
-// SpeechRecognizer / iOS SFSpeechRecognizer) — tầng native nằm ở src/asr.js
-// (nạp phòng thủ: thiếu module native thì tự quay về chấm ghi âm).
+// ---------- Nhận diện giọng nói ASR (nối ở v1.25, gỡ native ở v1.28) ----------
+// v1.25 từng nối ASR của thiết bị qua gói expo-speech-recognition; v1.28 đã
+// gỡ hẳn gói đó khỏi APK vì nghi gây crash lúc mở app trên máy thật (xem
+// src/asr.js). Phần chấm theo transcript dưới đây là logic thuần, giữ lại
+// để nối lại khi có module ASR ổn định; hiện tại app chấm nói bằng ghi âm.
 // Phần chấm theo chữ nhận diện được là logic thuần ở đây, kiểm thử offline được:
 // so chữ Hán mục tiêu với transcript ASR nghe được.
 // GIỚI HẠN: ASR chỉ chạy trong bản dựng EAS/dev build (không chạy trong Expo Go),
@@ -137,10 +138,14 @@ export function scoreTranscript(targetHanzi, transcript) {
   return { score, matched, total: target.length, grade: speakingGrade(score), exact: false };
 }
 
-// App đã hỗ trợ chấm bằng ASR (logic chấm + tầng native ở src/asr.js).
-// Thiết bị cụ thể có ASR zh-CN hay không do src/asr.js kiểm tra lúc chạy.
+// v1.28: ĐÃ GỠ tầng ASR native (gói expo-speech-recognition) khỏi APK —
+// module bên thứ ba này được Expo autolink đăng ký ngay lúc khởi động
+// (trước mọi màn hình) và bị nghi gây crash "tiếp tục dừng" trên máy thật
+// ở bản 1.25.0/1.27.0; nạp lười phía JS (v1.26) không gỡ được đăng ký native.
+// Logic chấm theo transcript (scoreTranscript) giữ lại để dùng lại khi có
+// module ASR ổn định; hiện tại chấm nói dùng ghi âm (thời lượng + âm lượng).
 export function asrAvailable() {
-  return true;
+  return false;
 }
 
 export const ASR_NOTE_VI = 'Khi thiết bị hỗ trợ, app dùng nhận diện giọng nói (ASR) tiếng Trung để chấm theo chữ nghe được; không hỗ trợ thì chấm theo thời lượng và âm lượng ghi âm.';

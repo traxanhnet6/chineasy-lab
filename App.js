@@ -182,6 +182,7 @@ export default function App() {
 
   useEffect(() => {
     (async () => {
+     try {
       const saved = await loadLang();
       if (isSupportedLang(saved)) setLang(saved);
       const list = await loadAccounts();
@@ -216,7 +217,11 @@ export default function App() {
       // Tự cập nhật OTA: kiểm tra bản mới khi mở app, có thì tải + áp dụng (không cần cài lại APK).
       checkForUpdate().then((res) => {
         if (res.ok && res.available) downloadAndApplyUpdate();
-      });
+      }).catch(() => {});
+     } catch (e) {
+      // Phòng thủ khởi động (v1.28): lỗi tải dữ liệu/thông báo lúc mở app
+      // không được làm sập màn hình đầu tiên — app vẫn mở với dữ liệu mặc định.
+     }
     })();
   }, []);
 

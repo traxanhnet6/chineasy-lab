@@ -1741,8 +1741,8 @@ check('báo cáo kiểm tra cuối tuần v1.24: xu hướng + kỹ năng yếu 
   const rep = weeklyTestMod.weeklyTestReport(h);
   return rep.count === 2 && rep.trend === 15 && rep.weakest === 'listening' && rep.average === 68;
 })());
-check('ASR v1.25: app đã hỗ trợ chấm bằng ASR + có ghi chú 2 tiếng', (() =>
-  speakingMod.asrAvailable() === true && speakingMod.ASR_NOTE_VI.length > 0 && speakingMod.ASR_NOTE_EN.length > 0)());
+check('ASR v1.28: đã gỡ module ASR native khỏi APK (crash khởi động), asrAvailable=false + còn ghi chú 2 tiếng', (() =>
+  speakingMod.asrAvailable() === false && speakingMod.ASR_NOTE_VI.length > 0 && speakingMod.ASR_NOTE_EN.length > 0)());
 check('chấm ASR theo transcript: khớp hẳn 100, đúng một phần theo Dice, rỗng 0', (() => {
   const exact = speakingMod.scoreTranscript('你好', '你好。');
   const half = speakingMod.scoreTranscript('学习中文', '学习');
