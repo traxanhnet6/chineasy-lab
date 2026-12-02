@@ -6,10 +6,13 @@
         "foregroundImage": "./assets/adaptive-icon.png"
       },
       "package": "com.chineasylab.app",
-      "permissions": ["RECORD_AUDIO", "POST_NOTIFICATIONS"]
+      "permissions": [
+        "RECORD_AUDIO",
+        "POST_NOTIFICATIONS"
+      ]
     },
     "extra": {
-      "note": "\u1ee8ng d\u1ee5ng h\u1ecdc ti\u1ebfng Trung \u0111\u1ed9c l\u1eadp. M\u00e3 ngu\u1ed3n, h\u00ecnh minh h\u1ecda v\u00e0 d\u1eef li\u1ec7u t\u1eeb v\u1ef1ng \u0111\u1ec1u t\u1ef1 l\u00e0m, kh\u00f4ng d\u00f9ng t\u00e0i s\u1ea3n b\u1ea3n quy\u1ec1n c\u1ee7a Chineasy.",
+      "note": "Ứng dụng học tiếng Trung độc lập. Mã nguồn, hình minh họa và dữ liệu từ vựng đều tự làm, không dùng tài sản bản quyền của Chineasy.",
       "eas": {
         "projectId": "740ba8ec-af54-48fc-a7a6-01409bccdb61"
       }
@@ -29,11 +32,16 @@
       "resizeMode": "contain"
     },
     "userInterfaceStyle": "light",
-    "version": "1.29.0",
-    "runtimeVersion": { "policy": "appVersion" },
-    "updates": { "url": "https://u.expo.dev/740ba8ec-af54-48fc-a7a6-01409bccdb61" },
+    "version": "1.30.0",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/740ba8ec-af54-48fc-a7a6-01409bccdb61"
+    },
     "plugins": [
-      "expo-notifications"
+      "expo-notifications",
+      "./plugins/withCrashDiagnostic.js"
     ],
     "web": {
       "favicon": "./assets/favicon.png"
