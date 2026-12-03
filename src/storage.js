@@ -33,6 +33,7 @@ const KEY_VIDEOPROGRESS = 'chineasylab.videoprogress.v1';
 const KEY_STORIES = 'chineasylab.mystories.v1';
 const KEY_CHAPTERS = 'chineasylab.chapters.v1';
 const KEY_SYNC = 'chineasylab.sync.v1';
+const KEY_DAILYWORD = 'chineasylab.dailyword.v1';
 
 const EMPTY_QUIZ = { plays: 0, correct: 0, total: 0, best: 0 };
 
@@ -104,6 +105,10 @@ function chaptersKey(accountId) {
   return accountId ? KEY_CHAPTERS + '.' + accountId : KEY_CHAPTERS;
 }
 
+function dailyWordKey(accountId) {
+  return accountId ? KEY_DAILYWORD + '.' + accountId : KEY_DAILYWORD;
+}
+
 // ---------- Tiến độ học (theo tài khoản) ----------
 
 export async function loadLearned(accountId) {
@@ -150,7 +155,7 @@ export async function recordQuiz(correct, total, accountId) {
 // đó là nội dung người dùng tự viết như ghi chú/sổ tay từ vựng).
 export async function resetProgress(accountId) {
   try {
-    await AsyncStorage.multiRemove([learnedKey(accountId), quizKey(accountId), srsKey(accountId), mistakesKey(accountId), activityKey(accountId), levelTestKey(accountId), weeklyTestKey(accountId), hskTestKey(accountId), speakStatsKey(accountId), videoProgressKey(accountId)]);
+    await AsyncStorage.multiRemove([learnedKey(accountId), quizKey(accountId), srsKey(accountId), mistakesKey(accountId), activityKey(accountId), levelTestKey(accountId), weeklyTestKey(accountId), hskTestKey(accountId), speakStatsKey(accountId), videoProgressKey(accountId), dailyWordKey(accountId)]);
   } catch (e) {}
   return { learned: {}, quizStats: Object.assign({}, EMPTY_QUIZ), srs: {}, mistakes: {}, activity: null, levelTests: {}, weeklyTest: null, hskTests: {}, speakStats: [] };
 }
@@ -568,7 +573,7 @@ export async function saveSession(accountId) {
 // Xóa hẳn một tài khoản: bản ghi tài khoản + tiến độ riêng của tài khoản đó.
 export async function deleteAccountData(accountId) {
   try {
-    await AsyncStorage.multiRemove([learnedKey(accountId), quizKey(accountId), srsKey(accountId), scriptKey(accountId), mistakesKey(accountId), activityKey(accountId), notebookKey(accountId), levelTestKey(accountId), notesKey(accountId), grammarNotebookKey(accountId), writingKey(accountId), weeklyTestKey(accountId), hskTestKey(accountId), speakStatsKey(accountId), videoProgressKey(accountId), storiesKey(accountId)]);
+    await AsyncStorage.multiRemove([learnedKey(accountId), quizKey(accountId), srsKey(accountId), scriptKey(accountId), mistakesKey(accountId), activityKey(accountId), notebookKey(accountId), levelTestKey(accountId), notesKey(accountId), grammarNotebookKey(accountId), writingKey(accountId), weeklyTestKey(accountId), hskTestKey(accountId), speakStatsKey(accountId), videoProgressKey(accountId), storiesKey(accountId), chaptersKey(accountId), dailyWordKey(accountId)]);
   } catch (e) {}
 }
 
@@ -615,5 +620,25 @@ export async function saveSyncConfig(config) {
 export async function saveQuizStats(stats, accountId) {
   try {
     await AsyncStorage.setItem(quizKey(accountId), JSON.stringify(stats || Object.assign({}, EMPTY_QUIZ)));
+  } catch (e) {}
+}
+
+// ---------- "Mỗi ngày 1 từ mới" + thành ngữ (theo tài khoản, mới v1.33) ----------
+// Trạng thái: {date: 'YYYY-MM-DD', wordId, idiomId, idiomDone} — giữ từ/thành ngữ
+// của hôm nay cố định trong ngày, sang ngày mới tự chọn lại (xem data/dailyword.js).
+
+export async function loadDailyWord(accountId) {
+  try {
+    const raw = await AsyncStorage.getItem(dailyWordKey(accountId));
+    const data = raw ? JSON.parse(raw) : null;
+    return data && typeof data === 'object' ? data : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+export async function saveDailyWord(state, accountId) {
+  try {
+    await AsyncStorage.setItem(dailyWordKey(accountId), JSON.stringify(state || {}));
   } catch (e) {}
 }

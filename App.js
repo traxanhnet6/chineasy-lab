@@ -78,6 +78,7 @@ const QuizScreen = lazyScreen(() => require('./src/screens/QuizScreen').default)
 const ProgressScreen = lazyScreen(() => require('./src/screens/ProgressScreen').default);
 const GuideScreen = lazyScreen(() => require('./src/screens/GuideScreen').default);
 const AccountScreen = lazyScreen(() => require('./src/screens/AccountScreen').default);
+const DailyWordScreen = lazyScreen(() => require('./src/screens/DailyWordScreen').default);
 
 // Nhật ký khởi động v1.29: mốc đầu tiên + bắt lỗi JS toàn cục để lần sau có log.
 bootCheckpoint('app-module-loaded');
@@ -115,6 +116,7 @@ import {
   loadSound, saveSound,
   loadAccounts, saveAccounts, loadSession, saveSession, deleteAccountData,
   loadSyncConfig, saveSyncConfig, saveQuizStats,
+  loadDailyWord, saveDailyWord,
 } from './src/storage';
 import { buildExport } from './src/data/export';
 import { buildSyncPayload, makeUserKey, makeDeviceId, defaultSyncConfig, validateSyncConfig } from './src/data/sync';
@@ -143,6 +145,8 @@ import {
   validateRegistration, createAccountRecord, findAccount, verifyPassword, publicProfile,
 } from './src/data/accounts';
 import { VOCAB } from './src/data/vocab';
+import { ensureDailyWord } from './src/data/dailyword';
+import { idiomById } from './src/data/idioms';
 import { DEFAULT_SCRIPT, isSupportedScript } from './src/data/script';
 import { isPremium, activatePremium, featureNeedsPremium, purchaseWithGooglePlay, premiumDaysLeft } from './src/data/premium';
 import { DEFAULT_LANG, isSupportedLang, t } from './src/i18n';
@@ -183,6 +187,7 @@ export default function App() {
   const [syncConfig, setSyncConfig] = useState(defaultSyncConfig());
   const [syncStatus, setSyncStatus] = useState('idle'); // idle | busy | ok | fail | not-configured
   const [celebration, setCelebration] = useState(null); // {title, subtitle} ăn mừng (v1.32)
+  const [dailyWord, setDailyWord] = useState(null); // {date, wordId, idiomId, idiomDone} — "Mỗi ngày 1 từ mới" (v1.33)
   const celebBase = useRef(null); // mốc XP/cấp/mục tiêu để phát hiện khoảnh khắc ăn mừng
 
   const accountId = account ? account.id : null;
@@ -208,6 +213,11 @@ export default function App() {
     setChapterProgress(await loadChapterProgress(id));
     const savedScript = await loadScript(id);
     setScript(isSupportedScript(savedScript) ? savedScript : DEFAULT_SCRIPT);
+    // "Mỗi ngày 1 từ mới": giữ từ/thành ngữ đã chọn cho hôm nay, sang ngày mới chọn lại.
+    const savedDaily = await loadDailyWord(id);
+    const ensuredDaily = ensureDailyWord(savedDaily, VOCAB, freshLearned, todayStr());
+    setDailyWord(ensuredDaily);
+    if (ensuredDaily.changed) saveDailyWord(ensuredDaily, id);
     return { learned: freshLearned, srs: freshSrs };
   };
 
@@ -434,6 +444,18 @@ export default function App() {
     });
   };
 
+  // Học thành ngữ của ngày: đưa vào lịch ôn + ghi một lượt học + đánh dấu đã học hôm nay.
+  const handleLearnIdiom = (idiomId) => {
+    if (!idiomId) return;
+    scheduleWord(idiomId, 'easy');
+    bumpActivity({ sessions: 1 });
+    setDailyWord((prev) => {
+      const next = Object.assign({}, prev, { idiomDone: true });
+      saveDailyWord(next, accountId);
+      return next;
+    });
+  };
+
   const handleSetGoal = (goal) => {
     setActivity((prev) => {
       const next = setDailyGoal(prev, goal);
@@ -613,6 +635,9 @@ export default function App() {
 
   const handleResetProgress = async () => {
     const fresh = await resetProgress(accountId);
+    const ensuredDaily = ensureDailyWord(null, VOCAB, fresh.learned || {}, todayStr());
+    setDailyWord(ensuredDaily);
+    saveDailyWord(ensuredDaily, accountId);
     setLearned(fresh.learned);
     setQuizStats(fresh.quizStats);
     setSrs(fresh.srs || {});
@@ -700,6 +725,9 @@ export default function App() {
 
   const learnedCount = VOCAB.filter((w) => learned[w.id]).length;
   const dueCount = dueWordIds(VOCAB, srs, todayStr()).length;
+  const dailyWordObj = dailyWord && dailyWord.wordId ? VOCAB.find((w) => w.id === dailyWord.wordId) || null : null;
+  const dailyIdiomObj = dailyWord && dailyWord.idiomId ? idiomById(dailyWord.idiomId) : null;
+  const allWordsLearned = learnedCount >= VOCAB.length;
 
   return (
     <ErrorBoundary>
@@ -771,7 +799,22 @@ export default function App() {
             onOpenQuiz={setQuizWords}
           />
         ) : tab === 'learn' ? (
-          learnView === 'path' ? (
+          learnView === 'dailyword' ? (
+            <DailyWordScreen
+              lang={lang}
+              script={script}
+              word={dailyWordObj}
+              idiom={dailyIdiomObj}
+              learned={learned}
+              srs={srs}
+              idiomDone={!!(dailyWord && dailyWord.idiomDone)}
+              allLearned={allWordsLearned}
+              onMarkLearnedGrade={handleMarkLearnedGrade}
+              onAnswer={handleAnswer}
+              onLearnIdiom={handleLearnIdiom}
+              onBack={() => setLearnView(null)}
+            />
+          ) : learnView === 'path' ? (
             <PathScreen
               lang={lang}
               learned={learned}
@@ -1041,7 +1084,7 @@ export default function App() {
           ) : learnView === 'startpath' ? (
             <StartPathScreen lang={lang} learned={learned} onOpen={openLearn} onBack={() => setLearnView(null)} />
           ) : (
-            <LearnHubScreen lang={lang} script={script} dueCount={dueCount} dueReview={dueReviewCount} premium={premium} activity={activity} onOpen={openLearn} />
+            <LearnHubScreen lang={lang} script={script} dueCount={dueCount} dueReview={dueReviewCount} premium={premium} activity={activity} dailyWord={dailyWordObj} dailyLearned={!!(dailyWordObj && learned[dailyWordObj.id])} onOpen={openLearn} />
           )
         ) : tab === 'quiz' ? (
           <QuizScreen onFinish={handleQuizFinish} onReviewWords={setFlashWords} onAnswer={handleAnswer} lang={lang} script={script} />

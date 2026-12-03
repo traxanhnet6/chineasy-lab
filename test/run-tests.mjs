@@ -1850,6 +1850,11 @@ check('nhật ký khởi động v1.29: chuỗi nhật ký đủ 5 tiếng',
 
 // ---- v1.32: XP + cấp linh vật + nhiệm vụ ngày ----
 const xpMod = await loadAsEsm('src/data/xp.js', 'xp.mjs');
+const idiomsMod = await loadAsEsm('src/data/idioms.js', 'idioms.mjs');
+const dailyMod = await loadAsEsm('src/data/dailyword.js', 'dailyword.mjs', [
+  ["from './hsk'", "from './hsk.mjs'"],
+  ["from './idioms'", "from './idioms.mjs'"],
+]);
 check('xp v1.32: đường cong cấp độ (cấp 2 = 100 XP, cấp 5 = 1000 XP)',
   xpMod.xpForLevel(1) === 0 && xpMod.xpForLevel(2) === 100 && xpMod.xpForLevel(5) === 1000
   && xpMod.levelFromXp(0) === 1 && xpMod.levelFromXp(99) === 1 && xpMod.levelFromXp(100) === 2
@@ -1889,6 +1894,58 @@ check('xp v1.32: chuỗi linh vật/nhiệm vụ/ăn mừng đủ 5 tiếng',
     'companionMoodSleepy', 'questTitle', 'questWords', 'questAnswers', 'questCorrect',
     'questSessions', 'questAllDone', 'celebrateLevelUp', 'celebrateLevelUpSub', 'celebrateGoal',
     'celebrateGoalSub', 'celebrateQuests', 'celebrateQuestsSub', 'quizCombo',
+  ].every((k) => typeof i18n.t(l, k) === 'string' && i18n.t(l, k).length > 0)));
+
+check('daily v1.33: từ mới mỗi ngày — ổn định trong ngày, chưa học, đúng cấp đang học', (() => {
+  const w1 = dailyMod.pickDailyWord(VOCAB, {}, '2026-12-03');
+  const w2 = dailyMod.pickDailyWord(VOCAB, {}, '2026-12-03');
+  return !!w1 && w1.id === w2.id && hsk.hskOf(w1) === 1
+    && dailyMod.targetHskLevel(VOCAB, {}) === 1;
+})());
+check('daily v1.33: học đủ 80% HSK1 thì từ mới chuyển sang HSK2, bỏ qua từ đã học', (() => {
+  const learned = {};
+  VOCAB.filter((w) => hsk.hskOf(w) === 1).slice(0, 130).forEach((w) => { learned[w.id] = true; });
+  const w = dailyMod.pickDailyWord(VOCAB, learned, '2026-12-03');
+  return dailyMod.targetHskLevel(VOCAB, learned) === 2 && !!w && hsk.hskOf(w) === 2 && !learned[w.id];
+})());
+check('daily v1.33: ensureDailyWord giữ nguyên từ trong ngày kể cả sau khi đã học', (() => {
+  const first = dailyMod.ensureDailyWord(null, VOCAB, {}, '2026-12-03');
+  const learnedAfter = { [first.wordId]: true };
+  const again = dailyMod.ensureDailyWord(first, VOCAB, learnedAfter, '2026-12-03');
+  const nextDay = dailyMod.ensureDailyWord(first, VOCAB, learnedAfter, '2026-12-04');
+  return first.changed === true && again.changed === false && again.wordId === first.wordId
+    && nextDay.changed === true && nextDay.date === '2026-12-04' && nextDay.wordId !== first.wordId;
+})());
+check('daily v1.33: kho thành ngữ đủ 30, đủ trường + nghĩa 5 tiếng, chọn ổn định theo ngày', (() => {
+  const list = idiomsMod.IDIOMS;
+  const fieldsOk = list.length === 36 && list.every((x) => x.id && x.hanzi && x.pinyin
+    && idiomsMod.idiomField(x, 'meaning', 'vi').length > 0
+    && idiomsMod.idiomField(x, 'meaning', 'en').length > 0
+    && idiomsMod.idiomField(x, 'structure', 'vi').length > 0
+    && idiomsMod.idiomField(x, 'literal', 'vi').length > 0
+    && x.example && x.example.zh && x.example.pinyin);
+  const i1 = dailyMod.pickDailyIdiom(VOCAB, {}, '2026-12-03');
+  const i2 = dailyMod.pickDailyIdiom(VOCAB, {}, '2026-12-03');
+  return fieldsOk && !!i1 && i1.id === i2.id && (i1.level || 6) <= 5;
+})());
+check('daily v1.33: cấu trúc ngữ pháp theo loại từ + trắc nghiệm 3 đáp án có đúng 1 đáp án đúng', (() => {
+  const verb = VOCAB.find((w) => w.topic === 'dong-tu-1');
+  const adj = VOCAB.find((w) => w.topic === 'tinh-tu-1');
+  const noun = VOCAB.find((w) => w.topic === 'chao-hoi');
+  const opts = dailyMod.dailyQuizOptions(noun, VOCAB, '2026-12-03', (w) => w.meaning);
+  return dailyMod.posOf(verb) === 'verb' && dailyMod.posOf(adj) === 'adj' && dailyMod.posOf(noun) === 'noun'
+    && dailyMod.posNote(verb, 'vi').length > 0 && dailyMod.posNote(verb, 'ja').length > 0
+    && opts.length === 3 && opts.filter((o) => o.correct).length === 1
+    && new Set(opts.map((o) => o.id)).size === 3;
+})());
+check('daily v1.33: chuỗi từ mới/thành ngữ đủ 5 tiếng',
+  ['vi', 'en', 'zh', 'ko', 'ja'].every((l) => [
+    'learnDailyWord', 'learnDailyWordDesc', 'dailyWordTitle', 'dailyIdiomTitle', 'dailyNewBadge',
+    'dailyHskBadge', 'dailyTopicLine', 'dailyGrammarTitle', 'dailyPosVerb', 'dailyPosNoun',
+    'dailyPosAdj', 'dailyPosPronoun', 'dailyPosMeasure', 'dailyPosFunction', 'dailyLearnBtn',
+    'dailyLearnedLine', 'dailyReviewLine', 'dailyQuizTitle', 'dailyQuizCorrect', 'dailyQuizWrong',
+    'dailyIdiomLiteral', 'dailyIdiomMeaning', 'dailyIdiomStructure', 'dailyIdiomLearnBtn',
+    'dailyIdiomLearned', 'dailyAllLearned',
   ].every((k) => typeof i18n.t(l, k) === 'string' && i18n.t(l, k).length > 0)));
 
 console.log(`\nKết quả: ${pass} PASS / ${fail} FAIL`);

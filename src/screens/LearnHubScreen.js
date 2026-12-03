@@ -21,6 +21,7 @@ import { displayHanzi } from '../data/script';
 //               | 'radicals' | 'report' | 'kids' | 'confusables'
 // dueCount: số từ đến hạn ôn lặp lại hôm nay (hiện huy hiệu ở mục Ôn lặp lại).
 const ITEMS = [
+  { view: 'dailyword', title: 'learnDailyWord', desc: 'learnDailyWordDesc' },
   { view: 'flow', title: 'learnFlow', desc: 'learnFlowDesc' },
   { view: 'charcard', title: 'learnCharCard', desc: 'learnCharCardDesc' },
   { view: 'lesson', title: 'learnLesson', desc: 'learnLessonDesc' },
@@ -76,9 +77,9 @@ const ITEMS = [
   { view: 'importcards', title: 'learnImport', desc: 'learnImportDesc' },
 ];
 
-export default function LearnHubScreen({ lang, script, dueCount, dueReview, premium, activity, onOpen }) {
+export default function LearnHubScreen({ lang, script, dueCount, dueReview, premium, activity, dailyWord, dailyLearned, onOpen }) {
   const today = todayStr();
-  const wod = wordOfDay(VOCAB, today);
+  const wod = dailyWord || wordOfDay(VOCAB, today);
   const streak = currentStreak(activity, today);
   const goal = todayGoalProgress(activity, today);
 
@@ -106,16 +107,18 @@ export default function LearnHubScreen({ lang, script, dueCount, dueReview, prem
       </View>
 
       {wod ? (
-        <TouchableOpacity style={styles.wodCard} onPress={() => speakHanzi(wod.hanzi)}>
+        <TouchableOpacity style={styles.wodCard} onPress={() => onOpen('dailyword')}>
           <Illustration icon={wod.icon} size={64} />
           <View style={styles.wodMid}>
-            <Text style={styles.wodLabel}>{t(lang, 'wordOfDay')}</Text>
+            <Text style={styles.wodLabel}>{t(lang, 'learnDailyWord')}{dailyLearned ? ' ✓' : ''}</Text>
             <Text style={styles.wodHanzi}>
               {displayHanzi(wod.hanzi, script)} <Text style={styles.wodPinyin}>{wod.pinyin}</Text>
             </Text>
             <Text style={styles.wodMeaning}>{meaningOf(wod, lang)}</Text>
           </View>
-          <Text style={styles.wodListen}>🔊</Text>
+          <TouchableOpacity style={styles.wodListenBtn} onPress={() => speakHanzi(wod.hanzi)}>
+            <Text style={styles.wodListen}>🔊</Text>
+          </TouchableOpacity>
         </TouchableOpacity>
       ) : null}
 
@@ -169,6 +172,7 @@ const styles = StyleSheet.create({
   wodPinyin: { fontSize: 15, color: COLORS.accent },
   wodMeaning: { fontSize: 15, color: COLORS.text, marginTop: 2 },
   wodListen: { fontSize: 22 },
+  wodListenBtn: { padding: 6 },
   card: {
     flexDirection: 'row', alignItems: 'center', backgroundColor: COLORS.card,
     borderRadius: 18, borderWidth: 1, borderColor: COLORS.border,
