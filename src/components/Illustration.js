@@ -7865,7 +7865,7 @@ const ICONS = {
       <Rect x="16" y="24" width="68" height="46" rx="6" fill={INKD} stroke={INK} strokeWidth="2.4" />
       <Rect x="22" y="30" width="56" height="34" rx="4" fill={BLUE} stroke={INK} strokeWidth="1.8" />
       <Circle cx="50" cy="42" r="7" fill={SKIN} stroke={INK} strokeWidth="1.8" />
-      {eyes(50, 41, 3, False)}
+      {eyes(50, 41, 3, false)}
       <Path d="M42 64 Q50 52 58 64 Z" fill={PINKD} stroke={INK} strokeWidth="1.8" strokeLinejoin="round" />
       <Path d="M60 50 L68 40" stroke={INKD} strokeWidth="3" strokeLinecap="round" />
       <Circle cx="69" cy="39" r="3" fill={INKD} />
