@@ -1,5 +1,5 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Animated, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { VOCAB } from '../data/vocab';
 import { makeQuiz, scoreQuiz, wrongWordIds } from '../data/quiz';
 import { COLORS } from '../theme';
@@ -7,6 +7,7 @@ import Illustration from '../components/Illustration';
 import { speakHanzi } from '../speech';
 import { t, meaningOf, exampleOf } from '../i18n';
 import { displayHanzi } from '../data/script';
+import { playCombo } from '../sound';
 
 const QUIZ_SIZE = 10;
 
@@ -29,6 +30,8 @@ export default function QuizScreen({ onFinish, onReviewWords, onAnswer, lang, sc
   const [answers, setAnswers] = useState([]);
   const [picked, setPicked] = useState(null);
   const [done, setDone] = useState(false);
+  const [combo, setCombo] = useState(0); // chuỗi trả lời đúng liên tiếp (v1.32)
+  const comboPop = useRef(new Animated.Value(1)).current;
 
   const q = questions[index];
   const word = q && wordById[q.wordId];
@@ -43,7 +46,15 @@ export default function QuizScreen({ onFinish, onReviewWords, onAnswer, lang, sc
     if (picked) return;
     setPicked(optionId);
     const q = questions[index];
-    if (q && onAnswer) onAnswer(q.wordId, optionId === q.answerId);
+    const isCorrect = q && optionId === q.answerId;
+    if (q && onAnswer) onAnswer(q.wordId, isCorrect);
+    const nextCombo = isCorrect ? combo + 1 : 0;
+    setCombo(nextCombo);
+    if (nextCombo >= 3) {
+      comboPop.setValue(1.5);
+      Animated.spring(comboPop, { toValue: 1, friction: 4, useNativeDriver: true }).start();
+      if (nextCombo === 5 || nextCombo === 10) playCombo();
+    }
   };
 
   const next = async () => {
@@ -66,6 +77,7 @@ export default function QuizScreen({ onFinish, onReviewWords, onAnswer, lang, sc
     setAnswers([]);
     setPicked(null);
     setDone(false);
+    setCombo(0);
   };
 
   const changeMode = (m) => {
@@ -75,6 +87,7 @@ export default function QuizScreen({ onFinish, onReviewWords, onAnswer, lang, sc
     setAnswers([]);
     setPicked(null);
     setDone(false);
+    setCombo(0);
   };
 
   const head = onClose ? (
@@ -155,6 +168,11 @@ export default function QuizScreen({ onFinish, onReviewWords, onAnswer, lang, sc
       {head}
       {modeBar}
       <Text style={styles.counter}>{t(lang, 'questionCounter', { i: index + 1, n: questions.length })}</Text>
+      {combo >= 3 ? (
+        <Animated.View style={[styles.comboBadge, { transform: [{ scale: comboPop }] }]}>
+          <Text style={styles.comboText}>{t(lang, 'quizCombo', { n: combo })}</Text>
+        </Animated.View>
+      ) : null}
       <View style={styles.card}>
         <Illustration icon={word.icon} size={110} />
         {mode === 'vi2hanzi' ? (
@@ -230,6 +248,11 @@ const styles = StyleSheet.create({
   modeText: { color: COLORS.brown, fontSize: 13, fontWeight: 'bold' },
   modeTextOn: { color: '#FFFFFF' },
   counter: { color: COLORS.muted, fontSize: 15, marginBottom: 10 },
+  comboBadge: {
+    alignSelf: 'center', backgroundColor: COLORS.accent, borderRadius: 999,
+    paddingHorizontal: 16, paddingVertical: 6, marginBottom: 10,
+  },
+  comboText: { color: '#4A2C17', fontSize: 16, fontWeight: 'bold' },
   card: {
     backgroundColor: COLORS.card, borderRadius: 24, borderWidth: 1, borderColor: COLORS.border,
     padding: 20, alignItems: 'center',

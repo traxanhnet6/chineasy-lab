@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Alert, StatusBar, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import WordListScreen from './src/screens/WordListScreen';
 import ErrorBoundary from './src/components/ErrorBoundary';
@@ -135,7 +135,10 @@ import { weekScore } from './src/data/weekly';
 import { currentStreak, activityTotals } from './src/data/activity';
 import { checkForUpdate, downloadAndApplyUpdate } from './src/updates';
 import { APP_VERSION } from './src/version';
-import { setSoundEnabled, playCorrect, playWrong } from './src/sound';
+import { setSoundEnabled, playCorrect, playWrong, playLevelUp, playQuest } from './src/sound';
+import Celebration from './src/components/Celebration';
+import { xpFromActivity, levelFromXp, questsStatus } from './src/data/xp';
+import { dayStats, isGoalDay } from './src/data/activity';
 import {
   validateRegistration, createAccountRecord, findAccount, verifyPassword, publicProfile,
 } from './src/data/accounts';
@@ -179,6 +182,8 @@ export default function App() {
   const [showAccount, setShowAccount] = useState(false);
   const [syncConfig, setSyncConfig] = useState(defaultSyncConfig());
   const [syncStatus, setSyncStatus] = useState('idle'); // idle | busy | ok | fail | not-configured
+  const [celebration, setCelebration] = useState(null); // {title, subtitle} ăn mừng (v1.32)
+  const celebBase = useRef(null); // mốc XP/cấp/mục tiêu để phát hiện khoảnh khắc ăn mừng
 
   const accountId = account ? account.id : null;
 
@@ -258,6 +263,29 @@ export default function App() {
     setLang(code);
     saveLang(code);
   };
+
+  // Ăn mừng (v1.32): phát hiện lên cấp / đạt mục tiêu ngày / xong hết nhiệm vụ ngày
+  // từ thay đổi nhật ký hoạt động. Lần chạy đầu chỉ ghi mốc, không ăn mừng.
+  useEffect(() => {
+    const today = todayStr();
+    const level = levelFromXp(xpFromActivity(activity));
+    const goalReached = isGoalDay(activity, today);
+    const quests = questsStatus(activity, today);
+    const questsAll = quests.length > 0 && quests.every((q) => q.done);
+    const base = celebBase.current;
+    celebBase.current = { level, goalReached, questsAll, day: today };
+    if (!base || base.day !== today) return;
+    if (level > base.level) {
+      playLevelUp();
+      setCelebration({ title: t(lang, 'celebrateLevelUp'), subtitle: t(lang, 'celebrateLevelUpSub', { n: level }) });
+    } else if (questsAll && !base.questsAll) {
+      playQuest();
+      setCelebration({ title: t(lang, 'celebrateQuests'), subtitle: t(lang, 'celebrateQuestsSub') });
+    } else if (goalReached && !base.goalReached) {
+      playQuest();
+      setCelebration({ title: t(lang, 'celebrateGoal'), subtitle: t(lang, 'celebrateGoalSub', { n: dayStats(activity, today).words }) });
+    }
+  }, [activity, lang]);
 
   const pickScript = (id) => {
     setScript(id);
@@ -681,7 +709,7 @@ export default function App() {
         <View style={styles.headerRow}>
           <View style={styles.headerTitles}>
             <Text style={styles.appName}>Chineasy Lab</Text>
-            <Text style={styles.appSub}>{t(lang, 'subtitle')} · v1.23</Text>
+            <Text style={styles.appSub}>{t(lang, 'subtitle')} · v{APP_VERSION}</Text>
           </View>
           <TouchableOpacity style={styles.accountBtn} onPress={() => setShowAccount(true)}>
             <Text style={styles.accountBtnText}>
@@ -1067,6 +1095,12 @@ export default function App() {
           ))}
         </View>
       )}
+      <Celebration
+        visible={!!celebration}
+        title={celebration ? celebration.title : ''}
+        subtitle={celebration ? celebration.subtitle : ''}
+        onDone={() => setCelebration(null)}
+      />
     </View>
     </ErrorBoundary>
   );

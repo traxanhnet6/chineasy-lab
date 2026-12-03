@@ -11,6 +11,7 @@ import { buildExport, serializeExport, exportSummary, exportFileName } from '../
 import { checkForUpdate, downloadAndApplyUpdate, getUpdateInfo } from '../updates';
 import { loadBootLog, loadCrashLog, clearLogs } from '../bootlog';
 import { APP_VERSION } from '../version';
+import CompanionCard from '../components/CompanionCard';
 import { COLORS } from '../theme';
 import { t, topicName, meaningOf, LANGUAGES } from '../i18n';
 import { displayHanzi, SCRIPT_OPTIONS } from '../data/script';
@@ -175,6 +176,7 @@ export default function ProgressScreen({
 
   return (
     <ScrollView style={styles.wrap} contentContainerStyle={styles.content}>
+      <CompanionCard lang={lang} activity={activity} />
       <View style={styles.card}>
         <Text style={styles.title}>{t(lang, 'progressTitle')}</Text>
         <Text style={styles.big}>{t(lang, 'learnedLine', { done: learnedCount, total: VOCAB.length, pct })}</Text>

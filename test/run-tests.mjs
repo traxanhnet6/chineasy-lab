@@ -1848,5 +1848,48 @@ check('nhật ký khởi động v1.29: chuỗi nhật ký đủ 5 tiếng',
     'bootLogTitle', 'bootLogHint', 'crashLogTitle', 'bootLogReload', 'bootLogClear',
   ].every((k) => typeof i18n.t(l, k) === 'string' && i18n.t(l, k).length > 0)));
 
+// ---- v1.32: XP + cấp linh vật + nhiệm vụ ngày ----
+const xpMod = await loadAsEsm('src/data/xp.js', 'xp.mjs');
+check('xp v1.32: đường cong cấp độ (cấp 2 = 100 XP, cấp 5 = 1000 XP)',
+  xpMod.xpForLevel(1) === 0 && xpMod.xpForLevel(2) === 100 && xpMod.xpForLevel(5) === 1000
+  && xpMod.levelFromXp(0) === 1 && xpMod.levelFromXp(99) === 1 && xpMod.levelFromXp(100) === 2
+  && xpMod.levelFromXp(1000) === 5);
+check('xp v1.32: xpProgress đúng khoảng trong cấp', (() => {
+  const p = xpMod.xpProgress(150);
+  return p.level === 2 && p.cur === 50 && p.need === 200 && p.ratio === 0.25 && p.nextAt === 300;
+})());
+check('xp v1.32: nhiệm vụ ngày xác định theo ngày, 3 nhiệm vụ khác loại', (() => {
+  const a = xpMod.questsForDay('2026-12-03', 10);
+  const b = xpMod.questsForDay('2026-12-03', 10);
+  const types = a.map((q) => q.type);
+  return a.length === 3 && new Set(types).size === 3
+    && JSON.stringify(a) === JSON.stringify(b)
+    && a.every((q) => q.target > 0 && q.xp === xpMod.XP_PER.quest);
+})());
+check('xp v1.32: tiến độ nhiệm vụ + XP ngày (đạt mục tiêu + xong nhiệm vụ)', (() => {
+  let act = activityMod.emptyActivity();
+  act = activityMod.recordActivity(act, '2026-12-03', { words: 10, answers: 20, correct: 15, sessions: 2 });
+  const st = xpMod.questsStatus(act, '2026-12-03');
+  const done = st.filter((q) => q.done).length;
+  const xpDay = xpMod.xpForDay(act.days['2026-12-03'], 10, done);
+  // 10 từ*10 + 15 đúng*2 + 5 sai*1 + 2 phiên*15 + đạt mục tiêu 25 + nhiệm vụ xong*20
+  return done === 3 && xpDay === 100 + 30 + 5 + 30 + 25 + 60
+    && xpMod.xpFromActivity(act) === xpDay;
+})());
+check('xp v1.32: giai đoạn + tâm trạng linh vật', (() => {
+  return xpMod.companionStage(1) === 0 && xpMod.companionStage(3) === 1 && xpMod.companionStage(5) === 2
+    && xpMod.companionStage(8) === 3 && xpMod.companionStage(12) === 4
+    && xpMod.companionMood(3, true) === 'excited' && xpMod.companionMood(0, true) === 'happy'
+    && xpMod.companionMood(2, false) === 'waiting' && xpMod.companionMood(0, false) === 'sleepy';
+})());
+check('xp v1.32: chuỗi linh vật/nhiệm vụ/ăn mừng đủ 5 tiếng',
+  ['vi', 'en', 'zh', 'ko', 'ja'].every((l) => [
+    'companionName', 'companionStage0', 'companionStage4', 'companionLevel', 'companionXp',
+    'companionNext', 'companionMoodExcited', 'companionMoodHappy', 'companionMoodWaiting',
+    'companionMoodSleepy', 'questTitle', 'questWords', 'questAnswers', 'questCorrect',
+    'questSessions', 'questAllDone', 'celebrateLevelUp', 'celebrateLevelUpSub', 'celebrateGoal',
+    'celebrateGoalSub', 'celebrateQuests', 'celebrateQuestsSub', 'quizCombo',
+  ].every((k) => typeof i18n.t(l, k) === 'string' && i18n.t(l, k).length > 0)));
+
 console.log(`\nKết quả: ${pass} PASS / ${fail} FAIL`);
 if (fail > 0) process.exit(1);

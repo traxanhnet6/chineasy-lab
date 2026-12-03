@@ -6,6 +6,7 @@ import { currentStreak, todayGoalProgress } from '../data/activity';
 import { todayStr } from '../data/srs';
 import { COLORS } from '../theme';
 import Illustration from '../components/Illustration';
+import CompanionCard from '../components/CompanionCard';
 import { speakHanzi } from '../speech';
 import { t, meaningOf } from '../i18n';
 import { featureNeedsPremium } from '../data/premium';
@@ -84,6 +85,8 @@ export default function LearnHubScreen({ lang, script, dueCount, dueReview, prem
   return (
     <ScrollView style={styles.wrap} contentContainerStyle={styles.content}>
       <Text style={styles.title}>{t(lang, 'learnTitle')}</Text>
+
+      <CompanionCard lang={lang} activity={activity} />
 
       <View style={styles.streakCard}>
         <Text style={styles.streakText}>{t(lang, 'streakLine', { n: streak })}</Text>

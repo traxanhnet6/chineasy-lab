@@ -1,5 +1,27 @@
 # Chineasy Lab — tiến độ
 
+## 2026-12-03 — bản 1.32: XP + linh vật Bảo Bảo + nhiệm vụ ngày + ăn mừng + combo (259 test PASS)
+
+Theo phán Bui 17:06 ngày 2026-12-03 "ứng dụng còn quá đơn giản không gây hứng
+thú cho người học" (sau khi 1.31.0 sửa gốc crash `False` trong Illustration.js):
+
+- **XP + cấp độ** (src/data/xp.js, logic thuần): XP suy ra từ nhật ký hoạt động
+  (từ mới +10, đúng +2, sai +1, phiên +15, đạt mục tiêu ngày +25, nhiệm vụ +20)
+  nên người học cũ được cộng cho phần đã học. Cấp theo đường cong 50·L·(L−1).
+- **Linh vật Bảo Bảo** (CompanionCard, gấu trúc SVG tự vẽ nguyên bản): 5 giai
+  đoạn lớn theo cấp (con non → học giả đội mũ), biểu cảm theo tâm trạng (chuỗi
+  ngày + hôm nay đã học chưa), nhún nhẹ khi vui; hiện ở đầu Học thêm + Tiến độ
+  cùng thanh XP chạy mượt.
+- **Nhiệm vụ ngày**: 3 nhiệm vụ/ngày chọn xác định theo ngày (học từ mới / trả
+  lời câu / trả lời đúng / hoàn thành lượt học), thanh tiến độ từng nhiệm vụ.
+- **Ăn mừng toàn màn hình** (Celebration): thẻ bật nảy + giấy màu rơi khi lên
+  cấp / đạt mục tiêu ngày / xong hết nhiệm vụ; 3 tiếng mới tự tổng hợp
+  (levelup/combo/quest.wav).
+- **Combo trắc nghiệm**: chuỗi đúng liên tiếp ≥3 hiện huy hiệu "Combo xN" bật
+  nảy, tiếng combo ở x5/x10.
+- Chuỗi mới đủ 5 tiếng. Test offline 259 PASS / 0 FAIL. Version 1.32.0.
+  Chưa kiểm chứng trên máy thật — chờ Bui cài thử.
+
 ## 2026-12-01 — bản 1.26: sửa crash mở app · gợi nhớ đủ 5 tiếng · video HSK 4–5 (247 test PASS)
 
 Theo lệnh Bui 13:27 ngày 2026-12-01 "3 cái cuối trước" + báo khẩn 13:29 APK 1.25.0
