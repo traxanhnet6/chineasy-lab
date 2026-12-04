@@ -7,7 +7,7 @@ import { currentStreak } from '../data/activity';
 import { xpFromActivity, levelFromXp } from '../data/xp';
 import { todayStr } from '../data/srs';
 import { COLORS } from '../theme';
-import { t } from '../i18n';
+import { t, topicName } from '../i18n';
 
 // Lộ trình Học dạng nút bài học — mới v1.34: đường học uốn lượn với nút tròn theo
 // chủ đề (Chào hỏi, Gia đình, Đồ ăn…), thanh trên hiện chuỗi ngày học + xu (XP) + cấp.
@@ -67,7 +67,7 @@ export default function NodePathScreen({ lang, learned, activity, onOpenFlashcar
               </Text>
             </TouchableOpacity>
             <View style={styles.nodeMid}>
-              <Text style={[styles.nodeName, node.state === 'locked' && styles.nodeNameLocked]}>{node.name}</Text>
+              <Text style={[styles.nodeName, node.state === 'locked' && styles.nodeNameLocked]}>{topicName(node.topicId, lang) || node.name}</Text>
               <Text style={styles.nodeSub}>
                 {isCur ? t(lang, 'nodeCurrent') + ' · ' : ''}{t(lang, 'nodeWords', { done: node.learnedCount, total: node.total })}
               </Text>
