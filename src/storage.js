@@ -34,6 +34,7 @@ const KEY_STORIES = 'chineasylab.mystories.v1';
 const KEY_CHAPTERS = 'chineasylab.chapters.v1';
 const KEY_SYNC = 'chineasylab.sync.v1';
 const KEY_DAILYWORD = 'chineasylab.dailyword.v1';
+const KEY_READERS = 'chineasylab.readers.v1';
 
 const EMPTY_QUIZ = { plays: 0, correct: 0, total: 0, best: 0 };
 
@@ -107,6 +108,10 @@ function chaptersKey(accountId) {
 
 function dailyWordKey(accountId) {
   return accountId ? KEY_DAILYWORD + '.' + accountId : KEY_DAILYWORD;
+}
+
+function readersKey(accountId) {
+  return accountId ? KEY_READERS + '.' + accountId : KEY_READERS;
 }
 
 // ---------- Tiến độ học (theo tài khoản) ----------
@@ -573,7 +578,7 @@ export async function saveSession(accountId) {
 // Xóa hẳn một tài khoản: bản ghi tài khoản + tiến độ riêng của tài khoản đó.
 export async function deleteAccountData(accountId) {
   try {
-    await AsyncStorage.multiRemove([learnedKey(accountId), quizKey(accountId), srsKey(accountId), scriptKey(accountId), mistakesKey(accountId), activityKey(accountId), notebookKey(accountId), levelTestKey(accountId), notesKey(accountId), grammarNotebookKey(accountId), writingKey(accountId), weeklyTestKey(accountId), hskTestKey(accountId), speakStatsKey(accountId), videoProgressKey(accountId), storiesKey(accountId), chaptersKey(accountId), dailyWordKey(accountId)]);
+    await AsyncStorage.multiRemove([learnedKey(accountId), quizKey(accountId), srsKey(accountId), scriptKey(accountId), mistakesKey(accountId), activityKey(accountId), notebookKey(accountId), levelTestKey(accountId), notesKey(accountId), grammarNotebookKey(accountId), writingKey(accountId), weeklyTestKey(accountId), hskTestKey(accountId), speakStatsKey(accountId), videoProgressKey(accountId), storiesKey(accountId), chaptersKey(accountId), dailyWordKey(accountId), readersKey(accountId)]);
   } catch (e) {}
 }
 
@@ -640,5 +645,25 @@ export async function loadDailyWord(accountId) {
 export async function saveDailyWord(state, accountId) {
   try {
     await AsyncStorage.setItem(dailyWordKey(accountId), JSON.stringify(state || {}));
+  } catch (e) {}
+}
+
+// ---------- Tiến độ đọc truyện phân cấp (theo tài khoản, mới v1.34) ----------
+// Trạng thái: {read: {seriesId: [partId,...]}, lastRead: {seriesId, partId} | null}
+// (xem data/readers.js). resetProgress KHÔNG xóa; chỉ xóa khi xóa hẳn tài khoản.
+
+export async function loadReaderProgress(accountId) {
+  try {
+    const raw = await AsyncStorage.getItem(readersKey(accountId));
+    const data = raw ? JSON.parse(raw) : null;
+    return data && typeof data === 'object' ? data : { read: {}, lastRead: null };
+  } catch (e) {
+    return { read: {}, lastRead: null };
+  }
+}
+
+export async function saveReaderProgress(state, accountId) {
+  try {
+    await AsyncStorage.setItem(readersKey(accountId), JSON.stringify(state || { read: {}, lastRead: null }));
   } catch (e) {}
 }

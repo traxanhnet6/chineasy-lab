@@ -21,6 +21,10 @@ import { displayHanzi } from '../data/script';
 //               | 'radicals' | 'report' | 'kids' | 'confusables'
 // dueCount: số từ đến hạn ôn lặp lại hôm nay (hiện huy hiệu ở mục Ôn lặp lại).
 const ITEMS = [
+  { view: 'nodepath', title: 'learnNodePath', desc: 'learnNodePathDesc' },
+  { view: 'readers', title: 'learnReaders', desc: 'learnReadersDesc' },
+  { view: 'fillword', title: 'learnFillWord', desc: 'learnFillWordDesc' },
+  { view: 'words', title: 'learnWords', desc: 'learnWordsDesc' },
   { view: 'dailyword', title: 'learnDailyWord', desc: 'learnDailyWordDesc' },
   { view: 'flow', title: 'learnFlow', desc: 'learnFlowDesc' },
   { view: 'charcard', title: 'learnCharCard', desc: 'learnCharCardDesc' },
@@ -75,6 +79,7 @@ const ITEMS = [
   { view: 'comic', title: 'learnComic', desc: 'learnComicDesc' },
   { view: 'worksheet', title: 'learnWorksheet', desc: 'learnWorksheetDesc' },
   { view: 'importcards', title: 'learnImport', desc: 'learnImportDesc' },
+  { view: 'guide', title: 'learnGuide', desc: 'learnGuideDesc' },
 ];
 
 export default function LearnHubScreen({ lang, script, dueCount, dueReview, premium, activity, dailyWord, dailyLearned, onOpen }) {

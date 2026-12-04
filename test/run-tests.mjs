@@ -1614,6 +1614,17 @@ const worksheetMod = await loadAsEsm('src/data/worksheet.js', 'worksheet.mjs');
 const lifeMod = await loadAsEsm('src/data/lifegame.js', 'lifegame.mjs');
 const longMod = await loadAsEsm('src/data/longstories.js', 'longstories.mjs');
 const comicMod = await loadAsEsm('src/data/comic.js', 'comic.mjs');
+const readersMod = await loadAsEsm('src/data/readers.js', 'readers.mjs', [
+  ["from './vocab'", "from './vocab.mjs'"],
+]);
+const fillwordMod = await loadAsEsm('src/data/fillword.js', 'fillword.mjs', [
+  ["from './vocab'", "from './vocab.mjs'"],
+  ["from './stories'", "from './stories.mjs'"],
+  ["from './dialogs'", "from './dialogs.mjs'"],
+  ["from './comic'", "from './comic.mjs'"],
+  ["from './typing'", "from './typing.mjs'"],
+]);
+const nodepathMod = await loadAsEsm('src/data/nodepath.js', 'nodepath.mjs');
 const startMod = await loadAsEsm('src/data/startpath.js', 'startpath.mjs');
 const syncMod = await loadAsEsm('src/data/sync.js', 'sync.mjs');
 
@@ -1666,12 +1677,101 @@ check('truyện dài v1.24: đủ cấp HSK 1–4, chấm đọc hiểu đúng, 
     && longMod.CHAPTER_STORY.chapters.length === 3
     && lockedBefore === false && longMod.chapterUnlocked(prog, 1) === true;
 })());
-check('truyện tranh v1.24: 3 truyện, mỗi khung có chữ + dịch, từ nối có trong từ vựng', (() => {
+check('truyện tranh v1.34: 7 truyện HSK 1–4, mỗi khung có chữ + dịch + người nói, từ nối + quiz có trong từ vựng', (() => {
   const vocabIds = new Set(VOCAB.map((w) => w.id));
-  return comicMod.COMICS.length === 3
-    && comicMod.COMICS.every((c) => c.panels.length >= 4 && c.panels.every((p) => p.zh && p.pinyin && p.vi && p.en && p.icon))
-    && comicMod.COMICS.every((c) => comicMod.comicWordIds(c).every((id) => vocabIds.has(id)));
+  return comicMod.COMICS.length >= 7
+    && [1, 2, 3, 4].every((h) => comicMod.comicsByHsk(h).length >= 1)
+    && comicMod.COMICS.every((c) => c.hsk >= 1 && c.hsk <= 4 && c.titleZh && c.cover && c.cover.color && c.cover.icon)
+    && comicMod.COMICS.every((c) => c.panels.length >= 4 && c.panels.every((p) => p.zh && p.pinyin && p.vi && p.en && p.icon && p.speaker))
+    && comicMod.COMICS.every((c) => comicMod.comicWordIds(c).every((id) => vocabIds.has(id)))
+    && comicMod.COMICS.every((c) => {
+      const q = comicMod.comicQuiz(c);
+      return q && q.blankZh.includes('＿＿') && q.optionsWordIds.length === 4
+        && q.optionsWordIds.includes(q.answerWordId)
+        && q.optionsWordIds.every((id) => vocabIds.has(id))
+        && comicMod.checkComicQuiz(c, q.answerWordId) === true
+        && comicMod.checkComicQuiz(c, 'khong-ton-tai') === false;
+    });
 })());
+check('truyện phân cấp v1.34: 9 bộ đủ HSK 1–6, đoạn + câu hỏi đầy đủ, tách từ khớp từ vựng', (() => {
+  const series = readersMod.READER_SERIES;
+  const hsks = new Set(series.map((s) => s.hsk));
+  return series.length >= 9
+    && [1, 2, 3, 4, 5, 6].every((h) => hsks.has(h))
+    && series.every((s) => s.titleZh && s.titleVi && s.titleEn && s.cover && s.cover.color && s.cover.icon && s.cover.hanzi)
+    && series.every((s) => s.parts.length >= 1 && s.parts.every((p) => p.paragraphs.length >= 3
+      && p.paragraphs.every((pa) => pa.zh && pa.pinyin && pa.vi && pa.en)
+      && p.questions.length >= 2
+      && p.questions.every((q) => q.qVi && q.qEn && q.optionsVi.length === 3 && q.optionsEn.length === 3 && q.answer >= 0 && q.answer <= 2)))
+    && series.every((s) => s.parts.every((p) => readersMod.partWords(p).length >= 5))
+    && readersMod.segmentText('我去学校。').some((seg) => seg.word && seg.word.hanzi === '学校')
+    && readersMod.scorePartQuestions(series[0].parts[0], series[0].parts[0].questions.map((q) => q.answer)).pct === 100;
+})());
+check('truyện phân cấp v1.34: tiến độ đọc, khóa phần sau, đọc tiếp đúng phần kế', (() => {
+  const s0 = readersMod.READER_SERIES[0];
+  let prog = readersMod.emptyReaderProgress();
+  const before = readersMod.partUnlocked(prog, s0, 1) === false && readersMod.continueReading(prog) === null;
+  prog = readersMod.recordPartRead(prog, s0.id, s0.parts[0].id);
+  const cont = readersMod.continueReading(prog);
+  const sp = readersMod.seriesProgress(prog, s0);
+  return before
+    && readersMod.isPartRead(prog, s0.id, s0.parts[0].id) === true
+    && readersMod.partUnlocked(prog, s0, 1) === true
+    && readersMod.partUnlocked(prog, s0, 2) === false
+    && cont && cont.seriesId === s0.id && cont.partIndex === 1
+    && sp.read === 1 && sp.total === s0.parts.length && sp.done === false
+    && readersMod.featuredReader() && readersMod.popularReaders().length >= 3
+    && readersMod.topicReaders().length >= 4 && readersMod.readersByHsk(6).length >= 1;
+})());
+check('nhập từ bị thiếu v1.34: kho câu đủ lớn, phiên 8 câu hợp lệ, chấm chọn + gõ đúng', (() => {
+  let seed = 7;
+  const rand = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+  const session = fillwordMod.makeFillWordSession(8, rand);
+  const q0 = session[0];
+  return fillwordMod.FILLWORD_POOL.length >= 50
+    && session.length === 8
+    && session.every((q) => q.options.length === 4 && q.options[q.answerIndex].wordId === q.answerWordId
+      && q.blankZh.includes(fillwordMod.BLANK) && q.zh.includes(q.answerHanzi) && !q.blankZh.includes(q.answerHanzi))
+    && fillwordMod.checkFillWordChoice(q0, q0.answerWordId) === true
+    && fillwordMod.checkFillWordChoice(q0, 'khong-ton-tai') === false
+    && fillwordMod.checkFillWordTyping(q0, q0.answerHanzi) === true
+    && fillwordMod.checkFillWordTyping(q0, q0.answerPinyin) === true
+    && fillwordMod.scoreFillWord(session, session.map((q) => q.answerWordId)).pct === 100;
+})());
+check('lộ trình nút bài học v1.34: nút theo chủ đề, xong 80% mở nút kế, nút hiện tại đúng', (() => {
+  const learned = {};
+  VOCAB.filter((w) => w.topic === 'chao-hoi').forEach((w) => { learned[w.id] = true; });
+  const nodes = nodepathMod.buildNodes(path.LEVELS, VOCAB, learned, vocab.TOPICS);
+  const cur = nodepathMod.currentNode(nodes);
+  const sum = nodepathMod.nodeSummary(nodes);
+  return nodes.length >= 400
+    && nodes[0].topicId === 'chao-hoi' && nodes[0].state === 'done' && nodes[0].pct === 1
+    && nodes[1].topicId === 'so-dem' && nodes[1].state === 'current'
+    && nodes[2].state === 'locked'
+    && cur && cur.topicId === 'so-dem' && sum.done === 1 && sum.total === nodes.length
+    && nodes.every((n) => n.name && n.words.length === n.total);
+})());
+check('chuỗi giao diện v1.34 đủ 5 tiếng + tính năng mới không khóa Premium',
+  ['vi', 'en', 'zh', 'ko', 'ja'].every((l) => [
+    'tabPractice', 'tabStories', 'tabDialog', 'tabMe',
+    'learnNodePath', 'learnNodePathDesc', 'learnReaders', 'learnReadersDesc',
+    'learnFillWord', 'learnFillWordDesc', 'learnQuiz', 'learnQuizDesc',
+    'learnWords', 'learnWordsDesc', 'learnGuide', 'learnGuideDesc',
+    'practiceTitle', 'practiceIntro',
+    'readerTitle', 'readerIntro', 'readerContinue', 'readerContinueBtn', 'readerStartHere',
+    'readerPopularSeries', 'readerPopularTopics', 'readerAllStories', 'readerAll', 'readerEmpty',
+    'readerParts', 'readerDone', 'readerTranslation', 'readerAnswerQuestions', 'readerQuestions',
+    'readerSeeScore', 'readerGreat', 'readerTryAgain', 'readerNextPart', 'readerBackToSeries',
+    'fillWordTitle', 'fillWordIntro', 'fillWordMode', 'fillWordModeChoice', 'fillWordModeChoiceDesc',
+    'fillWordModeTyping', 'fillWordModeTypingDesc', 'fillWordStart', 'fillWordCounter',
+    'fillWordTypeHere', 'fillWordCheck', 'fillWordCorrect', 'fillWordWrong', 'fillWordNext',
+    'fillWordFinish', 'fillWordAgain',
+    'nodePathTitle', 'nodePathIntro', 'nodeStreak', 'nodeCoins', 'nodeLevel', 'nodeDone',
+    'nodeCurrent', 'nodeWords', 'nodeMore',
+    'comicReadAll', 'comicReadStep', 'comicStepCounter', 'comicPrev', 'comicNext', 'comicQuizTitle',
+  ].every((k) => typeof i18n.t(l, k) === 'string' && i18n.t(l, k).length > 0))
+  && ['fillword', 'nodepath', 'readers', 'quiz', 'words', 'guide'].every((v) => !premium.PREMIUM_FEATURES.includes(v)));
+
 check('lộ trình từ số 0 v1.24: 7 chặng theo thứ tự, tiến độ tính theo HSK, chặng kế tiếp đúng', (() => {
   const prog = startMod.startPathProgress({ 1: 150, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 }, { 1: 150, 2: 150, 3: 300, 4: 650, 5: 19, 6: 2500 });
   const next = startMod.nextStartStage(prog);

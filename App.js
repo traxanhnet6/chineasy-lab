@@ -79,6 +79,10 @@ const ProgressScreen = lazyScreen(() => require('./src/screens/ProgressScreen').
 const GuideScreen = lazyScreen(() => require('./src/screens/GuideScreen').default);
 const AccountScreen = lazyScreen(() => require('./src/screens/AccountScreen').default);
 const DailyWordScreen = lazyScreen(() => require('./src/screens/DailyWordScreen').default);
+const ReaderLibraryScreen = lazyScreen(() => require('./src/screens/ReaderLibraryScreen').default);
+const FillWordScreen = lazyScreen(() => require('./src/screens/FillWordScreen').default);
+const PracticeHubScreen = lazyScreen(() => require('./src/screens/PracticeHubScreen').default);
+const NodePathScreen = lazyScreen(() => require('./src/screens/NodePathScreen').default);
 
 // Nhật ký khởi động v1.29: mốc đầu tiên + bắt lỗi JS toàn cục để lần sau có log.
 bootCheckpoint('app-module-loaded');
@@ -117,6 +121,7 @@ import {
   loadAccounts, saveAccounts, loadSession, saveSession, deleteAccountData,
   loadSyncConfig, saveSyncConfig, saveQuizStats,
   loadDailyWord, saveDailyWord,
+  loadReaderProgress, saveReaderProgress,
 } from './src/storage';
 import { buildExport } from './src/data/export';
 import { buildSyncPayload, makeUserKey, makeDeviceId, defaultSyncConfig, validateSyncConfig } from './src/data/sync';
@@ -153,7 +158,7 @@ import { DEFAULT_LANG, isSupportedLang, t } from './src/i18n';
 import { COLORS } from './src/theme';
 
 export default function App() {
-  const [tab, setTab] = useState('words');
+  const [tab, setTab] = useState('learn');
   const [learnView, setLearnView] = useState(null); // null | 'path' | 'lesson' | 'speak' | 'typing' | 'smart' | 'weekly' | 'handwrite' | 'dialog' | 'song' | 'notebook' | 'quick' | 'duel' | 'leveltest' | 'story' | 'blocks' | 'game' | 'review' | 'strokes' | 'speed' | 'listen' | 'exam' | 'grammar' | 'tones' | 'textdeck' | 'hsk' | 'pinyin' | 'placement' | 'culture' | 'anki' | 'film' | 'dictation' | 'sentence' | 'dictionary' | 'radicals' | 'report' | 'kids' | 'confusables'
   const [lang, setLang] = useState(DEFAULT_LANG);
   const [script, setScript] = useState(DEFAULT_SCRIPT); // dạng chữ Hán: giản thể (mặc định) / phồn thể
@@ -174,6 +179,7 @@ export default function App() {
   const [speakStats, setSpeakStats] = useState([]);
   const [myStories, setMyStories] = useState([]);
   const [chapterProgress, setChapterProgress] = useState({ readChapters: 0 });
+  const [readerProgress, setReaderProgress] = useState({ read: {}, lastRead: null }); // tiến độ truyện phân cấp (v1.34)
   const [familyProfiles, setFamilyProfiles] = useState([]);
   const [reminder, setReminder] = useState(normalizeReminder(null));
   const [soundOn, setSoundOn] = useState(true);
@@ -211,6 +217,7 @@ export default function App() {
     setSpeakStats(await loadSpeakStats(id));
     setMyStories(normalizeStories(await loadStories(id)));
     setChapterProgress(await loadChapterProgress(id));
+    setReaderProgress(await loadReaderProgress(id));
     const savedScript = await loadScript(id);
     setScript(isSupportedScript(savedScript) ? savedScript : DEFAULT_SCRIPT);
     // "Mỗi ngày 1 từ mới": giữ từ/thành ngữ đã chọn cho hôm nay, sang ngày mới chọn lại.
@@ -537,6 +544,11 @@ export default function App() {
     saveChapterProgress(state, accountId);
   };
 
+  const handleSaveReaderProgress = (state) => {
+    setReaderProgress(state);
+    saveReaderProgress(state, accountId);
+  };
+
   const handleRecordHskTest = (level, result) => {
     setHskTests((prev) => {
       const next = recordHskTest(prev, level, result);
@@ -715,91 +727,32 @@ export default function App() {
     setShowAccount(false);
   };
 
-  const tabs = [
-    { id: 'words', name: t(lang, 'tabWords') },
-    { id: 'learn', name: t(lang, 'tabLearn') },
-    { id: 'quiz', name: t(lang, 'tabQuiz') },
-    { id: 'progress', name: t(lang, 'tabProgress') },
-    { id: 'guide', name: t(lang, 'tabGuide') },
-  ];
-
-  const learnedCount = VOCAB.filter((w) => learned[w.id]).length;
-  const dueCount = dueWordIds(VOCAB, srs, todayStr()).length;
-  const dailyWordObj = dailyWord && dailyWord.wordId ? VOCAB.find((w) => w.id === dailyWord.wordId) || null : null;
-  const dailyIdiomObj = dailyWord && dailyWord.idiomId ? idiomById(dailyWord.idiomId) : null;
-  const allWordsLearned = learnedCount >= VOCAB.length;
-
-  return (
-    <ErrorBoundary>
-    <View style={styles.root}>
-      <StatusBar barStyle="dark-content" />
-      <View style={styles.header}>
-        <View style={styles.headerRow}>
-          <View style={styles.headerTitles}>
-            <Text style={styles.appName}>Chineasy Lab</Text>
-            <Text style={styles.appSub}>{t(lang, 'subtitle')} · v{APP_VERSION}</Text>
-          </View>
-          <TouchableOpacity style={styles.accountBtn} onPress={() => setShowAccount(true)}>
-            <Text style={styles.accountBtnText}>
-              {account ? '👤 ' + account.displayName : t(lang, 'login')}
-            </Text>
-          </TouchableOpacity>
-        </View>
-      </View>
-      <View style={styles.body}>
-        {showPremium ? (
-          <PremiumScreen
-            lang={lang}
-            account={publicProfile(account)}
-            onBuy={handleBuyPremium}
-            onTrial={handleTrialPremium}
-            onBack={() => setShowPremium(false)}
-          />
-        ) : showAccount ? (
-          <AccountScreen
-            lang={lang}
-            account={publicProfile(account)}
-            learnedCount={learnedCount}
-            totalWords={VOCAB.length}
-            quizStats={quizStats}
-            onLogin={handleLogin}
-            onRegister={handleRegister}
-            onLogout={handleLogout}
-            onDeleteAccount={handleDeleteAccount}
-            onClose={() => setShowAccount(false)}
-          />
-        ) : quizWords ? (
-          <QuizScreen
-            words={quizWords}
-            onFinish={handleQuizFinish}
-            onReviewWords={(ws) => { setQuizWords(null); setFlashWords(ws); }}
-            onAnswer={handleAnswer}
-            lang={lang}
-            script={script}
-            onClose={() => setQuizWords(null)}
-          />
-        ) : flashWords ? (
-          <FlashcardScreen
-            words={flashWords}
-            learned={learned}
-            lang={lang}
-            script={script}
-            onToggleLearned={toggleLearned}
-            onClose={() => setFlashWords(null)}
-          />
-        ) : tab === 'words' ? (
-          <WordListScreen
-            learned={learned}
-            lang={lang}
-            script={script}
-            notes={notes}
-            onSaveNote={handleSaveNote}
-            onToggleLearned={toggleLearned}
-            onOpenFlashcards={setFlashWords}
-            onOpenQuiz={setQuizWords}
-          />
-        ) : tab === 'learn' ? (
-          learnView === 'dailyword' ? (
+  // Chuỗi màn hình phụ dùng chung cho tab Học + tab Luyện tập (v1.34):
+  // learnView quyết định màn hình, fallback là trung tâm của tab đang mở.
+  const renderSubView = (fallback) => (
+          learnView === 'quiz' ? (
+            <QuizScreen onFinish={handleQuizFinish} onReviewWords={setFlashWords} onAnswer={handleAnswer} lang={lang} script={script} onClose={() => setLearnView(null)} />
+          ) : learnView === 'words' ? (
+            <View style={{ flex: 1 }}>
+              <TouchableOpacity style={{ paddingHorizontal: 16, paddingTop: 12 }} onPress={() => setLearnView(null)}>
+                <Text style={{ color: COLORS.accent, fontSize: 16, fontWeight: '700' }}>‹ {t(lang, 'back')}</Text>
+              </TouchableOpacity>
+              <WordListScreen learned={learned} lang={lang} script={script} notes={notes} onSaveNote={handleSaveNote} onToggleLearned={toggleLearned} onOpenFlashcards={setFlashWords} onOpenQuiz={setQuizWords} />
+            </View>
+          ) : learnView === 'guide' ? (
+            <View style={{ flex: 1 }}>
+              <TouchableOpacity style={{ paddingHorizontal: 16, paddingTop: 12 }} onPress={() => setLearnView(null)}>
+                <Text style={{ color: COLORS.accent, fontSize: 16, fontWeight: '700' }}>‹ {t(lang, 'back')}</Text>
+              </TouchableOpacity>
+              <GuideScreen lang={lang} />
+            </View>
+          ) : learnView === 'fillword' ? (
+            <FillWordScreen lang={lang} script={script} onAnswer={handleAnswer} onSession={handleSession} onBack={() => setLearnView(null)} />
+          ) : learnView === 'nodepath' ? (
+            <NodePathScreen lang={lang} learned={learned} activity={activity} onOpenFlashcards={setFlashWords} onBack={() => setLearnView(null)} />
+          ) : learnView === 'readers' ? (
+            <ReaderLibraryScreen lang={lang} script={script} readerProgress={readerProgress} onSaveReaderProgress={handleSaveReaderProgress} onSession={handleSession} onScheduleWords={handleScheduleWords} onBack={() => setLearnView(null)} />
+          ) :           learnView === 'dailyword' ? (
             <DailyWordScreen
               lang={lang}
               script={script}
@@ -1080,16 +1033,102 @@ export default function App() {
               onBack={() => setLearnView(null)}
             />
           ) : learnView === 'comic' ? (
-            <ComicScreen lang={lang} script={script} onSession={handleSession} onScheduleWords={handleScheduleWords} onBack={() => setLearnView(null)} />
+            <ComicScreen lang={lang} script={script} onSession={handleSession} onScheduleWords={handleScheduleWords} onAnswer={handleAnswer} onBack={() => setLearnView(null)} />
           ) : learnView === 'startpath' ? (
             <StartPathScreen lang={lang} learned={learned} onOpen={openLearn} onBack={() => setLearnView(null)} />
           ) : (
-            <LearnHubScreen lang={lang} script={script} dueCount={dueCount} dueReview={dueReviewCount} premium={premium} activity={activity} dailyWord={dailyWordObj} dailyLearned={!!(dailyWordObj && learned[dailyWordObj.id])} onOpen={openLearn} />
+            fallback
           )
-        ) : tab === 'quiz' ? (
-          <QuizScreen onFinish={handleQuizFinish} onReviewWords={setFlashWords} onAnswer={handleAnswer} lang={lang} script={script} />
-        ) : tab === 'guide' ? (
-          <GuideScreen lang={lang} />
+  );
+
+  const tabs = [
+    { id: 'learn', name: t(lang, 'tabLearn') },
+    { id: 'practice', name: t(lang, 'tabPractice') },
+    { id: 'stories', name: t(lang, 'tabStories') },
+    { id: 'dialog', name: t(lang, 'tabDialog') },
+    { id: 'me', name: t(lang, 'tabMe') },
+  ];
+
+  const learnedCount = VOCAB.filter((w) => learned[w.id]).length;
+  const headerXp = xpFromActivity(activity);
+  const headerStreak = currentStreak(activity, todayStr());
+  const headerLevel = levelFromXp(headerXp);
+  const dueCount = dueWordIds(VOCAB, srs, todayStr()).length;
+  const dailyWordObj = dailyWord && dailyWord.wordId ? VOCAB.find((w) => w.id === dailyWord.wordId) || null : null;
+  const dailyIdiomObj = dailyWord && dailyWord.idiomId ? idiomById(dailyWord.idiomId) : null;
+  const allWordsLearned = learnedCount >= VOCAB.length;
+
+  return (
+    <ErrorBoundary>
+    <View style={styles.root}>
+      <StatusBar barStyle="dark-content" />
+      <View style={styles.header}>
+        <View style={styles.headerRow}>
+          <View style={styles.headerTitles}>
+            <Text style={styles.appName}>Chineasy Lab</Text>
+            <Text style={styles.appSub}>{t(lang, 'subtitle')} · v{APP_VERSION}</Text>
+          </View>
+          <TouchableOpacity style={styles.accountBtn} onPress={() => setShowAccount(true)}>
+            <Text style={styles.accountBtnText}>
+              {account ? '👤 ' + account.displayName : t(lang, 'login')}
+            </Text>
+          </TouchableOpacity>
+        </View>
+        <View style={styles.headerStats}>
+          <Text style={styles.headerStat}>🔥 {headerStreak} {t(lang, 'nodeStreak')}</Text>
+          <Text style={styles.headerStat}>🪙 {headerXp} {t(lang, 'nodeCoins')}</Text>
+          <Text style={styles.headerStat}>{t(lang, 'nodeLevel')} {headerLevel}</Text>
+        </View>
+      </View>
+      <View style={styles.body}>
+        {showPremium ? (
+          <PremiumScreen
+            lang={lang}
+            account={publicProfile(account)}
+            onBuy={handleBuyPremium}
+            onTrial={handleTrialPremium}
+            onBack={() => setShowPremium(false)}
+          />
+        ) : showAccount ? (
+          <AccountScreen
+            lang={lang}
+            account={publicProfile(account)}
+            learnedCount={learnedCount}
+            totalWords={VOCAB.length}
+            quizStats={quizStats}
+            onLogin={handleLogin}
+            onRegister={handleRegister}
+            onLogout={handleLogout}
+            onDeleteAccount={handleDeleteAccount}
+            onClose={() => setShowAccount(false)}
+          />
+        ) : quizWords ? (
+          <QuizScreen
+            words={quizWords}
+            onFinish={handleQuizFinish}
+            onReviewWords={(ws) => { setQuizWords(null); setFlashWords(ws); }}
+            onAnswer={handleAnswer}
+            lang={lang}
+            script={script}
+            onClose={() => setQuizWords(null)}
+          />
+        ) : flashWords ? (
+          <FlashcardScreen
+            words={flashWords}
+            learned={learned}
+            lang={lang}
+            script={script}
+            onToggleLearned={toggleLearned}
+            onClose={() => setFlashWords(null)}
+          />
+        ) : tab === 'learn' ? (
+          renderSubView(<LearnHubScreen lang={lang} script={script} dueCount={dueCount} dueReview={dueReviewCount} premium={premium} activity={activity} dailyWord={dailyWordObj} dailyLearned={!!(dailyWordObj && learned[dailyWordObj.id])} onOpen={openLearn} />)
+        ) : tab === 'practice' ? (
+          renderSubView(<PracticeHubScreen lang={lang} dueReview={dueReviewCount} onOpen={openLearn} />)
+        ) : tab === 'stories' ? (
+          <ReaderLibraryScreen lang={lang} script={script} readerProgress={readerProgress} onSaveReaderProgress={handleSaveReaderProgress} onSession={handleSession} onScheduleWords={handleScheduleWords} />
+        ) : tab === 'dialog' ? (
+          <DialogScreen lang={lang} script={script} onSession={handleSession} onScheduleWords={handleScheduleWords} onBack={() => setTab('learn')} />
         ) : (
           <ProgressScreen
             learned={learned}
@@ -1131,7 +1170,7 @@ export default function App() {
             <TouchableOpacity
               key={tb.id}
               style={[styles.tab, tab === tb.id && styles.tabOn]}
-              onPress={() => setTab(tb.id)}
+              onPress={() => { setTab(tb.id); setLearnView(null); }}
             >
               <Text style={[styles.tabText, tab === tb.id && styles.tabTextOn]}>{tb.name}</Text>
             </TouchableOpacity>
@@ -1161,6 +1200,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14, paddingVertical: 8, marginTop: 6, maxWidth: 160,
   },
   accountBtnText: { color: '#FFFFFF', fontSize: 13, fontWeight: 'bold' },
+  headerStats: { flexDirection: 'row', gap: 14, marginTop: 8 },
+  headerStat: { fontSize: 13, color: COLORS.brown, fontWeight: '700' },
   body: { flex: 1 },
   tabbar: {
     flexDirection: 'row', borderTopWidth: 1, borderTopColor: COLORS.border,
