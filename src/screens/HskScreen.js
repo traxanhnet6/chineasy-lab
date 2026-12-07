@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { VOCAB } from '../data/vocab';
+import { HSK30_COVERAGE } from '../data/hsk30';
 import {
   HSK_LEVEL_LIST, wordsByHsk, hskProgress, currentHskLevel,
   hskPathProgress, makeHskTest, gradeHskTest, hskTestPassed,
@@ -124,10 +125,30 @@ export default function HskScreen({ lang, script, learned, hskTests, onRecordHsk
     );
   }
 
+  const fmtNum = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  const rangeStr = (lo, hi) => (lo === hi ? fmtNum(lo) : fmtNum(lo) + '–' + fmtNum(hi));
+
   return (
     <ScrollView style={styles.wrap} contentContainerStyle={styles.content}>
       {head}
       <Text style={styles.intro}>{t(lang, 'hskIntro')}</Text>
+      <View style={styles.hsk30Box}>
+        <Text style={styles.hsk30Title}>{t(lang, 'hsk30Title')}</Text>
+        <Text style={styles.hsk30Text}>{t(lang, 'hsk30Intro')}</Text>
+        {HSK30_COVERAGE.map((r) => (
+          <Text key={r.level} style={styles.hsk30Row}>
+            {t(lang, 'hsk30Row', {
+              n: r.level,
+              req: fmtNum(r.required),
+              app: rangeStr(r.appMin, r.appMax),
+              gap: rangeStr(r.gapMin, r.gapMax),
+            })}
+          </Text>
+        ))}
+        <Text style={styles.hsk30Text}>{t(lang, 'hsk30Exam')}</Text>
+        <Text style={styles.hsk30Text}>{t(lang, 'hsk30Syllabus')}</Text>
+        <Text style={styles.hsk30Warn}>{t(lang, 'hsk30Unverified')}</Text>
+      </View>
       <View style={styles.currentBox}>
         <Text style={styles.currentText}>
           {current > 0 ? t(lang, 'hskCurrent', { n: current }) : t(lang, 'hskCurrentNone')}
@@ -205,6 +226,14 @@ const styles = StyleSheet.create({
   backText: { fontSize: 16, color: COLORS.brown, fontWeight: 'bold' },
   title: { fontSize: 24, color: COLORS.brownDark, fontWeight: 'bold' },
   intro: { fontSize: 15, color: COLORS.text, lineHeight: 22, marginBottom: 12 },
+  hsk30Box: {
+    backgroundColor: '#FFF4D6', borderRadius: 14, borderWidth: 1, borderColor: '#E8B84B',
+    padding: 12, marginBottom: 14,
+  },
+  hsk30Title: { fontSize: 17, color: COLORS.brownDark, fontWeight: 'bold', marginBottom: 6 },
+  hsk30Text: { fontSize: 14, color: COLORS.text, lineHeight: 20, marginBottom: 6 },
+  hsk30Row: { fontSize: 14, color: COLORS.brownDark, lineHeight: 20 },
+  hsk30Warn: { fontSize: 14, color: COLORS.bad, fontWeight: 'bold', lineHeight: 20, marginTop: 4 },
   currentBox: {
     backgroundColor: COLORS.accentSoft, borderRadius: 14, borderWidth: 1, borderColor: COLORS.border,
     padding: 12, alignItems: 'center', marginBottom: 14,

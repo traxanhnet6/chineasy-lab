@@ -1,5 +1,24 @@
 # Chineasy Lab — tiến độ
 
+## 2026-12-08 — bản 1.35.0: cảnh báo HSK 3.0 lên APK (277 test PASS)
+
+- **Nâng phiên bản 1.34.1 → 1.35.0** (package.json, app.json, src/version.js nhất quán; runtimeVersion theo policy appVersion nên đổi theo).
+- Đưa lên bản dựng mới: dữ liệu đối chiếu HSK 3.0 đã xác minh từng từ (`src/data/hsk30.js`: chuẩn 2021 khớp 4.479/4.990 từ, thiếu 6.613; đề cương thi 2025 khớp 4.764 từ, thiếu 6.236) + thẻ cảnh báo vàng trong màn Bộ thẻ HSK hiện số thật (đủ 5 tiếng).
+- Test offline 277 PASS / 0 FAIL. Chưa kiểm chứng giao diện trên máy thật — chờ Bui cài thử APK 1.35.0.
+
+## 2026-12-08 — đối chiếu từng từ với danh sách HSK 3.0 chính thức (277 test PASS)
+
+- **Số thật sau đối chiếu từng từ theo chữ Hán** (script `.hsk-work/hsk30-match.mjs` + `.hsk-work/hsk2025-match.mjs`; danh sách tham chiếu chỉ để trong `.hsk-work/`, không nhúng vào app): chuẩn GF0025-2021 khớp 4.479/4.990 từ, thiếu 6.613 từ tới cấp 9; đề cương thi 11/2025 (dùng cho kỳ thi 13/12/2026) khớp 4.764 từ, thiếu 6.236 từ. Số lượng từng cấp của cả hai danh sách đã kiểm khớp chính xác với bảng công bố (11.092 và 11.000), đối chiếu chéo qua 3 nguồn độc lập.
+- **Ước tính trước sai nhiều:** khớp thật cấp 1–6 cao hơn hẳn ước tính (vd. cấp 3: 1.357 thay vì 300–600) vì bảng tương ứng cấp cũ → mới quá hẹp; nhưng tổng thiếu tệ hơn (6.613 thay vì 6.102) vì 511 từ của app không nằm trong danh sách 2021 — gồm cả 你好, 兔子, 粉色 (điểm lạ có thật của danh sách chính thức). Đề cương 2025 đã đưa trở lại 361 từ trong số đó.
+- **Cập nhật `src/data/hsk30.js` + câu chữ cảnh báo 5 tiếng** sang trạng thái đã xác minh; màn Bộ thẻ HSK giờ hiện số thật. Test offline 277 PASS / 0 FAIL (270 cũ + 7 cho HSK 3.0). Chưa kiểm chứng giao diện trên máy thật — số mới sẽ hiện khi dựng bản APK mới.
+
+## 2026-12-08 — bản đồ đối chiếu HSK 3.0 + cảnh báo lỗ hổng trong app (276 test PASS)
+
+- **Bản đồ HSK 3.0** (`src/data/hsk30.js`, logic thuần): chuẩn GF0025-2021 đã kiểm chứng (9 cấp, 11.092 từ; cấp 7–9 chung một danh sách); số từ app theo cấp cũ đo thật từ code (150/150/300/650/1.247/2.493 = 4.990); độ phủ từng cấp mới tính dạng khoảng theo bảng tương ứng gần đúng (cấp cũ → cấp mới), vì số từ rơi vào từng cấp mới là chưa biết. Kết quả: thiếu khoảng 6.102 từ (55%) tới cấp 9; riêng dải cao cấp 7–9 thiếu 5.636 từ.
+- **Cảnh báo trong app** (màn Bộ thẻ HSK): thẻ vàng hiện bảng 9 cấp mới (cần bao nhiêu từ · app có khoảng bao nhiêu · thiếu bao nhiêu) + ghi rõ kỳ thi HSK 1–6 mới bắt đầu toàn cầu 13/12/2026 và dòng “chưa xác minh từng từ”. Đủ 5 tiếng (Việt/Anh/Trung/Hàn/Nhật).
+- **Giới hạn trung thực:** app chưa đối chiếu từng từ với danh sách từ chính thức của HSK 3.0 — mọi số phủ là ước tính theo số lượng, số khớp thật có thể thấp hơn; đề cương thi 11/2025 (mục tiêu lũy kế 300/500/1.000/2.000/3.600/5.400) mới theo nguồn thứ cấp, chưa đối chiếu văn bản chính thức trên chinesetest.cn. Không bịa từ vựng mới — dữ liệu chỉ có số lượng.
+- Test offline 276 PASS / 0 FAIL (270 cũ + 6 mới cho HSK 3.0). Chưa kiểm chứng giao diện trên máy thật — cảnh báo sẽ hiện khi dựng bản APK mới.
+
 ## 2026-12-03 — bản 1.32: XP + linh vật Bảo Bảo + nhiệm vụ ngày + ăn mừng + combo (259 test PASS)
 
 Theo phán Bui 17:06 ngày 2026-12-03 "ứng dụng còn quá đơn giản không gây hứng

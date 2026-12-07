@@ -536,6 +536,7 @@ const textdeck = await loadAsEsm('src/data/textdeck.js', 'textdeck.mjs', [
 const hsk = await loadAsEsm('src/data/hsk.js', 'hsk.mjs', [
   ["from './quiz'", "from './quiz.mjs'"],
 ]);
+const hsk30 = await loadAsEsm('src/data/hsk30.js', 'hsk30.mjs');
 const grammar = await loadAsEsm('src/data/grammar.js', 'grammar.mjs');
 const pinyinMod = await loadAsEsm('src/data/pinyin.js', 'pinyin.mjs');
 const placement = await loadAsEsm('src/data/placement.js', 'placement.mjs', [
@@ -2046,6 +2047,50 @@ check('daily v1.33: chuỗi từ mới/thành ngữ đủ 5 tiếng',
     'dailyLearnedLine', 'dailyReviewLine', 'dailyQuizTitle', 'dailyQuizCorrect', 'dailyQuizWrong',
     'dailyIdiomLiteral', 'dailyIdiomMeaning', 'dailyIdiomStructure', 'dailyIdiomLearnBtn',
     'dailyIdiomLearned', 'dailyAllLearned',
+  ].every((k) => typeof i18n.t(l, k) === 'string' && i18n.t(l, k).length > 0)));
+
+check('HSK 3.0: chuẩn 2021 cộng đủ 11.092 từ (500+772+973+1000+1071+1140+5636)',
+  hsk30.HSK30_STANDARD_2021.reduce((s, r) => s + r.newWords, 0) === 11092
+    && hsk30.HSK30_STANDARD_2021[5].cumWords === 5456
+    && hsk30.HSK30_STANDARD_2021[8].cumWords === 11092
+    && hsk30.HSK30_STANDARD_2021[8].cumChars === 3000
+    && hsk30.HSK30_STANDARD_2021[8].cumGrammar === 572);
+check('HSK 3.0: số từ app theo cấp cũ cộng đủ 4.990',
+  Object.values(hsk30.APP_OLD_COUNTS).reduce((s, n) => s + n, 0) === 4990
+    && hsk30.APP_TOTAL_WORDS === 4990);
+check('HSK 3.0: độ phủ thật 9 cấp đã xác minh từng từ (khớp lũy kế, thiếu = yêu cầu − khớp)',
+  (() => {
+    const rows = hsk30.hsk30Coverage();
+    return rows.length === 9
+      && rows.every((r) => r.appMin === r.appMax && r.gapMin === r.gapMax
+        && r.gapMin === r.required - r.appMin && r.requiredVerified === true
+        && r.coverageVerified === true)
+      && rows[0].appMin === 309 && rows[0].gapMin === 191
+      && rows[2].appMin === 1357 && rows[2].gapMin === 888
+      && rows[5].appMin === 2929 && rows[5].gapMin === 2527
+      && rows[8].appMin === 4479 && rows[8].gapMin === 6613;
+  })());
+check('HSK 3.0: tóm tắt thật — khớp 4.479/4.990 từ, thiếu 6.613 từ (60%), đã xác minh 08/12/2026',
+  (() => {
+    const s = hsk30.hsk30Summary();
+    return s.matchedWords === 4479 && s.unmatchedWords === 511
+      && s.gapTotal === 6613 && s.gapPct === 60 && s.wordLevelVerified === true
+      && s.verifiedDate === '2026-12-08' && s.examRolloutDate === '2026-12-13'
+      && s.matchedTotal2025 === 4764 && s.unmatchedTotal2025 === 226
+      && s.gapTotal2025 === 6236;
+  })());
+check('HSK 3.0: đề cương thi 2025 đã xác minh — cấp 1 khớp 217/300, cấp 6 lũy kế 3.119/5.400',
+  hsk30.HSK30_SYLLABUS_2025_VERIFIED === true
+    && hsk30.HSK30_SYLLABUS_2025_MATCH[0].matchedCum === 217
+    && hsk30.HSK30_SYLLABUS_2025_MATCH[0].gap === 83
+    && hsk30.HSK30_SYLLABUS_2025_MATCH[5].matchedCum === 3119
+    && hsk30.HSK30_SYLLABUS_2025_MATCH[5].gap === 2281
+    && hsk30.HSK30_SYLLABUS_2025_MATCH[8].matchedCum === 4764);
+check('HSK 3.0: dữ liệu chỉ có số lượng, không bịa từ vựng (không chứa chữ Hán)',
+  !/[\u4e00-\u9fff]/.test(JSON.stringify(hsk30.HSK30_STANDARD_2021) + JSON.stringify(hsk30.APP_OLD_COUNTS)));
+check('HSK 3.0: đủ khóa i18n cảnh báo ở 5 tiếng',
+  ['vi', 'en', 'zh', 'ko', 'ja'].every((l) => [
+    'hsk30Title', 'hsk30Intro', 'hsk30Row', 'hsk30Exam', 'hsk30Syllabus', 'hsk30Unverified',
   ].every((k) => typeof i18n.t(l, k) === 'string' && i18n.t(l, k).length > 0)));
 
 console.log(`\nKết quả: ${pass} PASS / ${fail} FAIL`);
