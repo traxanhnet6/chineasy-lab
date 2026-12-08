@@ -12,7 +12,7 @@ import { displayHanzi } from '../data/script';
 
 // Từ điển tra nhanh: gõ chữ Hán / Pinyin / nghĩa → kết quả từ vựng + gạch + chữ ghép
 // + sổ tay. Chạm một từ để xem chi tiết: nghĩa, gợi nhớ, ví dụ, bộ thủ, ghi chú cá nhân.
-export default function DictionaryScreen({ lang, script, notebook, notes, onSaveNote, onBack }) {
+export default function DictionaryScreen({ lang, script, notebook, notes, onSaveNote, onOpenWordWeb, onBack }) {
   const [query, setQuery] = useState('');
   const [picked, setPicked] = useState(null);
   const [noteDraft, setNoteDraft] = useState(null);
@@ -54,6 +54,11 @@ export default function DictionaryScreen({ lang, script, notebook, notes, onSave
           <TouchableOpacity style={styles.speakBtn} onPress={() => speakHanzi(picked.hanzi)}>
             <Text style={styles.speakText}>{t(lang, 'listen')}</Text>
           </TouchableOpacity>
+          {!!onOpenWordWeb && (
+            <TouchableOpacity style={styles.webBtn} onPress={() => onOpenWordWeb(picked)}>
+              <Text style={styles.webBtnText}>🕸️ Xem mạng từ</Text>
+            </TouchableOpacity>
+          )}
         </View>
 
         {detail.blocks.length > 0 ? (
@@ -144,6 +149,14 @@ export default function DictionaryScreen({ lang, script, notebook, notes, onSave
             </Text>
             <Text style={styles.cardMeaning}>{meaningOf(w, lang)}</Text>
           </View>
+          {!!onOpenWordWeb && (
+            <TouchableOpacity
+              style={styles.cardWebBtn}
+              onPress={() => onOpenWordWeb(w)}
+            >
+              <Text style={styles.cardWebText}>🕸️</Text>
+            </TouchableOpacity>
+          )}
           <Text style={styles.arrow}>›</Text>
         </TouchableOpacity>
       ))}
@@ -222,6 +235,13 @@ const styles = StyleSheet.create({
     paddingVertical: 11, alignItems: 'center', marginTop: 14,
   },
   speakText: { color: COLORS.brown, fontSize: 15, fontWeight: 'bold' },
+  webBtn: {
+    backgroundColor: COLORS.card, borderRadius: 14, borderWidth: 1.5, borderColor: COLORS.accent,
+    paddingHorizontal: 20, paddingVertical: 10, alignItems: 'center', marginTop: 10,
+  },
+  webBtnText: { color: COLORS.brown, fontSize: 15, fontWeight: 'bold' },
+  cardWebBtn: { paddingHorizontal: 6, paddingVertical: 8 },
+  cardWebText: { fontSize: 20 },
   subTitle: { fontSize: 16, color: COLORS.brownDark, fontWeight: 'bold', marginBottom: 8, alignSelf: 'flex-start' },
   line: { fontSize: 15, color: COLORS.text, paddingVertical: 4, alignSelf: 'flex-start' },
   noteBtn: {

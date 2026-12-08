@@ -1,0 +1,5752 @@
+{
+  "level": 2,
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "generatedAt": "2026-12-08T01:18:46+07:00",
+  "outDir": "assets/audio",
+  "totalFiles": 441,
+  "totalBytes": 5176944,
+  "totalAudioSeconds": 862.2,
+  "synthSeconds": 475.5,
+  "wallSeconds": 886.6,
+  "items": {
+    "000fde291d1115366449483d4a62d9ae099c590fb794608f979f04f4a331e737": {
+      "file": "000fde291d111536.mp3",
+      "text": "他跑得很快。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "kuai-fast",
+        "de"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.6,
+      "meanDb": -23.6
+    },
+    "018127211e4edead7ac38f51681b06685a0d6dec11a44f76b9a283d085f5b2dd": {
+      "file": "018127211e4edead.mp3",
+      "text": "姓",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "xing"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -9.2,
+      "meanDb": -26.1
+    },
+    "018dff54cb3d3ab69471a5515a91684a9278af571a37e9ca115c398e73d545b3": {
+      "file": "018dff54cb3d3ab6.mp3",
+      "text": "第一",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "di-yi"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -10.8,
+      "meanDb": -24.2
+    },
+    "02155cad58b70c5f7121faeb90172040a7566bfa5bbd24e96c586d5d1389dc94": {
+      "file": "02155cad58b70c5f.mp3",
+      "text": "他很忙，但是很高兴。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "dan-shi"
+      ],
+      "bytes": 15552,
+      "durationSec": 2.59,
+      "peakDb": -5.3,
+      "meanDb": -21.4
+    },
+    "025ba72415ddf8789c54b27ecf4e3467fc256a9c87637dcce8fb9583ccb338f9": {
+      "file": "025ba72415ddf878.mp3",
+      "text": "一起",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "yi-qi"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -9.3,
+      "meanDb": -24.8
+    },
+    "02f3f9164eb240a9775aba6d196f42a6d2c5cc5f05c7440c5fb831501df74779": {
+      "file": "02f3f9164eb240a9.mp3",
+      "text": "吧",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "ba-sug"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.4,
+      "meanDb": -24.4
+    },
+    "030fe8cf8dd2618adaf4cf0c8e62eed81b3fd5143eac6b0049e3bda63f19dffc": {
+      "file": "030fe8cf8dd2618a.mp3",
+      "text": "门口",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "men-kou"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -3.3,
+      "meanDb": -22.2
+    },
+    "036253c1288963877de7027b46e26b903b220f76be7eec0ebdf9d19ba6e8b142": {
+      "file": "036253c128896387.mp3",
+      "text": "这个包子很好吃。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "hao-chi"
+      ],
+      "bytes": 12384,
+      "durationSec": 2.06,
+      "peakDb": -6.0,
+      "meanDb": -21.3
+    },
+    "03acc466784df8304d709533510aa94bd3acc44282491b717609df2b321e5c49": {
+      "file": "03acc466784df830.mp3",
+      "text": "机场",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "ji-chang"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -6.3,
+      "meanDb": -24.8
+    },
+    "03bb77e68855b7c53605b2b6f7fe4ac01d51811f52e6dccb8f7a0f14e478b508": {
+      "file": "03bb77e68855b7c5.mp3",
+      "text": "这个词是什么意思？",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "yi-si",
+        "ci3"
+      ],
+      "bytes": 13104,
+      "durationSec": 2.18,
+      "peakDb": -6.9,
+      "meanDb": -20.4
+    },
+    "057bd76c1e76ed8231422539e23758d435d8168e314996bf5864949731ffb214": {
+      "file": "057bd76c1e76ed82.mp3",
+      "text": "他在公司上班。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "gong-si"
+      ],
+      "bytes": 11376,
+      "durationSec": 1.9,
+      "peakDb": -5.3,
+      "meanDb": -20.9
+    },
+    "05d10d3b9f13870437f352f013ab503494e4518ff9c3e91bb6b7adc7ee269257": {
+      "file": "05d10d3b9f138704.mp3",
+      "text": "踢足球",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "ti-zu-qiu"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.9,
+      "meanDb": -22.6
+    },
+    "062c703eb07307007ddd7df621b7632b961daa117c540146b793483c53ec1493": {
+      "file": "062c703eb0730700.mp3",
+      "text": "颜色",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "yan-se"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.6,
+      "meanDb": -22.5
+    },
+    "06b7bc5bac1e3cc97b0ff20c31886ad7cc932d0164901a0046f4d4c6a563683b": {
+      "file": "06b7bc5bac1e3cc9.mp3",
+      "text": "他跑得最快。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "zui-most"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.7,
+      "meanDb": -23.1
+    },
+    "06cc45ff96b0d969461e87fb72cab9774cd31dc7bed0df3ae5f7fc443e28f3bb": {
+      "file": "06cc45ff96b0d969.mp3",
+      "text": "你怎么这么高？",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "zhe-me"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -6.2,
+      "meanDb": -20.4
+    },
+    "07d0946d0a293ec6c16b44e2c75b7517c4c4f47a0f965fd81133dd2e50c36e04": {
+      "file": "07d0946d0a293ec6.mp3",
+      "text": "没意思",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "mei-yi-si"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.5,
+      "meanDb": -22.3
+    },
+    "08372e30eafc771b282c7543e5e922d8f1ee2766aff6fbfea95d2ce931876ceb": {
+      "file": "08372e30eafc771b.mp3",
+      "text": "外",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "wai"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.8,
+      "meanDb": -23.8
+    },
+    "0a290b112cb805ab04ffd985bf8fa7381dfbe0f2a9063ea904b539c1868650f1": {
+      "file": "0a290b112cb805ab.mp3",
+      "text": "非常",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "fei-chang"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.2,
+      "meanDb": -24.4
+    },
+    "0a363e31424853151185fd59f5203aab3f8dc0aad2272d2ed776341baa96876f": {
+      "file": "0a363e3142485315.mp3",
+      "text": "左",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "zuo3"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.8,
+      "meanDb": -25.3
+    },
+    "0b645e3084db6eefdca0e71441759c00de98ca82597eef01cc86ffc527fc9b9b": {
+      "file": "0b645e3084db6eef.mp3",
+      "text": "不错",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "bu-cuo"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -2.9,
+      "meanDb": -22.6
+    },
+    "0c0d2b508eef29bb5cddfcfce5c622ed9c71898e345a870a2c0b37f99164d2c0": {
+      "file": "0c0d2b508eef29bb.mp3",
+      "text": "我已经买了机票。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "ji-piao"
+      ],
+      "bytes": 11664,
+      "durationSec": 1.94,
+      "peakDb": -4.2,
+      "meanDb": -20.4
+    },
+    "0c22a72db5f37d4253bd2d3f3288a98452b6f04850135619f4082e9ae50756c0": {
+      "file": "0c22a72db5f37d42.mp3",
+      "text": "他穿着红衣服。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "zhe-ing"
+      ],
+      "bytes": 11520,
+      "durationSec": 1.92,
+      "peakDb": -5.9,
+      "meanDb": -21.8
+    },
+    "0cb8b814bb2f42cb7aaf138140465ee72e914261195f8a125abc0288c52de21b": {
+      "file": "0cb8b814bb2f42cb.mp3",
+      "text": "他从小就喜欢画画。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "cong-xiao"
+      ],
+      "bytes": 13392,
+      "durationSec": 2.23,
+      "peakDb": -6.4,
+      "meanDb": -21.3
+    },
+    "0d959052600c3cd2b079e3be3bcdaf1426ac1f32978567ba5ffb15e4644171b9": {
+      "file": "0d959052600c3cd2.mp3",
+      "text": "她的眼睛很大。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "yan-jing"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.9,
+      "meanDb": -22.1
+    },
+    "0f7d5b2b0721408f95b1788cd82fcc738eed4f0191ac4f8dbbbc99c9aa263e67": {
+      "file": "0f7d5b2b0721408f.mp3",
+      "text": "次",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "ci"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -7.9,
+      "meanDb": -27.1
+    },
+    "100bc9a49f34138d73b86e6fe5d7d3eef2856643d5536a80c65408f71ab791a4": {
+      "file": "100bc9a49f34138d.mp3",
+      "text": "请你帮我一下。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "bang3"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.4,
+      "meanDb": -20.5
+    },
+    "10ef1e490925d26002122999b924ed8a796b125fb45b9928b68ab51767087aec": {
+      "file": "10ef1e490925d260.mp3",
+      "text": "就",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "jiu-then"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -3.6,
+      "meanDb": -23.8
+    },
+    "115b2965db0f2b92a825893a4cf258a4b4d1e308640f0984f7fa100563681f31": {
+      "file": "115b2965db0f2b92.mp3",
+      "text": "男孩儿",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "nan-hair"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.3,
+      "meanDb": -22.6
+    },
+    "11e108920081037e6a1e83b01ed938b026c2a3fddfa3c74fc649c8965849257f": {
+      "file": "11e108920081037e.mp3",
+      "text": "机场离我家很远。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "ji-chang"
+      ],
+      "bytes": 12816,
+      "durationSec": 2.14,
+      "peakDb": -4.2,
+      "meanDb": -20.1
+    },
+    "13851341c5e54d1e152510f01b4c8dd0e4b63a7feef29c897a3ad06460c01168": {
+      "file": "13851341c5e54d1e.mp3",
+      "text": "出门",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "chu-men"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.6,
+      "meanDb": -23.1
+    },
+    "13e9913e33f08706262987c8361408f529fa4b403015d68965a61a04b117d2cf": {
+      "file": "13e9913e33f08706.mp3",
+      "text": "我有时骑车去学校。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "you-shi2"
+      ],
+      "bytes": 13968,
+      "durationSec": 2.33,
+      "peakDb": -4.6,
+      "meanDb": -20.2
+    },
+    "157e4422e0f0b97d9c59d2c176ed8b63ed0553452b5a6135ab0f2a1b4b9105ad": {
+      "file": "157e4422e0f0b97d.mp3",
+      "text": "过来",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "guo-lai"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.0,
+      "meanDb": -22.9
+    },
+    "17df82493694e4001613421e463fbcccc8f714507a4f599207dccf4c421aec1b": {
+      "file": "17df82493694e400.mp3",
+      "text": "黑",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "hei"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -7.9,
+      "meanDb": -28.3
+    },
+    "183346f3c32724b4877ceee656c54e0c1835638bfdab013170ed95570cd03a9e": {
+      "file": "183346f3c32724b4.mp3",
+      "text": "他穿黑衣服。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "hei"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.4,
+      "meanDb": -22.9
+    },
+    "192ab7aa01a4f369e93f0f17ac67cbcff1ed2c773831df60e31fe031fedc8764": {
+      "file": "192ab7aa01a4f369.mp3",
+      "text": "妹妹",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "mei-mei"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -3.8,
+      "meanDb": -20.9
+    },
+    "197bff2fd6d75fee88fa8fb3c468aa6eba7f1b50f906cff38c661394f2c12247": {
+      "file": "197bff2fd6d75fee.mp3",
+      "text": "虽然",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "sui-ran"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -3.8,
+      "meanDb": -22.5
+    },
+    "199984b906c36c49779ca1b868a9d9188b8619dd2f982485ddc221e6a668800f": {
+      "file": "199984b906c36c49.mp3",
+      "text": "希望",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "xi-wang"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -0.4,
+      "meanDb": -20.5
+    },
+    "19ab76e6bd22c057ee339961fd73bb357128915fd4511af1ba7e397d1a7562fa": {
+      "file": "19ab76e6bd22c057.mp3",
+      "text": "手表",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "shou-biao"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -3.7,
+      "meanDb": -23.0
+    },
+    "1a2800d3d7166d5c5e470ee4074464b0a743139235c7209627e4d125d5737342": {
+      "file": "1a2800d3d7166d5c.mp3",
+      "text": "她笑得很开心。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "xiao-laugh"
+      ],
+      "bytes": 11376,
+      "durationSec": 1.9,
+      "peakDb": -5.0,
+      "meanDb": -22.6
+    },
+    "1aeffc4d94698a710c63676b724e28d5d4923f13e17aadf72304af141e3a1303": {
+      "file": "1aeffc4d94698a71.mp3",
+      "text": "我吃了一个鸡蛋。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "ji-dan"
+      ],
+      "bytes": 11520,
+      "durationSec": 1.92,
+      "peakDb": -1.9,
+      "meanDb": -20.0
+    },
+    "1b319f98deb943e673c64e5965a511a728f75c2cd716f9ba77b1392d776d529e": {
+      "file": "1b319f98deb943e6.mp3",
+      "text": "足球",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "zu-qiu"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.2,
+      "meanDb": -23.6
+    },
+    "1c12881ba45b0a300dcf83392d5e47a94f5110b6a65258fa6894420ddbb71daf": {
+      "file": "1c12881ba45b0a30.mp3",
+      "text": "有意思",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "you-yi-si"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.0,
+      "meanDb": -22.8
+    },
+    "1c42409534f675f47ad290ae6057a73d53fe521a5e360b8fee629dca7a5deeac": {
+      "file": "1c42409534f675f4.mp3",
+      "text": "问题",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "wen-ti"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.3,
+      "meanDb": -24.9
+    },
+    "1cdb6ea05fea294c4c9041cf0fae7d86c929ce1ad2a20ffcf7a258d7bc996c69": {
+      "file": "1cdb6ea05fea294c.mp3",
+      "text": "真",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "zhen"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.9,
+      "meanDb": -26.6
+    },
+    "1d19ae97cf93fb3dc817b506d2a155b76dd392f92c7dc37537974884758870eb": {
+      "file": "1d19ae97cf93fb3d.mp3",
+      "text": "晴",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "qing-sunny"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -6.0,
+      "meanDb": -23.5
+    },
+    "1d1d18db601139d3d535af5d994ff3734c4f9f2919d316f8d03b171a3c6115a2": {
+      "file": "1d1d18db601139d3.mp3",
+      "text": "晚上",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "wan-shang"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.1,
+      "meanDb": -23.3
+    },
+    "1dbaebfe90593a788a1c1e214e355a4e1ae528b60580b326496a905893ba703f": {
+      "file": "1dbaebfe90593a78.mp3",
+      "text": "这样",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "zhe-yang"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -6.3,
+      "meanDb": -23.8
+    },
+    "1e7ef7be0945579a52b71537249189c9c6409cdbd70dd189b025ecf8e8dfb1ca": {
+      "file": "1e7ef7be0945579a.mp3",
+      "text": "天黑了，我们回去吧。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "hui-qu"
+      ],
+      "bytes": 14688,
+      "durationSec": 2.45,
+      "peakDb": -4.1,
+      "meanDb": -20.1
+    },
+    "1f6c1101096c4d38a017081b6d20b6d9f7eb2fc3a820b4f36a6b5fa8ef6995e6": {
+      "file": "1f6c1101096c4d38.mp3",
+      "text": "您好，请坐。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "nin"
+      ],
+      "bytes": 11520,
+      "durationSec": 1.92,
+      "peakDb": -4.5,
+      "meanDb": -20.1
+    },
+    "1fb0c3ed4a8d9c4c23746e07887eab711739d5558513d4fe5480c74f3eb3c1d8": {
+      "file": "1fb0c3ed4a8d9c4c.mp3",
+      "text": "公司",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "gong-si"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -6.0,
+      "meanDb": -25.5
+    },
+    "20f8558ef8292c16a7ebae41f3ef9c7a5cbad7fe0a45f1b38448e73d697dc77d": {
+      "file": "20f8558ef8292c16.mp3",
+      "text": "时间",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "shi-jian"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.5,
+      "meanDb": -24.6
+    },
+    "224c860c42f5bf515ecaeba6fc3c799fda2bb3dc6dfeb15bb50a6f5d77c1a0c3": {
+      "file": "224c860c42f5bf51.mp3",
+      "text": "慢",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "man"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -6.2,
+      "meanDb": -25.0
+    },
+    "2281613d9baeee902b2e66a84d236d76bcae5936c6a4f2164c910d580c18a08f": {
+      "file": "2281613d9baeee90.mp3",
+      "text": "眼睛",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "yan-jing"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.4,
+      "meanDb": -23.4
+    },
+    "2284f8bc8894dffecd02b198eb1a0bcfe8163c3331912fda3b4f0935dd794b85": {
+      "file": "2284f8bc8894dffe.mp3",
+      "text": "星期天我去商场买东西。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "shang-chang"
+      ],
+      "bytes": 17280,
+      "durationSec": 2.88,
+      "peakDb": -7.1,
+      "meanDb": -20.9
+    },
+    "22e01707a03fe99a0f51176b672c51649d57236fb2f1ecde3d6f46f5be27a6d2": {
+      "file": "22e01707a03fe99a.mp3",
+      "text": "今天是阴天。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "yin"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -6.6,
+      "meanDb": -22.5
+    },
+    "22fdffbf0dbba959994c1262e78425d7b1dfe95ec0a6efed3f812f2859e78c06": {
+      "file": "22fdffbf0dbba959.mp3",
+      "text": "往",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "wang"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -1.8,
+      "meanDb": -22.7
+    },
+    "232bdce4cc41c51ef6238e1c5dd5d79ceb72e88cc22234656fa881cdcf31c8f7": {
+      "file": "232bdce4cc41c51e.mp3",
+      "text": "开学",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "kai-xue"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -7.3,
+      "meanDb": -24.8
+    },
+    "2338d64ba30ca7a2cbe88baf82d9fe0ef56699adc0f4b2c6233aa6b9e3114074": {
+      "file": "2338d64ba30ca7a2.mp3",
+      "text": "他明天回来。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "hui-lai"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.3,
+      "meanDb": -20.3
+    },
+    "23b8803892fcae371aa2cf7aff31b8bc4b2cbec5ce199d759ba50cb38029e124": {
+      "file": "23b8803892fcae37.mp3",
+      "text": "路",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "lu"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -7.4,
+      "meanDb": -25.6
+    },
+    "23bebd285abbed5a08f2317a780979cb4f4f3a72ac5b503bc63895e2e14a668c": {
+      "file": "23bebd285abbed5a.mp3",
+      "text": "件",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "jian"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.9,
+      "meanDb": -25.5
+    },
+    "24b29b261d62ba2d02d7649743ed757491ac6aec2604a4105485495d0705cd2f": {
+      "file": "24b29b261d62ba2d.mp3",
+      "text": "我们明天再见。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "zai-again"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.8,
+      "meanDb": -17.9
+    },
+    "24ba089540904e43a6af3a095397753ec223163ccde13e0769edb3c683962b44": {
+      "file": "24ba089540904e43.mp3",
+      "text": "早上好！",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "zao-shang"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.4,
+      "meanDb": -24.0
+    },
+    "25d80532e52f8730952319eb9e36719d05ecfadc109470e27bbe5f6d0a1ac4c3": {
+      "file": "25d80532e52f8730.mp3",
+      "text": "我们每年回家过年。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "guo-nian"
+      ],
+      "bytes": 13968,
+      "durationSec": 2.33,
+      "peakDb": -3.5,
+      "meanDb": -18.1
+    },
+    "25de47a90d7a8c3d708670386ae8b587cc8bb9ac50aea11e71a93b7a9be16a87": {
+      "file": "25de47a90d7a8c3d.mp3",
+      "text": "最",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "zui-most"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.4,
+      "meanDb": -24.5
+    },
+    "25e7f2d3668df9b6d7177a6f7596519910c66e30cf9db33c428bfd0b2670067e": {
+      "file": "25e7f2d3668df9b6.mp3",
+      "text": "球",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "qiu2"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.0,
+      "meanDb": -25.3
+    },
+    "272b0ba0ec9981d8d0a79622355f0e75e38030ea651e8972a6e9eaadabb633b5": {
+      "file": "272b0ba0ec9981d8.mp3",
+      "text": "网上",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "wang-shang"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.1,
+      "meanDb": -23.1
+    },
+    "27b8e996f2539f36ed2127275fd86f7155157afbf48b62e0668310720543db2c": {
+      "file": "27b8e996f2539f36.mp3",
+      "text": "这本书很便宜。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "pian-yi"
+      ],
+      "bytes": 11952,
+      "durationSec": 1.99,
+      "peakDb": -4.9,
+      "meanDb": -21.0
+    },
+    "27e494d1b64a7766fcfda9c6d79f26bb2acf8c45e62d61ec9feb416a2db563fd": {
+      "file": "27e494d1b64a7766.mp3",
+      "text": "我买了两张票。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "piao"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.1,
+      "meanDb": -20.4
+    },
+    "281376f9e44c794d0e6281459f619e1d28265f989bf7680cab749de5a9e8def4": {
+      "file": "281376f9e44c794d.mp3",
+      "text": "路上",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "lu-shang"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.5,
+      "meanDb": -24.4
+    },
+    "2974b194ada5faa57ddd5b6ef3a129bd7189a1c164ceeae4d8f5856f62b186d7": {
+      "file": "2974b194ada5faa5.mp3",
+      "text": "运动对身体好。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "shen-ti",
+        "yun-dong"
+      ],
+      "bytes": 12240,
+      "durationSec": 2.04,
+      "peakDb": -4.3,
+      "meanDb": -19.3
+    },
+    "29918e530e669af16cf3d376f74349f91b80da1627b9beaf1587b76654f43fe8": {
+      "file": "29918e530e669af1.mp3",
+      "text": "宾馆",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "bin-guan"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.0,
+      "meanDb": -23.1
+    },
+    "29d55c59a9557beddd62f1b53a55ed80e214a32b6436498a4df9b999862fbf77": {
+      "file": "29d55c59a9557bed.mp3",
+      "text": "我会游泳。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "you-yong"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.8,
+      "meanDb": -20.0
+    },
+    "2acf69b43ffcb215a2cc596d21a1822f6dfdcfcf8a118a3ff9508b45c975b5d5": {
+      "file": "2acf69b43ffcb215.mp3",
+      "text": "我用铅笔写字。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "qian-bi"
+      ],
+      "bytes": 11664,
+      "durationSec": 1.94,
+      "peakDb": -5.1,
+      "meanDb": -19.4
+    },
+    "2c0fa7cb45849287022e2726f2b47f22db2d6364c95f645eb2820a111c3c0586": {
+      "file": "2c0fa7cb45849287.mp3",
+      "text": "她是一个女人。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "nu"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -6.3,
+      "meanDb": -20.7
+    },
+    "2da45b8c65d7fd3ae9e56625a09755797112a8e58046edcce5e7fe49592f6968": {
+      "file": "2da45b8c65d7fd3a.mp3",
+      "text": "生日",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "sheng-ri"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.5,
+      "meanDb": -23.8
+    },
+    "2de526e20dd5a76659c97ceba51651b0153cf61836bee23ffdcc2a0688345bb3": {
+      "file": "2de526e20dd5a766.mp3",
+      "text": "有时",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "you-shi2"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.6,
+      "meanDb": -23.4
+    },
+    "2e8f67c171c7f781d5131fbe3a6dc6cbf90713eda230db57b2bd0f8491c62389": {
+      "file": "2e8f67c171c7f781.mp3",
+      "text": "请打开书，翻到第十页。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "da-kai"
+      ],
+      "bytes": 16992,
+      "durationSec": 2.83,
+      "peakDb": -6.4,
+      "meanDb": -20.7
+    },
+    "2ebef066a550992420c615c35181f51601a9259749982ace7de354d29e91683c": {
+      "file": "2ebef066a5509924.mp3",
+      "text": "好吃",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "hao-chi"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -6.2,
+      "meanDb": -25.0
+    },
+    "2f048f13d284fc896502dfa52d28cc794f8c03eeabba5c745a86522a8afbfbed": {
+      "file": "2f048f13d284fc89.mp3",
+      "text": "准备",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "zhun-bei"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.0,
+      "meanDb": -22.8
+    },
+    "30956c723b6c7cd6eaee4a638cbfc5212e1cbc4b7aa5148a083058cd9db64953": {
+      "file": "30956c723b6c7cd6.mp3",
+      "text": "这道题很难。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "ti"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.9,
+      "meanDb": -21.3
+    },
+    "30cc4f50df601d738c16e8fa05d068415ddedbbc08d3680cd397e08b55a3748b": {
+      "file": "30cc4f50df601d73.mp3",
+      "text": "下面",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "xia-mian"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.4,
+      "meanDb": -21.5
+    },
+    "31291b7ea5b32fe25fbecbfb1d6418302647efb1a36c70038eda0e36b68462ec": {
+      "file": "31291b7ea5b32fe2.mp3",
+      "text": "你休息一下吧。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "xiu-xi"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.8,
+      "meanDb": -20.7
+    },
+    "314e6c1d75ef9f251dab6d0ca56a983286dc3e29657df703f575b48048f5a3d9": {
+      "file": "314e6c1d75ef9f25.mp3",
+      "text": "过年",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "guo-nian"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.8,
+      "meanDb": -20.8
+    },
+    "31d08000d1305c30959b59ba6a05f4207bb9adefbbbb58625fcf901d7b168efd": {
+      "file": "31d08000d1305c30.mp3",
+      "text": "商场",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "shang-chang"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.8,
+      "meanDb": -25.4
+    },
+    "320663317157425a6f9a4f5fe0f3b6df88ddcf3775b0b8731f0a565e667810f4": {
+      "file": "320663317157425a.mp3",
+      "text": "这间屋子很大。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "jian8"
+      ],
+      "bytes": 11376,
+      "durationSec": 1.9,
+      "peakDb": -3.4,
+      "meanDb": -21.4
+    },
+    "328692ad7574edb0f205d6f7c4e26c2193ba24908731fd66c37da9798ee6b2c7": {
+      "file": "328692ad7574edb0.mp3",
+      "text": "说话",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "shuo-hua"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -0.4,
+      "meanDb": -20.6
+    },
+    "3348d62b18acc5c8799d915ba9b90e6390942eb15d700c6e830d96c51004dbea": {
+      "file": "3348d62b18acc5c8.mp3",
+      "text": "我家离学校很远。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "yuan"
+      ],
+      "bytes": 12528,
+      "durationSec": 2.09,
+      "peakDb": -5.6,
+      "meanDb": -20.0
+    },
+    "3397e786609f6eadcb91e01b1ea6d6ec3a82096733dca9b2869e92dc2d479dd4": {
+      "file": "3397e786609f6ead.mp3",
+      "text": "日",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "ri"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -7.5,
+      "meanDb": -25.2
+    },
+    "33a30ea14033efa544e8c7b546b3891d39aa3cf726c29d5add6a61714cbfd617": {
+      "file": "33a30ea14033efa5.mp3",
+      "text": "车站",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "che-zhan"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -3.9,
+      "meanDb": -22.9
+    },
+    "345382972735efb7afe263e31f6e0b154eff6f18404a3f7b77bcba5d24aeb6d5": {
+      "file": "345382972735efb7.mp3",
+      "text": "咖啡",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "ka-fei"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -3.4,
+      "meanDb": -24.0
+    },
+    "358c4cce0d755633cea12e6fe77059721c7ec17e414c507e7c799af35eca0df3": {
+      "file": "358c4cce0d755633.mp3",
+      "text": "她的丈夫是医生。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "zhang-fu"
+      ],
+      "bytes": 11664,
+      "durationSec": 1.94,
+      "peakDb": -4.8,
+      "meanDb": -21.7
+    },
+    "363c631b72de1a834050d5e845c4cbf24d80d52520763ae5a719ec7e0137f7a1": {
+      "file": "363c631b72de1a83.mp3",
+      "text": "我没有时间。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "shi-jian"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.5,
+      "meanDb": -19.4
+    },
+    "37508c68346cc72fd02cf7e993b75aeb32bb76c781237f1eae835e0cea7e6194": {
+      "file": "37508c68346cc72f.mp3",
+      "text": "你说得很对。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "dui"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.7,
+      "meanDb": -20.2
+    },
+    "37606895ea405e220e3adf4a2152e25e5b41a699dd4b171a20ddbc9d190056be": {
+      "file": "37606895ea405e22.mp3",
+      "text": "鱼",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "yu"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -7.0,
+      "meanDb": -25.3
+    },
+    "37ae99cb4259f36c8f86889b9d676cbded09fc66c5ac0daaf8f1585a6f309986": {
+      "file": "37ae99cb4259f36c.mp3",
+      "text": "间",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "jian8"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.5,
+      "meanDb": -26.5
+    },
+    "3922d7ed65d6a4dc1c9b9dddbf2c4be0c2f4f824180221a529a7e1f7f4d045d1": {
+      "file": "3922d7ed65d6a4dc.mp3",
+      "text": "他每天八点出门。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "chu-men"
+      ],
+      "bytes": 12816,
+      "durationSec": 2.14,
+      "peakDb": -5.9,
+      "meanDb": -19.7
+    },
+    "3946e6fcc606c071b27656e4c4d5e39bb360bc355f81e86136d9c0fec66ecef3": {
+      "file": "3946e6fcc606c071.mp3",
+      "text": "他很高。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "gao"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -2.1,
+      "meanDb": -21.9
+    },
+    "3a58e75bf3cc06cc89c70a36a8db2a4a56d8e3601f41ae7b47dc60f421a87028": {
+      "file": "3a58e75bf3cc06cc.mp3",
+      "text": "我中午吃面条。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "mian-tiao"
+      ],
+      "bytes": 11520,
+      "durationSec": 1.92,
+      "peakDb": -4.8,
+      "meanDb": -20.4
+    },
+    "3a6f482b8eff4043a68e9471ea5b966fd6b0e8f0d185d6b8fac83cb99a399484": {
+      "file": "3a6f482b8eff4043.mp3",
+      "text": "我从学校回家。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "cong"
+      ],
+      "bytes": 11664,
+      "durationSec": 1.94,
+      "peakDb": -4.6,
+      "meanDb": -20.2
+    },
+    "3b48b444393a31ea23e09ce44d4aebc0154372f711af2dc962301d0215491a40": {
+      "file": "3b48b444393a31ea.mp3",
+      "text": "篮球",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "lan-qiu"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.1,
+      "meanDb": -22.2
+    },
+    "3c965de5887090456f37f5a3514756f53e4db976b534043e11a0965aac075a1a": {
+      "file": "3c965de588709045.mp3",
+      "text": "进来",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "jin-lai2"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.0,
+      "meanDb": -24.0
+    },
+    "3ceef66fa726e75905c0977fdfdfe4cb4783dc6eed92a95d3123c3582458cc1c": {
+      "file": "3ceef66fa726e759.mp3",
+      "text": "离",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "li-from"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -7.3,
+      "meanDb": -24.8
+    },
+    "3d4de1ea49cbeb1e3319d788b57a0ef134fd51d6212b9662aee1c9fedf4499e4": {
+      "file": "3d4de1ea49cbeb1e.mp3",
+      "text": "奶奶喜欢喝绿茶。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "lv-cha"
+      ],
+      "bytes": 12672,
+      "durationSec": 2.11,
+      "peakDb": -4.3,
+      "meanDb": -20.2
+    },
+    "3de4fcff2118de2dfc29fab36aa5a6c8597fad71043788384d1e937ea41952cb": {
+      "file": "3de4fcff2118de2d.mp3",
+      "text": "他明年要出国学习。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "chu-guo"
+      ],
+      "bytes": 14112,
+      "durationSec": 2.35,
+      "peakDb": -3.5,
+      "meanDb": -19.1
+    },
+    "3e34c0fe95aeff1d16aac09545e39c87cdcc3c3b5d2fb2e96c7b4b9dd1bc77bd": {
+      "file": "3e34c0fe95aeff1d.mp3",
+      "text": "丈夫",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "zhang-fu"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -3.4,
+      "meanDb": -24.4
+    },
+    "3e9accf221a0a211f72465ba66935f09ac7d5e5f42ff816105f6ed1e0b9df6c8": {
+      "file": "3e9accf221a0a211.mp3",
+      "text": "他得了第一名。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "di-yi"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.3,
+      "meanDb": -20.8
+    },
+    "3ed690985bfae004f69b89bda88074846dab2cfde955acdbfe0e7555d3d3bd43": {
+      "file": "3ed690985bfae004.mp3",
+      "text": "帮",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "bang3"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.0,
+      "meanDb": -24.7
+    },
+    "3f01dbc5441ef02b11ce0d88af60dd2659246c42ca33827e753501559b04ff39": {
+      "file": "3f01dbc5441ef02b.mp3",
+      "text": "名",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "ming"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.7,
+      "meanDb": -21.8
+    },
+    "3f383304c9db123f9f93cccae440c3707aadbab278464bf7381298214be47b3f": {
+      "file": "3f383304c9db123f.mp3",
+      "text": "里面",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "li-mian"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -7.7,
+      "meanDb": -21.7
+    },
+    "42bf2f54b9aadeda7b8ed768b1e508a63b67b8231765ebd8256975f13b6b2834": {
+      "file": "42bf2f54b9aadeda.mp3",
+      "text": "他可能不来。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "ke-neng"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.3,
+      "meanDb": -21.5
+    },
+    "434b0754f9547c8d975f951bfeadd9e2b2e379bb7e0cf54788aa1578a70db9d9": {
+      "file": "434b0754f9547c8d.mp3",
+      "text": "鸟在天上飞。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "fei3"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.4,
+      "meanDb": -20.3
+    },
+    "43bb3705bde3ce93b05e1b7760845a1d6e2ab67067e9dc66ea28971b989ba2fc": {
+      "file": "43bb3705bde3ce93.mp3",
+      "text": "你什么时候来？",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "shi5"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -6.8,
+      "meanDb": -20.1
+    },
+    "44fad17247b3a097ff6473373600816ce12e802542e654525599a8c883b9cd5e": {
+      "file": "44fad17247b3a097.mp3",
+      "text": "今天是晴天。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "qing-sunny"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.9,
+      "meanDb": -21.4
+    },
+    "4526f7fd0e5d1613d3c68914fb80815fb496d1a62a7b71a12a50e60877a91037": {
+      "file": "4526f7fd0e5d1613.mp3",
+      "text": "我们下去吧。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "xia-qu"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.9,
+      "meanDb": -21.0
+    },
+    "46b692ef1ab29f27eb55ada095e820c4c3c31088f61aaf536fa0b191ee1bff06": {
+      "file": "46b692ef1ab29f27.mp3",
+      "text": "我在门口等你。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "men-kou"
+      ],
+      "bytes": 11376,
+      "durationSec": 1.9,
+      "peakDb": -4.4,
+      "meanDb": -18.5
+    },
+    "478cdecbecd677c970546d2985f69102d92e37f558423a571c7959d1a74c4566": {
+      "file": "478cdecbecd677c9.mp3",
+      "text": "我想去，但今天太忙了。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "dan2"
+      ],
+      "bytes": 16416,
+      "durationSec": 2.74,
+      "peakDb": -4.3,
+      "meanDb": -19.9
+    },
+    "47c054afe2f0fdbda0438163683bc5e2fdc635fa9adf525bcb26f8d22fdca1bf": {
+      "file": "47c054afe2f0fdbd.mp3",
+      "text": "我正在看书。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "zheng-zai"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -6.1,
+      "meanDb": -21.2
+    },
+    "47f8ed03735850dc4639f8c72614478e32cb6b71e1ece647c98b89c78485e7f6": {
+      "file": "47f8ed03735850dc.mp3",
+      "text": "我们一起去学校。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "yi-qi"
+      ],
+      "bytes": 11808,
+      "durationSec": 1.97,
+      "peakDb": -5.1,
+      "meanDb": -20.0
+    },
+    "482b557b5b5aecd05eacb7dfe312e9bdd8f2a60af6dd7b819f03993ae9c9d2a8": {
+      "file": "482b557b5b5aecd0.mp3",
+      "text": "我想喝一杯咖啡。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "ka-fei"
+      ],
+      "bytes": 12096,
+      "durationSec": 2.02,
+      "peakDb": -4.8,
+      "meanDb": -20.0
+    },
+    "4835a772e1eda898fd3ec1f0950132bb708621b45b68e37872bbaa0544348369": {
+      "file": "4835a772e1eda898.mp3",
+      "text": "冬天会下雪。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "xue"
+      ],
+      "bytes": 11376,
+      "durationSec": 1.9,
+      "peakDb": -7.2,
+      "meanDb": -22.4
+    },
+    "4854995e32078c6584b6a5403586c091b7e8e887de79b2c73c450e5283cdd4ef": {
+      "file": "4854995e32078c65.mp3",
+      "text": "手机",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "shou-ji"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.3,
+      "meanDb": -25.0
+    },
+    "49cc642800ecb074aab9daaaf0b5fe3caa2f7336131da48c6b928bd2edc40912": {
+      "file": "49cc642800ecb074.mp3",
+      "text": "错",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "cuo"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -6.5,
+      "meanDb": -25.1
+    },
+    "49d99cd0952ae056fc9d62c7fd8ad869d3617b0c4e0c747bc1686baabd3dba7c": {
+      "file": "49d99cd0952ae056.mp3",
+      "text": "从小",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "cong-xiao"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -3.8,
+      "meanDb": -23.0
+    },
+    "4a25116391427f1638049d129491118828f4540c9dd5ffcd367129815333bfcb": {
+      "file": "4a25116391427f16.mp3",
+      "text": "两",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "liang"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -3.4,
+      "meanDb": -23.7
+    },
+    "4a2772f2cda3fdee89bbeb52fdc256b70bad2863fd7bcd6b9a8150917c52eac2": {
+      "file": "4a2772f2cda3fdee.mp3",
+      "text": "学校在右边。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "you-bian",
+        "you4"
+      ],
+      "bytes": 11376,
+      "durationSec": 1.9,
+      "peakDb": -4.1,
+      "meanDb": -20.1
+    },
+    "4c0139d9766f2feed75888aa3441e7448472154e7e3d7cb663bcd697fdfa50f2": {
+      "file": "4c0139d9766f2fee.mp3",
+      "text": "下来",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "xia-lai"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.4,
+      "meanDb": -23.8
+    },
+    "4c90dc82296e7e088d8cae3bb8fd2a9ef8ff48a6b5c2b455e1693ef8cded6a7f": {
+      "file": "4c90dc82296e7e08.mp3",
+      "text": "我知道他的名字。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "zhi-dao"
+      ],
+      "bytes": 11952,
+      "durationSec": 1.99,
+      "peakDb": -3.2,
+      "meanDb": -19.4
+    },
+    "4d9f1d01d0038e28c620e5edfc3465db04c97618051eb557310d8bbaedc7c2e8": {
+      "file": "4d9f1d01d0038e28.mp3",
+      "text": "这条路很长。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "lu"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -6.3,
+      "meanDb": -21.4
+    },
+    "4ddc29b983c4bc4b2d21345d7965d84e6df49dd500fbed81f5dc71693cbb1100": {
+      "file": "4ddc29b983c4bc4b.mp3",
+      "text": "上面",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "shang-mian"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.3,
+      "meanDb": -21.2
+    },
+    "4e190e8eecd478123b11b3f6356c38feec162fdf36480290f126e9ea23db4721": {
+      "file": "4e190e8eecd47812.mp3",
+      "text": "请你慢一点。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "man"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -7.6,
+      "meanDb": -20.1
+    },
+    "4e6dc9cd1c7e2d7d8dabef96251ef424abf7412c365878fd01b56bab7a3ae089": {
+      "file": "4e6dc9cd1c7e2d7d.mp3",
+      "text": "这本书很有意思。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "you-yi-si"
+      ],
+      "bytes": 12384,
+      "durationSec": 2.06,
+      "peakDb": -4.8,
+      "meanDb": -20.3
+    },
+    "4f843f5fd749616c457a74d4bafaaf6b58fae5305c7149fcb1191bcb4f1ff821": {
+      "file": "4f843f5fd749616c.mp3",
+      "text": "懂",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "dong"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.3,
+      "meanDb": -24.2
+    },
+    "506289d58eefae55defff6ce3d121e95346f1922c339ec47d517311e2a451cf2": {
+      "file": "506289d58eefae55.mp3",
+      "text": "票",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "piao"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.0,
+      "meanDb": -24.7
+    },
+    "5136744227a2452ff7d2e87894d9fe3b42013e206162e00dce6d1965679e3a58": {
+      "file": "5136744227a2452f.mp3",
+      "text": "找",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "zhao"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -3.2,
+      "meanDb": -25.1
+    },
+    "5180516566f90b6de08b928318472d3b2bbe3153cd3571dcd9d0189b5b840c77": {
+      "file": "5180516566f90b6d.mp3",
+      "text": "出去",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "chu-qu"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -7.2,
+      "meanDb": -25.0
+    },
+    "51b1a36c6b96db54cbf315dda6f98f835c758597682a1351e47d17f843bc675d": {
+      "file": "51b1a36c6b96db54.mp3",
+      "text": "弟弟喜欢踢足球。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "di-di"
+      ],
+      "bytes": 12672,
+      "durationSec": 2.11,
+      "peakDb": -6.8,
+      "meanDb": -21.2
+    },
+    "51fc4f2117694db3292ad49149cad3a278d98d4960637f408f365839bf5a832c": {
+      "file": "51fc4f2117694db3.mp3",
+      "text": "这么",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "zhe-me"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.3,
+      "meanDb": -22.7
+    },
+    "52000fe13f44a1b701643d78f9cbc16f58ec89a5cb0279b47b1bd4830a9fa30e": {
+      "file": "52000fe13f44a1b7.mp3",
+      "text": "我的手机没电了。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "shou-ji"
+      ],
+      "bytes": 12240,
+      "durationSec": 2.04,
+      "peakDb": -5.2,
+      "meanDb": -19.8
+    },
+    "523125c28fd1850a4ff69415398d30829603a9082ebc54b89dd34cdddc18be5a": {
+      "file": "523125c28fd1850a.mp3",
+      "text": "新",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "xin-new"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -9.2,
+      "meanDb": -28.8
+    },
+    "53cc171b3557957e209cc5026ec67f602ab9dbfe2533134a99217ca5795feabf": {
+      "file": "53cc171b3557957e.mp3",
+      "text": "上班",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "shang-ban"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.5,
+      "meanDb": -22.3
+    },
+    "55b7eff38905932d75f88160635b187d596b428c81863f6188854fb5ae42dec9": {
+      "file": "55b7eff38905932d.mp3",
+      "text": "猫在桌子下面。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "xia-mian"
+      ],
+      "bytes": 11808,
+      "durationSec": 1.97,
+      "peakDb": -5.8,
+      "meanDb": -20.2
+    },
+    "5638ef8882980db1f3868ae351eed07d8481f469fb537e12605a1d72d5747eaa": {
+      "file": "5638ef8882980db1.mp3",
+      "text": "他很喜欢打篮球。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "lan-qiu"
+      ],
+      "bytes": 12384,
+      "durationSec": 2.06,
+      "peakDb": -6.6,
+      "meanDb": -21.2
+    },
+    "56ba857f2f6455c6b4576976c4ab146f58e926e5bc381cfac5da7f689c6b1459": {
+      "file": "56ba857f2f6455c6.mp3",
+      "text": "请告诉我你的名字。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "gao-su"
+      ],
+      "bytes": 13824,
+      "durationSec": 2.3,
+      "peakDb": -5.4,
+      "meanDb": -19.0
+    },
+    "56c42b503c07116a44d4350ae180d4d8bee56313ced097d45479a2c86d0f1726": {
+      "file": "56c42b503c07116a.mp3",
+      "text": "上来",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "shang-lai"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.8,
+      "meanDb": -23.5
+    },
+    "56d48687e2c76426b4f6a65cf97990c93dc0fe677143d5efecb16e7766c3c584": {
+      "file": "56d48687e2c76426.mp3",
+      "text": "我有一个问题。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "wen-ti"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -3.8,
+      "meanDb": -20.1
+    },
+    "57a16dd41dc3ee95e14c4258882e1bce2c560da01dc42e8c4d7b2d0e8dfc9caf": {
+      "file": "57a16dd41dc3ee95.mp3",
+      "text": "我要喝水。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "yao-want"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.9,
+      "meanDb": -20.9
+    },
+    "58c08b31b11c9e117decc22a8bacc863ecc86569dd942b7bf91c23c178c5fba0": {
+      "file": "58c08b31b11c9e11.mp3",
+      "text": "服务员，请给我菜单。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "fu-wu-yuan"
+      ],
+      "bytes": 14400,
+      "durationSec": 2.4,
+      "peakDb": -4.5,
+      "meanDb": -20.1
+    },
+    "5926b16a6019cee1297508b62a52824e4908c9f0eab01fa35cddacf6455a5003": {
+      "file": "5926b16a6019cee1.mp3",
+      "text": "火车站",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "huo-che-zhan"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.4,
+      "meanDb": -22.3
+    },
+    "5a131f402041c2537a8046fd2fbf37c5cd79ce14c88ba31fe7ae42ad46a6eb27": {
+      "file": "5a131f402041c253.mp3",
+      "text": "这是我的新书。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "xin-new"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -6.3,
+      "meanDb": -20.9
+    },
+    "5a3d18eca82a3636b88650eb9d9b21eb0585e017d557a479a41c3aa82b330c90": {
+      "file": "5a3d18eca82a3636.mp3",
+      "text": "远",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "yuan"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -3.4,
+      "meanDb": -23.4
+    },
+    "5a765985ac8a18c9c541ff3b8436261ad2238047b339436bb2f103fa407320b2": {
+      "file": "5a765985ac8a18c9.mp3",
+      "text": "往前走。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "wang"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.6,
+      "meanDb": -20.8
+    },
+    "5b6e31ebd76cd9c0304afba806adedb43131186ecf3c27309ed3c4061f79fc8c": {
+      "file": "5b6e31ebd76cd9c0.mp3",
+      "text": "这件衣服一千元。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "qian-thousand"
+      ],
+      "bytes": 12528,
+      "durationSec": 2.09,
+      "peakDb": -4.2,
+      "meanDb": -19.7
+    },
+    "5c599b4d5f6be88cdc13f1db9445d311ca60beaff052b468921ddb54b2f60542": {
+      "file": "5c599b4d5f6be88c.mp3",
+      "text": "我们班有三十名学生。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "ming"
+      ],
+      "bytes": 14112,
+      "durationSec": 2.35,
+      "peakDb": -3.9,
+      "meanDb": -18.3
+    },
+    "5ca8a40ad1e203225c7eb199114643bc488568a3a75a682a872515107d439c21": {
+      "file": "5ca8a40ad1e20322.mp3",
+      "text": "女孩儿",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "nv-hair"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.4,
+      "meanDb": -22.2
+    },
+    "5cc14bdf5b6a26b9ca38b47ed2d12903ba5e797f601c2c0fde9fade999cfffc7": {
+      "file": "5cc14bdf5b6a26b9.mp3",
+      "text": "我送你一本书。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "song"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.7,
+      "meanDb": -19.7
+    },
+    "5cd15507642cd3d1c934f73778e534a7278de63281ef207bd4a388fa40cedb2f": {
+      "file": "5cd15507642cd3d1.mp3",
+      "text": "我做完了。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "wan"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.2,
+      "meanDb": -20.2
+    },
+    "5d4fd64bbe9afe3f856598308f18784ef38a5e8883e46525fd7ca72a4b717266": {
+      "file": "5d4fd64bbe9afe3f.mp3",
+      "text": "回去",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "hui-qu"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.3,
+      "meanDb": -24.5
+    },
+    "5d786a10338e7fe926fb93c8c5252f87883f1ccbad3a691750de62d7184e5e33": {
+      "file": "5d786a10338e7fe9.mp3",
+      "text": "它是一只猫。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "ta-it"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.5,
+      "meanDb": -21.6
+    },
+    "5e036c950a7233ff87bec23f69399f4e8961383ef94221e664732991b25f2293": {
+      "file": "5e036c950a7233ff.mp3",
+      "text": "它",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "ta-it"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -7.3,
+      "meanDb": -28.2
+    },
+    "5e51f745678efd3aad289d74da4a29cc15b94b4d89b06ded623ace17e0274650": {
+      "file": "5e51f745678efd3a.mp3",
+      "text": "这个字错了。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "cuo"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.4,
+      "meanDb": -21.8
+    },
+    "5edf2f779ad79cda9cbedcbdb81de8384e2b08ce0f56bbe82017c4f367d8edc3": {
+      "file": "5edf2f779ad79cda.mp3",
+      "text": "你喜欢什么颜色？",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "yan-se"
+      ],
+      "bytes": 11952,
+      "durationSec": 1.99,
+      "peakDb": -5.8,
+      "meanDb": -20.1
+    },
+    "5f6bbdc4b48790879c7dbae33d64ec5419cc0d0359d55e3cc897aa1efa688d7c": {
+      "file": "5f6bbdc4b4879087.mp3",
+      "text": "我买了一件衣服。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "jian"
+      ],
+      "bytes": 11808,
+      "durationSec": 1.97,
+      "peakDb": -4.2,
+      "meanDb": -20.0
+    },
+    "6013ca02821ea4662882fb9e8cce0667fa6d526789e5e08f555fc166ec1b7966": {
+      "file": "6013ca02821ea466.mp3",
+      "text": "我懂了。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "dong"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.5,
+      "meanDb": -21.6
+    },
+    "60f4bf8b78dd86e07491be2d73359c4b66a2890a6bb24d4a312254ddb9fdcb6a": {
+      "file": "60f4bf8b78dd86e0.mp3",
+      "text": "我到家了。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "dao"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -6.9,
+      "meanDb": -22.0
+    },
+    "61fb4607890b6d7006495e1dfc216b1834ba8ec9d45200160086ef731589cf5f": {
+      "file": "61fb4607890b6d70.mp3",
+      "text": "走路",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "zou-lu"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.0,
+      "meanDb": -24.3
+    },
+    "6411d919a68c9167922579634c0c13e568ddd385c6b154ccf84445fbc9c554ed": {
+      "file": "6411d919a68c9167.mp3",
+      "text": "飞",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "fei3"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -2.6,
+      "meanDb": -24.7
+    },
+    "642014980bc07ea6f561bfb107a3badee47fc6ed7d563a6df4b6e3d2333a4b0f": {
+      "file": "642014980bc07ea6.mp3",
+      "text": "谢谢你的帮助。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "bang-zhu"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.4,
+      "meanDb": -19.4
+    },
+    "64f919163117ba596d82e161ca621c43dc66cbfc7d8f5c8e605debe2c6907210": {
+      "file": "64f919163117ba59.mp3",
+      "text": "那个男孩儿是我的弟弟。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "nan-hair"
+      ],
+      "bytes": 14832,
+      "durationSec": 2.47,
+      "peakDb": -5.4,
+      "meanDb": -19.8
+    },
+    "650f0d236ac6cf8eecea6a860c10585d0ec6f5190290e728802f452bae1434f4": {
+      "file": "650f0d236ac6cf8e.mp3",
+      "text": "为什么",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "wei-shen-me"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -6.1,
+      "meanDb": -21.5
+    },
+    "655a75ac1734fa07d2a746dfd6aa9050ac5d03c63912ac349457d0aa53a8a807": {
+      "file": "655a75ac1734fa07.mp3",
+      "text": "我的家在左边。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "zuo3"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -6.5,
+      "meanDb": -20.5
+    },
+    "66c51dafdc7d8584efde3c21b9fd694fe8981d7197d598bf124bc52f56636835": {
+      "file": "66c51dafdc7d8584.mp3",
+      "text": "要",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "yao-want"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.1,
+      "meanDb": -24.3
+    },
+    "6754d9165c298d9c19ffe99225bf17099b761572c0d51d75b961631353059da1": {
+      "file": "6754d9165c298d9c.mp3",
+      "text": "小孩儿在玩儿。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "xiao-hair"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.6,
+      "meanDb": -21.0
+    },
+    "682cc56bbb04e6268de6b0ebc3eea9736f8bee3aca52fdd858e96892398f3689": {
+      "file": "682cc56bbb04e626.mp3",
+      "text": "孩子喝牛奶。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "niu-nai"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.2,
+      "meanDb": -20.8
+    },
+    "6859cdc2b1dbeac6e8e76cdae976b404ee3f1c1316a7d84d0b324b039888ecdb": {
+      "file": "6859cdc2b1dbeac6.mp3",
+      "text": "我想喝一杯奶茶。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "nai-cha"
+      ],
+      "bytes": 12528,
+      "durationSec": 2.09,
+      "peakDb": -5.1,
+      "meanDb": -20.6
+    },
+    "6998d20578478d1b22f5de38c7d7619cad9e94b620934cd649e99b7ebd707d49": {
+      "file": "6998d20578478d1b.mp3",
+      "text": "这件衣服太贵了。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "gui"
+      ],
+      "bytes": 12240,
+      "durationSec": 2.04,
+      "peakDb": -5.0,
+      "meanDb": -20.0
+    },
+    "69d00bba74d457deb65eb8e371f2b0e114fc7141d6bd7bcb69742166296caad7": {
+      "file": "69d00bba74d457de.mp3",
+      "text": "课",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "ke"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -6.4,
+      "meanDb": -26.0
+    },
+    "6ab55969b770db8e59418d1b03d784db862f47134012ead65acbf5bd01c59c5c": {
+      "file": "6ab55969b770db8e.mp3",
+      "text": "房间",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "fang-jian"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.9,
+      "meanDb": -22.6
+    },
+    "6b12d1a40bbeae6133eb252f72592b837219f2503ab2d1a77577371fc01d1004": {
+      "file": "6b12d1a40bbeae61.mp3",
+      "text": "游泳",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "you-yong"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -3.4,
+      "meanDb": -21.1
+    },
+    "6ce9508f74d0562eb5e32b74b79dd5139ad1cdde37e4a5d34c06994a1049f6b8": {
+      "file": "6ce9508f74d0562e.mp3",
+      "text": "因为下雨，我没去。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "yin-wei"
+      ],
+      "bytes": 14112,
+      "durationSec": 2.35,
+      "peakDb": -4.6,
+      "meanDb": -21.3
+    },
+    "6cf3e24a7c6124589dc941a47f0864ab046f8a5cfe50debdcc1559cdbd80f757": {
+      "file": "6cf3e24a7c612458.mp3",
+      "text": "那么",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "na-me"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -7.5,
+      "meanDb": -23.5
+    },
+    "6f154e91e771e2eab54c06229a708815d134d7df23b8fb25067221f3323ef43d": {
+      "file": "6f154e91e771e2ea.mp3",
+      "text": "这个孩子很可爱。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "hai-zi"
+      ],
+      "bytes": 12096,
+      "durationSec": 2.02,
+      "peakDb": -6.4,
+      "meanDb": -21.1
+    },
+    "70756111316a8f106db082abaedb3cb9714f11f3d66d97141292793b2bb5d2e0": {
+      "file": "70756111316a8f10.mp3",
+      "text": "她的头发很长。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "chang"
+      ],
+      "bytes": 11376,
+      "durationSec": 1.9,
+      "peakDb": -6.2,
+      "meanDb": -22.9
+    },
+    "707ca61c0e930a06d0b835c3a12162827d27184673f018fd727a07df6f6eb46b": {
+      "file": "707ca61c0e930a06.mp3",
+      "text": "他在门外。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "wai"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -6.1,
+      "meanDb": -20.9
+    },
+    "710d10954db480385440459dfc4166a4b0d672e1d40011f8661880b0b9aba7a7": {
+      "file": "710d10954db48038.mp3",
+      "text": "高",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "gao"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.2,
+      "meanDb": -25.0
+    },
+    "71994a3111bac4b41348bd0d5f27c598019c7aac826156f510e55fdf168ff651": {
+      "file": "71994a3111bac4b4.mp3",
+      "text": "我坐公共汽车回家。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "gong-gong-qi-che"
+      ],
+      "bytes": 13968,
+      "durationSec": 2.33,
+      "peakDb": -4.0,
+      "meanDb": -19.7
+    },
+    "72120e0d4fe08ac5ba62da59f9e0de342d63b5e521175e7fb0970ef352724ce6": {
+      "file": "72120e0d4fe08ac5.mp3",
+      "text": "出",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "chu"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -9.1,
+      "meanDb": -26.2
+    },
+    "7341450c8a7f18658a099501275a592ef6937ae1ee7f539702a67ea9c253dc82": {
+      "file": "7341450c8a7f1865.mp3",
+      "text": "但是",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "dan-shi"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -6.4,
+      "meanDb": -23.5
+    },
+    "73c3d1a70efaaa7ca8e7c3b0d2226fdf3fd35a990a265a6144b01767cf0e30bd": {
+      "file": "73c3d1a70efaaa7c.mp3",
+      "text": "考试",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "kao-shi"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -6.1,
+      "meanDb": -24.3
+    },
+    "750a64abc144772c8931b1837ce6c49a7571ba9d67bde6cc2fb999052641cd11": {
+      "file": "750a64abc144772c.mp3",
+      "text": "妻子",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "qi-zi"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.2,
+      "meanDb": -24.2
+    },
+    "75893151a4bdbd06e1f02d393c2057e76a2112bfd06d32b5624d064f867614bc": {
+      "file": "75893151a4bdbd06.mp3",
+      "text": "你为什么哭？",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "wei-shen-me"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.5,
+      "meanDb": -18.9
+    },
+    "75ab7e2391070b8a7261bc42f476e3cbc2569ca3bd2e043dadd3356409fae640": {
+      "file": "75ab7e2391070b8a.mp3",
+      "text": "累",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "lei"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.9,
+      "meanDb": -24.7
+    },
+    "76f658cefdf5b7e45ea35ff70c3a2065b88a66cf0577cf72a19fcf449e7fec47": {
+      "file": "76f658cefdf5b7e4.mp3",
+      "text": "正在",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "zheng-zai"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.6,
+      "meanDb": -23.9
+    },
+    "776d62f9ca392205e150c3fea50d8004e88324c47c081d2ac7dd826723599bdb": {
+      "file": "776d62f9ca392205.mp3",
+      "text": "等",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "deng-wait"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -3.8,
+      "meanDb": -24.5
+    },
+    "77aa67c8c0be33163f814719f81ec3b25f799c230643c857d9267cc2835cb200": {
+      "file": "77aa67c8c0be3316.mp3",
+      "text": "白",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "bai"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.3,
+      "meanDb": -24.1
+    },
+    "7994bce36041cd4fb75a6e1d336c93681e6703ee22a21d5b36234fd8108a21d4": {
+      "file": "7994bce36041cd4f.mp3",
+      "text": "公交车",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "gong-jiao-che"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.1,
+      "meanDb": -22.0
+    },
+    "7a2736c0a442fb0990dd058705b6165c3d1a9d1aa13fa8f03dd749a449197db5": {
+      "file": "7a2736c0a442fb09.mp3",
+      "text": "他每天都学习。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "mei"
+      ],
+      "bytes": 12096,
+      "durationSec": 2.02,
+      "peakDb": -7.2,
+      "meanDb": -21.9
+    },
+    "7a7172fd921d97173b608194abf98229ca48039478b049e3f881c7472f35b608": {
+      "file": "7a7172fd921d9717.mp3",
+      "text": "外面很冷，别出去。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "chu-qu"
+      ],
+      "bytes": 14544,
+      "durationSec": 2.42,
+      "peakDb": -4.3,
+      "meanDb": -19.9
+    },
+    "7a74bfd26ed984012d5579335ff566f492d43c6d3aeb5c4379f6b669cf705c43": {
+      "file": "7a74bfd26ed98401.mp3",
+      "text": "零",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "ling"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.5,
+      "meanDb": -22.6
+    },
+    "7a92864d9ca421db6ae9803bd676de59380d4e9c063161cea67071f81db0f92e": {
+      "file": "7a92864d9ca421db.mp3",
+      "text": "对",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "dui"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.0,
+      "meanDb": -24.2
+    },
+    "7b718449b4c84da1f089ede30a3202f90558c6d70715b8452c0f152bb7d7a986": {
+      "file": "7b718449b4c84da1.mp3",
+      "text": "猫喜欢吃鱼。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "yu"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -7.0,
+      "meanDb": -20.8
+    },
+    "7baac3b1fd4f7f5806f65a5897c3fd121122bbc01d11db5e37eb76b3257db5b5": {
+      "file": "7baac3b1fd4f7f58.mp3",
+      "text": "我去过三次北京。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "ci"
+      ],
+      "bytes": 12384,
+      "durationSec": 2.06,
+      "peakDb": -3.2,
+      "meanDb": -20.0
+    },
+    "7ef75e2830c19f67fee51abd2fafc62d6abe783d371040d3a0f736e36ece3f88": {
+      "file": "7ef75e2830c19f67.mp3",
+      "text": "从",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "cong"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.2,
+      "meanDb": -24.6
+    },
+    "7f91d7206ed093009e65b582122d5dde823e1132ebb4074780d2cf567be1b9f3": {
+      "file": "7f91d7206ed09300.mp3",
+      "text": "我在网上买了一本书。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "wang-shang"
+      ],
+      "bytes": 13680,
+      "durationSec": 2.28,
+      "peakDb": -5.3,
+      "meanDb": -19.7
+    },
+    "7fa614b5a6937ca63e890deb179f904e0812d0ec712bd6e50c172ecb871d0117": {
+      "file": "7fa614b5a6937ca6.mp3",
+      "text": "我不吃羊肉。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "yang-rou"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.3,
+      "meanDb": -20.0
+    },
+    "804d5d675957edcad0eb633090a75ac454403abe691e7720510b8490620308a4": {
+      "file": "804d5d675957edca.mp3",
+      "text": "他想去外国工作。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "wai-guo"
+      ],
+      "bytes": 12240,
+      "durationSec": 2.04,
+      "peakDb": -5.0,
+      "meanDb": -19.6
+    },
+    "810b06249b5469d547340646048ccc69b9fa502085db962a3d067b7d13e3197e": {
+      "file": "810b06249b5469d5.mp3",
+      "text": "卖",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "mai-sell"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.7,
+      "meanDb": -25.3
+    },
+    "8119b3b9776a6d619be24ed5107e6d5364efc4a52ca3c0d5eed967d77497dea9": {
+      "file": "8119b3b9776a6d61.mp3",
+      "text": "帮助",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "bang-zhu"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.6,
+      "meanDb": -23.0
+    },
+    "8142b5ca004c630d51289f24b19ee2f33c1488b0534cb54a93873fa38cd7280a": {
+      "file": "8142b5ca004c630d.mp3",
+      "text": "可能",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "ke-neng"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.1,
+      "meanDb": -22.2
+    },
+    "8332669a7b5070412101e7944a6157a746d3a521038a659ab86474ddfe642010": {
+      "file": "8332669a7b507041.mp3",
+      "text": "开始",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "kai-shi"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.0,
+      "meanDb": -24.3
+    },
+    "83b581dfa1c0759dd5c5467c78a83073e19e3a68805f6eb304f0b431c83f7427": {
+      "file": "83b581dfa1c0759d.mp3",
+      "text": "得",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "de"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.7,
+      "meanDb": -25.3
+    },
+    "83e7d0b4b3a81404fb554181faa4488a8d5b28f34e077b26390b2f61abc64925": {
+      "file": "83e7d0b4b3a81404.mp3",
+      "text": "教室里有很多学生。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "jiao-shi"
+      ],
+      "bytes": 13824,
+      "durationSec": 2.3,
+      "peakDb": -4.4,
+      "meanDb": -20.1
+    },
+    "8456923351efb5100525901d0334e2bb9e8e5a779564fffba4f911b253159ebf": {
+      "file": "8456923351efb510.mp3",
+      "text": "这是第一课。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "ke"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.7,
+      "meanDb": -21.3
+    },
+    "85fdf6394f939a6aa15282708917f4f05bf76441b182ca26fadd66a2b1f8f63c": {
+      "file": "85fdf6394f939a6a.mp3",
+      "text": "我们去公园玩。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "wan-play"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.5,
+      "meanDb": -19.3
+    },
+    "86649cca72ac7457067718f227ca02aa5a478877377dbe25e0ebabc9f3275498": {
+      "file": "86649cca72ac7457.mp3",
+      "text": "他出门了。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "chu"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.4,
+      "meanDb": -22.0
+    },
+    "8688d9092dc569ddea3cfa49660c2a262bffd171421b2630749eadbb30117ac1": {
+      "file": "8688d9092dc569dd.mp3",
+      "text": "奶茶",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "nai-cha"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.4,
+      "meanDb": -23.4
+    },
+    "868a147c065e00b119b4fca4b95fe46f72a31db0c7d4c08e4be60dd22062e6b8": {
+      "file": "868a147c065e00b1.mp3",
+      "text": "打篮球",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "da-lan-qiu"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.7,
+      "meanDb": -22.0
+    },
+    "868cc8929113c02b499ec15835dd13a5ca8e9795bb07587ed3720ce186342f52": {
+      "file": "868cc8929113c02b.mp3",
+      "text": "男",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "nan"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -2.8,
+      "meanDb": -22.9
+    },
+    "86934d5d8bc05e4094ca53caa56434aaea00ba964e92d2bff2fea5bcedb442f9": {
+      "file": "86934d5d8bc05e40.mp3",
+      "text": "我准备去学校。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "zhun-bei"
+      ],
+      "bytes": 11376,
+      "durationSec": 1.9,
+      "peakDb": -4.4,
+      "meanDb": -20.1
+    },
+    "86f53b4142556678552b026fcbf182beef54d2838e80fa001ded195f71390d0e": {
+      "file": "86f53b4142556678.mp3",
+      "text": "水面上有几只鸭子。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "mian"
+      ],
+      "bytes": 14400,
+      "durationSec": 2.4,
+      "peakDb": -2.6,
+      "meanDb": -19.5
+    },
+    "870d46f76726c543435e68a775e469d6bda9a5a8e13ce9bbca2dad53f26b0b67": {
+      "file": "870d46f76726c543.mp3",
+      "text": "告诉",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "gao-su"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.2,
+      "meanDb": -23.7
+    },
+    "871c8cda22acb4b5ff6636549bb95a9b35dbcaa658b01d48c2f82d2e3de10e73": {
+      "file": "871c8cda22acb4b5.mp3",
+      "text": "左边",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "zuo-bian"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -6.7,
+      "meanDb": -24.5
+    },
+    "87940fbeff5710d32a022fc6af5cfe1ad8b87e567acff5aa050f150ef81c6d89": {
+      "file": "87940fbeff5710d3.mp3",
+      "text": "还",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "hai"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.7,
+      "meanDb": -27.2
+    },
+    "88684ef35e427d70e6b7289673a5d4a6d8dc3e0d7a99db2497ce171398b583ea": {
+      "file": "88684ef35e427d70.mp3",
+      "text": "我给你一本书。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "gei"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.9,
+      "meanDb": -19.8
+    },
+    "8915be5bb52cc0261abe2896fa832890f580068c39bf8c68b0f34262b0523a33": {
+      "file": "8915be5bb52cc026.mp3",
+      "text": "外国",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "wai-guo"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.0,
+      "meanDb": -22.7
+    },
+    "89cd476407ed57bf079d5e89f968483606e00546e67123ee966c8cc2e83fd9ad": {
+      "file": "89cd476407ed57bf.mp3",
+      "text": "我介绍一下我的朋友。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "jie-shao"
+      ],
+      "bytes": 13680,
+      "durationSec": 2.28,
+      "peakDb": -5.2,
+      "meanDb": -19.5
+    },
+    "8aa8b23e058653c8b02008a3f05abfb9b3927749514143b6a048e82e7f6a6266": {
+      "file": "8aa8b23e058653c8.mp3",
+      "text": "我学了两个小时。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "xiao-shi"
+      ],
+      "bytes": 12240,
+      "durationSec": 2.04,
+      "peakDb": -4.3,
+      "meanDb": -20.3
+    },
+    "8abdc0baf43ffa01f9985f99bf92203ddcfa1c41899145f133c8d385ce612052": {
+      "file": "8abdc0baf43ffa01.mp3",
+      "text": "介绍",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "jie-shao"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -3.9,
+      "meanDb": -23.4
+    },
+    "8b5f3e0c7e0c3ac1915c867051bfe1e536fedd92181f6aa96753f091462bf0ae": {
+      "file": "8b5f3e0c7e0c3ac1.mp3",
+      "text": "今日天气很好。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "ri"
+      ],
+      "bytes": 11952,
+      "durationSec": 1.99,
+      "peakDb": -6.1,
+      "meanDb": -21.9
+    },
+    "8bb270d632207bd753eb47f8ade01b3382a0853b74eec5dd19b7d2bd909c3076": {
+      "file": "8bb270d632207bd7.mp3",
+      "text": "打车",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "da-che"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.8,
+      "meanDb": -24.1
+    },
+    "8d036b9d6a0936f60142348105b3f566d174bca0ff247b2d811d3ddc1273e832": {
+      "file": "8d036b9d6a0936f6.mp3",
+      "text": "妹妹在唱歌。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "mei-mei"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.9,
+      "meanDb": -19.4
+    },
+    "8dac6dc2cbec502d74524a97f68080e2f52e21483898ede2df50a2800bf97d8b": {
+      "file": "8dac6dc2cbec502d.mp3",
+      "text": "这件事情很重要。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "shi-qing"
+      ],
+      "bytes": 12528,
+      "durationSec": 2.09,
+      "peakDb": -3.9,
+      "meanDb": -19.9
+    },
+    "8dc9ec71ddfe063c891a3e159b3f3e3b31783c345457ebe178d343ca158179e2": {
+      "file": "8dc9ec71ddfe063c.mp3",
+      "text": "起床",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "qi-chuang"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.6,
+      "meanDb": -25.0
+    },
+    "8e7883fcdec0fb9d908602b8dc0c4d943a9f5a3320e855f5491244028daa394c": {
+      "file": "8e7883fcdec0fb9d.mp3",
+      "text": "别说话了。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "bie"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -1.4,
+      "meanDb": -20.3
+    },
+    "8ecc11d44cb9c6bb798c539932a0da098e55597cb4956d05f72e124014b444d2": {
+      "file": "8ecc11d44cb9c6bb.mp3",
+      "text": "我小时候喜欢画画。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "xiao-shi-hou"
+      ],
+      "bytes": 13536,
+      "durationSec": 2.26,
+      "peakDb": -4.8,
+      "meanDb": -21.0
+    },
+    "8f554d4c2eccbcaddc1a513ce06e6edba9f320c8323f3dff74d913522f4b12de": {
+      "file": "8f554d4c2eccbcad.mp3",
+      "text": "下雨了，我们打车回家吧。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "da-che"
+      ],
+      "bytes": 16848,
+      "durationSec": 2.81,
+      "peakDb": -4.4,
+      "meanDb": -19.8
+    },
+    "9038f5eccf0112875a91f21d52efffd7474f36e5be55d6980d2a0e5febc5d2ff": {
+      "file": "9038f5eccf011287.mp3",
+      "text": "铅笔",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "qian-bi"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.7,
+      "meanDb": -24.5
+    },
+    "913b20872912237b690de2372a760b4665619ad6f026072fad159edd5cee94e4": {
+      "file": "913b20872912237b.mp3",
+      "text": "他在我旁边。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "pang-bian"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.2,
+      "meanDb": -22.0
+    },
+    "9149634175d4035f3453c2854c8e745d330dcd4894468265ee589357d85bc825": {
+      "file": "9149634175d4035f.mp3",
+      "text": "完",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "wan"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -3.4,
+      "meanDb": -23.6
+    },
+    "9374f74ceb2c570e4e5c93887689a2ea9dbe679df31324791cec879758bc7266": {
+      "file": "9374f74ceb2c570e.mp3",
+      "text": "学校有一百个学生。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "bai-hundred"
+      ],
+      "bytes": 13968,
+      "durationSec": 2.33,
+      "peakDb": -3.2,
+      "meanDb": -19.6
+    },
+    "93d2e5a2baaefc829296c22b08f0cedfc6e7e305160807e9ca1261f587a72fc5": {
+      "file": "93d2e5a2baaefc82.mp3",
+      "text": "服务员",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "fu-wu-yuan"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.8,
+      "meanDb": -21.5
+    },
+    "93d87a670bd74701c12ea5a401e761dd2221f73423cae57be9ca9a87af12c0dd": {
+      "file": "93d87a670bd74701.mp3",
+      "text": "我们踢足球。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "ti-zu-qiu"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.3,
+      "meanDb": -20.1
+    },
+    "94392387528b05d434a571d155e81e54d823e713b2b37be39787c5e05ff1902b": {
+      "file": "94392387528b05d4.mp3",
+      "text": "吃饭前要洗手。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "xi"
+      ],
+      "bytes": 12528,
+      "durationSec": 2.09,
+      "peakDb": -4.4,
+      "meanDb": -20.2
+    },
+    "9492839a172f7bb224496ee10fd247ee07cbcf10c17992b44e94326538210be4": {
+      "file": "9492839a172f7bb2.mp3",
+      "text": "红茶",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "hong-cha"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -6.3,
+      "meanDb": -23.6
+    },
+    "94f2284ae1e3b5a265890c9e34b2b58877c0ffee064ddbc6fd2701d2e4d3f69b": {
+      "file": "94f2284ae1e3b5a2.mp3",
+      "text": "上去",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "shang-qu"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.0,
+      "meanDb": -23.8
+    },
+    "95bbc032e2f40d33af4726b135cdacbbb58f18c9b88e0803a56b520cf3399617": {
+      "file": "95bbc032e2f40d33.mp3",
+      "text": "忙",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "mang"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -2.7,
+      "meanDb": -23.5
+    },
+    "9619ce2add140a3725bbc49d65d1e0cf005ebdbfee0acbd42e58fe06b58fde72": {
+      "file": "9619ce2add140a37.mp3",
+      "text": "白云很漂亮。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "bai"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -3.2,
+      "meanDb": -20.5
+    },
+    "96bfafd42495f6aaf68ff64235eb46c267c594e38b7b30dd3b7527564cef21b8": {
+      "file": "96bfafd42495f6aa.mp3",
+      "text": "姐姐很漂亮。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "jie-jie"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.4,
+      "meanDb": -20.4
+    },
+    "96c70b18667526e522c892b3432605f2d75ea13e4cdff06d4c7591168fb119af": {
+      "file": "96c70b18667526e5.mp3",
+      "text": "我在找我的书。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "zhao"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.8,
+      "meanDb": -20.5
+    },
+    "9736eb2dce8da20d7586663ad95b8449836e9b8160453c1b743c8bf8f8eb495a": {
+      "file": "9736eb2dce8da20d.mp3",
+      "text": "我的书包里有五本书。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "shu-bao"
+      ],
+      "bytes": 15264,
+      "durationSec": 2.54,
+      "peakDb": -3.5,
+      "meanDb": -19.5
+    },
+    "97960f19ca867716c627ae3eeae5b59bbb4b5e3d2720ee62adb203eb45bea944": {
+      "file": "97960f19ca867716.mp3",
+      "text": "我家离学校很近。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "jin"
+      ],
+      "bytes": 12528,
+      "durationSec": 2.09,
+      "peakDb": -5.8,
+      "meanDb": -20.8
+    },
+    "97a5ed3d98f9ba307287fea9e36724538600a4cb5966a85bccd29d46db38be0f": {
+      "file": "97a5ed3d98f9ba30.mp3",
+      "text": "早上",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "zao-shang"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.3,
+      "meanDb": -23.9
+    },
+    "97f75d010503c7ca7f021beafce4e3633b1132a36f10562f1cd5625b86de8f06": {
+      "file": "97f75d010503c7ca.mp3",
+      "text": "我希望你健康。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "xi-wang"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.7,
+      "meanDb": -19.2
+    },
+    "988eeaab0dcad9b664194d7b0a2cfe50920acddf8f836d16e8f4cf08c11bfbbe": {
+      "file": "988eeaab0dcad9b6.mp3",
+      "text": "到",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "dao"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.4,
+      "meanDb": -24.1
+    },
+    "98ab257397a72c15b5407337adbc8b8d0c2eeace145c0d6ef8ec84713701fa23": {
+      "file": "98ab257397a72c15.mp3",
+      "text": "我喜欢红色。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "hong"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.6,
+      "meanDb": -21.0
+    },
+    "99154e5233ba1a1fed2736a19237ddef6d7a950cb9fea4be044743fbdef2bdb7": {
+      "file": "99154e5233ba1a1f.mp3",
+      "text": "身体",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "shen-ti"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -6.4,
+      "meanDb": -26.2
+    },
+    "9a756c67a2bdff24b583dd3f2a534a34e7d16d2293937185e99bb25b1c717b15": {
+      "file": "9a756c67a2bdff24.mp3",
+      "text": "请你出来一下。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "chu-lai"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -3.9,
+      "meanDb": -20.0
+    },
+    "9a8d43e17436dc0b97d8949b2da484202f5b857f8db6d946507e2e1e11518822": {
+      "file": "9a8d43e17436dc0b.mp3",
+      "text": "弟弟",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "di-di"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -9.2,
+      "meanDb": -24.9
+    },
+    "9c573de61eccf43071f40ca2a0f9bc1399e611659d50b768a5beb90bab3edb65": {
+      "file": "9c573de61eccf430.mp3",
+      "text": "现在几点？看手表。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "shou-biao"
+      ],
+      "bytes": 18144,
+      "durationSec": 3.02,
+      "peakDb": -3.3,
+      "meanDb": -21.1
+    },
+    "9cad8d77015296ab184a41803b4387c6056acacf168916a316f799e074a3d6dd": {
+      "file": "9cad8d77015296ab.mp3",
+      "text": "忘",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "wang2"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -2.1,
+      "meanDb": -22.5
+    },
+    "9d0c5eb542a49bdf87899dacd43470ef354443e73beb4cfe5b4bb16f903caa3e": {
+      "file": "9d0c5eb542a49bdf.mp3",
+      "text": "饭馆",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "fan-guan"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -3.1,
+      "meanDb": -22.2
+    },
+    "9db3b0310e67582b1ff88618953a987e6c5beb827e8b1935505fad02997a94f6": {
+      "file": "9db3b0310e67582b.mp3",
+      "text": "小时",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "xiao-shi"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.3,
+      "meanDb": -23.9
+    },
+    "9e4e9126f673e61138e025ea9e71a12fa20beb05a619b9d409270eaf57e59875": {
+      "file": "9e4e9126f673e611.mp3",
+      "text": "动",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "dong5"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -3.4,
+      "meanDb": -22.6
+    },
+    "9ec74ae6899f3e36618ad8f5c0a7df8d27a3cd88416f7dfbb2f42254afddd946": {
+      "file": "9ec74ae6899f3e36.mp3",
+      "text": "他在市场卖水果。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "mai-sell"
+      ],
+      "bytes": 12816,
+      "durationSec": 2.14,
+      "peakDb": -6.8,
+      "meanDb": -21.5
+    },
+    "a02063df43da0e651ca1dfc26dddfe1ba7885c61b30f430e9fda701fdfd5ea16": {
+      "file": "a02063df43da0e65.mp3",
+      "text": "意思",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "yi-si"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -9.3,
+      "meanDb": -25.2
+    },
+    "a11844294bc9367c8b1d1b074d8d956d4e5bdaab0b43a579c0f5c7929fc9ab3a": {
+      "file": "a11844294bc9367c.mp3",
+      "text": "右边",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "you-bian"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -3.9,
+      "meanDb": -22.4
+    },
+    "a1989711633ae6502c74d24d3125e64df95d422dfd5544a6eda41ce47c869bed": {
+      "file": "a1989711633ae650.mp3",
+      "text": "姓名",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "xing-ming2"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -6.5,
+      "meanDb": -22.7
+    },
+    "a1a8c461a1cd2a9ecaa7aede134160557a9375b51dd98db78e1958362f5bee1d": {
+      "file": "a1a8c461a1cd2a9e.mp3",
+      "text": "考",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "kao"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.3,
+      "meanDb": -26.2
+    },
+    "a1b6a6b99c2869ff2397f02e421939a4b239536c44693f3a6e4e514148f12a32": {
+      "file": "a1b6a6b99c2869ff.mp3",
+      "text": "书在桌子上面。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "shang-mian"
+      ],
+      "bytes": 11952,
+      "durationSec": 1.99,
+      "peakDb": -5.3,
+      "meanDb": -20.7
+    },
+    "a1c985d1f137fc4eaaebf73d2e73646d10ffadf8c43f04015de7a46b48205c18": {
+      "file": "a1c985d1f137fc4e.mp3",
+      "text": "我们走吧。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "ba-sug"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -3.9,
+      "meanDb": -20.1
+    },
+    "a2c3d09739c4a6bcb3fb45ab7990967e618214e9cf65f6996c26d45a8923eb22": {
+      "file": "a2c3d09739c4a6bc.mp3",
+      "text": "知道",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "zhi-dao"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.9,
+      "meanDb": -23.9
+    },
+    "a38104f663dbad7ff027b9f41e7f568e27e7e2123b01cedce9680849bfb071ee": {
+      "file": "a38104f663dbad7f.mp3",
+      "text": "进去",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "jin-qu"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -8.7,
+      "meanDb": -24.7
+    },
+    "a3b68ffe0c072713cbbb1a123838c6ac2f5e8f8ebf5543ff9632d8b54cc46759": {
+      "file": "a3b68ffe0c072713.mp3",
+      "text": "送",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "song"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.9,
+      "meanDb": -25.1
+    },
+    "a4160599cbda6da88c9272259cd5f3bc48bb9360aceff11f36aadd2c1416fcc3": {
+      "file": "a4160599cbda6da8.mp3",
+      "text": "哥哥",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "ge-ge"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.6,
+      "meanDb": -23.0
+    },
+    "a42b059295ebaca7adfaaecee40169f39e7af253069fcddc81f6b22f047ab4ff": {
+      "file": "a42b059295ebaca7.mp3",
+      "text": "你姓什么？",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "xing"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -3.9,
+      "meanDb": -20.3
+    },
+    "a50cd00f6cb49b00d4346ee93b6d9d2b0fb447908022edcf7ffc5e7d50e0cfa0": {
+      "file": "a50cd00f6cb49b00.mp3",
+      "text": "我们住在宾馆里。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "bin-guan"
+      ],
+      "bytes": 11952,
+      "durationSec": 1.99,
+      "peakDb": -4.0,
+      "meanDb": -18.6
+    },
+    "a5a70bf0c9f79a6feea13a701d46a013a8b3aa3e7280e1d374a271c6151ba006": {
+      "file": "a5a70bf0c9f79a6f.mp3",
+      "text": "那样",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "na-yang"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.2,
+      "meanDb": -23.5
+    },
+    "a5bab5e4c1cc61639311999dabed2670a1a4739f09d0e99995887069ee9859bf": {
+      "file": "a5bab5e4c1cc6163.mp3",
+      "text": "她跳舞很好看。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "tiao-wu"
+      ],
+      "bytes": 11376,
+      "durationSec": 1.9,
+      "peakDb": -7.2,
+      "meanDb": -21.9
+    },
+    "a5dcbbb9273978c15d1ca8239ee1024ffa1142ac76043060c654e6229fd73962": {
+      "file": "a5dcbbb9273978c1.mp3",
+      "text": "出国",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "chu-guo"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.7,
+      "meanDb": -22.7
+    },
+    "a5e7d888cd9e26d41499b78c732a77dde73b0dfd8e30d384e609f776594e2878": {
+      "file": "a5e7d888cd9e26d4.mp3",
+      "text": "教室",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "jiao-shi"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.0,
+      "meanDb": -23.2
+    },
+    "a5fd7db598a29bf33c9910853eefefc4183eba1a059c1860d79c0a4c49d78019": {
+      "file": "a5fd7db598a29bf3.mp3",
+      "text": "学校离我家很近。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "li-from"
+      ],
+      "bytes": 12816,
+      "durationSec": 2.14,
+      "peakDb": -2.9,
+      "meanDb": -20.0
+    },
+    "a6b81bb81e5b63ece03d8558751069807c9ad6bfc24ede6c9ebca82797bdfbe2": {
+      "file": "a6b81bb81e5b63ec.mp3",
+      "text": "请问，厕所在哪儿？",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "wen"
+      ],
+      "bytes": 13680,
+      "durationSec": 2.28,
+      "peakDb": -5.7,
+      "meanDb": -20.1
+    },
+    "a6f71dcdb7af9b2b631f278a8273b89613a0afdc1bedd2f1dbcea5eb06a642e0": {
+      "file": "a6f71dcdb7af9b2b.mp3",
+      "text": "一周有七天。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "zhou3"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.5,
+      "meanDb": -20.6
+    },
+    "a7ad3fedef47ddb0160f1468fcc12afbef9d3bd6706b3ae61b32d1b83ad80d81": {
+      "file": "a7ad3fedef47ddb0.mp3",
+      "text": "进",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "jin-in"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -7.9,
+      "meanDb": -25.8
+    },
+    "a8fa4a89800d7b110689a7efcdc41276cabc46e916adb1d75182d15ded38adb6": {
+      "file": "a8fa4a89800d7b11.mp3",
+      "text": "觉得",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "jue-de"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -6.0,
+      "meanDb": -23.6
+    },
+    "a9d7b93c5e8dd5ef174aa5402c1e895e1fa7a26e316936c19350737bf5da1a3d": {
+      "file": "a9d7b93c5e8dd5ef.mp3",
+      "text": "门",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "men"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -2.6,
+      "meanDb": -23.4
+    },
+    "a9ffccc444e9b4c20b0ebe4ce8f69d8fb2099979b975ff7008c5549f74dd928c": {
+      "file": "a9ffccc444e9b4c2.mp3",
+      "text": "晚上我看书。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "wan-shang"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.6,
+      "meanDb": -21.2
+    },
+    "aa0311beb397b99fdb206cde787c490790af07185e639816bbdc769408e4bc88": {
+      "file": "aa0311beb397b99f.mp3",
+      "text": "这家饭馆不错。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "bu-cuo"
+      ],
+      "bytes": 11664,
+      "durationSec": 1.94,
+      "peakDb": -3.6,
+      "meanDb": -20.8
+    },
+    "ab6441ae2636a7bf54bb1abd2aa675ca92933caf1ea5bf829aa199f3c13c8539": {
+      "file": "ab6441ae2636a7bf.mp3",
+      "text": "快要下雨了。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "kuai-yao"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -7.0,
+      "meanDb": -21.8
+    },
+    "ab7395945fb567bb64f68d0ad0922f529eb4fbabbbd6d82c97430c9bb0c53d95": {
+      "file": "ab7395945fb567bb.mp3",
+      "text": "洗",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "xi"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -9.7,
+      "meanDb": -26.9
+    },
+    "ab8f825745c142128dfdc4eb9a3fbf44f32a6fc95130e3b5c53f60624cac8f54": {
+      "file": "ab8f825745c14212.mp3",
+      "text": "药店在哪儿？",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "yao-dian2"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.1,
+      "meanDb": -20.4
+    },
+    "abca46e4d2cc968c72b3faa0f5f31e1645ee0fba634222bf6413ddaebf90a7c9": {
+      "file": "abca46e4d2cc968c.mp3",
+      "text": "便宜",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "pian-yi"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -7.1,
+      "meanDb": -24.4
+    },
+    "abf2a2615ac5851c78f47128cf982ea912c8621ba6a76b51a80f24a8f174e216": {
+      "file": "abf2a2615ac5851c.mp3",
+      "text": "我还有一本书。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "hai"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.6,
+      "meanDb": -21.4
+    },
+    "ac6a7f62cd0a165bb5a63a26160e1a811afa928b2744eb7409ae9c7d7821180d": {
+      "file": "ac6a7f62cd0a165b.mp3",
+      "text": "祝你生日快乐！",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "kuai-le"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.9,
+      "meanDb": -19.9
+    },
+    "ac77919c11e80cc3b3c043c40d680b7f69a4547d3a6386cc7fcb41c3740ff53d": {
+      "file": "ac77919c11e80cc3.mp3",
+      "text": "请关门。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "men"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.8,
+      "meanDb": -20.8
+    },
+    "ad17504d2757bf7c309893d3ed0c4a043ea304b647718490ecef71bdbdc6e3d2": {
+      "file": "ad17504d2757bf7c.mp3",
+      "text": "外面在下雨。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "wai-mian"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.2,
+      "meanDb": -20.1
+    },
+    "ad3c722adde75f28ce459062561103c228f4663f8d2f80f3a0a0c4da51853435": {
+      "file": "ad3c722adde75f28.mp3",
+      "text": "我也喜欢苹果。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "ye"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.4,
+      "meanDb": -19.8
+    },
+    "ad4cc292d05dd8118afc8124f7686c1b7e66315bcdc57e6f8751cdbccc802b3a": {
+      "file": "ad4cc292d05dd811.mp3",
+      "text": "他是一个男人。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "nan"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.3,
+      "meanDb": -20.9
+    },
+    "ad5c24aea391e431a70946e00ccf8c6d1fa6e6ced752b40319d0a3ae566d9357": {
+      "file": "ad5c24aea391e431.mp3",
+      "text": "我非常高兴。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "fei-chang"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.6,
+      "meanDb": -20.4
+    },
+    "ae23f6919123d133f92a3cfc8d5f6b8810e0189703a310a803ba06bd4476bf8f": {
+      "file": "ae23f6919123d133.mp3",
+      "text": "也",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "ye"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.2,
+      "meanDb": -25.3
+    },
+    "ae4d64b284a2274bb12417a435baebb8d22c5a555d0094b47ce821d79fe98c96": {
+      "file": "ae4d64b284a2274b.mp3",
+      "text": "大家",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "da-jia"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.5,
+      "meanDb": -24.1
+    },
+    "aecea1cb0fdf1f3311481168bce74c97ec616c49ce6806519e3e094dcf40846f": {
+      "file": "aecea1cb0fdf1f33.mp3",
+      "text": "我走路去学校。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "zou-lu"
+      ],
+      "bytes": 11376,
+      "durationSec": 1.9,
+      "peakDb": -4.9,
+      "meanDb": -20.6
+    },
+    "aee5f7a45a9acd34d41d8ae9724fabdae7323e25690547bc8c0fffa1a44e33ca": {
+      "file": "aee5f7a45a9acd34.mp3",
+      "text": "车站在学校前面。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "che-zhan"
+      ],
+      "bytes": 13536,
+      "durationSec": 2.26,
+      "peakDb": -4.5,
+      "meanDb": -19.7
+    },
+    "afe759151a54a76895d3d43375df94a44f1a8018d8892682c6b8eb8f13a6636d": {
+      "file": "afe759151a54a768.mp3",
+      "text": "绿茶",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "lv-cha"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -7.6,
+      "meanDb": -25.1
+    },
+    "b0c048b0eccece1a13e2a7bf4dcd40e7c71cc547226fd38ea51c16c0330af17a": {
+      "file": "b0c048b0eccece1a.mp3",
+      "text": "旅游",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "lu-you"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -6.7,
+      "meanDb": -22.9
+    },
+    "b10ba191fa8ed87ce7b4a689d1c964c820a2eada67f6b2ce7f6f8b71eb070da5": {
+      "file": "b10ba191fa8ed87c.mp3",
+      "text": "面",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "mian"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -6.9,
+      "meanDb": -26.5
+    },
+    "b17a3b5d1c3621b9743ed1cdfe74171a11db77605a7c835a3ac647fd0e9bce8d": {
+      "file": "b17a3b5d1c3621b9.mp3",
+      "text": "小孩儿",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "xiao-hair"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.7,
+      "meanDb": -24.5
+    },
+    "b2c33cc2bdb38df119625148e8b1dd7530ef15b2e2ab7adfbc02df7958e69284": {
+      "file": "b2c33cc2bdb38df1.mp3",
+      "text": "学校旁边有一家饭馆。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "fan-guan"
+      ],
+      "bytes": 15552,
+      "durationSec": 2.59,
+      "peakDb": -2.9,
+      "meanDb": -19.5
+    },
+    "b30d167651c894a42f38dde9f36d5ab0b7db105ab4122f478f8897ab965a16f6": {
+      "file": "b30d167651c894a4.mp3",
+      "text": "你可以坐这里。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "ke-yi"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -6.3,
+      "meanDb": -20.2
+    },
+    "b32f19eeb02056c54ec0c75f3459005804cbb7e85d63d602972404ae48874af3": {
+      "file": "b32f19eeb02056c5.mp3",
+      "text": "请你说话。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "shuo-hua"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -3.1,
+      "meanDb": -20.3
+    },
+    "b34826f032971341aa93a8b0804c54474fc3964e9762c7a51dd256394440f39b": {
+      "file": "b34826f032971341.mp3",
+      "text": "比",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "bi-than"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -9.4,
+      "meanDb": -26.9
+    },
+    "b4cf5d0a6a02fcc49f855c9d5eb476b7471d0f91b8bd4301ab364ff137d7b76b": {
+      "file": "b4cf5d0a6a02fcc4.mp3",
+      "text": "我每天跑步。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "pao-bu"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -3.9,
+      "meanDb": -20.5
+    },
+    "b568c003a1f9962fd4db5d6431cd97786d07744ec81225ee232170af19a56536": {
+      "file": "b568c003a1f9962f.mp3",
+      "text": "请按时吃药。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "yao"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.8,
+      "meanDb": -20.6
+    },
+    "b6d8c5ccad313ccd69f5a3b26a7abe7ff2a6abe37b192a614dba897b078d4b78": {
+      "file": "b6d8c5ccad313ccd.mp3",
+      "text": "我八点上班。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "shang-ban"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.9,
+      "meanDb": -20.2
+    },
+    "b6e1289dc0ff41c7de3c5a1162ffaa7d0f9d808f446156939cd323870bdb6e2a": {
+      "file": "b6e1289dc0ff41c7.mp3",
+      "text": "玩",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "wan-play"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -3.4,
+      "meanDb": -23.6
+    },
+    "b781f18d66b5290bbd83aa2ab5530155a5d63e093f54e81d4c1868a31bda3fc5": {
+      "file": "b781f18d66b5290b.mp3",
+      "text": "请进。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "jin-in"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -6.9,
+      "meanDb": -23.4
+    },
+    "b88a3de2c4e68314f9192d1cf7de885e96c1a71353dda51e9c268ec37c1cdd41": {
+      "file": "b88a3de2c4e68314.mp3",
+      "text": "药",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "yao"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.1,
+      "meanDb": -24.3
+    },
+    "b8bc08196af753ca7aca05beee63ca3181c7660faa4737977007d0c5637b1e2e": {
+      "file": "b8bc08196af753ca.mp3",
+      "text": "牛奶",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "niu-nai"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.3,
+      "meanDb": -21.0
+    },
+    "b9c87c19226f242c1d06c070b473f9e3cb11c30417a395eab7bc01439983c258": {
+      "file": "b9c87c19226f242c.mp3",
+      "text": "报纸",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "bao-zhi"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.8,
+      "meanDb": -23.7
+    },
+    "b9e95685c585c4c35bd348e00357a2b448296c84f152b142b9b82827eed62ea2": {
+      "file": "b9e95685c585c4c3.mp3",
+      "text": "我喜欢喝红茶。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "hong-cha"
+      ],
+      "bytes": 11664,
+      "durationSec": 1.94,
+      "peakDb": -5.7,
+      "meanDb": -21.1
+    },
+    "bb79621c7a78c39cf9531fadb14a68d53b32edb06297a91a38a21631bab1512c": {
+      "file": "bb79621c7a78c39c.mp3",
+      "text": "可以",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "ke-yi"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.3,
+      "meanDb": -23.8
+    },
+    "bd5dafa6a4a1751b3f0d0f7dfa2dd7c41a8f8f437a345a586c8514249b0b1f96": {
+      "file": "bd5dafa6a4a1751b.mp3",
+      "text": "右",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "you4"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -2.2,
+      "meanDb": -22.6
+    },
+    "be079286f41c4ce359269a032dc7fa042bc75dbd74d139e20517965e3070c153": {
+      "file": "be079286f41c4ce3.mp3",
+      "text": "请让我过去。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "rang"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -6.1,
+      "meanDb": -20.9
+    },
+    "be3f73b56c58f30152b839e9dc9b1676a7159c6ec777d19eb08a6b39b441eb78": {
+      "file": "be3f73b56c58f301.mp3",
+      "text": "今天是我的生日。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "sheng-ri"
+      ],
+      "bytes": 11952,
+      "durationSec": 1.99,
+      "peakDb": -5.9,
+      "meanDb": -20.8
+    },
+    "bfb057b26753f54a01b954be57f4c93879c488e96f66d32779927e08ed03d0f4": {
+      "file": "bfb057b26753f54a.mp3",
+      "text": "一下",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "yi-xia"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -3.9,
+      "meanDb": -24.2
+    },
+    "c173981c4254f07fe1b016a5556a23e31268f0fd5f9969b27cfbb2d1d06dbc7e": {
+      "file": "c173981c4254f07f.mp3",
+      "text": "小时候",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "xiao-shi-hou"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -3.5,
+      "meanDb": -22.4
+    },
+    "c1e7c5192837d0233c4a40618e19344b1477fa9f1f979851776e9bff33001647": {
+      "file": "c1e7c5192837d023.mp3",
+      "text": "这是我的房间。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "fang-jian"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.8,
+      "meanDb": -20.6
+    },
+    "c36bf61402c3a527b00a97bba075499a32eb7889b5a53d32b30f7c1668683f00": {
+      "file": "c36bf61402c3a527.mp3",
+      "text": "公共汽车",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "gong-gong-qi-che"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -7.5,
+      "meanDb": -22.3
+    },
+    "c4b1542118398419435291cdeebe3432e0cebbc30bda15e4fae18b138d168fef": {
+      "file": "c4b1542118398419.mp3",
+      "text": "跳舞",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "tiao-wu"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -6.4,
+      "meanDb": -22.9
+    },
+    "c4d3003e3acd1101c4fb2045ab7b2b6b0c5e89fdbb7d7bb0e13f64a90fb29e1f": {
+      "file": "c4d3003e3acd1101.mp3",
+      "text": "请进来，外面很冷。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "jin-lai2"
+      ],
+      "bytes": 14112,
+      "durationSec": 2.35,
+      "peakDb": -4.9,
+      "meanDb": -19.5
+    },
+    "c4d81401dad3972df92844169b6fd6f27898b3a6a83acaead3f846f18c8cdd66": {
+      "file": "c4d81401dad3972d.mp3",
+      "text": "女",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "nu"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.3,
+      "meanDb": -20.2
+    },
+    "c5a05c641ea1ca6d8627f9b034ed6175038794da8a4dbf721ab6f39cef61cbaf": {
+      "file": "c5a05c641ea1ca6d.mp3",
+      "text": "踢",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "ti3"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -10.2,
+      "meanDb": -27.5
+    },
+    "c6cd28430a8c84421cd38d8708b0080c08a3d74625b4e68396dbdb406355e153": {
+      "file": "c6cd28430a8c8442.mp3",
+      "text": "生病",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "sheng-bing"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.3,
+      "meanDb": -23.9
+    },
+    "c6de97eda3b1506b019a8fd7f54ac0126809e9b0da488c136e37edc09b54f569": {
+      "file": "c6de97eda3b1506b.mp3",
+      "text": "请写你的姓名。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "xing-ming2"
+      ],
+      "bytes": 11520,
+      "durationSec": 1.92,
+      "peakDb": -5.8,
+      "meanDb": -19.1
+    },
+    "c70bba71d42f60103aa05f397987fc195d26dac180aa192c2d1217c5135752d7": {
+      "file": "c70bba71d42f6010.mp3",
+      "text": "百",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "bai-hundred"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -3.6,
+      "meanDb": -24.2
+    },
+    "c70dfbea7b0ec66d7332144ccd48e5cba8a67ac57515df26d8992065a6fb83b5": {
+      "file": "c70dfbea7b0ec66d.mp3",
+      "text": "我七点起床。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "qi-chuang"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -6.0,
+      "meanDb": -21.2
+    },
+    "c7645e9c6907d927bcd1b6d8812b9eca1c019db6eec0bc9609cdd5e39aea5738": {
+      "file": "c7645e9c6907d927.mp3",
+      "text": "给",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "gei"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.0,
+      "meanDb": -25.0
+    },
+    "c79635a5f8b1b2ad56a10dee411478082f290b58fa5ccd083b605e8d0ffd780a": {
+      "file": "c79635a5f8b1b2ad.mp3",
+      "text": "西瓜",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "xi-gua"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -3.6,
+      "meanDb": -23.3
+    },
+    "c83c6e7c46231fb4a6b2be875c203be759f4ca868539319578a22d4daadab0fc": {
+      "file": "c83c6e7c46231fb4.mp3",
+      "text": "姐姐",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "jie-jie"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.9,
+      "meanDb": -24.1
+    },
+    "c854d84fdbc65c977fb84daf6233c62771f7dc5bd4f399aaf4fffd53aa43d303": {
+      "file": "c854d84fdbc65c97.mp3",
+      "text": "我们开始上课。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "kai-shi"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.4,
+      "meanDb": -19.9
+    },
+    "c8a7de3e95a6304ac9837abe0ed308a77ea3aca3b94996a0136f536ab8e60a50": {
+      "file": "c8a7de3e95a6304a.mp3",
+      "text": "打",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "da3"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.5,
+      "meanDb": -25.1
+    },
+    "ca253ed775ede6f1441666cf797d0f067129815c427399e3c8f901cecce8090d": {
+      "file": "ca253ed775ede6f1.mp3",
+      "text": "他的妻子很漂亮。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "qi-zi"
+      ],
+      "bytes": 12528,
+      "durationSec": 2.09,
+      "peakDb": -6.7,
+      "meanDb": -21.8
+    },
+    "cbb10b2897dee8a60e84c06474b2a9724059ffe03100ef400ebad932586148db": {
+      "file": "cbb10b2897dee8a6.mp3",
+      "text": "请等一下。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "deng-wait",
+        "yi-xia"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.3,
+      "meanDb": -21.3
+    },
+    "cbe3782a1018d0c81a9d5100d74271cba076b32f5a082989f8c6072f1c341b81": {
+      "file": "cbe3782a1018d0c8.mp3",
+      "text": "孩子",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "hai-zi"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -6.6,
+      "meanDb": -24.9
+    },
+    "cc6f17f97c81cc3e1d9984475e55611ba1459b3ac96cbfcf9b42b603fd5d032a": {
+      "file": "cc6f17f97c81cc3e.mp3",
+      "text": "我在路上买了一杯奶茶。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "lu-shang"
+      ],
+      "bytes": 15264,
+      "durationSec": 2.54,
+      "peakDb": -4.8,
+      "meanDb": -19.7
+    },
+    "cc8ce8bfade49939b09b1c5b539b4897e6ca52081f553f6c9739285751ddff32": {
+      "file": "cc8ce8bfade49939.mp3",
+      "text": "你过来一下，我有事找你。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "guo-lai"
+      ],
+      "bytes": 16128,
+      "durationSec": 2.69,
+      "peakDb": -3.0,
+      "meanDb": -18.7
+    },
+    "cca0e07e373c006118f3880297730921e980fbe825e46e3be9549027fe708c7b": {
+      "file": "cca0e07e373c0061.mp3",
+      "text": "走",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "zou"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -3.7,
+      "meanDb": -25.3
+    },
+    "ccfdf7d04350354d9d682991b930663aabd84f7efebdccbdaba90e097901f147": {
+      "file": "ccfdf7d04350354d.mp3",
+      "text": "别那样说话。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "na-yang"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -6.3,
+      "meanDb": -20.8
+    },
+    "cd318913c36456256beca1469c71ec6f5391875a5d9656ecc444ca3a9a559437": {
+      "file": "cd318913c3645625.mp3",
+      "text": "外面",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "wai-mian"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -3.4,
+      "meanDb": -20.1
+    },
+    "cf4f2aca138570b6cc76cdc2172fd726e62d70c8db6b6fcd6d288d81ba5c5f9d": {
+      "file": "cf4f2aca138570b6.mp3",
+      "text": "周",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "zhou3"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -3.5,
+      "meanDb": -23.6
+    },
+    "d0693fafb1b206d2c094365d8fa6446cfc41c39d3371d0cbb7b93256925bba20": {
+      "file": "d0693fafb1b206d2.mp3",
+      "text": "去年我去了北京。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "qu-nian"
+      ],
+      "bytes": 12096,
+      "durationSec": 2.02,
+      "peakDb": -4.8,
+      "meanDb": -20.5
+    },
+    "d0782de4cb1b0719533d418898a64654c81ebb9cb81c54eea9155802a947f5ed": {
+      "file": "d0782de4cb1b0719.mp3",
+      "text": "我想去游西湖。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "you3"
+      ],
+      "bytes": 11376,
+      "durationSec": 1.9,
+      "peakDb": -4.9,
+      "meanDb": -19.6
+    },
+    "d226382000e615be7a33c8ddc114eabb63cbdee5142941d63111a4eb2e80f0c5": {
+      "file": "d226382000e615be.mp3",
+      "text": "已经",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "yi-jing"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -9.8,
+      "meanDb": -26.6
+    },
+    "d234b89822b3e10a47a9522ef7939337dee25583d2f8286be933876cf7a68859": {
+      "file": "d234b89822b3e10a.mp3",
+      "text": "虽然下雨，我还是去。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "sui-ran"
+      ],
+      "bytes": 15264,
+      "durationSec": 2.54,
+      "peakDb": -4.9,
+      "meanDb": -21.4
+    },
+    "d24f063da05611f9823adaf5a0c1c5e28bb82bfafea5bdf5325a6545d6f8ee66": {
+      "file": "d24f063da05611f9.mp3",
+      "text": "再",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "zai-again"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.5,
+      "meanDb": -25.1
+    },
+    "d25e4014ffa68f88d0a1a91ba7dcdd69620d451280bf01ff78fbb68c195d0d6d": {
+      "file": "d25e4014ffa68f88.mp3",
+      "text": "请别动，我给你拍照。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "dong5"
+      ],
+      "bytes": 14832,
+      "durationSec": 2.47,
+      "peakDb": -3.8,
+      "meanDb": -19.1
+    },
+    "d3ab3335a5c79d7842acfd63cca0a503e4c0df62182e416d05efa6bc6c10b00d": {
+      "file": "d3ab3335a5c79d78.mp3",
+      "text": "我打篮球。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "da-lan-qiu"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.8,
+      "meanDb": -20.9
+    },
+    "d3bac67db3c2028dca67091122d5fbebb1607edad1eab1f9d82a816706731aaa": {
+      "file": "d3bac67db3c2028d.mp3",
+      "text": "高中",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "gao-zhong"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -6.2,
+      "meanDb": -22.8
+    },
+    "d513302bf7c26d13d74485e4ba12a981c06386fd3577e2d35c8e113f40850268": {
+      "file": "d513302bf7c26d13.mp3",
+      "text": "雪",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "xue"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.5,
+      "meanDb": -25.5
+    },
+    "d51810868597020a752001651122b069cfcb7590b68af272d202c3731f6fbea5": {
+      "file": "d51810868597020a.mp3",
+      "text": "今天真热。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "zhen"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -6.1,
+      "meanDb": -22.0
+    },
+    "d51d4857d623415716c7acd8b8435dd3ffd8c98ac5cab98dbd332b8385e2d1c9": {
+      "file": "d51d4857d6234157.mp3",
+      "text": "鸡蛋",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "ji-dan"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -1.2,
+      "meanDb": -22.5
+    },
+    "d53e49eeb4dd306ca89f649899c83c997b864144ec3726cb668756ec69f41c6c": {
+      "file": "d53e49eeb4dd306c.mp3",
+      "text": "他们在踢足球。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "ti3"
+      ],
+      "bytes": 11520,
+      "durationSec": 1.92,
+      "peakDb": -6.9,
+      "meanDb": -21.8
+    },
+    "d5738f416b3b0c89ca5d61b412d1aa95c8156d48c57d496f65db999a47a398e2": {
+      "file": "d5738f416b3b0c89.mp3",
+      "text": "笑",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "xiao-laugh"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.0,
+      "meanDb": -24.4
+    },
+    "d5897a0a03c20f62e34c27a1f0632238d8e4e041c7831509a003c17d9a00a50c": {
+      "file": "d5897a0a03c20f62.mp3",
+      "text": "我们下午踢足球。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "zu-qiu"
+      ],
+      "bytes": 12096,
+      "durationSec": 2.02,
+      "peakDb": -5.0,
+      "meanDb": -19.8
+    },
+    "d712e2ed89b380bafe04437c619342943feee2e709483b3f40f2dd331a2cad56": {
+      "file": "d712e2ed89b380ba.mp3",
+      "text": "跑步",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "pao-bu"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -3.1,
+      "meanDb": -23.9
+    },
+    "d7665d9c7ffc625fda68480456cad28667289fb59ffff6f01db030678fcc56ec": {
+      "file": "d7665d9c7ffc625f.mp3",
+      "text": "快乐",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "kuai-le"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -6.4,
+      "meanDb": -23.7
+    },
+    "d7a1b3b7ff720a63cfc606df7914d846ae3e86becae4b11302f2e988f924c673": {
+      "file": "d7a1b3b7ff720a63.mp3",
+      "text": "我有两个苹果。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "liang"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -3.1,
+      "meanDb": -18.7
+    },
+    "d8739cad1429a1c6a6d94ad9eecfa5268e7be33558aa56f75104c9ae75d04ac2": {
+      "file": "d8739cad1429a1c6.mp3",
+      "text": "我们走路去学校。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "zou"
+      ],
+      "bytes": 11952,
+      "durationSec": 1.99,
+      "peakDb": -4.7,
+      "meanDb": -19.6
+    },
+    "d8da7095e2151a66c7a4e58ba926d307f2146f24058217c1902af75515bd216c": {
+      "file": "d8da7095e2151a66.mp3",
+      "text": "这个电影没意思。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "mei-yi-si"
+      ],
+      "bytes": 11952,
+      "durationSec": 1.99,
+      "peakDb": -6.6,
+      "meanDb": -19.5
+    },
+    "d9123f7c268a24aa4a2392beb8b166a76bf5dac1efab7c32f976caaf89dd3e4a": {
+      "file": "d9123f7c268a24aa.mp3",
+      "text": "他生病了，不能来。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "sheng-bing"
+      ],
+      "bytes": 14256,
+      "durationSec": 2.38,
+      "peakDb": -5.4,
+      "meanDb": -20.6
+    },
+    "da625a43184c2afd47a777db6d88f68d60a45894600d438258abc47812141b2a": {
+      "file": "da625a43184c2afd.mp3",
+      "text": "下雨了，所以我不去。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "suo-yi"
+      ],
+      "bytes": 14976,
+      "durationSec": 2.5,
+      "peakDb": -2.3,
+      "meanDb": -19.9
+    },
+    "da725da451e558d327f11424e279d73398ca71addcbcb845dd3495e69c706cfc": {
+      "file": "da725da451e558d3.mp3",
+      "text": "千",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "qian-thousand"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.5,
+      "meanDb": -26.2
+    },
+    "da77ee28508b26470543172aa9a01505906225493e0047477954d7f9b48b6498": {
+      "file": "da77ee28508b2647.mp3",
+      "text": "本子",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "ben-zi"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.1,
+      "meanDb": -24.0
+    },
+    "db8ac487e5d12ea55d95a51e2e49972445718e2de5900978c927dbe16f57b77c": {
+      "file": "db8ac487e5d12ea5.mp3",
+      "text": "夏天吃西瓜很凉快。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "xi-gua"
+      ],
+      "bytes": 14544,
+      "durationSec": 2.42,
+      "peakDb": -5.6,
+      "meanDb": -21.4
+    },
+    "dbed737d0d075e12b726d14d81b5d1236f7166d91dde93afdfdff682c8daa4e2": {
+      "file": "dbed737d0d075e12.mp3",
+      "text": "我们在火车站见面。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "huo-che-zhan"
+      ],
+      "bytes": 13248,
+      "durationSec": 2.21,
+      "peakDb": -5.2,
+      "meanDb": -18.6
+    },
+    "dd1fd7350967e477625abfe8aa5ed292da94b3e692f00b66bd31aeddf25bc954": {
+      "file": "dd1fd7350967e477.mp3",
+      "text": "羊肉",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "yang-rou"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -3.4,
+      "meanDb": -20.9
+    },
+    "dd81893580952a27966172fb01508313c5777ad05d2a64621d2efa4ed5d4172f": {
+      "file": "dd81893580952a27.mp3",
+      "text": "我已经吃过饭了。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "yi-jing"
+      ],
+      "bytes": 11520,
+      "durationSec": 1.92,
+      "peakDb": -2.6,
+      "meanDb": -18.9
+    },
+    "df6e46084772800d41f7498e528e392a12c61c70b84ba6bcb3b5baff92c6174f": {
+      "file": "df6e46084772800d.mp3",
+      "text": "游",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "you3"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.3,
+      "meanDb": -24.3
+    },
+    "dfd20eaa522c3f447467e7b3e11165af47e4a00f125ff5426168eb0f8fb11e3f": {
+      "file": "dfd20eaa522c3f44.mp3",
+      "text": "但",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "dan2"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.3,
+      "meanDb": -24.3
+    },
+    "e0d374b3fb2dc44cf710cfa5a3a1bce49e6f8b3ad48daaa099efcc31fe3dd5fc": {
+      "file": "e0d374b3fb2dc44c.mp3",
+      "text": "你先上去，我马上就来。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "shang-qu"
+      ],
+      "bytes": 16128,
+      "durationSec": 2.69,
+      "peakDb": -5.5,
+      "meanDb": -20.6
+    },
+    "e0d4f52a71108eab07015c2fd75757c77a3c1d8d61c1110b41f3ce388aeccc14": {
+      "file": "e0d4f52a71108eab.mp3",
+      "text": "快要",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "kuai-yao"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -6.6,
+      "meanDb": -23.7
+    },
+    "e16d29d921c314766899078cb1f1a8f18f289853e6667e5016ca56b328765fc1": {
+      "file": "e16d29d921c31476.mp3",
+      "text": "长",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "chang"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -3.3,
+      "meanDb": -24.8
+    },
+    "e1850df45c2cd899377690e3efdc5ce2d17878ba9860161e128dba7af5405815": {
+      "file": "e1850df45c2cd899.mp3",
+      "text": "这个女孩儿很可爱。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "nv-hair"
+      ],
+      "bytes": 12384,
+      "durationSec": 2.06,
+      "peakDb": -6.2,
+      "meanDb": -19.8
+    },
+    "e1c359758f2cfb5ef08853d4afb0dac5304483d2394efe2ea79612b47c95fa4d": {
+      "file": "e1c359758f2cfb5e.mp3",
+      "text": "我很累。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "lei"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -6.0,
+      "meanDb": -22.7
+    },
+    "e25eace3c871131e16c8fc6d331cac99f09b070b0a3c76735a9d08b9047e5cd7": {
+      "file": "e25eace3c871131e.mp3",
+      "text": "哥哥比我大。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "ge-ge"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.8,
+      "meanDb": -20.2
+    },
+    "e32f466c89a4d275ceeb4a48f82686e7cb34db80fac0495623021e609650fa6d": {
+      "file": "e32f466c89a4d275.mp3",
+      "text": "贵",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "gui"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -3.7,
+      "meanDb": -23.8
+    },
+    "e3cdc09402bb28eebd1f0f73c8a02f4771a89c7917e4c213d22b01ff427a6c59": {
+      "file": "e3cdc09402bb28ee.mp3",
+      "text": "事情",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "shi-qing"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -6.4,
+      "meanDb": -24.2
+    },
+    "e410d5b0470f933afba5425ac012761547603383b95d7a167959028fc5303fc8": {
+      "file": "e410d5b0470f933a.mp3",
+      "text": "爸爸每天看报纸。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "bao-zhi"
+      ],
+      "bytes": 12816,
+      "durationSec": 2.14,
+      "peakDb": -5.3,
+      "meanDb": -20.5
+    },
+    "e48537413a027be92bbd59301aa5f4bad53e05173d49c087bb973b57fccceef2": {
+      "file": "e48537413a027be9.mp3",
+      "text": "运动",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "yun-dong"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.7,
+      "meanDb": -21.5
+    },
+    "e5db206e08a37241375ff0a765b3238429252db08f7dce773e11da795f481db3": {
+      "file": "e5db206e08a37241.mp3",
+      "text": "时",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "shi5"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.4,
+      "meanDb": -24.8
+    },
+    "e6a0f8eb9034f7b307d70035441b682d91d973ae0eba4636b63f91bc197d8e65": {
+      "file": "e6a0f8eb9034f7b3.mp3",
+      "text": "让",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "rang"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.8,
+      "meanDb": -24.9
+    },
+    "e738fa272f958692e3a21e383433e8f516ff1ea2acb4b3be7fcc9e94de0ed7cc": {
+      "file": "e738fa272f958692.mp3",
+      "text": "我买了一个新本子。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "ben-zi"
+      ],
+      "bytes": 12528,
+      "durationSec": 2.09,
+      "peakDb": -3.6,
+      "meanDb": -20.7
+    },
+    "e73a40781e6dc9c4a45c15e4b80165bc7a89a1b227752284552d53bfdfa1cc2e": {
+      "file": "e73a40781e6dc9c4.mp3",
+      "text": "下星期我要考中文。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "kao"
+      ],
+      "bytes": 15264,
+      "durationSec": 2.54,
+      "peakDb": -5.3,
+      "meanDb": -21.2
+    },
+    "e78d0fbe1f2464ba5fac87ff6979ff25ca342dac4d23c6c744f101b7ad6e44e0": {
+      "file": "e78d0fbe1f2464ba.mp3",
+      "text": "药店",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "yao-dian2"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.9,
+      "meanDb": -23.3
+    },
+    "e78e192bd8eaaa11029c60839926a0297689c5ffacc32ff3e6bd370d7529e1f7": {
+      "file": "e78e192bd8eaaa11.mp3",
+      "text": "回来",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "hui-lai"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -6.1,
+      "meanDb": -24.0
+    },
+    "e7c787f1d5fb5e234745bcf0fc1bdbae58411f302076c9fcf57b5dbcb4649451": {
+      "file": "e7c787f1d5fb5e23.mp3",
+      "text": "阴",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "yin"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -10.5,
+      "meanDb": -28.4
+    },
+    "e917d89352549921113d1ff9e3d78f7f12ff66bf3c5c685542e3395639f18315": {
+      "file": "e917d89352549921.mp3",
+      "text": "今天那么冷，你多穿一点儿。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "na-me"
+      ],
+      "bytes": 15984,
+      "durationSec": 2.66,
+      "peakDb": -6.0,
+      "meanDb": -20.9
+    },
+    "e966fd8399f418db9b4395bf85af2083e500cb234762d2d1312c4dc8f1a3e05e": {
+      "file": "e966fd8399f418db.mp3",
+      "text": "去年",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "qu-nian"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.6,
+      "meanDb": -21.8
+    },
+    "e9d2ae6e8d995d309dc9ec1f127a645ec32b1e96b4d40817ad3275a1ae007182": {
+      "file": "e9d2ae6e8d995d30.mp3",
+      "text": "因为",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "yin-wei"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -1.2,
+      "meanDb": -21.9
+    },
+    "ec1737e28b00aac58b9d012efbb69bacf3ed822891e467328e174ba82b905719": {
+      "file": "ec1737e28b00aac5.mp3",
+      "text": "我比你高。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "bi-than"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -3.3,
+      "meanDb": -20.7
+    },
+    "ec184982c863b58beb3832dbffe8ea7ebe517e5edef553ff0e5a6772848c49d0": {
+      "file": "ec184982c863b58b.mp3",
+      "text": "着",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "zhe-ing"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.7,
+      "meanDb": -24.5
+    },
+    "ec6572f5f761b9fb3d3ca9a0386b097d6413c91b6174368af50315c1c832e3b4": {
+      "file": "ec6572f5f761b9fb.mp3",
+      "text": "机票",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "ji-piao"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.0,
+      "meanDb": -23.8
+    },
+    "ec97aef413e158ba9c908c825941f2733175b7cea14a85e155101b739b05810c": {
+      "file": "ec97aef413e158ba.mp3",
+      "text": "银行在左边。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "zuo-bian"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.6,
+      "meanDb": -19.6
+    },
+    "ed58b4987b0d5e626838d18b57f0ed475fd36be210977f869d162d2c1f6a3a5c": {
+      "file": "ed58b4987b0d5e62.mp3",
+      "text": "我们一起去打球吧。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "da3"
+      ],
+      "bytes": 12672,
+      "durationSec": 2.11,
+      "peakDb": -4.5,
+      "meanDb": -19.7
+    },
+    "ed92ab0e85462844e4925f8b4a6bc41270d1d9c362c8402500f407b88c7422a2": {
+      "file": "ed92ab0e85462844.mp3",
+      "text": "我每天坐公交车去学校。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "gong-jiao-che"
+      ],
+      "bytes": 16848,
+      "durationSec": 2.81,
+      "peakDb": -3.3,
+      "meanDb": -20.0
+    },
+    "ee1c05c2274cd460fa6fcc57431025463f5f533d0344d6850c91ff5e0a51f1f8": {
+      "file": "ee1c05c2274cd460.mp3",
+      "text": "书包里面有三本书。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "li-mian"
+      ],
+      "bytes": 13968,
+      "durationSec": 2.33,
+      "peakDb": -2.5,
+      "meanDb": -18.8
+    },
+    "ee3d0ee17dad8dc707826fc41dfd5278dba464a331c4c3e9b34073d11e2f5009": {
+      "file": "ee3d0ee17dad8dc7.mp3",
+      "text": "明天有考试。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "kao-shi"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -6.1,
+      "meanDb": -20.0
+    },
+    "ee7c64bc79f4c936f82eea28e7f4f57fb600e70dcff09fc1e18e4bb8ae7009df": {
+      "file": "ee7c64bc79f4c936.mp3",
+      "text": "词",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "ci3"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -7.2,
+      "meanDb": -25.3
+    },
+    "ee8f0bc15c7822a5cf50384c1915f420193d038d4cf6f5bc01b8b647a5c34967": {
+      "file": "ee8f0bc15c7822a5.mp3",
+      "text": "我妹妹在读高中。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "gao-zhong"
+      ],
+      "bytes": 12672,
+      "durationSec": 2.11,
+      "peakDb": -4.8,
+      "meanDb": -18.1
+    },
+    "eedd1887cfd67ab4379992db6c7934f7657863063b6840e554c23883a82e5700": {
+      "file": "eedd1887cfd67ab4.mp3",
+      "text": "九月一日开学。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "kai-xue"
+      ],
+      "bytes": 11952,
+      "durationSec": 1.99,
+      "peakDb": -3.0,
+      "meanDb": -20.2
+    },
+    "ef7d302dbc47862fe35c5e1be08e8ce4664381f748f7d89c4e715694d71eda65": {
+      "file": "ef7d302dbc47862f.mp3",
+      "text": "出来",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "chu-lai"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.0,
+      "meanDb": -23.7
+    },
+    "efa046947a2725628d48bc05ed55defd7a518d733090ac3f4cd14f8696c1655f": {
+      "file": "efa046947a272562.mp3",
+      "text": "唱歌",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "chang-ge"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -7.6,
+      "meanDb": -24.4
+    },
+    "f173ea5e22eafe2125c9d43fcb89bb9ef15b336d9933443495f4d0608f997079": {
+      "file": "f173ea5e22eafe21.mp3",
+      "text": "这个球是我的。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "qiu2"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.7,
+      "meanDb": -20.6
+    },
+    "f2b6c5ceda742c5651c8f2b6ac233b58b6dfb15405b880ed1282629aac55799d": {
+      "file": "f2b6c5ceda742c56.mp3",
+      "text": "我忘了他的名字。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "wang2"
+      ],
+      "bytes": 11520,
+      "durationSec": 1.92,
+      "peakDb": -5.1,
+      "meanDb": -19.5
+    },
+    "f40ed368f5ee08bcb17adb6c21803ca6347a5c480a3cec204663d7ec334d1d1e": {
+      "file": "f40ed368f5ee08bc.mp3",
+      "text": "我吃完饭就去学校。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "jiu-then"
+      ],
+      "bytes": 13536,
+      "durationSec": 2.26,
+      "peakDb": -3.4,
+      "meanDb": -19.8
+    },
+    "f425b7a52206891e19d314ab79d2c9377a2fae83e7c5438eadc971a8e30de70f": {
+      "file": "f425b7a52206891e.mp3",
+      "text": "别",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "bie"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -7.1,
+      "meanDb": -25.8
+    },
+    "f4825982c0adc8f1b76f6f124f31f91f7c3171bce46b03ece25f88d0e2cba0ad": {
+      "file": "f4825982c0adc8f1.mp3",
+      "text": "我觉得今天很热。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "jue-de"
+      ],
+      "bytes": 12384,
+      "durationSec": 2.06,
+      "peakDb": -3.1,
+      "meanDb": -19.9
+    },
+    "f48beecb78f679502a67964503190b776e878cc7609358fde367bcff4e222b9d": {
+      "file": "f48beecb78f67950.mp3",
+      "text": "我喜欢去旅游。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "lu-you"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.6,
+      "meanDb": -20.8
+    },
+    "f4d6bf5dd05c9ccaa308296807a649331172530f9fdb2d3f0dfca439299976ba": {
+      "file": "f4d6bf5dd05c9cca.mp3",
+      "text": "今天是零度。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "ling"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -7.3,
+      "meanDb": -21.1
+    },
+    "f50bd99e365e6bfff4ac59c2df82bdf071936edf3f8252d6c330aca93cff6fa0": {
+      "file": "f50bd99e365e6bff.mp3",
+      "text": "题",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "ti"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -9.8,
+      "meanDb": -27.3
+    },
+    "f50d347ccee09bfe8e39b5d8e4e80af41a141bff3b0e6c39cfafdf150b73c5ee": {
+      "file": "f50d347ccee09bfe.mp3",
+      "text": "近",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "jin"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -7.9,
+      "meanDb": -25.8
+    },
+    "f5627af1da30ffe5e2a2ee6c2eff22e2f027bb9621a8264b6bb41c0cd8c8c96a": {
+      "file": "f5627af1da30ffe5.mp3",
+      "text": "她喜欢唱歌。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "chang-ge"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -7.4,
+      "meanDb": -22.5
+    },
+    "f588450b0c89e9d0ed2f94eedda33f8308e7b16a65e560893f1875bb738b8880": {
+      "file": "f588450b0c89e9d0.mp3",
+      "text": "书包",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "shu-bao"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -2.3,
+      "meanDb": -21.9
+    },
+    "f5942e4fa2e2dd53f6931a8cc903a892727adcde9ae12d6e45cad46993fc01f6": {
+      "file": "f5942e4fa2e2dd53.mp3",
+      "text": "您",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "nin"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.8,
+      "meanDb": -21.3
+    },
+    "f5d36b9daeca6ac7b945dacff8ca59f9b229b80e6587c87cd2ef82baaa226916": {
+      "file": "f5d36b9daeca6ac7.mp3",
+      "text": "旁边",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "pang-bian"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -6.1,
+      "meanDb": -23.9
+    },
+    "f739a492648868f08f6177f320d8e3119bb817b42d871c42bd85a47226d7e685": {
+      "file": "f739a492648868f0.mp3",
+      "text": "每",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "mei"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -2.9,
+      "meanDb": -22.7
+    },
+    "f758860a08ed7bc6546b34ff88b2822f6789c97083a8e5e9c14414ba4d434483": {
+      "file": "f758860a08ed7bc6.mp3",
+      "text": "打开",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "da-kai"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.7,
+      "meanDb": -25.0
+    },
+    "f75e942f7be90668dc174314ab36a23fc0e63f070ec2054ecad476a404763897": {
+      "file": "f75e942f7be90668.mp3",
+      "text": "红",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "hong"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.5,
+      "meanDb": -23.7
+    },
+    "f781ceb83a3d391683b14cce4dd0c4e68078143371ba4d0addff92190f13aabf": {
+      "file": "f781ceb83a3d3916.mp3",
+      "text": "你下来吧，我在楼下等你。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "xia-lai"
+      ],
+      "bytes": 16272,
+      "durationSec": 2.71,
+      "peakDb": -5.1,
+      "meanDb": -19.7
+    },
+    "f7a1166e3cbc5fb247d2242aacbb6f257841b1dcac551efc06611aec9a766595": {
+      "file": "f7a1166e3cbc5fb2.mp3",
+      "text": "别进去，里面有人。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "jin-qu"
+      ],
+      "bytes": 14400,
+      "durationSec": 2.4,
+      "peakDb": -6.7,
+      "meanDb": -20.2
+    },
+    "f7d392cad4b6d410014916b6b2e2059cb210ccf521663a2729d3a3ab093c27f0": {
+      "file": "f7d392cad4b6d410.mp3",
+      "text": "我今天很忙。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "mang"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.9,
+      "meanDb": -20.7
+    },
+    "f86b9a9084239d0f0f84843147eca0e3fe0419ac51a26ea8dd7a4e5d18e89d25": {
+      "file": "f86b9a9084239d0f.mp3",
+      "text": "休息",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "xiu-xi"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.0,
+      "meanDb": -24.0
+    },
+    "f954b9775af4c5d21b83b571210fc57a3ea6e4dfba6788edfcad115e08ff446b": {
+      "file": "f954b9775af4c5d2.mp3",
+      "text": "大家好！",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "da-jia"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -6.1,
+      "meanDb": -24.2
+    },
+    "fc3473cbb594df02e2e823942f556d5a7479c742ea00ccf2361ed1c7633db334": {
+      "file": "fc3473cbb594df02.mp3",
+      "text": "下去",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "xia-qu"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.7,
+      "meanDb": -25.0
+    },
+    "fd3498a8f1d776634fa06c444c64955628147d26c9ebc52aa3964c4a320ae490": {
+      "file": "fd3498a8f1d77663.mp3",
+      "text": "穿",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "chuan-wear"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.0,
+      "meanDb": -25.3
+    },
+    "fd4739473176c99a5ab4b6edfbb478e1cd7ce1264203ed4199393b1cf26571da": {
+      "file": "fd4739473176c99a.mp3",
+      "text": "问",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "wen"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.7,
+      "meanDb": -24.4
+    },
+    "fd6fe635cff6d9bfcd35b19e9e4829a79a4496de338ce32cd1cda0db665aa3ec": {
+      "file": "fd6fe635cff6d9bf.mp3",
+      "text": "所以",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "suo-yi"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.6,
+      "meanDb": -23.4
+    },
+    "fd9960f62c2ff79812c3907da40216a7c8caa4bb2789517809032778772e56c6": {
+      "file": "fd9960f62c2ff798.mp3",
+      "text": "面条",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "mian-tiao"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -5.8,
+      "meanDb": -24.3
+    },
+    "fdacb6fe56cb78c285c3fe1abaad418d70c70d96ef22ab4f198d2a52400b264f": {
+      "file": "fdacb6fe56cb78c2.mp3",
+      "text": "你上来，我在三楼。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "shang-lai"
+      ],
+      "bytes": 13824,
+      "durationSec": 2.3,
+      "peakDb": -4.8,
+      "meanDb": -20.1
+    },
+    "fe63f890f480429e21ec0359e7bdccae264bc62e2a26e5fc062a1fa5974e34db": {
+      "file": "fe63f890f480429e.mp3",
+      "text": "他穿一件红衣服。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "chuan-wear"
+      ],
+      "bytes": 12816,
+      "durationSec": 2.14,
+      "peakDb": -6.6,
+      "meanDb": -20.7
+    },
+    "febfa49dd6cd1b34aa9839915c5f50a7f1b16e47c776677de17e17f0cc88ee10": {
+      "file": "febfa49dd6cd1b34.mp3",
+      "text": "请这样做。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "zhe-yang"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -4.2,
+      "meanDb": -20.0
+    },
+    "ff9ff6b8e4d041741ec7a7b5d773124f83e392a7d7daada4348761f1ced4859b": {
+      "file": "ff9ff6b8e4d04174.mp3",
+      "text": "快",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "kuai-fast"
+      ],
+      "bytes": 11232,
+      "durationSec": 1.87,
+      "peakDb": -6.2,
+      "meanDb": -25.5
+    }
+  },
+  "errors": []
+}

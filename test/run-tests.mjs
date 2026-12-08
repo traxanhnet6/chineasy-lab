@@ -728,6 +728,10 @@ const dueReminderMod = await loadAsEsm('src/data/duereminder.js', 'duereminder.m
   ["from './reminder'", "from './reminder.mjs'"],
 ]);
 const confusablesMod = await loadAsEsm('src/data/confusables.js', 'confusables.mjs');
+const wordWebMod = await loadAsEsm('src/data/word-web.js', 'word-web.mjs', [
+  ["from './vocab'", "from './vocab.mjs'"],
+  ["from './hsk'", "from './hsk.mjs'"],
+]);
 
 check('từ hay sai: ghi nhận đúng/sai + xếp từ yếu nhất lên đầu', (() => {
   let m = {};
@@ -1168,6 +1172,98 @@ check('âm gần giống: mọi cặp đều là từ có thật, đố nghe 2 l
         && q.options.some((o) => o.id === q.answerId))
       && confusablesMod.scoreConfusable(quiz, quiz.map((q) => q.answerId)).pct === 100;
   })());
+
+// 13) Mạng từ (word web) — chép từ test/word-web.mjs
+const {
+  getRelatedWords, getWordByHanzi, levelColor, levelGroup, layoutWeb,
+  nodeSizeFor, wordWebIndexStats, DEFAULT_WEB_LIMIT,
+} = wordWebMod;
+const wordWebT0 = Date.now();
+const wordWebStats = wordWebIndexStats();
+const wordWebBuildMs = Date.now() - wordWebT0;
+check('wordweb: chỉ số xây trên toàn bộ từ vựng', wordWebStats.words === VOCAB.length && wordWebStats.words === 5327);
+check('wordweb: xây chỉ số dưới 2 giây', wordWebBuildMs < 2000);
+const aiWeb = getRelatedWords('爱');
+check('wordweb: mạng 爱 trả về 8–14 từ', aiWeb.length >= 8 && aiWeb.length <= DEFAULT_WEB_LIMIT);
+check('wordweb: mạng 爱 không chứa từ trung tâm', aiWeb.every((w) => w.hanzi !== '爱'));
+check('wordweb: mạng 爱 không trùng nhau',
+  new Set(aiWeb.map((w) => w.id)).size === aiWeb.length);
+check('wordweb: mạng 爱 đủ trường hanzi/pinyin/meaning/level/relation',
+  aiWeb.every((w) => w.hanzi && w.pinyin && w.meaning
+    && Number.isInteger(w.level) && w.level >= 1 && w.level <= 6
+    && typeof w.relation === 'string' && w.relation.length > 0));
+check('wordweb: mạng 爱 toàn từ có trong app',
+  aiWeb.every((w) => VOCAB.some((v) => v.id === w.id)));
+const aiHanzi = aiWeb.map((w) => w.hanzi);
+for (const expect of ['爱好', '热爱', '喜爱', '爱情']) {
+  check(`wordweb: mạng 爱 có ${expect}`, aiHanzi.includes(expect));
+}
+check('wordweb: mạng 爱 có ít nhất một quan hệ chung chữ',
+  aiWeb.some((w) => w.relation.includes('Chung chữ')));
+check('wordweb: limit 5 trả tối đa 5 từ', getRelatedWords('爱', 5).length <= 5);
+check('wordweb: limit 0 trả rỗng', getRelatedWords('爱', 0).length === 0);
+check('wordweb: limit mặc định = 14', getRelatedWords('爱').length <= 14);
+check('wordweb: từ không có trong app trả rỗng', getRelatedWords('不存在的词').length === 0);
+check('wordweb: chuỗi rỗng trả rỗng', getRelatedWords('').length === 0);
+check('wordweb: null trả rỗng', getRelatedWords(null).length === 0);
+check('wordweb: getWordByHanzi lạ trả null', getWordByHanzi('不存在的词') === null);
+const rareWeb = getRelatedWords('瀑布');
+check('wordweb: từ hiếm vẫn trả danh sách hợp lệ (có thể rỗng)',
+  Array.isArray(rareWeb)
+  && new Set(rareWeb.map((w) => w.id)).size === rareWeb.length
+  && rareWeb.every((w) => w.hanzi !== '瀑布'));
+check('wordweb: cấp 1–2 là Tiểu học (xanh lá)',
+  levelGroup(1).label === 'Tiểu học' && levelGroup(2).label === 'Tiểu học');
+check('wordweb: cấp 3–4 là Trung bình (xanh dương)',
+  levelGroup(3).label === 'Trung bình' && levelGroup(4).label === 'Trung bình');
+check('wordweb: cấp 5–6 là Nâng cao (cam)',
+  levelGroup(5).label === 'Nâng cao' && levelGroup(6).label === 'Nâng cao');
+check('wordweb: 3 nhóm có màu nền khác nhau',
+  levelColor(1).bg !== levelColor(3).bg
+  && levelColor(3).bg !== levelColor(5).bg
+  && levelColor(1).bg !== levelColor(5).bg);
+check('wordweb: cấp lạ rơi về mặc định', levelGroup(99).label === 'Trung bình');
+function layoutOk(words, width, centerHanzi) {
+  const lay = layoutWeb(words, width, centerHanzi);
+  const nodes = lay.nodes;
+  if (nodes.length !== words.length) return false;
+  const cx = lay.cx; const cy = lay.cy;
+  const centerR = 54; // nửa nút trung tâm (108/2)
+  for (let i = 0; i < nodes.length; i++) {
+    const a = nodes[i];
+    if (a.x < 0 || a.y < 0 || a.x + a.size > lay.width || a.y + a.size > lay.height) return false;
+    const dc = Math.hypot(a.x + a.size / 2 - cx, a.y + a.size / 2 - cy);
+    if (dc < centerR + a.size / 2 + 4) return false;
+    for (let j = i + 1; j < nodes.length; j++) {
+      const b = nodes[j];
+      const d = Math.hypot(
+        a.x + a.size / 2 - (b.x + b.size / 2),
+        a.y + a.size / 2 - (b.y + b.size / 2),
+      );
+      if (d < (a.size + b.size) / 2 - 2) return false;
+    }
+  }
+  return true;
+}
+check('wordweb: bố cục 14 nút (390px) không chồng lấn', layoutOk(aiWeb, 390, '爱'));
+check('wordweb: bố cục 14 nút (360px) không chồng lấn', layoutOk(aiWeb, 360, '爱'));
+check('wordweb: bố cục ổn định (gọi 2 lần giống nhau)',
+  JSON.stringify(layoutWeb(aiWeb, 390, '爱')) === JSON.stringify(layoutWeb(aiWeb, 390, '爱')));
+check('wordweb: bố cục 0 nút vẫn hợp lệ',
+  layoutWeb([], 390, '爱').nodes.length === 0);
+check('wordweb: kích thước nút theo độ dài chữ',
+  nodeSizeFor('爱') < nodeSizeFor('喜欢') && nodeSizeFor('喜欢') < nodeSizeFor('爱不释手'));
+for (const bad of ['商场', '商量', '要求', '主要', '弱', '必然']) {
+  check(`wordweb: mạng 爱 không chứa nhiễu ${bad}`, !aiHanzi.includes(bad));
+}
+const tengWeb = getRelatedWords('疼');
+check('wordweb: 心疼 nằm trong mạng 疼 qua chữ chung',
+  tengWeb.some((w) => w.hanzi === '心疼'));
+const shuiWeb = getRelatedWords('水');
+check('wordweb: mạng 水 trả về từ hợp lệ, không trùng tâm',
+  shuiWeb.length > 0
+  && shuiWeb.every((w) => w.hanzi !== '水')
+  && new Set(shuiWeb.map((w) => w.id)).size === shuiWeb.length);
 
 // i18n + Hướng dẫn v1.17 + Premium (12 tính năng mới miễn phí)
 check('chuỗi giao diện v1.17 đủ 5 tiếng + Hướng dẫn 14 đủ 5 tiếng + tính năng mới không khóa Premium',
@@ -2093,6 +2189,61 @@ check('HSK 3.0: đủ khóa i18n cảnh báo ở 5 tiếng',
   ['vi', 'en', 'zh', 'ko', 'ja'].every((l) => [
     'hsk30Title', 'hsk30Intro', 'hsk30Row', 'hsk30Exam', 'hsk30Syllabus', 'hsk30Unverified',
   ].every((k) => typeof i18n.t(l, k) === 'string' && i18n.t(l, k).length > 0)));
+
+// --- Âm thanh thu sẵn Edge TTS (phát lại offline) ---
+import { readdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+const audioCache = await loadAsEsm('src/data/audio-cache.js', 'audio-cache.mjs');
+check('audio: sha256 thuần JS khớp node:crypto (rỗng/abc/tiếng Trung)',
+  audioCache.sha256Hex('') === createHash('sha256').update('', 'utf8').digest('hex')
+    && audioCache.sha256Hex('abc') === 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad'
+    && audioCache.sha256Hex('你好') === createHash('sha256').update('你好', 'utf8').digest('hex')
+    && audioCache.sha256Hex('zh-CN-XiaoxiaoNeural\0你好')
+      === createHash('sha256').update('zh-CN-XiaoxiaoNeural\0你好', 'utf8').digest('hex'));
+check('audio: tên file = 16 ký tự đầu của hash + .mp3',
+  audioCache.audioFileName('zh-CN-XiaoxiaoNeural', '你好')
+    === `${audioCache.audioHash('zh-CN-XiaoxiaoNeural', '你好').slice(0, 16)}.mp3`);
+const audioLevels = { 1: 445, 2: 441, 3: 966 };
+const audioManifests = {};
+const audioLists = {};
+for (const [lv, n] of Object.entries(audioLevels)) {
+  audioManifests[lv] = JSON.parse(readFileSync(join(root, 'tools', `audio-manifest-hsk${lv}.json`), 'utf8'));
+  audioLists[lv] = JSON.parse(readFileSync(join(root, 'tools', `audio-list-hsk${lv}.json`), 'utf8'));
+  check(`audio: manifest cấp ${lv} đủ ${n} mục, hash trong app khớp hash đã sinh`,
+    audioManifests[lv].totalFiles === n && audioLists[lv].items.length === n
+      && Object.keys(audioManifests[lv].items).length === n
+      && audioLists[lv].items.every((it) => audioManifests[lv].items[it.hash]
+        && audioCache.audioHash(it.voice, it.text) === it.hash
+        && audioManifests[lv].items[it.hash].file === `${it.hash.slice(0, 16)}.mp3`));
+}
+const audioAllItems = {};
+for (const lv of Object.keys(audioManifests)) {
+  for (const [h, m] of Object.entries(audioManifests[lv].items)) audioAllItems[h] = m;
+}
+check('audio: 100% file cấp 1–3 có trên đĩa, đúng dung lượng, có tiếng thật (thời lượng > 0, đỉnh > -30 dB)',
+  Object.entries(audioAllItems).every(([h, m]) => {
+    const p = join(root, 'assets', 'audio', m.file);
+    return readFileSync(p).length === m.bytes && m.bytes > 0
+      && m.durationSec > 0 && m.peakDb != null && m.peakDb > -30
+      && m.meanDb != null && m.meanDb > -50;
+  }));
+check('audio: audio-files.js có đủ require tĩnh cho Metro đóng gói',
+  (() => {
+    const src = readFileSync(join(root, 'src', 'data', 'audio-files.js'), 'utf8');
+    const n = (src.match(/require\('\.\.\/\.\.\/assets\/audio\//g) || []).length;
+    return n === Object.keys(audioAllItems).length && src.includes('export const AUDIO_FILES');
+  })());
+check('audio: không có file mp3 mồ côi trong assets/audio (ngoài manifest cấp 1–3)',
+  (() => {
+    const listed = new Set(Object.values(audioAllItems).map((m) => m.file));
+    return readdirSync(join(root, 'assets', 'audio'))
+      .filter((f) => f.endsWith('.mp3'))
+      .every((f) => listed.has(f));
+  })());
+check('audio: môi trường test không có file đóng gói thì rơi về giọng hệ thống (trả false/null)',
+  audioCache.audioFileForText('你好') === null
+    && audioCache.hasCachedAudio('你好') === false
+    && (await audioCache.playCachedAudio('你好')) === false);
 
 console.log(`\nKết quả: ${pass} PASS / ${fail} FAIL`);
 if (fail > 0) process.exit(1);

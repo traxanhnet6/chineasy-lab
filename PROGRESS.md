@@ -1,5 +1,12 @@
 # Chineasy Lab — tiến độ
 
+## 2026-12-08 — bản 1.36.0: giọng đọc thu sẵn cấp 1–3 + Mạng từ (324 test PASS)
+
+- **Nâng phiên bản 1.35.0 → 1.36.0** (package.json, app.json, src/version.js nhất quán; runtimeVersion theo policy appVersion nên đổi theo).
+- **Giọng đọc tiếng Trung thu sẵn bằng Edge TTS** (Bui phán 4 giọng "đều ok" ngày 2026-12-08; Kokoro offline đã loại vì "không hay"; VieNeu không đọc được tiếng Trung): 1.839 file mp3 giọng nữ Xiaoxiao cho toàn bộ từ + câu ví dụ cấp HSK 1–3 (manifest: cấp 1: 445 mục, cấp 2: 441 mục, cấp 3: 966 mục; 13 text trùng giữa các cấp nên chung file theo hash), 20,52 MB trên đĩa, đóng gói trong `assets/audio/`, tra theo hash nội dung (`src/data/audio-cache.js`, `src/data/audio-files.js`); `src/speech.js` thử phát file thu sẵn trước, không có file mới rơi về giọng hệ thống; nội dung người học tự gõ luôn dùng giọng hệ thống. Script sinh hàng loạt `tools/generate-audio.py` + manifest `tools/audio-manifest-hsk*.json`. Cấp 4–6 + hội thoại/truyện chưa sinh (đóng gói hết ước tính ~120 MB) — để tải khi cần sau.
+- **Mạng từ** (`src/data/word-web.js` + `src/screens/WordWebScreen.js`, mở từ màn Từ điển): từ trung tâm + tối đa 14 từ liên quan từ dữ liệu thật của app (chung chữ Hán, nghĩa gần, cùng chủ đề), không bịa thêm; màu nút theo 3 nhóm cấp (Tiểu học xanh lá, Trung bình xanh dương, Nâng cao cam) khớp ảnh mẫu Bui gửi; bố cục nút không chồng lấn, ổn định. Test Mạng từ đã đăng ký vào `test/run-tests.mjs` (mục 13, sau khối confusables), 38 check; file độc lập `test/word-web.mjs` giữ nguyên.
+- Test offline 324 PASS / 0 FAIL (286 cũ + 38 Mạng từ). Chưa kiểm chứng giao diện + phát lại trên máy thật — chờ Bui cài thử APK 1.36.0 (vẫn chờ token Expo).
+
 ## 2026-12-08 — bản 1.35.0: cảnh báo HSK 3.0 lên APK (277 test PASS)
 
 - **Nâng phiên bản 1.34.1 → 1.35.0** (package.json, app.json, src/version.js nhất quán; runtimeVersion theo policy appVersion nên đổi theo).

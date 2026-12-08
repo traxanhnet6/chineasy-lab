@@ -57,6 +57,7 @@ const RadicalScreen = lazyScreen(() => require('./src/screens/RadicalScreen').de
 const ReportScreen = lazyScreen(() => require('./src/screens/ReportScreen').default);
 const KidsScreen = lazyScreen(() => require('./src/screens/KidsScreen').default);
 const ConfusableScreen = lazyScreen(() => require('./src/screens/ConfusableScreen').default);
+const WordWebScreen = lazyScreen(() => require('./src/screens/WordWebScreen').default);
 const LongDictScreen = lazyScreen(() => require('./src/screens/LongDictScreen').default);
 const NewsScreen = lazyScreen(() => require('./src/screens/NewsScreen').default);
 const GrammarNoteScreen = lazyScreen(() => require('./src/screens/GrammarNoteScreen').default);
@@ -159,7 +160,8 @@ import { COLORS } from './src/theme';
 
 export default function App() {
   const [tab, setTab] = useState('learn');
-  const [learnView, setLearnView] = useState(null); // null | 'path' | 'lesson' | 'speak' | 'typing' | 'smart' | 'weekly' | 'handwrite' | 'dialog' | 'song' | 'notebook' | 'quick' | 'duel' | 'leveltest' | 'story' | 'blocks' | 'game' | 'review' | 'strokes' | 'speed' | 'listen' | 'exam' | 'grammar' | 'tones' | 'textdeck' | 'hsk' | 'pinyin' | 'placement' | 'culture' | 'anki' | 'film' | 'dictation' | 'sentence' | 'dictionary' | 'radicals' | 'report' | 'kids' | 'confusables'
+  const [learnView, setLearnView] = useState(null); // null | 'path' | 'lesson' | 'speak' | 'typing' | 'smart' | 'weekly' | 'handwrite' | 'dialog' | 'song' | 'notebook' | 'quick' | 'duel' | 'leveltest' | 'story' | 'blocks' | 'game' | 'review' | 'strokes' | 'speed' | 'listen' | 'exam' | 'grammar' | 'tones' | 'textdeck' | 'hsk' | 'pinyin' | 'placement' | 'culture' | 'anki' | 'film' | 'dictation' | 'sentence' | 'dictionary' | 'radicals' | 'report' | 'kids' | 'confusables' | 'wordweb'
+  const [wordWebWord, setWordWebWord] = useState(null); // từ trung tâm của Mạng từ
   const [lang, setLang] = useState(DEFAULT_LANG);
   const [script, setScript] = useState(DEFAULT_SCRIPT); // dạng chữ Hán: giản thể (mặc định) / phồn thể
   const [learned, setLearned] = useState({});
@@ -956,7 +958,15 @@ export default function App() {
               notebook={notebook}
               notes={notes}
               onSaveNote={handleSaveNote}
+              onOpenWordWeb={(w) => { setWordWebWord(w); setLearnView('wordweb'); }}
               onBack={() => setLearnView(null)}
+            />
+          ) : learnView === 'wordweb' ? (
+            <WordWebScreen
+              lang={lang}
+              script={script}
+              initialWord={wordWebWord}
+              onBack={() => setLearnView('dictionary')}
             />
           ) : learnView === 'radicals' ? (
             <RadicalScreen lang={lang} script={script} onAnswer={handleAnswer} onBack={() => setLearnView(null)} />

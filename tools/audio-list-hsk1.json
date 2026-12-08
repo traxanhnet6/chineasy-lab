@@ -1,0 +1,4023 @@
+{
+  "level": 1,
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "generatedAt": "2026-12-08T00:44:11.944Z",
+  "items": [
+    {
+      "hash": "000d20da034f036e8b9c173c0afafebdcd78f43ca194f0999e975d710cf6a842",
+      "text": "后",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "hou3"
+      ]
+    },
+    {
+      "hash": "0062b793a4af5fbd40fe7afd7761b047254b762bc08ea4c069fb185a29aab7a9",
+      "text": "我每天吃米饭。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "mi-fan"
+      ]
+    },
+    {
+      "hash": "00c8a84d7fdcf87d03dc1f0fda7ef25cf59a81557c487e134360578779e077df",
+      "text": "你的名字是什么？",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "ming-zi"
+      ]
+    },
+    {
+      "hash": "01084f8f2d22e838d1f4636f95c5e161ea44c35b7bbcc5b74c6ac80be912d48e",
+      "text": "爸爸在看书。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "ba-ba"
+      ]
+    },
+    {
+      "hash": "017dc238a378fc640721738e08acafd5f1dc810f6ad25bbb5b4319f30ef64411",
+      "text": "我看见一只猫。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "kan-jian"
+      ]
+    },
+    {
+      "hash": "0228e57f8396e49c786589c72dd4602e26cadaf34b2eaca4dbda916d7069c037",
+      "text": "我要学汉语。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "xue2"
+      ]
+    },
+    {
+      "hash": "02a8ca1e7aa2efbe7deb9e2ea6ed63f9580bb328bb663374c4d2a809624ca9f4",
+      "text": "菜",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "cai"
+      ]
+    },
+    {
+      "hash": "03306e4dab79d692845414db9ca40d177060541237a0e13b18d0e30e4c53d0bc",
+      "text": "点",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "dian"
+      ]
+    },
+    {
+      "hash": "0405ab1637c64a7eef0f8a8cf95d2b55be0a85de89880191d4544e41668e3f6a",
+      "text": "我们去看电影吧。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "dian-ying"
+      ]
+    },
+    {
+      "hash": "041ba44559c78496f77a4b9a0f183dfa133fc1dfd28e2f941169dd3a9a83d9d7",
+      "text": "十",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "shi10"
+      ]
+    },
+    {
+      "hash": "04c7c663051c02adac5a8b2b3e0f646dfd98770f592be02fcaaaab4b11c68709",
+      "text": "星期日我们不上课。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "xing-qi-ri"
+      ]
+    },
+    {
+      "hash": "0545e6150594bb1a1986ac5a5fef98ca8a630c8be78d6c0ec47f94e16f688bc2",
+      "text": "她",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "ta-she"
+      ]
+    },
+    {
+      "hash": "0594947a43772e36fb5b2c0879448e8f364db043830df2f2ce07c4c2b7d3f4dd",
+      "text": "书",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "shu-book"
+      ]
+    },
+    {
+      "hash": "06e64dd329f45d7ae81d49894b52682ad84fe41190a6c95cf691de9750cbfc52",
+      "text": "请你坐在这边。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "zhe-bian"
+      ]
+    },
+    {
+      "hash": "07bdd8ee3e83de101aff2bcc46cb82abf340bf93cada1749387746e701ece3ce",
+      "text": "我很好，你呢？",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "ne"
+      ]
+    },
+    {
+      "hash": "0830166ac4ebbb819af2caaf0bcf44461e4ddea6d127a706e926c018601985fe",
+      "text": "他在小学教书。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "xiao-xue"
+      ]
+    },
+    {
+      "hash": "088b443d084a5543d4ba1344f65a116b57b6f4c9ae33f0173265551e2646b64f",
+      "text": "东西",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "dong-xi"
+      ]
+    },
+    {
+      "hash": "08bb83c80d7d02da20ca9a1e913fdcddfba970bcf917331cabab986a27681c24",
+      "text": "你要哪一个？",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "na"
+      ]
+    },
+    {
+      "hash": "092a20c211e351293f6745fdfec74d5f5b9618e308845e1be3944011d76b771b",
+      "text": "钱",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "qian"
+      ]
+    },
+    {
+      "hash": "095320f6ed4bbb0f5a5ca86fc5ae7329281d8ad9d535ba9d0a0cd01fc5fb6774",
+      "text": "九",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "jiu"
+      ]
+    },
+    {
+      "hash": "098d4884db4d2ebec8cedac36cbc7377b1ea8c785d4a88412ec2e9a7b1ad01fe",
+      "text": "吃",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "chi"
+      ]
+    },
+    {
+      "hash": "0b2104470ff82df1925c0cc039902386aa842f9d8fa2e04a87408271983cb119",
+      "text": "北京",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "bei-jing"
+      ]
+    },
+    {
+      "hash": "0b2819abf5c761ff3af3fd74ff7f8c7f922fb3de372173cc16c2343476e521cd",
+      "text": "她是我的老师。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "ta-she"
+      ]
+    },
+    {
+      "hash": "0cef6a6d041a542f43299723c7f5c907aa8bdc63c2d5271e8bc5d9641f197e17",
+      "text": "他在我后面。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "hou-mian",
+        "hou3"
+      ]
+    },
+    {
+      "hash": "0d0f82f456a81aae64044b8747037558652cb521d1240d8c3f6c10f6a5caf90e",
+      "text": "现在",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "xian-zai"
+      ]
+    },
+    {
+      "hash": "0dfd8d14bcf50e12eefea76e046f652899731d800c5c70949b4242b22c5e6c01",
+      "text": "晚",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "wan4"
+      ]
+    },
+    {
+      "hash": "1053cb06ab3c4afd45c2ece4284bf5ba25f95c1e9a87ac279316ee63897afd73",
+      "text": "那里有很多花。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "na-li2"
+      ]
+    },
+    {
+      "hash": "10600387f02e0236be699d9b190ba3ec523342b421709e8c5cc543808ad6d23c",
+      "text": "能",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "neng"
+      ]
+    },
+    {
+      "hash": "11348c98bc0a6672277c3d2483f19fae23e93bf9a70b20e96aae7b1c71ff9edd",
+      "text": "白天我们去公园玩。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "bai-tian"
+      ]
+    },
+    {
+      "hash": "11f1cc4f06c639f49bb0081abf039bbecc3ff05a22adcdc7f3f1bea4e51b083e",
+      "text": "小学生",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "xiao-xue-sheng"
+      ]
+    },
+    {
+      "hash": "125725d39c158f5b486dd706704f23a583481aaa4b6356116841e578d36b839b",
+      "text": "家人",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "jia-ren"
+      ]
+    },
+    {
+      "hash": "12604ae92f7c2afc75152a64c2dcbbfccf1bd63941b2bf5bf48f4e0a7087d39d",
+      "text": "请给我一个杯子。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "bei-zi"
+      ]
+    },
+    {
+      "hash": "131c510865a62e79125ff971e68c84b01af59d53220038ad1832f05b68e9c67a",
+      "text": "他们是我的朋友。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "ta-men"
+      ]
+    },
+    {
+      "hash": "13e0f6812d638b9117785179acabb1c950e8d8d2be170536cdd5b6a66f351f42",
+      "text": "对不起",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "dui-bu-qi"
+      ]
+    },
+    {
+      "hash": "13fd7e0eb568a8dda702fa124870b9c175c2dc86b9fb59e1a752faa0e535d7b4",
+      "text": "请给我一点儿水。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "yi-dianr"
+      ]
+    },
+    {
+      "hash": "15c42a59f50cdc0a528b4844c2c5f6a161152079aef11c43f6083b59273c728f",
+      "text": "我晚上看电视。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "dian-shi"
+      ]
+    },
+    {
+      "hash": "164956f6fe39aa2de82aff7522348b83c4bb6ac2717de3966f00cf1ffffd749e",
+      "text": "我吃完了。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "le"
+      ]
+    },
+    {
+      "hash": "1723a22a53c3c7aba7269276faa47bf61bc2f5298f5805317f534b75930bfee2",
+      "text": "请坐。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "qing",
+        "zuo-sit"
+      ]
+    },
+    {
+      "hash": "172dd2dc271a1019c78a5d7aa825913256401a6229e33e7509e8003fb9f5a4a4",
+      "text": "你家有几个人？",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "ji"
+      ]
+    },
+    {
+      "hash": "173cda69ccbf234a60a9021289ca8207b54c292140a84af1457aeb24109f48ba",
+      "text": "中学",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "zhong-xue"
+      ]
+    },
+    {
+      "hash": "176fb478abdb286ec43062ebf5149139221f08a14f6fbbb181088ec0936b72d5",
+      "text": "三",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "san"
+      ]
+    },
+    {
+      "hash": "17aeaeab2a7d86d9405240240d265b7ff6600c232606dee1723e8e306c32900d",
+      "text": "你怎么去学校？",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "zen-me"
+      ]
+    },
+    {
+      "hash": "197f94f902a14e507cc37b90595c1f805d8bc33c2f06caec593bdaf6b969b2ed",
+      "text": "天气",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "tian-qi"
+      ]
+    },
+    {
+      "hash": "1aa98dd2f6743c4b13ef69cad6443eaa1e220b4ce50cd4af4b3b670d9bc43f89",
+      "text": "书店",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "shu-dian"
+      ]
+    },
+    {
+      "hash": "1b02ed667145151106179f8deebdd6e8dd80fca503932499e15d4ec2accc9294",
+      "text": "请问",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "qing-wen"
+      ]
+    },
+    {
+      "hash": "1b795df05111822d131a636f77950f3cecb32802e33f6d3e4916eda40cfee982",
+      "text": "孩子每天七点上学。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "shang-xue"
+      ]
+    },
+    {
+      "hash": "1c5579e30a519a9474bc91225c83b7bbd169d6febc9f595e5a3a0e26e2abcf2e",
+      "text": "在",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "zai"
+      ]
+    },
+    {
+      "hash": "1cb0f93d9fdfc2a9d4151eac125ce377d383b7dc222d12e035e7ce68724ac33a",
+      "text": "下午",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "xia-wu"
+      ]
+    },
+    {
+      "hash": "1dc22e13ad0d12a8e5c94149ab0fa12979b1a495c14811efcdfa8a6a1470b7d1",
+      "text": "上学",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "shang-xue"
+      ]
+    },
+    {
+      "hash": "1df135388d10a43d3962d0b93ef2362df860ee91de06b5cbd3e18511a5ed8fcd",
+      "text": "第",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "di5"
+      ]
+    },
+    {
+      "hash": "1e5dfa85dfd084600be01b73ad3bb02e0a66fde51d830b8f3ca66fc9f8b2a43a",
+      "text": "学校",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "xue-xiao"
+      ]
+    },
+    {
+      "hash": "1e7e05544ab9a5f08e1f3c1560aa9ea1e6160384e7efb3675e8e64424462382a",
+      "text": "飞机在天上飞。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "fei-ji"
+      ]
+    },
+    {
+      "hash": "1eb1a4d4223d9b49fa5c044668f9bcf1b9b536919f01f7e23bb6b6dc322f95f2",
+      "text": "我住在北京。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "zhu-live"
+      ]
+    },
+    {
+      "hash": "1eb90b5ad893ce68188038b5e580de62540b057a629313b8e738c721761f2dd3",
+      "text": "好看",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "hao-kan"
+      ]
+    },
+    {
+      "hash": "20ed7b7691e16f164f52a2d803968c2e938f1e99421329a06a43d5b1c46744c3",
+      "text": "他在那边等你。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "na-bian"
+      ]
+    },
+    {
+      "hash": "212f00e44b53d8842ad63412e3aac83b8643a0cafdd5a953de1596f62c587020",
+      "text": "那边",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "na-bian"
+      ]
+    },
+    {
+      "hash": "224519e964e534a581f08e9caafa60494dbd8d7c4f2d8212e9b519af27242e4e",
+      "text": "现在几点？",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "xian-zai"
+      ]
+    },
+    {
+      "hash": "2378775180c833ef1e46afb09984c6133f0912c7893b5f023a9595f866de1235",
+      "text": "星期天我去看爷爷。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "xing-qi-tian"
+      ]
+    },
+    {
+      "hash": "23a6d85aaa223d8667579f343d2330bfcb77bbb5bae31c36e64d56c501a8b8b7",
+      "text": "你好吗？",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "ni"
+      ]
+    },
+    {
+      "hash": "244f297ec762e0fc050e1374ce3b99b948dc03b407c433c70846e82bdacda635",
+      "text": "前",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "qian4"
+      ]
+    },
+    {
+      "hash": "24cfebd6e9f4a99538032bb8e1e7c11b3e171cb8870407191a3dcaa1c06ade66",
+      "text": "这位先生是老师。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "xian-sheng"
+      ]
+    },
+    {
+      "hash": "251ec1fd48615e7cf13a397852ecf18a5b98b1ffa3c79d09372e108b02757af1",
+      "text": "睡",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "shui3"
+      ]
+    },
+    {
+      "hash": "2527161c9254e189deccfe91dc8bdc4e8011ad82203e2e76a58ab32514062f0f",
+      "text": "开",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "kai"
+      ]
+    },
+    {
+      "hash": "257733dc704add5d7a8cc4afe58f30e1ab2e8f39484889f4aac08ef05eabff65",
+      "text": "今天很热。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "re",
+        "hen"
+      ]
+    },
+    {
+      "hash": "25886b703ee58a0c2eae32e02ed3a8c1608f33ffe43a92f4d558036bc66acf99",
+      "text": "有",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "you"
+      ]
+    },
+    {
+      "hash": "268691cd63f0d5ab97cd0500ee5af9acb64946025a4202c529906c9e1616beea",
+      "text": "它们",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "ta-men2"
+      ]
+    },
+    {
+      "hash": "26b5088361d968c1a5a9b4f07593f637462fdbb07d439ad890b5976ba2ed5fc8",
+      "text": "那些书都是我的。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "na-xie2"
+      ]
+    },
+    {
+      "hash": "27760ead0f0f632833116fe83d1099c2a0868e5aff172935b29ade4adbbc2445",
+      "text": "电影院",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "dian-ying-yuan"
+      ]
+    },
+    {
+      "hash": "27c6a2372b86078ff412c898641b21025330f0ffd490c07463807dd1efc4fa57",
+      "text": "我家有三口人。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "san"
+      ]
+    },
+    {
+      "hash": "28951bd491096b9165c845dec2563a776eaf01ed881c9d5abfc3ff0404ae11f8",
+      "text": "块",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "kuai"
+      ]
+    },
+    {
+      "hash": "296d4eeb459a915b177df25aaccf08502b27364c553d1fe04cf69e547191909a",
+      "text": "天",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "tian3"
+      ]
+    },
+    {
+      "hash": "298fdbeb0f184aec7e0129f50b2ff2e76bda39522ff53c8e92ba594b39229812",
+      "text": "事",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "shi4"
+      ]
+    },
+    {
+      "hash": "29c1ebc1f3110f5fb226182a51b6af090696fbd804497cdee33cc6e256c32119",
+      "text": "小朋友",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "xiao-peng-you"
+      ]
+    },
+    {
+      "hash": "29d55c59a9557beddd62f1b53a55ed80e214a32b6436498a4df9b999862fbf77",
+      "text": "我会游泳。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "hui-can"
+      ]
+    },
+    {
+      "hash": "29ed6e525ea0d6aa565170b999481f2de6f63d7c69334970e11e617cc4802de4",
+      "text": "他的女朋友很漂亮。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "nv-peng-you"
+      ]
+    },
+    {
+      "hash": "29f7ef3743b39fbaa527654b15e5af358d2264fd62630178fbd5a347a1dddaaf",
+      "text": "这个苹果一半是我的。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "yi-ban2"
+      ]
+    },
+    {
+      "hash": "2a133d1e7819f44081d6932e53eb4cc686d0689467adb6f30b4583cac2c9ec34",
+      "text": "这是什么？",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "shen-me"
+      ]
+    },
+    {
+      "hash": "2a3b8130a00cd4a15dce22ef6a31f6b286f9473b11269177b187012f3a51abd8",
+      "text": "太",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "tai"
+      ]
+    },
+    {
+      "hash": "2aac46d7229bd5db1e2ed7dc19cbfd30ed46579690456aed9102a7c01e33a41a",
+      "text": "今天很冷。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "leng"
+      ]
+    },
+    {
+      "hash": "2ba8d3ded2812c1a38eefadde7e81e0097e2c01db298dd756f314944c443ef4c",
+      "text": "星期日",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "xing-qi-ri"
+      ]
+    },
+    {
+      "hash": "2be45f9252047ee7e0010a4a8571335008a1548ebae41ae76a821cd987acaa86",
+      "text": "她读课文。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "du"
+      ]
+    },
+    {
+      "hash": "2cd95694368191e9934f229fa24ecccd4b40a5bf70d55426d1cc960af5d85d0b",
+      "text": "妈妈做饭。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "zuo"
+      ]
+    },
+    {
+      "hash": "2d2dd5324a0265bcb42d052d5e7b2e452651d9a2fea281ea93cdf1f06fe2c260",
+      "text": "病",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "bing2"
+      ]
+    },
+    {
+      "hash": "2dff486ad5bea5bdb4ea1a85278f083e8a24e7377494ab0d2f6b0517a468352b",
+      "text": "茶",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "cha"
+      ]
+    },
+    {
+      "hash": "2fc3d6df825ea263b955cb6ba60e51656187dba3bfb04645687d4c1a7087d8f3",
+      "text": "这是第二课。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "er"
+      ]
+    },
+    {
+      "hash": "30daf357818510b9101bb6613bb4ebcdae6709c0a615c9903724b3132f43b9a6",
+      "text": "看病",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "kan-bing"
+      ]
+    },
+    {
+      "hash": "310faed5dad5e1103cb08e9a226459076386bfc75ffc5882ac22055f4f25abb0",
+      "text": "见",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "jian7"
+      ]
+    },
+    {
+      "hash": "317bf33434bf7262633eedb02864ddafc0eb6404aae6b49cf8fed1b78ae39080",
+      "text": "书在包里。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "li"
+      ]
+    },
+    {
+      "hash": "319c70bce2703a250c5e29663d9770ad58402574df4edd52a58d2b87089fc827",
+      "text": "那是我的书。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "na-that"
+      ]
+    },
+    {
+      "hash": "322c5d502a2b021fc1ca5bc72092c4d9f2af7be7e6af486e7afb1e0bf8454f83",
+      "text": "书在那儿，你去拿。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "nar2"
+      ]
+    },
+    {
+      "hash": "327133a6b1c3975943f5eaf4fda07f60ee6349769e2d2b0b3124f58d38301f35",
+      "text": "我是第一个学生。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "di5"
+      ]
+    },
+    {
+      "hash": "32f01b87fdbe2196d7895335d9d7f7247063dd4455d9ddf84ebc0b8914c83514",
+      "text": "我们都是学生。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "dou",
+        "men2"
+      ]
+    },
+    {
+      "hash": "333025fe854984e4af299cffec09b88abf1d57ecc6828650c13dc42624b3ce25",
+      "text": "我在书店买了一本书。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "shu-dian"
+      ]
+    },
+    {
+      "hash": "35037de47914a4e1bd55cf61a0095908a7449342704dd16762e157c7e04c762a",
+      "text": "没事，你不用担心。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "mei-shi"
+      ]
+    },
+    {
+      "hash": "3518972d841ffc19e05898d907be1945e28990c7221d20239dd5f5c87297baae",
+      "text": "下雨",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "xia-yu"
+      ]
+    },
+    {
+      "hash": "358046f43a2af15931b24da5382573e7a56405ff421a3b6304edd170a5f52f12",
+      "text": "他是我的好朋友。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "peng-you"
+      ]
+    },
+    {
+      "hash": "36c30319519e35c13a39078cd882e1c75e2c70246a6fc90c1e3f5c58fce1829b",
+      "text": "看见",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "kan-jian"
+      ]
+    },
+    {
+      "hash": "3822d2a4935bf2dd7ad98b6e2f322dbb4ef10afbe76b43b0a5059f619c92fc50",
+      "text": "读",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "du"
+      ]
+    },
+    {
+      "hash": "39241f83fc03ebe31f1055bb8a8ef35a448a96a8ce5f0ce9cb0ce87887a6fa57",
+      "text": "不客气",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "bu-ke-qi"
+      ]
+    },
+    {
+      "hash": "39d6f5157d2f805f72f7a3cd40235f65d3e4897d2b7c567c9cfbe7e06fc1598d",
+      "text": "有的学生喜欢唱歌。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "you-de"
+      ]
+    },
+    {
+      "hash": "3a106135264364c697ec605abde8214ee6fbc7c1a81231625b28fa5f849fa88f",
+      "text": "不要",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "bu-yao"
+      ]
+    },
+    {
+      "hash": "3b207d80c48b8387eabd46edb17fe614b075bec7f9f261df658807ffd0d6097f",
+      "text": "不",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "bu"
+      ]
+    },
+    {
+      "hash": "3b7c6002de351897711a7e322005af4089fed183c519e683b873b2d152e1faa9",
+      "text": "那个苹果是我的。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "na-ge2"
+      ]
+    },
+    {
+      "hash": "3bb8e7ca37231636880683ab001fa618098affc1dbd9bfd963612d0832bd920d",
+      "text": "月",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "yue"
+      ]
+    },
+    {
+      "hash": "3c7484167bdf548c9d5ab6558a1d20e7eddf80553f6ac6f80b5b6830b051feda",
+      "text": "我的家人都在北京。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "jia-ren"
+      ]
+    },
+    {
+      "hash": "3d8cdaf1246d7b24647abe4226128928b1f9c4621dd8b18653f7a75a135c18ae",
+      "text": "学习",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "xue-xi"
+      ]
+    },
+    {
+      "hash": "3dd334774e7b286c17da9bf8121ca1764aa27f468d3766b9eb6c055f6aec54e6",
+      "text": "我认识他。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "ren-shi"
+      ]
+    },
+    {
+      "hash": "3e751ee5ac0c448ef3d29219d774975b62f3c178160931f01d054e9955039bda",
+      "text": "她们都是大学生。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "ta-men3"
+      ]
+    },
+    {
+      "hash": "3f4ebaae94d938191af68479c509d833f9b7a4dfddf300212ffd828adf5ab1df",
+      "text": "他是我的同学。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "tong-xue"
+      ]
+    },
+    {
+      "hash": "3f6594b7585a40c8503a149a20dcbc65e892380cd4f297861eed4a0e1c04b1ee",
+      "text": "边",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "bian3"
+      ]
+    },
+    {
+      "hash": "3f86a5e13583813758da19ba70f1ca571637ab3b1fd376b8ab2d262dd434295c",
+      "text": "哪些",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "na-xie"
+      ]
+    },
+    {
+      "hash": "408295185e49e006f57c7bda5677a8f07975580b09e10549ad4121179656d703",
+      "text": "喜欢",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "xi-huan"
+      ]
+    },
+    {
+      "hash": "40fc2039aff5f0f06a3042ac39bab628e74883c6b119e16665e72dcb24c0336c",
+      "text": "请",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "qing"
+      ]
+    },
+    {
+      "hash": "41948c4ecde059cd38b10c607d5735b6631f6e04caa37b96d6e5d3e7583a5917",
+      "text": "我们",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "wo-men"
+      ]
+    },
+    {
+      "hash": "41af3df14106766347eaeab81c9a8987b956960fe7e37ffdcb5b275bd0a158c5",
+      "text": "我五点起床。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "wu"
+      ]
+    },
+    {
+      "hash": "42dae9b444f968dee2b031c2052126d4e8f8feaa0006bc591613f7a856358e78",
+      "text": "我有点儿累。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "you-dianr"
+      ]
+    },
+    {
+      "hash": "43bb3705bde3ce93b05e1b7760845a1d6e2ab67067e9dc66ea28971b989ba2fc",
+      "text": "你什么时候来？",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "shi-hou"
+      ]
+    },
+    {
+      "hash": "43bc36e126b091a46b20d36eaf43bf4d4b811f1297acef3bbd5a4cec119f36ed",
+      "text": "大学生",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "da-xue-sheng"
+      ]
+    },
+    {
+      "hash": "452eda8689abd9039024f0fd8f03b01e4c2c139023569203e97fafd744066229",
+      "text": "都",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "dou"
+      ]
+    },
+    {
+      "hash": "45d44d5abf4965025151e7e21c4993fef5206211fdee7f7dff04bd4e331df6c3",
+      "text": "很",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "hen"
+      ]
+    },
+    {
+      "hash": "469ea0f0106bd74c34d4d24e0d3014ecdf4757cfc20a712139ebf0660dcca128",
+      "text": "下",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "xia"
+      ]
+    },
+    {
+      "hash": "470457b11b9a762b4503df288d6196c929c55bf00517d632fee8e3357935fdd7",
+      "text": "谢谢你！——不客气。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "bu-ke-qi"
+      ]
+    },
+    {
+      "hash": "4714a53e005cb1e165bc12f8fe75caaea84e3a744c1a5c9f648cb7511ad19ccf",
+      "text": "什么",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "shen-me"
+      ]
+    },
+    {
+      "hash": "4730a859e7893b3df3d148f9936ff4d539b87f5b98e35692a1c239dfc49b4c8d",
+      "text": "我每天吃三顿饭。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "fan2"
+      ]
+    },
+    {
+      "hash": "47f8ed03735850dc4639f8c72614478e32cb6b71e1ece647c98b89c78485e7f6",
+      "text": "我们一起去学校。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "wo-men"
+      ]
+    },
+    {
+      "hash": "480e1180aaae05a4b3d5037030873547dfe027eea7229298f26ee30815e227b0",
+      "text": "我们一起吃饭吧。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "chi"
+      ]
+    },
+    {
+      "hash": "4890c7ca22b0b1a48a264541d91e3e5ee447fc9b04f2bacdb8ece5120b01b1c6",
+      "text": "写",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "xie"
+      ]
+    },
+    {
+      "hash": "48ad64aff4aa08234de15fe61186285dc426da0f02a33aed75ba0cfbc13018a3",
+      "text": "下午我们踢足球。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "xia-wu"
+      ]
+    },
+    {
+      "hash": "49a38ee38cb9d5399206a63e2033e43a7c206502fb4f0e40ab1aa688752a643a",
+      "text": "号",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "hao-num"
+      ]
+    },
+    {
+      "hash": "4a8d7fba68644fad948f382e3fd2f206c8dec9671bf4f001f2477db3362e8e32",
+      "text": "爸爸每天开车上班。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "kai-che"
+      ]
+    },
+    {
+      "hash": "4ad0652df25affcd31644e071243c9318a180ec289bf54ad60af055799347d2f",
+      "text": "女儿",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "nu-er"
+      ]
+    },
+    {
+      "hash": "4b9b773f9cb617411134105fd69bd9e2d7221726d3c517f7febc7e301544b578",
+      "text": "那儿",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "nar2"
+      ]
+    },
+    {
+      "hash": "4bcbb5df3ff2b538781aac0725d15296de6b18091de8bad78a36a9c3b332639d",
+      "text": "学校很大。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "xue-xiao"
+      ]
+    },
+    {
+      "hash": "4c8e4227e3bc6c47fbc4bd53324a90aca053b371829037655757da1f3db08dda",
+      "text": "热",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "re"
+      ]
+    },
+    {
+      "hash": "4cdf92949cf7c493067e0f309359a58d64cf38249e9b12025773c4b7d1fbcf7d",
+      "text": "年",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "nian"
+      ]
+    },
+    {
+      "hash": "4d30416d6f2517b2aeebe994b3f3edf647b9ae26f819c9b2825319fad3ec849e",
+      "text": "这个多少钱？",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "duo-shao"
+      ]
+    },
+    {
+      "hash": "4dfee6549e78593f72a450000d2f981766ba1602fb7942a19748d7053b4b6ebf",
+      "text": "不要说话，请安静。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "bu-yao"
+      ]
+    },
+    {
+      "hash": "4e9e27f97ad1c7c320d36a11a07391bd6d59e0d28e24c72548fc5ccdf6d66b1e",
+      "text": "他是我的朋友。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "ta"
+      ]
+    },
+    {
+      "hash": "4efb48894cae97b1eb7a1604d60b54da25d43f3aa0723439be9219f504f7e332",
+      "text": "饭店",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "fan-dian"
+      ]
+    },
+    {
+      "hash": "4fdf9846e49a5649edbdfb1ff0b7578efddcde0a54bc4865e99b0a5c32708c19",
+      "text": "少",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "shao"
+      ]
+    },
+    {
+      "hash": "50028ce2c7ed5ef43fc2e471635166b0f82ba5030327df0b5d19e96590f7f103",
+      "text": "水果",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "shui-guo"
+      ]
+    },
+    {
+      "hash": "50c2012a1f890058137f363501bc7d92587aa1c34142154f2b03c2bfc4dcf9ac",
+      "text": "你",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "ni"
+      ]
+    },
+    {
+      "hash": "510279237e94448ff818aa9f7f8a191b656140768eb46cae786550c3e1e54c26",
+      "text": "我看电视。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "kan"
+      ]
+    },
+    {
+      "hash": "517f2b19fac33fa5163795f76ca141084e938266b7445eed664e21b2257a245b",
+      "text": "外面下雨了。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "xia-yu"
+      ]
+    },
+    {
+      "hash": "5289de5c2d40f4056aed21af6eb5da246be7148cbd9b00de1f48d41202b32f54",
+      "text": "先生",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "xian-sheng"
+      ]
+    },
+    {
+      "hash": "52a78716c4e486c4b10fb75e489f1889ca1e6fbf0aba775e6d4d1f7c975ae53b",
+      "text": "昨天我去学校了。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "zuo-tian"
+      ]
+    },
+    {
+      "hash": "54069e53d812f5e46f94dba707002f85db8fa33d9462e9a491402ef5fb4276c6",
+      "text": "你们都是好学生。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "ni-men"
+      ]
+    },
+    {
+      "hash": "54ebb7f6225787e0080d165795717e6b4300de6ef1630fe7714633c38f2be4d7",
+      "text": "今天我起得很早。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "zao"
+      ]
+    },
+    {
+      "hash": "54f8f73609bcb3e439134d6143b0c7d324130ab5b992ae1e6ebba82c8bfd4ffd",
+      "text": "有点儿",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "you-dianr"
+      ]
+    },
+    {
+      "hash": "558ce9d19e662e8f6b7e2ad6a3dbfe4c5a62b4c86f612c0eb0e4768664a29a44",
+      "text": "我们去饭店吃饭吧。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "fan-dian"
+      ]
+    },
+    {
+      "hash": "56021795ce6e8853b063bf66e20c3d1a9ed3c6befe4e69b40659326d3ec16fa4",
+      "text": "水",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "shui"
+      ]
+    },
+    {
+      "hash": "560ff429ba7e7284de0e97a6964840808bff5823e7c489bdd50714b8f5f696f4",
+      "text": "商店",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "shang-dian"
+      ]
+    },
+    {
+      "hash": "56486e1a9d86190c342fc3832da3de32e3a9051e9fb537d9c3e3e6fa36a66131",
+      "text": "谁",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "shei"
+      ]
+    },
+    {
+      "hash": "5686079c30770ab6b63ee672c82e41e029fd8492364c882e9260062f3be20662",
+      "text": "今天是五号。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "hao-num"
+      ]
+    },
+    {
+      "hash": "56db5e2de704dab7eef2a67a09e6d146a85af0e7e93d03970fe07eafe84c1553",
+      "text": "工作",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "gong-zuo"
+      ]
+    },
+    {
+      "hash": "56dbe93227f7536d5de6f1b01745e14c92ec0bbf9021ff77dbb4ea6ba0a19c36",
+      "text": "爷爷喝茶。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "cha"
+      ]
+    },
+    {
+      "hash": "57c35c803f9e6824e0f639b478858070b4250bc5128b25069aaa73a0821389f6",
+      "text": "这里有很多人。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "ren"
+      ]
+    },
+    {
+      "hash": "57dafcf0171fc1bf63ad1c436d6d52fe7aeda39796cf9865412ca0a0647cfb0f",
+      "text": "这只猫很小。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "xiao"
+      ]
+    },
+    {
+      "hash": "5859a75276283dfc5144dd4d5f175e4f90f4a0072ef271b030b4c1f6b6aae5f0",
+      "text": "星期",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "xing-qi"
+      ]
+    },
+    {
+      "hash": "586dd2fed6f6aceed03f67ec3051ca2324be77fb32e7c76b6a9c41c57e49ca35",
+      "text": "电脑",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "dian-nao"
+      ]
+    },
+    {
+      "hash": "587c5b96500896146724e29215832906ffefbc3b5121b96d07a180872580624d",
+      "text": "这里人很少。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "shao"
+      ]
+    },
+    {
+      "hash": "58b66300fea7cb11ea23a5ca77562c708c87c76bfb9365b3f1a95fa95c8bc3e9",
+      "text": "听",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "ting"
+      ]
+    },
+    {
+      "hash": "58be403179c6eef15ba925e59f3782803e5e8c9f69f1ad808f4f9e0de057cb94",
+      "text": "他在图书馆读书。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "du-shu"
+      ]
+    },
+    {
+      "hash": "5902fa775cd81a7d305d21f605bb7d0f8138e29c2fb8383f782e983a6a43b8c5",
+      "text": "哪个是你的书？",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "na-ge"
+      ]
+    },
+    {
+      "hash": "593e1ff0fa78d1ce86d7902fe20d3c842cdede03cef5161d576ca51e268812e1",
+      "text": "外边正在下雨。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "wai-bian"
+      ]
+    },
+    {
+      "hash": "59d137113ac8602e3011e12a8a239afd79bc11f8d99940df23afa21dfba8bf12",
+      "text": "里",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "li"
+      ]
+    },
+    {
+      "hash": "5a076d76806bbcbab0bae17beb5cf33fdc8ed5db149782a02c36d9844b686acb",
+      "text": "请坐在椅子上。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "yi-zi"
+      ]
+    },
+    {
+      "hash": "5a419ccf8305c54b3d4a7840519a9fe13ee2408925a4d0a51bef5fdf45859220",
+      "text": "书在桌子边。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "bian3"
+      ]
+    },
+    {
+      "hash": "5b2cf313f83a50f290c6c96c38890595fe97dc02936e3c7c42b04bd13da50e07",
+      "text": "了",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "le"
+      ]
+    },
+    {
+      "hash": "5b834dfd32d8b207029798da5c5fbbfa6044d1e261ae6c93060811f8c331593a",
+      "text": "我去学校。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "qu"
+      ]
+    },
+    {
+      "hash": "5c5101f6cfc0aa33d5662f8faeb5758af17fa9731d757b02c965ec8fe12e2165",
+      "text": "喂，你好！",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "wei-hello"
+      ]
+    },
+    {
+      "hash": "5c884bb3510eb3a55d14a1616dd4746628e37e166afdfb107e253373d69f33d4",
+      "text": "电影",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "dian-ying"
+      ]
+    },
+    {
+      "hash": "5d493f9cf0994cfb19437920d2f876d3f37b6547253dd01e71199635ccc88baa",
+      "text": "她的男朋友是医生。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "nan-peng-you"
+      ]
+    },
+    {
+      "hash": "5e544080d0413ce3a6919aac159c6d5e0a49aa38c44f96fa0e7ce3966d00223b",
+      "text": "你在哪儿？",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "nar"
+      ]
+    },
+    {
+      "hash": "5e77153fdda3f6763b51a89d622874bd9101214827a7d1d53e4312a64ac5a006",
+      "text": "多吃水果身体好。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "shui-guo"
+      ]
+    },
+    {
+      "hash": "5e9c6a1ac0dfd09f135539f40bce0cd7a3448b557d7a071a401e3ec9edc2bbf9",
+      "text": "我等你十分钟。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "fen-zhong"
+      ]
+    },
+    {
+      "hash": "5ec24d682e1934c22b4031f8f787a1a64ab4e5223ca618b00cfc33e5834c96e4",
+      "text": "女朋友",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "nv-peng-you"
+      ]
+    },
+    {
+      "hash": "607ea9dd30168923b7386dfe67e4eb8de72f8f75506b9f74547150ce4ac2f951",
+      "text": "朋友",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "peng-you"
+      ]
+    },
+    {
+      "hash": "60eb514857be396ce57c06585f51577c9460a2e1d7b92c8f70925aacb52941f6",
+      "text": "猫在桌子下。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "xia"
+      ]
+    },
+    {
+      "hash": "60f8b0446a80ba706a0a01ba21000a90ba5f278b1c0406a28f09b47985df9d96",
+      "text": "爱",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "ai"
+      ]
+    },
+    {
+      "hash": "6235bfea64b3a05e797ceb7e0fe5834e6668ef9cca07e69322d73b9fe4cb4c96",
+      "text": "今天",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "jin-tian"
+      ]
+    },
+    {
+      "hash": "62bd14820c738a059843e119177c9e3c83612c11251c5aa4bbeaf01db588cca0",
+      "text": "午饭",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "wu-fan"
+      ]
+    },
+    {
+      "hash": "63069b1814347346c9cca4dda18d6a6e869742d95e0a59db5be16a8f1de75657",
+      "text": "这是我的家。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "zhe"
+      ]
+    },
+    {
+      "hash": "631fd7a0b532419247a1ae3410d2de47f3946c8c6cb41ffc2cfd338f18e2f6b7",
+      "text": "一点儿",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "yi-dianr"
+      ]
+    },
+    {
+      "hash": "642014980bc07ea6f561bfb107a3badee47fc6ed7d563a6df4b6e3d2333a4b0f",
+      "text": "谢谢你的帮助。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "xie-xie"
+      ]
+    },
+    {
+      "hash": "64cc2e38fc19f6283924b03884db0111cff0ecec0f0a9020bcd28356dd9678ac",
+      "text": "飞机",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "fei-ji"
+      ]
+    },
+    {
+      "hash": "66586df6d5b3548baf952a6ee152d0cd1b32986fc0f295c94c4ff28252c9ef17",
+      "text": "那里",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "na-li2"
+      ]
+    },
+    {
+      "hash": "66f4dfb9b401533e774179ecdb8e1efc169758fcb3d32d4d89de59ab5927825c",
+      "text": "我有一个儿子。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "er-zi"
+      ]
+    },
+    {
+      "hash": "6827f0ca6db213897764cb65d961b4949543bbdf2b3960e7ca6d6c287ccc7355",
+      "text": "是",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "shi"
+      ]
+    },
+    {
+      "hash": "691c665a01e01fda6a05207cad9042ae71fb0bcb5bb18eb95fee808c9c0fe685",
+      "text": "我没有钱。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "mei-you"
+      ]
+    },
+    {
+      "hash": "699b632ba0d58b1b8a0c3079503c04fef5eda50c6c284cbdb171a6af55505f98",
+      "text": "杯子",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "bei-zi"
+      ]
+    },
+    {
+      "hash": "6a64d5372243356061af1e546f7b83129880386020c5eb3cd2979a81125b6fc7",
+      "text": "的",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "de-poss"
+      ]
+    },
+    {
+      "hash": "6c16b4c2fd324228836137cfc9e5cb2fe6be7bc05080ecc3617846e6b96ac848",
+      "text": "朋友来我家玩。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "lai"
+      ]
+    },
+    {
+      "hash": "6c8a4627fe196ff99f5bbddb6c0c3bb2d947c6e2268431facae1337c5b977077",
+      "text": "唱",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "chang4"
+      ]
+    },
+    {
+      "hash": "6d1f3e82dbddbb77d73de19f727444bf191b579ebf63d151b02cdd24728048d4",
+      "text": "怎么样",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "zen-me-yang"
+      ]
+    },
+    {
+      "hash": "6d383eb17060b6504c81ea283eac3754f2746fe14ad01d12e111b12c74f19b09",
+      "text": "明年我要去中国。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "ming-nian"
+      ]
+    },
+    {
+      "hash": "6d470598d0756f185e926da2a78176139eb87be2a8a14beef9d20040074bf129",
+      "text": "喝",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "he"
+      ]
+    },
+    {
+      "hash": "6db156515e166a51309153213533a2a399ed599deb8a91e18677975eb4255bd0",
+      "text": "们",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "men2"
+      ]
+    },
+    {
+      "hash": "6f3e555b022ec1a95878603ee9dfc69f252dc66c43e271ac5cdf7a9d5a535717",
+      "text": "中国很大。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "zhong-guo"
+      ]
+    },
+    {
+      "hash": "6fff31f82d028fa1617c1a4acb3c2bc39f216652a6aadf0913092a9ad97038ef",
+      "text": "四个学生来了。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "si"
+      ]
+    },
+    {
+      "hash": "701aa01bee263eadf27d7af24c82256056f849deca9044b41bec7ed7e988193a",
+      "text": "小学",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "xiao-xue"
+      ]
+    },
+    {
+      "hash": "70a1e7e4e54f65cfa513761696deb12ca2f178280b40dc0f2b9c7f50ff0e00ca",
+      "text": "你住在哪里？",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "na-li"
+      ]
+    },
+    {
+      "hash": "70b15b369cf99d94c262aa0f4a73b209131e9f4692a24c42b26f0431c023a9d8",
+      "text": "这边",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "zhe-bian"
+      ]
+    },
+    {
+      "hash": "7189d9bf1f9e96f4ddc3cbc71aa61f026e4ba0ef8b097c1267f4f6bb98432ef8",
+      "text": "他用电脑学习。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "dian-nao"
+      ]
+    },
+    {
+      "hash": "72a5d7809723240ab5ab44b0eabdd617b3ee83ac5bdcfb08512917ea1e0f117e",
+      "text": "七",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "qi"
+      ]
+    },
+    {
+      "hash": "7369af9a4644f7ee27986626f20bf1cd35ca5230ca5429d04aa422dfc93bfd1b",
+      "text": "她的声音很好听。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "hao-ting"
+      ]
+    },
+    {
+      "hash": "73fad408922a9832e2d385a6c1004741b027c5a852d581f9f900ebad1e62e0d3",
+      "text": "这是什么东西？",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "dong-xi"
+      ]
+    },
+    {
+      "hash": "7436ff41b385c32ce796dde4c6bb332e0eb37e9f45442e8ae7c307caf4b51112",
+      "text": "今年",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "jin-nian"
+      ]
+    },
+    {
+      "hash": "74bca46d22425ce1282495c62f772d91f81fe22d86e46d36b59e235483bbb7de",
+      "text": "没事",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "mei-shi"
+      ]
+    },
+    {
+      "hash": "777b64bf56671ac0acf17599cac24fb5ae8c8b9f7be5959062ac71f4594a5304",
+      "text": "住",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "zhu-live"
+      ]
+    },
+    {
+      "hash": "78a4a2fe5a594af0359d3009068b05b50966e4b6931ca1a831512b0db6c1bc61",
+      "text": "上午",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "shang-wu"
+      ]
+    },
+    {
+      "hash": "790d73a04cd0044d2244e67ec920f6f1bce02e34968a75dc36cfcec124f787f2",
+      "text": "太好了！",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "tai"
+      ]
+    },
+    {
+      "hash": "794bf9fc53dcccd95a00343179f60cfda5651193d65ec4734657e572de0c6dbe",
+      "text": "这",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "zhe"
+      ]
+    },
+    {
+      "hash": "79eb726324b6658ebe2fa98bf9e2d35e9156c598a6098b25fd6df8b69d09d2b1",
+      "text": "有些",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "you-xie"
+      ]
+    },
+    {
+      "hash": "7acdc4b54d462616b53c5e940b3a47a749e868311782c78c65e1472f49fa489d",
+      "text": "再见",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "zai-jian"
+      ]
+    },
+    {
+      "hash": "7b04955e499487fdd3a788be0e21ebdd3e65bf6d35c7abbaec7a4908974d1c26",
+      "text": "这儿",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "zher"
+      ]
+    },
+    {
+      "hash": "7beebe37463012656f3e828116a08b7c75d4d12c065a063033867017c86c32c2",
+      "text": "大学",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "da-xue"
+      ]
+    },
+    {
+      "hash": "7da49ff1721f24eb4eb6cb12b10539e98fe6e7cde1ed9440dad4e8707254fbe2",
+      "text": "中国是一个大国。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "guo3"
+      ]
+    },
+    {
+      "hash": "7ed73d2177244ae64f6f6a142c50862ab6bba7ca4952074d7f4337a892828e44",
+      "text": "医生在医院工作。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "yi-sheng"
+      ]
+    },
+    {
+      "hash": "7f0fa29622de1070e790bbfa6b660b3ab646842227674eff1bf71de3cc3cb533",
+      "text": "妈妈每天做饭给我们吃。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "zuo-fan"
+      ]
+    },
+    {
+      "hash": "7f1ba1c6c3954f2aa1e830ff4d53b078c47f827b2a0d33c03a7b8f9764229831",
+      "text": "爸爸",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "ba-ba"
+      ]
+    },
+    {
+      "hash": "7f29d75900da73dfd1ccc7ebe49a05415e4f60a975fd2171b640adb032188cac",
+      "text": "她是我的女儿。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "nu-er"
+      ]
+    },
+    {
+      "hash": "7f38ad165dec18422a3de99b6629bfc090eba2d9bacc2eaad134c859829bf2e6",
+      "text": "店",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "dian3"
+      ]
+    },
+    {
+      "hash": "80930ddab7f57b12ce8926e2e02f29994f382466c8e4903c7b4e42b8bcbcd53a",
+      "text": "这里",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "zhe-li"
+      ]
+    },
+    {
+      "hash": "8097d09aa21f6e1aa56b40ade5f9354120d6475025e0aa26610232a2b53fd350",
+      "text": "我坐出租车去学校。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "chu-zu-che"
+      ]
+    },
+    {
+      "hash": "8190f1b2754b577322ae4a329b7ae8069449bf13c8d4f1966fd7a42901857d8f",
+      "text": "医院",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "yi-yuan"
+      ]
+    },
+    {
+      "hash": "81a33be817b17f79d1a845134490331236af7e5f69e1842ac5bbe955c3bbb6be",
+      "text": "一年有十二个月。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "nian"
+      ]
+    },
+    {
+      "hash": "830d97295f1792c1b2989c31d880ec338d6b3426866a5e15a71e7360339f6071",
+      "text": "打电话",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "da-dian-hua"
+      ]
+    },
+    {
+      "hash": "84906b01b2ab6ee4d712c10333fa11da572b390bbe04cc6aa16028da9d4b3e2a",
+      "text": "苹果",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "ping-guo"
+      ]
+    },
+    {
+      "hash": "84b880aa7bcfa7a1decc6398851431aa4c823746a932a140c3c5a717f6669c97",
+      "text": "谢谢",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "xie-xie"
+      ]
+    },
+    {
+      "hash": "851a37dbfec9c838c06610f418578b4735610c75fc9dbb1a23dc0bd565094338",
+      "text": "这块蛋糕很好吃。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "kuai"
+      ]
+    },
+    {
+      "hash": "85a02db650d1f9fb3ae3d18498653d4aa4e76369234c19a7e9341aab8c56c04f",
+      "text": "外边",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "wai-bian"
+      ]
+    },
+    {
+      "hash": "865d6a2d095767426930f9a28df48a3a85c468cb6617570d207f5f7d44fe35ed",
+      "text": "我叫小明。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "jiao-call"
+      ]
+    },
+    {
+      "hash": "86c90142776765c8cc69d703daa11775b0fb4e08144ada6b3b52b61cbf6a803f",
+      "text": "我是大学生，今年二年级。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "da-xue-sheng"
+      ]
+    },
+    {
+      "hash": "88271b5b9bc5683e4892042430476426ed6671d2e264ac9543416b12f72365ae",
+      "text": "爸爸工作很忙。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "gong-zuo"
+      ]
+    },
+    {
+      "hash": "88a70ff52917aed3e544b032fcfcd67937433b4f64c569aa8d672acc6e496dd9",
+      "text": "说",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "shuo"
+      ]
+    },
+    {
+      "hash": "88eab397d32fe8f2706fd08acde939be0dd863ee188585b2b6ac2c2fc33d8c83",
+      "text": "妈妈做饭很好吃。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "ma-ma"
+      ]
+    },
+    {
+      "hash": "89938a3d2ea7ffa3e24c6406e8450394fb2890ec28c7dfc9e16cd232c4236cf3",
+      "text": "想",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "xiang"
+      ]
+    },
+    {
+      "hash": "8aaba9772d44ab61578ac263bb9aa8be2928bb0a3bf539f9ec9a39c1f054d6b1",
+      "text": "回",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "hui"
+      ]
+    },
+    {
+      "hash": "8acd71ac7a7722149b1eda7ac5e3a3f484fe85ac309f25e88b8ed700abb2aed7",
+      "text": "买",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "mai-buy"
+      ]
+    },
+    {
+      "hash": "8b266439c3587fbc971fc720772707d9d2b4f67fa8a771c859b70e213748023d",
+      "text": "没关系",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "mei-guan-xi"
+      ]
+    },
+    {
+      "hash": "8bd473fc63b859df28272d67e69295334135c0d2ad192637958e3034031b6f6b",
+      "text": "你最近怎么样？",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "zen-me-yang"
+      ]
+    },
+    {
+      "hash": "8c84059dfae3506cbde937e9c4b7fb06f85fa7a5d8d72c7116caea58209b63ec",
+      "text": "明天",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "ming-tian"
+      ]
+    },
+    {
+      "hash": "8cb513085201ab5027244c5c92bbb572b3d871deaa73da5879be4b19714ad2cf",
+      "text": "我想喝水。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "shui"
+      ]
+    },
+    {
+      "hash": "8da66282414c03e8f80b027ab8cbc6e4af232e891d785b5a7507706e74f93428",
+      "text": "做",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "zuo"
+      ]
+    },
+    {
+      "hash": "8e595fb4dac50ede386d2c097d918c7d061a8eb791e31cd82e46094ee56527b2",
+      "text": "字",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "zi"
+      ]
+    },
+    {
+      "hash": "8e98c37f8dc688e09f83c2f9411fe722a7781ca5e1d86b393dd609c08f11114a",
+      "text": "她很漂亮。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "piao-liang"
+      ]
+    },
+    {
+      "hash": "8fb4ea8b957c3b2c8cdfdc3b78d6c0b3dde944c39232eb50fff7f966a0d35089",
+      "text": "中午",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "zhong-wu"
+      ]
+    },
+    {
+      "hash": "8fbf7dd26a0fefed77785e0b1f309a942ba9ab815459639f5ce70e00962d086d",
+      "text": "他去医院看病。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "kan-bing"
+      ]
+    },
+    {
+      "hash": "9081bcc8c3c5bc60c8516f61612caa794e59d661c472263eed81bfbaa79fb1f1",
+      "text": "我有一个苹果。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "yi",
+        "ge",
+        "you"
+      ]
+    },
+    {
+      "hash": "908bf551821389720338e12ec0883462377f55a8cf661e9a827ce93322184ccd",
+      "text": "我十点睡觉。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "shui-jiao"
+      ]
+    },
+    {
+      "hash": "90b7393422ffcbd7c02b98879913bd6a6dfcf4ab546d5dc15cd81aebe724ac13",
+      "text": "这首歌很好听。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "ge6"
+      ]
+    },
+    {
+      "hash": "91753e0081ba1b3dbf6dea532fec878a5697596baf69846e48490fa9e06cc1d0",
+      "text": "面条儿",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "mian-tiaor"
+      ]
+    },
+    {
+      "hash": "9285181f3815cc548be6fafeabf153cfd53aabcce2f46ab629c67e8d12f778c4",
+      "text": "一个星期有七天。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "xing-qi"
+      ]
+    },
+    {
+      "hash": "92de16bda73813d8015b75a7f572142a5c5e3d791860cfff3b224341d854215e",
+      "text": "它们是可爱的小猫。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "ta-men2"
+      ]
+    },
+    {
+      "hash": "92e6d4487f987efe5148624df668ffeee8a944346cb357e60710050dd26c1ab6",
+      "text": "这是我的书。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "shu-book",
+        "de-poss"
+      ]
+    },
+    {
+      "hash": "93cd54696913b1c99ebe8a47681f75bb31a3f45036f6e82d78055e1f10daa3cd",
+      "text": "我爱我的家人。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "ai"
+      ]
+    },
+    {
+      "hash": "93d0d34d2e87d81b002be3e124cdbed332cb4dc972294511f27efe3dfdea5f93",
+      "text": "这家店卖很多书。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "dian3"
+      ]
+    },
+    {
+      "hash": "93fe143792432da1c2a81199f9591e045b6a56c4d38e2cdf02626e219582e732",
+      "text": "我八点上课。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "ba"
+      ]
+    },
+    {
+      "hash": "9471f6723f4fa1177c61b78b41dde17a3fc6a4e089351d5fe35de78d5ac72a1a",
+      "text": "呢",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "ne"
+      ]
+    },
+    {
+      "hash": "947ebc17f2f752b3ee38c503d3764c0dc2757f0ab67314362e3f8e8010da973a",
+      "text": "坐",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "zuo-sit"
+      ]
+    },
+    {
+      "hash": "947fa5e6a626b00661aa11a91109b19c8979e47d15a7bfeff7ec8d2255fbce73",
+      "text": "这位小姐很漂亮。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "xiao-jie"
+      ]
+    },
+    {
+      "hash": "9521209c8213147c99a0623b69a272bab67dc605944616ef8dc7a4d9e3e903c9",
+      "text": "哪个",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "na-ge"
+      ]
+    },
+    {
+      "hash": "964678af56798e532cb3f4540cd4e0d45b3a9ba61a10acdd54f1c55a337ab39c",
+      "text": "男朋友",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "nan-peng-you"
+      ]
+    },
+    {
+      "hash": "967632267209ceeb4a6c55e7265e282b5abee1efd40d6d5085ae4afd79f7bc12",
+      "text": "她是一名中学生。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "zhong-xue-sheng"
+      ]
+    },
+    {
+      "hash": "973b6071abc9d8a758ff4d37a6d265f8d1f7115f0f847bbb09ddd0be788b942f",
+      "text": "我们一起吃晚饭吧。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "wan-fan"
+      ]
+    },
+    {
+      "hash": "9802e8a30445be1607e68d2c02895b2e49e406afc27b6a66077fe746662f8b01",
+      "text": "我给妈妈打电话。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "da-dian-hua"
+      ]
+    },
+    {
+      "hash": "981345aa45e17ae730657f00e2b3e866bb49e8477527ec5cfda05faadd4c5a32",
+      "text": "下班",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "xia-ban"
+      ]
+    },
+    {
+      "hash": "98245990189b29d85985db20238f736122dd48191c079d1c0c3e73785db9645a",
+      "text": "我们去电影院看电影。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "dian-ying-yuan"
+      ]
+    },
+    {
+      "hash": "98357b05d104327fa340e85e5395d03e79b96c2586957533daefa7ff77921ad7",
+      "text": "小狗很可爱。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "gou"
+      ]
+    },
+    {
+      "hash": "99d699ae76869435c66dc1f177dd0005b43c8297165600a2ef18a780f88ac6df",
+      "text": "好玩儿",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "hao-wanr"
+      ]
+    },
+    {
+      "hash": "9a6c90f696369ae2a73e0c615fb4ee560a9c817f0437be679db3ba1421f765ce",
+      "text": "老师",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "lao-shi"
+      ]
+    },
+    {
+      "hash": "9b4d963158b55cb7273889fb62425309dfe0f7f56bb08828ee995558924e159d",
+      "text": "昨天",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "zuo-tian"
+      ]
+    },
+    {
+      "hash": "9baa12d1b582185be15a63a9a51c1ea8d44507bd30651d475cb2bb0dbd807154",
+      "text": "我有一本书。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "ben"
+      ]
+    },
+    {
+      "hash": "9c0354d1379b0925415450d50d27ea6ecf7112f73709ebad7240001e125f46f8",
+      "text": "中学生",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "zhong-xue-sheng"
+      ]
+    },
+    {
+      "hash": "9cca16d9aab979cd0bdda162c251bd2e3e25aeeacbf28778975dae7fc5f29970",
+      "text": "上课",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "shang-ke"
+      ]
+    },
+    {
+      "hash": "9d80ce65e0cced126ca86d795bd63a0fc675dcbf92359bcdf30b2f7d982ec708",
+      "text": "吗",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "ma-q"
+      ]
+    },
+    {
+      "hash": "9e66e5e724e401838456e634c415880ab1771ea1d42ae96a2340250146cb3d1f",
+      "text": "下课后我们去打球。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "xia-ke"
+      ]
+    },
+    {
+      "hash": "a0331942521409a0c9f956cd193670de1a0c67ec667bbafe70f8281450b30c3e",
+      "text": "名字",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "ming-zi"
+      ]
+    },
+    {
+      "hash": "a14974da2f9f19a80242662ed0ca1c52b049ef1db280366c82e026d30c270895",
+      "text": "她们",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "ta-men3"
+      ]
+    },
+    {
+      "hash": "a167f42f8b5f1ee2e944b2a69f7a4ddb67f4b83429fc966a518b4ed32d5b9b40",
+      "text": "做饭",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "zuo-fan"
+      ]
+    },
+    {
+      "hash": "a18c2e29371336c2afe7c61671857778e0a707d3b7766ce350fe5f3c4bccc3ca",
+      "text": "漂亮",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "piao-liang"
+      ]
+    },
+    {
+      "hash": "a2207c5b6aab9343a4653062707df839deb215d41e4fdb28ae7c36aeb20c968b",
+      "text": "我有一些问题。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "yi-xie"
+      ]
+    },
+    {
+      "hash": "a25260542b4408fe177d9c09724efb139e3f1c60c3cdf08ffd901a6c3a94333c",
+      "text": "我家在河内。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "jia"
+      ]
+    },
+    {
+      "hash": "a2effdfef5d4fc778ea8701ac910b11a048d72d4c597fabbe001be7b73030ba6",
+      "text": "你听见音乐了吗？",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "ting-jian"
+      ]
+    },
+    {
+      "hash": "a36f310bf35a6e32b838b1a13c200c9b628d1eb9dd8048944f907b08b2a70e8e",
+      "text": "有些人不喜欢冬天。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "you-xie"
+      ]
+    },
+    {
+      "hash": "a3d17516f756c522e4168645dded2af39c46bf82810a2ad6744adbcce08f582b",
+      "text": "我想吃苹果。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "xiang"
+      ]
+    },
+    {
+      "hash": "a419cd252309ac49fec9a31baf992544be252c85380cad096ce913c865e2b88d",
+      "text": "我听音乐。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "ting"
+      ]
+    },
+    {
+      "hash": "a463fd93618c2fa16cf77ee6732f8eed21c9ad0f9cc3b8cd1078d4478cee5aa0",
+      "text": "有的",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "you-de"
+      ]
+    },
+    {
+      "hash": "a464ca1c494b7c06e19cf08f3800d3e242aa77ff0d48a254bb12bcf827bffc93",
+      "text": "请问，火车站在哪里？",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "qing-wen"
+      ]
+    },
+    {
+      "hash": "a4dec1d304a5c12d11ad96cfe1190a68a590430779e6f7a496244595027402c7",
+      "text": "书在桌子上。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "zhuo-zi",
+        "shang"
+      ]
+    },
+    {
+      "hash": "a53e3680246bf669f33163bafee4e4ac43ada3b20a45ba90002867173ff19cfb",
+      "text": "一星期有七天。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "qi"
+      ]
+    },
+    {
+      "hash": "a5bb0cd1b7721d59725baad0df9a79addde20a8b15ec68476ae024943c779184",
+      "text": "这里人很多。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "duo"
+      ]
+    },
+    {
+      "hash": "a5dc0d2b4877cbbd3ff36bf5f7107b6dda27ab923318038b3666cc3646567397",
+      "text": "分钟",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "fen-zhong"
+      ]
+    },
+    {
+      "hash": "a6fa161cbb108dfa7c26804c02af5c24b0179e95732cae7a407c960de9efa2a8",
+      "text": "读书",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "du-shu"
+      ]
+    },
+    {
+      "hash": "a72031b8a0d45ee09d2a2520097752f5949fe3d4a3740a5c7c83ad6befa6da3a",
+      "text": "哪里",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "na-li"
+      ]
+    },
+    {
+      "hash": "a74da04a10a9c7488a7696d7eaaf4290eae867e82a59a17f9d9b926a7a9f7125",
+      "text": "一半",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "yi-ban2"
+      ]
+    },
+    {
+      "hash": "a7be526c15e7816a2a57c9b807133572b40e2291143c1f4d482f13d82a8871b8",
+      "text": "我没有钱了。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "qian"
+      ]
+    },
+    {
+      "hash": "a8017a6ad1079c55cf10a195986abd31e705d918152c682416981e33a0a4e4ba",
+      "text": "开车",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "kai-che"
+      ]
+    },
+    {
+      "hash": "a8f9ae6276f449f4697a8c19a3b31845a69a7999f82dc08517956b9b2dda50b9",
+      "text": "这件衣服很好看。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "hao-kan"
+      ]
+    },
+    {
+      "hash": "a9c9d97cbbabbd2677132dfabf16a709b19984daba2a808d40536f9a6f6e29ed",
+      "text": "哪儿",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "nar"
+      ]
+    },
+    {
+      "hash": "aa490dca6f3515640c8ec90b6cb01739a54920dfb91a89d80bf443a48ec20e98",
+      "text": "你能帮我吗？",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "neng"
+      ]
+    },
+    {
+      "hash": "aa59b4384ff2a58ddff247d4092b10c4b4e478d00ffd61995078616913a3b315",
+      "text": "这些",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "zhe-xie"
+      ]
+    },
+    {
+      "hash": "aa78b3b7f71f47dbbc56e74ba89bcdd7ed1582c8a9fd79e01a7c7bbfb3084bd3",
+      "text": "现在三点。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "dian"
+      ]
+    },
+    {
+      "hash": "ab14ac0f9d51afab2bb8cf3cb56322782ba5d1144b12094dac01582f6bdd9645",
+      "text": "睡觉",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "shui-jiao"
+      ]
+    },
+    {
+      "hash": "ab666e9b15adbc28b692335e81549728450283605adee3f289cb02aa8d142bbf",
+      "text": "你好！",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "hao"
+      ]
+    },
+    {
+      "hash": "ab910bc51220a87bb2796bd18f8bd8ae4c7730749b1211f80711c1bd84ce77e1",
+      "text": "这些书都是我的。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "zhe-xie"
+      ]
+    },
+    {
+      "hash": "ac14cd3ddc164760b707a8bee4c29efc9c579fbf23a6af7c90a43b63a783ffe5",
+      "text": "中午我吃饭。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "zhong-wu"
+      ]
+    },
+    {
+      "hash": "ac77b25110960699422e042cc8df4227b8764693658548c5e71f26bbd83f3c0e",
+      "text": "同学",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "tong-xue"
+      ]
+    },
+    {
+      "hash": "accecacddb2c97f9047a78df1333f58bda6c50320bf52c697e6d0c578ccd9fa4",
+      "text": "今天天气很好。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "jin-tian",
+        "tian-qi",
+        "tian3"
+      ]
+    },
+    {
+      "hash": "ae36d97c458d97edd8d6ca8c33df76cc948b490f8c1783ca10bb4e3d1447d272",
+      "text": "狗",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "gou"
+      ]
+    },
+    {
+      "hash": "aea35171a7e96e80918931ac7bc985f7443fa7a7d220bc1cb880cd67e016b241",
+      "text": "她是小学生，今年九岁。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "xiao-xue-sheng"
+      ]
+    },
+    {
+      "hash": "aff92eae36ab45d3f6357dd730e68b49bd6b26d9c7310a80b31e10fe7eef7d11",
+      "text": "这个",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "zhe-ge"
+      ]
+    },
+    {
+      "hash": "b0afd5b369e9513e2fc328e75a57bc45500fd2d3d23634350e22c2213c09217f",
+      "text": "九月开学。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "jiu"
+      ]
+    },
+    {
+      "hash": "b18af43e591a1c901f603ceba70d4767dd3c617080ede741bf7e140876d1cd0f",
+      "text": "他是我的老师。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "shi"
+      ]
+    },
+    {
+      "hash": "b2dce8ca52861e48e8dee0bbded870849777ca3fb0891e91eb604dce503aa271",
+      "text": "我喜欢吃面条儿。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "mian-tiaor"
+      ]
+    },
+    {
+      "hash": "b32632db45e65f77d424afbaab5eddd416769eb26db0f9cdfd278e7db3cd4779",
+      "text": "八",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "ba"
+      ]
+    },
+    {
+      "hash": "b642f6cef162adee526cc341b63682d3b0c3fe50a185e3a12afb564080e16133",
+      "text": "医生",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "yi-sheng"
+      ]
+    },
+    {
+      "hash": "b876193b95bb96ef8a682a86b427060193e2dd5d1d0bc7b1b782c506a730dd72",
+      "text": "没关系，不用担心。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "mei-guan-xi"
+      ]
+    },
+    {
+      "hash": "b8d0658666b35089992526f2334ba0012d17e422d17c056c08650eec8f6526d1",
+      "text": "苹果很好吃。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "ping-guo"
+      ]
+    },
+    {
+      "hash": "b90d01a9ce0054ac1e4875f8ccb691f1f0700e3cb393fad8183fa32397771bd1",
+      "text": "早",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "zao"
+      ]
+    },
+    {
+      "hash": "ba6f4db4fc030eff987368237e880b0e2f2876685f7d4f3996461a69d11e7a50",
+      "text": "歌",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "ge6"
+      ]
+    },
+    {
+      "hash": "ba9140542914efc67bd83f8886f65ceb0c409d72488ed16dca024441c0e536ff",
+      "text": "五",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "wu"
+      ]
+    },
+    {
+      "hash": "baa6228365f6ce90524f61ba2dc7d301003844fffa3513fdb9811331ff4428fa",
+      "text": "我和妈妈去商店。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "he-and"
+      ]
+    },
+    {
+      "hash": "bac041dbe2fe85c40aec1258e2ded0ebef963f4629788da874d6d613e0134bca",
+      "text": "哪些是你的东西？",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "na-xie"
+      ]
+    },
+    {
+      "hash": "bb07e31c3d633c4b9dd7d63b18f4ed363e09d68a2bae7ce733cc48cd3229f7bc",
+      "text": "些",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "xie-some"
+      ]
+    },
+    {
+      "hash": "bb2e4928deeaf31771f53bc80b10f0c97a3434bbe89dae3ca9f99235727536d8",
+      "text": "那个",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "na-ge2"
+      ]
+    },
+    {
+      "hash": "bbdffeabc7785b8db066b2eaecce6f27d70b968e398fe24192c5c5b31d685397",
+      "text": "哪",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "na"
+      ]
+    },
+    {
+      "hash": "bc23ecd8c46c4289dfab8c13a46193ea64ba1adeda1699b83d78cab8bcba571a",
+      "text": "几",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "ji"
+      ]
+    },
+    {
+      "hash": "bdab5127dcdc7cc95d3394824e9c3129256464d5f05785a670e0357d6e16ea30",
+      "text": "今天星期六。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "liu"
+      ]
+    },
+    {
+      "hash": "be69dba91eabbc3f5786ab7a483141b2e2794848a6c991f396de34749731ba3d",
+      "text": "和",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "he-and"
+      ]
+    },
+    {
+      "hash": "bf3978d821ffd770f9135c305018680e4ac6e55fb5a779a1452fb897f8ff2e17",
+      "text": "桌子",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "zhuo-zi"
+      ]
+    },
+    {
+      "hash": "c03afdb10d18ee6285ffb74f30021b29c06c8770b08c7c7cc3c0aa3aa65ba6d0",
+      "text": "我是越南人。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "wo"
+      ]
+    },
+    {
+      "hash": "c10b637bccfefadb461330235ab77b2cda7ecffe4ec5f93d9aded39a8c9eb7fa",
+      "text": "汉语",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "han-yu"
+      ]
+    },
+    {
+      "hash": "c118639cebba3981f13b3bba956d6107c2548a6accad37c938c241d22f2d7599",
+      "text": "人",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "ren"
+      ]
+    },
+    {
+      "hash": "c11c70f233ac4c053505c98bb65fddcd936703c7852759dc4e991cbff3895009",
+      "text": "学生",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "xue-sheng"
+      ]
+    },
+    {
+      "hash": "c147f2c5e3498a2c95408e1b9884cece96bbfb8d06a8622d4a9c4a84ffaaee3a",
+      "text": "我在学习汉字。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "han-zi"
+      ]
+    },
+    {
+      "hash": "c221c4a81137dd63a1616ae604dcd5b2d733c4d2116c138492f505639845e567",
+      "text": "这个游戏很好玩儿。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "hao-wanr"
+      ]
+    },
+    {
+      "hash": "c2632330c176cbb7d5e51f949f78af426fee1557466093db37f703032c78116f",
+      "text": "我想买一本书。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "mai-buy"
+      ]
+    },
+    {
+      "hash": "c58cb53e91fcab070455479c8c12d3a162ed77ab81064a0682c1fca72f2f552f",
+      "text": "妈妈",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "ma-ma"
+      ]
+    },
+    {
+      "hash": "c5b4243b38fe1af4468cb815c49a5773c02c93d688d57ae12a520ecdaf69894e",
+      "text": "我今年十岁。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "sui"
+      ]
+    },
+    {
+      "hash": "c64c697cca58446d03295dab1c7366a80705e4e0b8d520de4136edcfbf11a5dd",
+      "text": "这个月有三十天。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "yue"
+      ]
+    },
+    {
+      "hash": "c65644a20f533da6ada85f9a8e3e4e4e413d3a11248650811e7fc0efcd93bd1c",
+      "text": "学",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "xue2"
+      ]
+    },
+    {
+      "hash": "c6dc290904cd0e15ca12bfcdc5b56e1ecd7099dbe456a2e1bae175bda30655bf",
+      "text": "没有",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "mei-you"
+      ]
+    },
+    {
+      "hash": "c71dd5d0c4795f1f24a9c4f1363f2a2d23ef5a11b6d55eacc86e09af3bd09359",
+      "text": "他喝了一杯茶。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "he"
+      ]
+    },
+    {
+      "hash": "c74485caf35f29aea19de54893db9256411110e2c176f71b61d7819973b5c167",
+      "text": "小朋友们在公园玩。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "xiao-peng-you"
+      ]
+    },
+    {
+      "hash": "c7942034e2e869a9cfd659b6e9c0f547adca296450eaca8310a557a07a45dd3d",
+      "text": "今年我二十岁。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "jin-nian"
+      ]
+    },
+    {
+      "hash": "c923700895b62e482667d92fe5e0bef4905fa424195ff4b4135096e6fea1ec97",
+      "text": "去",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "qu"
+      ]
+    },
+    {
+      "hash": "c96f42015ed68f7c586746b802a1cd5289e6ad1f5209fc93c5eeb47df340f1b2",
+      "text": "他在大学学习中文。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "da-xue"
+      ]
+    },
+    {
+      "hash": "c995e5512b7ee673449a69f87dc56ed95375ae53769ce0cf2fa431a38e131e67",
+      "text": "我不喝咖啡。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "bu"
+      ]
+    },
+    {
+      "hash": "c9f0cb95c02aab4a71cf161f807801125390266931a8985f5bc74e15ad464698",
+      "text": "医院离学校不远。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "yi-yuan"
+      ]
+    },
+    {
+      "hash": "ca89fbc59ed5e31c2f24dd94c98366b6faa28fc7070fb1142faaf9ce7af3b59e",
+      "text": "我很高兴。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "gao-xing"
+      ]
+    },
+    {
+      "hash": "cb146153bf764dec62a1223d62cb101be3d23699db32648ad757ef213f8d5765",
+      "text": "二",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "er"
+      ]
+    },
+    {
+      "hash": "cb23ab9f113c315602c9ede5323f82fa90531b205f806ba9671efe42427703d0",
+      "text": "出租车",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "chu-zu-che"
+      ]
+    },
+    {
+      "hash": "cb5a0bb23d7dd1ee30567829bc3da2469dd8408e6faf717cd788aa6592a2e2c7",
+      "text": "冷",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "leng"
+      ]
+    },
+    {
+      "hash": "cc2585ad818b2fddeec04580ccd6b40b88034c5ace87f5d11bcacdfc4dc2a1ab",
+      "text": "对不起，我来晚了。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "dui-bu-qi"
+      ]
+    },
+    {
+      "hash": "cc5c95a297771de71435535af6d1ee10c2bc215052763e04d2480357b2349280",
+      "text": "学校在医院前面。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "qian4"
+      ]
+    },
+    {
+      "hash": "cc937aa4276ddf0712d9df2c9520f3d12f1ab8ac13fd5604cf34feffa8b2143b",
+      "text": "小姐",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "xiao-jie"
+      ]
+    },
+    {
+      "hash": "cd363d1734d9e388af665a99064f0d81dfd242154d248b3ac155f305325f32c8",
+      "text": "汉字",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "han-zi"
+      ]
+    },
+    {
+      "hash": "cd850c01d611dcfb3aec76e2fb00c4a1d694957db130f759e1f9a0f216d187f9",
+      "text": "我在学校。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "zai"
+      ]
+    },
+    {
+      "hash": "ce12f9fbf639067848b71e45a8b82e7962e2d5a1b915a5d4bbe77b97ff003692",
+      "text": "上午我去学校。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "shang-wu"
+      ]
+    },
+    {
+      "hash": "ce5956b7a4fdc0cdbb39b6b3d30ce0bf8343f87a0376d6a271def939aa58485d",
+      "text": "岁",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "sui"
+      ]
+    },
+    {
+      "hash": "cef697b83934275a4632da3a7d7b245ee3be7db9c0ad5e5c9097996a9706e4bd",
+      "text": "再见，明天见！",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "zai-jian"
+      ]
+    },
+    {
+      "hash": "cf194cbc765909f91d45f16b10ee83c2314e0699f986aa2c7944122024608939",
+      "text": "我们明天见。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "jian7"
+      ]
+    },
+    {
+      "hash": "cf7bd594bd7ac477d4a9834fcdf064de2952c106145c7b4120b9caa3a75dac3e",
+      "text": "前面",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "qian-mian"
+      ]
+    },
+    {
+      "hash": "cfddfb1209ecd23815e2b72c8b2def30db9d5563a1fbe87c368778c8e37668fa",
+      "text": "叫",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "jiao-call"
+      ]
+    },
+    {
+      "hash": "d0819101b4551bc8e018c572de65b1070fe40a2179099050ed29b2aa56b75ad0",
+      "text": "我学习汉语。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "han-yu",
+        "xue-xi"
+      ]
+    },
+    {
+      "hash": "d0f79b7d3a7650c2a6d50459c15c05822678a995e22addde3251263a77b0d734",
+      "text": "我是学生。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "xue-sheng"
+      ]
+    },
+    {
+      "hash": "d332a3e503dc023a7a327f0c8c6143a4e0864eea2065bfeb54d73064af069941",
+      "text": "看",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "kan"
+      ]
+    },
+    {
+      "hash": "d3fa9e91666f51bfea97cad4d3313d4e9dd6aa33efca843cd5a3738cf889ee3a",
+      "text": "猫在睡觉。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "mao"
+      ]
+    },
+    {
+      "hash": "d42fe4dd2ff5f97574c621d598ca87e666a919946186c6fa756c5580e48a1664",
+      "text": "多",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "duo"
+      ]
+    },
+    {
+      "hash": "d559551df90b00ed06768b2f2e9d6f8c5524c291270d3d327e3c078959e6d126",
+      "text": "早饭",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "zao-fan2"
+      ]
+    },
+    {
+      "hash": "d5ca24a230ea06c5931bd60e3ea317d848901ecbe0c8a012c3f8d5f21e28d756",
+      "text": "电视",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "dian-shi"
+      ]
+    },
+    {
+      "hash": "d61784ace20d663c7d09dbc66e864586effcd5682918b1fa362086345eb35058",
+      "text": "来",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "lai"
+      ]
+    },
+    {
+      "hash": "d640fd08055980039507db1428d6c3b51939935a0a32439cb8259bebea132559",
+      "text": "我每天十点睡觉。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "shui3"
+      ]
+    },
+    {
+      "hash": "d6a4d8e6ea7e669ad34798c170c8a5a5642baf9f5787b98da10fa6d707e3204d",
+      "text": "我买了一些水果。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "xie-some"
+      ]
+    },
+    {
+      "hash": "d71f14ae931826056d57fdbfda27c884d18c19e61cb0ebffd35404e494298b27",
+      "text": "这个苹果很大。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "da"
+      ]
+    },
+    {
+      "hash": "d77f8c10937c832ac88e66566f1021199cacea9a0356a6b3507ee661ba9317e5",
+      "text": "椅子",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "yi-zi"
+      ]
+    },
+    {
+      "hash": "d890aa3b8cf5d467049df613333e2a0d23f6325a679335350476743a37f36083",
+      "text": "星期天",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "xing-qi-tian"
+      ]
+    },
+    {
+      "hash": "d8992863b9d6112eae7f395a46582b8ebe94c53aec3e395ba1a54b68ccdad130",
+      "text": "请开门。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "kai"
+      ]
+    },
+    {
+      "hash": "d8ff6a715c80b61df1c2a2a83024b03178df88abb98b4ab6691a9269bdab8d6d",
+      "text": "听见",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "ting-jian"
+      ]
+    },
+    {
+      "hash": "d9123f7c268a24aa4a2392beb8b166a76bf5dac1efab7c32f976caaf89dd3e4a",
+      "text": "他生病了，不能来。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "bing2"
+      ]
+    },
+    {
+      "hash": "d9331098c41f7350edfe06ac98b8fb94a383990e58c288f7509c56ef88931e95",
+      "text": "他五点下班回家。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "xia-ban"
+      ]
+    },
+    {
+      "hash": "dbe20b5c5a3865cf0d65ab417779b8c238b2acbb0df2a47a9b75616475d426e6",
+      "text": "白天",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "bai-tian"
+      ]
+    },
+    {
+      "hash": "dc011933bc1b1819d89ae8d25baa2d09b29b70b18aa8997d16615a834f92518d",
+      "text": "十个朋友一起吃饭。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "shi10"
+      ]
+    },
+    {
+      "hash": "dc3e47393fa29f0c41ec3d96df90c5f647f9150e130252d02001e3082b8fed00",
+      "text": "这个苹果很好吃。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "zhe-ge"
+      ]
+    },
+    {
+      "hash": "dc9c39e9ee55268667c420e018d4ef3936172829ecb9020231be44988120bb4c",
+      "text": "米饭",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "mi-fan"
+      ]
+    },
+    {
+      "hash": "dd45d664fce48a5c6ae922978f81d9cf4e6e1af669ff560aca231f4ad92f5d09",
+      "text": "我弟弟在中学上学。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "zhong-xue"
+      ]
+    },
+    {
+      "hash": "dda46c408d734f3666fb71a840bfa48bf91d97075305a9c577264660f343201a",
+      "text": "时候",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "shi-hou"
+      ]
+    },
+    {
+      "hash": "de0624aba216bffa5b78e67049d181b5af1dc134927847c4bfd890b0d430a0a5",
+      "text": "好",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "hao"
+      ]
+    },
+    {
+      "hash": "de7cc4cd0f0241521409022ea9ef8e0bbe05a1cc67c92c0efca7c551b694cfa8",
+      "text": "喂",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "wei-hello"
+      ]
+    },
+    {
+      "hash": "dfb5529e8fcc78aa5436596e50c0ebfee2b3da9a7e972ed9070d987841d225d6",
+      "text": "今天我回来很晚。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "wan4"
+      ]
+    },
+    {
+      "hash": "e103fca1f637e7a8717d61ac5d91814621558c8547ef2f3ee705a8f7697f222e",
+      "text": "商店在学校旁边。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "shang-dian"
+      ]
+    },
+    {
+      "hash": "e17521a43c1cbd30a270ea2b13c8e71b075daeda13132cfb237fb3c673a6c0f6",
+      "text": "你是学生吗？",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "ma-q"
+      ]
+    },
+    {
+      "hash": "e29e87443856dfe07457b9287bb2bd81e50c351c6788de5a1fe508dc14baed04",
+      "text": "这个字怎么读？",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "zi"
+      ]
+    },
+    {
+      "hash": "e2c412e2971a460f221dd4de768ecb8201a9fa4ca08edd20a3e9fbdb3e401749",
+      "text": "怎么",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "zen-me"
+      ]
+    },
+    {
+      "hash": "e3823c54044c58da519ffd034e2915f2be2ba78505c191a0758b4c2655f058a2",
+      "text": "我",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "wo"
+      ]
+    },
+    {
+      "hash": "e45149dd56e2df8fa5740d2a4db5e6aedadc1860267f16eb30d0cec04830655d",
+      "text": "他是谁？",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "shei"
+      ]
+    },
+    {
+      "hash": "e4530c5fcdb4e89ee1b4ce0fc08e61570f115309ea25ba1620aab82961905839",
+      "text": "我今天有很多事。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "shi4"
+      ]
+    },
+    {
+      "hash": "e5bbdf2492e823af5e5905aceef7efba537a90c3d323f6a1dc7882d3e1423cbc",
+      "text": "四",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "si"
+      ]
+    },
+    {
+      "hash": "e655c56319a4e68d6dca06bf4985c682c546656de31f8ce82deffa4a8140cfd4",
+      "text": "明年",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "ming-nian"
+      ]
+    },
+    {
+      "hash": "e70a5a25263f3ca3b7bc3649c834ee30b286e78e0f69da524e30f2e211628c8d",
+      "text": "你们",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "ni-men"
+      ]
+    },
+    {
+      "hash": "e726b0d0a4c80446a4abaee5683fb21c4b0c47a90345fcb738a0c34b3ea8a261",
+      "text": "后面",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "hou-mian"
+      ]
+    },
+    {
+      "hash": "e7395675c402e695f13fb4565a5bc5346be316f6782e0a884bafb6378438f27f",
+      "text": "本",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "ben"
+      ]
+    },
+    {
+      "hash": "e73b53c68519617ad96c8c64561de766f1697a03d664e64711f1888c6ccd233f",
+      "text": "我回家吃饭。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "hui"
+      ]
+    },
+    {
+      "hash": "e891e872be2f9c13e83e21f55185c9e2dda05fb93cfa3ca39efe3b01bbf18989",
+      "text": "多少",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "duo-shao"
+      ]
+    },
+    {
+      "hash": "e892fbf858ae34badc5e804f9ec02c1a977f210e5badb929be155750f899c2fb",
+      "text": "国",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "guo3"
+      ]
+    },
+    {
+      "hash": "e9574ff2c27c7770ce87edf2211a9811b5c588270db086f0089df75e1664f116",
+      "text": "上",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "shang"
+      ]
+    },
+    {
+      "hash": "ea8ac721adab1c705892ec14c9edbbdd03f04b5ce3bfdfcd37bbd0527cb39481",
+      "text": "中国",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "zhong-guo"
+      ]
+    },
+    {
+      "hash": "eadca18d608310c3b6cd971d53cb82da643d48f73bb638cf1a6f827971fd04d1",
+      "text": "他们",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "ta-men"
+      ]
+    },
+    {
+      "hash": "ef06938f822010e77f9bac0e55747ee594e5a4506bc2d7f9112e142b8e592b4f",
+      "text": "衣服",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "yi-fu"
+      ]
+    },
+    {
+      "hash": "efbdbfc1fafa66ca60972903ed477dfe37dc8d6f31a0223bff24a198b6b012aa",
+      "text": "大",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "da"
+      ]
+    },
+    {
+      "hash": "f05cb6704c4b60400bbbac8f539ad51bc199605899b627344b4d7899c64c85d9",
+      "text": "他",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "ta"
+      ]
+    },
+    {
+      "hash": "f107cb1d04fe6d82b73ed29d64a9e7bac084c2a971848cd05e3a12bd9bddaf1b",
+      "text": "猫",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "mao"
+      ]
+    },
+    {
+      "hash": "f165850ebbdbf0bc82bfd6b6c8049aec706ce8e8ef2569dcdaf97ca891648ba5",
+      "text": "你来这儿，我有话跟你说。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "zher"
+      ]
+    },
+    {
+      "hash": "f1e00e766adc90f287de9b580a190163945e5050a3e96c5e525305ee9dbf8f66",
+      "text": "这里很安静。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "zhe-li"
+      ]
+    },
+    {
+      "hash": "f1e6537380724957023166c5c105cbee526c2e6c379da2b099a20e15f5daf0b4",
+      "text": "老师教我们汉语。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "lao-shi"
+      ]
+    },
+    {
+      "hash": "f2ecee845aa9eabf8ff5e14453e114fb2f4a8966b3773d9776401d9cfe188d70",
+      "text": "我写汉字。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "xie"
+      ]
+    },
+    {
+      "hash": "f310860d6b814a8ff8af906eb8e37934ce6b85eb67dd93792398ebb56a3b27a1",
+      "text": "儿子",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "er-zi"
+      ]
+    },
+    {
+      "hash": "f3952480477f8931c48130469058f7c77d77d501c82cef9059bfb2fe58b875f6",
+      "text": "会",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "hui-can"
+      ]
+    },
+    {
+      "hash": "f46962cf3da738b94e7db6886feef01cab23eac02d07c867444066edd122d877",
+      "text": "我爱吃青菜。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "cai"
+      ]
+    },
+    {
+      "hash": "f52e09af412e6d029b1c2c26961b9eed97019c412d92a7dd9def8db6214bba81",
+      "text": "小",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "xiao"
+      ]
+    },
+    {
+      "hash": "f5627af1da30ffe5e2a2ee6c2eff22e2f027bb9621a8264b6bb41c0cd8c8c96a",
+      "text": "她喜欢唱歌。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "chang4"
+      ]
+    },
+    {
+      "hash": "f566b0fd06371a2324497c5f0b9214c514bf9157d9d3e1a910fb27beb5771f35",
+      "text": "个",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "ge"
+      ]
+    },
+    {
+      "hash": "f578303990d903f2d633dd8de7f5327a8c928d0ed3437ab04b500eb4ae7bd85b",
+      "text": "我每天七点吃早饭。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "zao-fan2"
+      ]
+    },
+    {
+      "hash": "f5ad158ed3b555acf82caae331d885b9d15b6356f84f4cbd6c93a1ce77287c75",
+      "text": "那些",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "na-xie2"
+      ]
+    },
+    {
+      "hash": "f63847ebe2bf4a04a9ac13fc01c245991d227035c4926ca0fb690bccc9a14d79",
+      "text": "我喜欢踢足球。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "xi-huan"
+      ]
+    },
+    {
+      "hash": "f650be78d2ff341d4d3a0be45971e7a3835c3fd7afd4427c4befa69037cc5639",
+      "text": "家",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "jia"
+      ]
+    },
+    {
+      "hash": "f67cecccb3d59258353be3dff1447202369e33bcc8292d84aca7f968c4616943",
+      "text": "他在我前面。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "qian-mian"
+      ]
+    },
+    {
+      "hash": "f737b086a990c4de845d4ec06134ff81b82ab6c243440d0b139bb7fdf43d1e6a",
+      "text": "我们八点上课。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "shang-ke"
+      ]
+    },
+    {
+      "hash": "f76f9cd403dc3f36becc3bbfb0a9209e46659e8951aaa8a5d15e9f619971620c",
+      "text": "认识",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "ren-shi"
+      ]
+    },
+    {
+      "hash": "f914237d7e3d9eb8db2941bcde12781d758e6f3b2e598c67c930754558fc5ba1",
+      "text": "这件衣服很漂亮。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "yi-fu"
+      ]
+    },
+    {
+      "hash": "f957b657bcf413e2ccb0c3402ef0e7253cbcbbd34ab26d5147fef61ed038462b",
+      "text": "一",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "yi"
+      ]
+    },
+    {
+      "hash": "fa55bc0e666145f3d6c6286d0edb182612b06deadebcb993d536b211828052a6",
+      "text": "好听",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "hao-ting"
+      ]
+    },
+    {
+      "hash": "fa819f8f58ec4d633387275d75780dd973563a87a9954ca0a618b641ce73f815",
+      "text": "高兴",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "gao-xing"
+      ]
+    },
+    {
+      "hash": "fafa0e2d434064683c0524d2237c91e2463dcaf715d0ff47cb80b94cd1d45eca",
+      "text": "午饭后我要休息。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "wu-fan"
+      ]
+    },
+    {
+      "hash": "fb74db43e0f3a82de7eb665f6035eeb67d78052722310427de5053ed75e16582",
+      "text": "一些",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "yi-xie"
+      ]
+    },
+    {
+      "hash": "fb78c33cba672d7d612bbc442cbc9aabcf6d2a58859273341e47285aa02af4c5",
+      "text": "我去北京旅游。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "bei-jing"
+      ]
+    },
+    {
+      "hash": "fbf676b535d38fa884612fca56fb5b59e3acbf167deb58186a369cfd72665aae",
+      "text": "请说汉语。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "shuo"
+      ]
+    },
+    {
+      "hash": "fc51258e623d817f8f676d4bfacb4d4d644b2aef5df4b6ec8b48fc675e2434c0",
+      "text": "下课",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "xia-ke"
+      ]
+    },
+    {
+      "hash": "fc691131624c64eec2abdd4fac29186294d90dd75b3603d83840961fa161befb",
+      "text": "晚饭",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "wan-fan"
+      ]
+    },
+    {
+      "hash": "fe88540aa0b0303a1ce02b8de1343f7a76bffafb257f8e16787b969b517aa55d",
+      "text": "那",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "na-that"
+      ]
+    },
+    {
+      "hash": "ff499b4348505602e3574733d8e5de9da9b0786ca616d70accdfed40a321a80b",
+      "text": "饭",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "fan2"
+      ]
+    },
+    {
+      "hash": "ffb0f890c621848b8351125b830f3b506f1a1ff0ceee203c3cb029b734abb15d",
+      "text": "六",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "word",
+      "wordIds": [
+        "liu"
+      ]
+    },
+    {
+      "hash": "fffe5b0597e1b55e04d368b1ea63e82eff42f99055c90c4caec84e70b1013dc3",
+      "text": "明天见！",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "example",
+      "wordIds": [
+        "ming-tian"
+      ]
+    }
+  ]
+}
