@@ -1,6 +1,6 @@
 // Bản đồ đối chiếu HSK 3.0 cho Chineasy Lab — dữ liệu tự soạn, chỉ gồm số lượng
 // và kết quả đối chiếu, KHÔNG chứa danh sách từ vựng hay hình ảnh sao chép.
-// ĐÃ XÁC MINH TỪNG TỪ ngày 08/12/2026: 4.990 từ của app được đối chiếu theo
+// ĐÃ XÁC MINH TỪNG TỪ ngày 08/12/2026: 5.327 từ của app được đối chiếu theo
 // chữ Hán với danh sách chính thức, mỗi từ gán vào cấp mới thấp nhất chứa nó.
 // Các con số dưới đây là SỐ THẬT đã khớp, không còn là ước tính.
 //
@@ -47,18 +47,18 @@ export const HSK30_STANDARD_2021 = [
 // matchedIntroduced: số từ app lần đầu xuất hiện ở cấp này.
 // matchedCum: số từ app khớp lũy kế tới cấp này. gap: còn thiếu chính xác.
 export const HSK30_VERIFIED_MATCH = [
-  { level: 1, band: 'elementary', requiredCum: 500, matchedIntroduced: 309, matchedCum: 309, gap: 191, coveragePct: 61.8 },
-  { level: 2, band: 'elementary', requiredCum: 1272, matchedIntroduced: 419, matchedCum: 728, gap: 544, coveragePct: 57.2 },
-  { level: 3, band: 'elementary', requiredCum: 2245, matchedIntroduced: 629, matchedCum: 1357, gap: 888, coveragePct: 60.4 },
-  { level: 4, band: 'intermediate', requiredCum: 3245, matchedIntroduced: 612, matchedCum: 1969, gap: 1276, coveragePct: 60.7 },
-  { level: 5, band: 'intermediate', requiredCum: 4316, matchedIntroduced: 630, matchedCum: 2599, gap: 1717, coveragePct: 60.2 },
-  { level: 6, band: 'intermediate', requiredCum: 5456, matchedIntroduced: 330, matchedCum: 2929, gap: 2527, coveragePct: 53.7 },
-  { level: 7, band: 'advanced', requiredCum: 11092, matchedIntroduced: 1550, matchedCum: 4479, gap: 6613, coveragePct: 40.4, sharedBand: '7-9' },
-  { level: 8, band: 'advanced', requiredCum: 11092, matchedIntroduced: 0, matchedCum: 4479, gap: 6613, coveragePct: 40.4, sharedBand: '7-9' },
-  { level: 9, band: 'advanced', requiredCum: 11092, matchedIntroduced: 0, matchedCum: 4479, gap: 6613, coveragePct: 40.4, sharedBand: '7-9' },
+  { level: 1, band: 'elementary', requiredCum: 500, matchedIntroduced: 442, matchedCum: 442, gap: 58, coveragePct: 88.4 },
+  { level: 2, band: 'elementary', requiredCum: 1272, matchedIntroduced: 544, matchedCum: 986, gap: 286, coveragePct: 77.5 },
+  { level: 3, band: 'elementary', requiredCum: 2245, matchedIntroduced: 662, matchedCum: 1648, gap: 597, coveragePct: 73.4 },
+  { level: 4, band: 'intermediate', requiredCum: 3245, matchedIntroduced: 634, matchedCum: 2282, gap: 963, coveragePct: 70.3 },
+  { level: 5, band: 'intermediate', requiredCum: 4316, matchedIntroduced: 634, matchedCum: 2916, gap: 1400, coveragePct: 67.6 },
+  { level: 6, band: 'intermediate', requiredCum: 5456, matchedIntroduced: 338, matchedCum: 3254, gap: 2202, coveragePct: 59.6 },
+  { level: 7, band: 'advanced', requiredCum: 11092, matchedIntroduced: 1554, matchedCum: 4808, gap: 6284, coveragePct: 43.3, sharedBand: '7-9' },
+  { level: 8, band: 'advanced', requiredCum: 11092, matchedIntroduced: 0, matchedCum: 4808, gap: 6284, coveragePct: 43.3, sharedBand: '7-9' },
+  { level: 9, band: 'advanced', requiredCum: 11092, matchedIntroduced: 0, matchedCum: 4808, gap: 6284, coveragePct: 43.3, sharedBand: '7-9' },
 ];
-export const HSK30_MATCHED_TOTAL = 4479;
-export const HSK30_UNMATCHED_TOTAL = 511; // từ app không nằm trong danh sách 2021 (vd. 你好, 兔子, 粉色)
+export const HSK30_MATCHED_TOTAL = 4808;
+export const HSK30_UNMATCHED_TOTAL = 519; // từ app không nằm trong danh sách 2021 (vd. 你好, 兔子, 粉色)
 
 // Đề cương thi mới 11/2025: mục tiêu từ lũy kế các cấp (đã kiểm chứng số lượng
 // từng cấp theo bảng công bố: 300/500/1.000/2.000/3.600/5.400/11.000).
@@ -67,28 +67,29 @@ export const HSK30_SYLLABUS_2025_VERIFIED = true;
 // Kết quả đối chiếu THẬT với đề cương thi 11/2025 (08/12/2026) — đây là danh
 // sách dùng cho kỳ thi thực tế từ 13/12/2026.
 export const HSK30_SYLLABUS_2025_MATCH = [
-  { level: 1, requiredCum: 300, matchedIntroduced: 217, matchedCum: 217, gap: 83, coveragePct: 72.3 },
-  { level: 2, requiredCum: 500, matchedIntroduced: 120, matchedCum: 337, gap: 163, coveragePct: 67.4 },
-  { level: 3, requiredCum: 1000, matchedIntroduced: 304, matchedCum: 641, gap: 359, coveragePct: 64.1 },
-  { level: 4, requiredCum: 2000, matchedIntroduced: 607, matchedCum: 1248, gap: 752, coveragePct: 62.4 },
-  { level: 5, requiredCum: 3600, matchedIntroduced: 937, matchedCum: 2185, gap: 1415, coveragePct: 60.7 },
-  { level: 6, requiredCum: 5400, matchedIntroduced: 934, matchedCum: 3119, gap: 2281, coveragePct: 57.8 },
-  { level: 7, requiredCum: 11000, matchedIntroduced: 1645, matchedCum: 4764, gap: 6236, coveragePct: 43.3, sharedBand: '7-9' },
-  { level: 8, requiredCum: 11000, matchedIntroduced: 0, matchedCum: 4764, gap: 6236, coveragePct: 43.3, sharedBand: '7-9' },
-  { level: 9, requiredCum: 11000, matchedIntroduced: 0, matchedCum: 4764, gap: 6236, coveragePct: 43.3, sharedBand: '7-9' },
+  { level: 1, requiredCum: 300, matchedIntroduced: 295, matchedCum: 295, gap: 5, coveragePct: 98.3 },
+  { level: 2, requiredCum: 500, matchedIntroduced: 191, matchedCum: 486, gap: 14, coveragePct: 97.2 },
+  { level: 3, requiredCum: 1000, matchedIntroduced: 489, matchedCum: 975, gap: 25, coveragePct: 97.5 },
+  { level: 4, requiredCum: 2000, matchedIntroduced: 607, matchedCum: 1582, gap: 418, coveragePct: 79.1 },
+  { level: 5, requiredCum: 3600, matchedIntroduced: 937, matchedCum: 2519, gap: 1081, coveragePct: 70 },
+  { level: 6, requiredCum: 5400, matchedIntroduced: 934, matchedCum: 3453, gap: 1947, coveragePct: 63.9 },
+  { level: 7, requiredCum: 11000, matchedIntroduced: 1645, matchedCum: 5098, gap: 5902, coveragePct: 46.3, sharedBand: '7-9' },
+  { level: 8, requiredCum: 11000, matchedIntroduced: 0, matchedCum: 5098, gap: 5902, coveragePct: 46.3, sharedBand: '7-9' },
+  { level: 9, requiredCum: 11000, matchedIntroduced: 0, matchedCum: 5098, gap: 5902, coveragePct: 46.3, sharedBand: '7-9' },
 ];
-export const HSK30_MATCHED_TOTAL_2025 = 4764;
-export const HSK30_UNMATCHED_TOTAL_2025 = 226;
+export const HSK30_MATCHED_TOTAL_2025 = 5098;
+export const HSK30_UNMATCHED_TOTAL_2025 = 229;
 export const HSK30_EXAM_ROLLOUT_DATE = '2026-12-13';
 export const HSK30_VERIFIED_DATE = '2026-12-08';
 
-// Số từ của app theo hệ 6 cấp cũ — ĐO THẬT từ mã nguồn hiện tại (v1.34.1):
-// VOCAB 4.990 từ; 693 từ có gắn cấp tường minh (HSK 1: 150, HSK 2: 150,
-// HSK 3: 300, HSK 4: 74, HSK 5: 19); các nhóm chủ đề HSK 4/5/6 đóng góp
-// 576/1.228/2.493 từ. Cộng dồn: HSK 4 = 576 + 74 = 650, HSK 5 = 1.228 + 19
-// = 1.247, HSK 6 = 2.493. Mục tiêu HSK 2.0: 150/150/300/600/1.300/2.500.
-export const APP_OLD_COUNTS = { 1: 150, 2: 150, 3: 300, 4: 650, 5: 1247, 6: 2493 };
-export const APP_TOTAL_WORDS = 4990;
+// Số từ của app theo hệ 6 cấp cũ — PHÂN BỔ THẬT theo HSK_LEVELS sau khi bổ sung
+// 337 từ HSK 3.0 cấp 1–3 (08/12/2026): HSK 1: 228, HSK 2: 223, HSK 3: 485,
+// HSK 4: 583, HSK 5: 1.308, HSK 6: 2.500. (Trước khi bổ sung: 150/150/299/
+// 583/1.308/2.500 = 4.990; con số 150/150/300/650/1.247/2.493 ghi trước đây
+// là xấp xỉ theo nhóm chủ đề, đã sửa cho đúng.) Mục tiêu HSK 2.0:
+// 150/150/300/600/1.300/2.500.
+export const APP_OLD_COUNTS = { 1: 228, 2: 223, 3: 485, 4: 583, 5: 1308, 6: 2500 };
+export const APP_TOTAL_WORDS = 5327;
 export const APP_OLD_TARGETS = { 1: 150, 2: 150, 3: 300, 4: 600, 5: 1300, 6: 2500 };
 
 // Độ phủ THẬT từng cấp mới theo chuẩn GF0025-2021 (đã xác minh từng từ).
@@ -121,13 +122,13 @@ export function hsk30Summary() {
     matchedWords: HSK30_MATCHED_TOTAL,
     unmatchedWords: HSK30_UNMATCHED_TOTAL,
     requiredTotal: 11092,
-    gapTotal: 6613,
-    gapPct: 60,
+    gapTotal: 6284,
+    gapPct: 57,
     examRolloutDate: HSK30_EXAM_ROLLOUT_DATE,
     verifiedDate: HSK30_VERIFIED_DATE,
     wordLevelVerified: true,
     matchedTotal2025: HSK30_MATCHED_TOTAL_2025,
     unmatchedTotal2025: HSK30_UNMATCHED_TOTAL_2025,
-    gapTotal2025: 6236,
+    gapTotal2025: 5902,
   };
 }

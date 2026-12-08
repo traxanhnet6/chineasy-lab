@@ -1,4 +1,4 @@
-// Kiểm thử offline: dữ liệu 4990 từ + logic học. Chạy: node test/run-tests.mjs
+// Kiểm thử offline: dữ liệu 5327 từ + logic học. Chạy: node test/run-tests.mjs
 import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
@@ -60,11 +60,11 @@ const flow = await loadAsEsm('src/data/flow.js', 'flow.mjs', [
 ]);
 const { VOCAB, TOPICS, wordsByTopic, searchWords, filterByLearned } = vocab;
 
-check('đủ 4990 từ (đủ HSK 1–6 theo HSK 2.0)', VOCAB.length === 4990);
+check('đủ 5327 từ (đủ HSK 1–6 theo HSK 2.0)', VOCAB.length === 5327);
 check('đủ 428 nhóm chủ đề', TOPICS.length === 428);
 check('mỗi nhóm ít nhất 10 từ', TOPICS.every((t) => wordsByTopic(t.id).length >= 10));
-check('id không trùng', new Set(VOCAB.map((w) => w.id)).size === 4990);
-check('chữ Hán + Pinyin không trùng', new Set(VOCAB.map((w) => w.hanzi + '|' + w.pinyin)).size === 4990);
+check('id không trùng', new Set(VOCAB.map((w) => w.id)).size === 5327);
+check('chữ Hán + Pinyin không trùng', new Set(VOCAB.map((w) => w.hanzi + '|' + w.pinyin)).size === 5327);
 check(
   'mọi từ đủ chữ Hán + Pinyin + nghĩa + icon',
   VOCAB.every((w) => w.hanzi && w.pinyin && w.meaning && w.icon && w.topic)
@@ -76,8 +76,8 @@ check(
 check('tìm theo nghĩa "mèo" ra 猫', searchWords('mèo').some((w) => w.hanzi === '猫'));
 check('tìm theo Pinyin "xie" ra 谢谢', searchWords('xie').some((w) => w.hanzi === '谢谢'));
 check('tìm theo chữ Hán "水" ra nước', searchWords('水').some((w) => w.meaning === 'Nước'));
-check('tìm rỗng trả đủ 4990', searchWords('').length === 4990);
-check('wordsByTopic all = 4990', wordsByTopic('all').length === 4990);
+check('tìm rỗng trả đủ 5327', searchWords('').length === 5327);
+check('wordsByTopic all = 5327', wordsByTopic('all').length === 5327);
 check('tìm theo nghĩa "Việt Nam" ra 越南', searchWords('Việt Nam').some((w) => w.hanzi === '越南'));
 check('tìm theo Pinyin "lao shi" ra 老师', searchWords('lao shi').some((w) => w.hanzi === '老师'));
 
@@ -104,21 +104,21 @@ check('chấm điểm: đúng hết = 10/10', allRight.correct === 10 && allRigh
 const allWrong = quiz.scoreQuiz(q10, q10.map(() => 'khong-ton-tai'));
 check('chấm điểm: sai hết = 0/10', allWrong.correct === 0);
 const qSmall = quiz.makeQuiz(wordsByTopic('so-dem'), 50, rand);
-check('quiz nhóm nhỏ tự kẹp số câu = 10', qSmall.length === 10);
+check('quiz nhóm nhỏ tự kẹp số câu = 12', qSmall.length === 12);
 
 // Lọc theo trạng thái đã học (mới v1.11)
 const fakeLearned = { mao: true, gou: true, shui: true };
 check('lọc "đã học" ra đúng 3 từ', filterByLearned(VOCAB, fakeLearned, 'learned').length === 3);
-check('lọc "chưa học" ra 4987 từ', filterByLearned(VOCAB, fakeLearned, 'unlearned').length === 4987);
-check('lọc "tất cả" ra 4990 từ', filterByLearned(VOCAB, fakeLearned, 'all').length === 4990);
+check('lọc "chưa học" ra 5324 từ', filterByLearned(VOCAB, fakeLearned, 'unlearned').length === 5324);
+check('lọc "tất cả" ra 5327 từ', filterByLearned(VOCAB, fakeLearned, 'all').length === 5327);
 check('lọc với learned rỗng không vỡ', filterByLearned(VOCAB, {}, 'learned').length === 0
-  && filterByLearned(VOCAB, null, 'unlearned').length === 4990);
-check('lọc không sửa mảng gốc', VOCAB.length === 4990);
+  && filterByLearned(VOCAB, null, 'unlearned').length === 5327);
+check('lọc không sửa mảng gốc', VOCAB.length === 5327);
 
 // Trộn thẻ + danh sách từ sai (mới v1.11)
 const shuffled = quiz.shuffleWords(VOCAB, rand);
-check('trộn thẻ giữ đủ 4990 từ, không trùng',
-  shuffled.length === 4990 && new Set(shuffled.map((w) => w.id)).size === 4990);
+check('trộn thẻ giữ đủ 5327 từ, không trùng',
+  shuffled.length === 5327 && new Set(shuffled.map((w) => w.id)).size === 5327);
 check('trộn thẻ không sửa mảng gốc', VOCAB[0].id === 'ni-hao');
 const halfWrong = q10.map((q, i) => (i % 2 === 0 ? q.answerId : 'sai'));
 check('wrongWordIds ra đúng 5 từ sai', quiz.wrongWordIds(q10, halfWrong).length === 5);
@@ -336,16 +336,16 @@ check('countMatchedPairs đếm đúng số cặp đã khớp',
 // --- Lộ trình theo cấp độ (mới v1.12) ---
 check('lộ trình có 215 cấp', path.LEVELS.length === 215);
 const pathWordIds = path.LEVELS.flatMap((lv) => path.levelWords(lv, VOCAB).map((w) => w.id));
-check('215 cấp phủ đủ 4990 từ, mỗi từ đúng 1 lần',
-  pathWordIds.length === 4990 && new Set(pathWordIds).size === 4990);
+check('215 cấp phủ đủ 5327 từ, mỗi từ đúng 1 lần',
+  pathWordIds.length === 5327 && new Set(pathWordIds).size === 5327);
 check('cấp 1 luôn mở, cấp 2 khóa khi chưa học gì',
   path.isLevelUnlocked(0, VOCAB, {}) === true && path.isLevelUnlocked(1, VOCAB, {}) === false);
 const lv1Words = path.levelWords(path.LEVELS[0], VOCAB);
-const learned16 = {};
-lv1Words.slice(0, 16).forEach((w) => { learned16[w.id] = true; });
-check('học đủ 80% cấp 1 (16/20) thì cấp 2 mở khóa',
-  path.isLevelUnlocked(1, VOCAB, learned16) === true
-    && path.levelProgress(path.LEVELS[0], VOCAB, learned16).ratio === 0.8);
+const learned20 = {};
+lv1Words.slice(0, 20).forEach((w) => { learned20[w.id] = true; });
+check('học ≥80% cấp 1 (20/24) thì cấp 2 mở khóa',
+  path.isLevelUnlocked(1, VOCAB, learned20) === true
+    && path.levelProgress(path.LEVELS[0], VOCAB, learned20).ratio >= 0.8);
 check('cấp hiện tại khi chưa học gì là cấp 1', path.currentLevelIndex(VOCAB, {}) === 0);
 check('tên 10 cấp đủ cả 5 tiếng',
   path.LEVELS.every((lv) => LANGUAGES.every((l) => path.levelName(lv.id, l.code).length > 0)));
@@ -371,9 +371,9 @@ const srsMap = {
 };
 const dueIds = srs.dueWordIds(VOCAB, srsMap, TODAY);
 check('đến hạn gồm từ mới + từ quá hạn, loại từ hẹn tương lai',
-  dueIds.includes('mao') && !dueIds.includes('gou') && dueIds.length === 4989);
+  dueIds.includes('mao') && !dueIds.includes('gou') && dueIds.length === 5326);
 const stats = srs.srsStats(VOCAB, srsMap, TODAY);
-check('thống kê SRS đúng', stats.due === 4989 && stats.inReview === 2 && stats.mastered === 0 && stats.total === 4990);
+check('thống kê SRS đúng', stats.due === 5326 && stats.inReview === 2 && stats.mastered === 0 && stats.total === 5327);
 
 // --- Luyện viết nét chữ (mới v1.13) ---
 check('có ít nhất 15 chữ luyện nét', strokes.STROKE_CHARS.length >= 15);
@@ -1110,10 +1110,10 @@ check('báo cáo tuần: chưa học gì thì báo chưa có dữ liệu',
   reportMod.weeklyReport(activityMod.emptyActivity(), {}, VOCAB, '2026-11-30').hasData === false);
 
 // 8) Chế độ trẻ em
-check('trẻ em: chỉ lấy 5 nhóm gần gũi (50 từ), đố chọn hình 3 lựa chọn có đáp án',
+check('trẻ em: chỉ lấy 5 nhóm gần gũi (74 từ), đố chọn hình 3 lựa chọn có đáp án',
   (() => {
     const quiz = kidsMod.makeKidsQuiz(VOCAB, 6, rand);
-    return kidsMod.kidsWords(VOCAB).length === 50 && quiz.length === 6
+    return kidsMod.kidsWords(VOCAB).length === 74 && quiz.length === 6
       && quiz.every((q) => q.options.length === 3 && q.options.some((o) => o.id === q.answerId))
       && kidsMod.scoreKidsQuiz(quiz, quiz.map((q) => q.answerId)).pct === 100;
   })());
@@ -1348,12 +1348,13 @@ check('HSK: bài kiểm tra đúng cấp, đạt >=80%, lộ trình mở cấp t
   })());
 
 // 8) Từ vựng theo ngành nghề
-check('từ vựng ngành nghề: 4 nhóm mới mỗi nhóm 10 từ, đủ nghĩa 5 tiếng + ví dụ chứa chữ Hán của từ',
+check('từ vựng ngành nghề: 4 nhóm mới (52 từ), đủ nghĩa 5 tiếng + ví dụ chứa chữ Hán của từ',
   (() => {
     const newTopics = ['tham-quan', 'kinh-doanh', 'y-te', 'cong-nghe'];
     const newWords = VOCAB.filter((w) => newTopics.includes(w.topic));
-    return newWords.length === 40
-      && newTopics.every((t) => VOCAB.filter((w) => w.topic === t).length === 10)
+    const perTopic = { 'tham-quan': 10, 'kinh-doanh': 10, 'y-te': 17, 'cong-nghe': 15 };
+    return newWords.length === 52
+      && newTopics.every((t) => VOCAB.filter((w) => w.topic === t).length === perTopic[t])
       && newWords.every((w) => w.example && w.example.zh.includes(w.hanzi)
         && ['en', 'zh', 'ko', 'ja'].every((l) => {
           const m = i18n.meaningOf(w, l);
@@ -1445,14 +1446,14 @@ check('chuỗi giao diện v1.18 đủ 5 tiếng + Hướng dẫn 15 đủ 5 ti�
     .every((v) => !premium.PREMIUM_FEATURES.includes(v)));
 
 // ---------- v1.19: chia từ vựng theo cấp HSK 1–5 ----------
-check('HSK v1.25: đủ 4990 từ được gắn cấp rõ ràng, phân bổ 150/150/299/583/1308/2500 (đủ HSK 1–6 theo danh sách HSK 2.0; HSK 3/4 thấp hơn chuẩn danh sách vì 1 từ thuộc HSK 5 và 67 từ thuộc HSK 5–6 đã gán lại đúng cấp), không khóa thừa',
+check('HSK v1.25: đủ 5327 từ được gắn cấp rõ ràng, phân bổ 228/223/485/583/1308/2500 (đủ HSK 1–6 theo danh sách HSK 2.0; HSK 3/4 thấp hơn chuẩn danh sách vì 1 từ thuộc HSK 5 và 67 từ thuộc HSK 5–6 đã gán lại đúng cấp; đã bổ sung 337 từ HSK 3.0 cấp 1–3), không khóa thừa',
   (() => {
     const ids = new Set(VOCAB.map((w) => w.id));
     const counts = hsk.HSK_LEVEL_LIST.map((l) => hsk.wordsByHsk(VOCAB, l).length);
     return VOCAB.every((w) => w.id in hsk.HSK_LEVELS)
       && Object.keys(hsk.HSK_LEVELS).every((id) => ids.has(id))
-      && counts.join(',') === '150,150,299,583,1308,2500'
-      && counts.reduce((a, b) => a + b, 0) === 4990;
+      && counts.join(',') === '228,223,485,583,1308,2500'
+      && counts.reduce((a, b) => a + b, 0) === 5327;
   })());
 check('HSK v1.24: lọc theo cấp cho màn Từ vựng + tiến độ riêng từng cấp',
   (() => {
@@ -1460,7 +1461,7 @@ check('HSK v1.24: lọc theo cấp cho màn Từ vựng + tiến độ riêng t�
     const l4 = hsk.filterByHsk(VOCAB, 4);
     const l5 = hsk.filterByHsk(VOCAB, 5);
     const prog = hsk.hskProgress(VOCAB, { 'he-tong': true, 'pu-bu': true, 'ni-hao': true });
-    return all.length === 4990 && l4.length === 583 && l5.length === 1308
+    return all.length === 5327 && l4.length === 583 && l5.length === 1308
       && l4.every((w) => hsk.hskOf(w) === 4) && l5.every((w) => hsk.hskOf(w) === 5)
       && prog.length === 6 && prog[0].learned === 0 && prog[3].learned === 1 && prog[4].learned === 1 && prog[5].learned === 1
       && prog[3].pct === Math.round((1 / 583) * 100);
@@ -2005,7 +2006,7 @@ check('daily v1.33: từ mới mỗi ngày — ổn định trong ngày, chưa h
 })());
 check('daily v1.33: học đủ 80% HSK1 thì từ mới chuyển sang HSK2, bỏ qua từ đã học', (() => {
   const learned = {};
-  VOCAB.filter((w) => hsk.hskOf(w) === 1).slice(0, 130).forEach((w) => { learned[w.id] = true; });
+  VOCAB.filter((w) => hsk.hskOf(w) === 1).slice(0, 183).forEach((w) => { learned[w.id] = true; });
   const w = dailyMod.pickDailyWord(VOCAB, learned, '2026-12-03');
   return dailyMod.targetHskLevel(VOCAB, learned) === 2 && !!w && hsk.hskOf(w) === 2 && !learned[w.id];
 })());
@@ -2055,9 +2056,9 @@ check('HSK 3.0: chuẩn 2021 cộng đủ 11.092 từ (500+772+973+1000+1071+114
     && hsk30.HSK30_STANDARD_2021[8].cumWords === 11092
     && hsk30.HSK30_STANDARD_2021[8].cumChars === 3000
     && hsk30.HSK30_STANDARD_2021[8].cumGrammar === 572);
-check('HSK 3.0: số từ app theo cấp cũ cộng đủ 4.990',
-  Object.values(hsk30.APP_OLD_COUNTS).reduce((s, n) => s + n, 0) === 4990
-    && hsk30.APP_TOTAL_WORDS === 4990);
+check('HSK 3.0: số từ app theo cấp cũ cộng đủ 5.327',
+  Object.values(hsk30.APP_OLD_COUNTS).reduce((s, n) => s + n, 0) === 5327
+    && hsk30.APP_TOTAL_WORDS === 5327);
 check('HSK 3.0: độ phủ thật 9 cấp đã xác minh từng từ (khớp lũy kế, thiếu = yêu cầu − khớp)',
   (() => {
     const rows = hsk30.hsk30Coverage();
@@ -2065,27 +2066,27 @@ check('HSK 3.0: độ phủ thật 9 cấp đã xác minh từng từ (khớp l�
       && rows.every((r) => r.appMin === r.appMax && r.gapMin === r.gapMax
         && r.gapMin === r.required - r.appMin && r.requiredVerified === true
         && r.coverageVerified === true)
-      && rows[0].appMin === 309 && rows[0].gapMin === 191
-      && rows[2].appMin === 1357 && rows[2].gapMin === 888
-      && rows[5].appMin === 2929 && rows[5].gapMin === 2527
-      && rows[8].appMin === 4479 && rows[8].gapMin === 6613;
+      && rows[0].appMin === 442 && rows[0].gapMin === 58
+      && rows[2].appMin === 1648 && rows[2].gapMin === 597
+      && rows[5].appMin === 3254 && rows[5].gapMin === 2202
+      && rows[8].appMin === 4808 && rows[8].gapMin === 6284;
   })());
-check('HSK 3.0: tóm tắt thật — khớp 4.479/4.990 từ, thiếu 6.613 từ (60%), đã xác minh 08/12/2026',
+check('HSK 3.0: tóm tắt thật — khớp 4.808/5.327 từ, thiếu 6.284 từ (57%), đã xác minh 08/12/2026',
   (() => {
     const s = hsk30.hsk30Summary();
-    return s.matchedWords === 4479 && s.unmatchedWords === 511
-      && s.gapTotal === 6613 && s.gapPct === 60 && s.wordLevelVerified === true
+    return s.matchedWords === 4808 && s.unmatchedWords === 519
+      && s.gapTotal === 6284 && s.gapPct === 57 && s.wordLevelVerified === true
       && s.verifiedDate === '2026-12-08' && s.examRolloutDate === '2026-12-13'
-      && s.matchedTotal2025 === 4764 && s.unmatchedTotal2025 === 226
-      && s.gapTotal2025 === 6236;
+      && s.matchedTotal2025 === 5098 && s.unmatchedTotal2025 === 229
+      && s.gapTotal2025 === 5902;
   })());
-check('HSK 3.0: đề cương thi 2025 đã xác minh — cấp 1 khớp 217/300, cấp 6 lũy kế 3.119/5.400',
+check('HSK 3.0: đề cương thi 2025 đã xác minh — cấp 1 khớp 295/300, cấp 6 lũy kế 3.453/5.400',
   hsk30.HSK30_SYLLABUS_2025_VERIFIED === true
-    && hsk30.HSK30_SYLLABUS_2025_MATCH[0].matchedCum === 217
-    && hsk30.HSK30_SYLLABUS_2025_MATCH[0].gap === 83
-    && hsk30.HSK30_SYLLABUS_2025_MATCH[5].matchedCum === 3119
-    && hsk30.HSK30_SYLLABUS_2025_MATCH[5].gap === 2281
-    && hsk30.HSK30_SYLLABUS_2025_MATCH[8].matchedCum === 4764);
+    && hsk30.HSK30_SYLLABUS_2025_MATCH[0].matchedCum === 295
+    && hsk30.HSK30_SYLLABUS_2025_MATCH[0].gap === 5
+    && hsk30.HSK30_SYLLABUS_2025_MATCH[5].matchedCum === 3453
+    && hsk30.HSK30_SYLLABUS_2025_MATCH[5].gap === 1947
+    && hsk30.HSK30_SYLLABUS_2025_MATCH[8].matchedCum === 5098);
 check('HSK 3.0: dữ liệu chỉ có số lượng, không bịa từ vựng (không chứa chữ Hán)',
   !/[\u4e00-\u9fff]/.test(JSON.stringify(hsk30.HSK30_STANDARD_2021) + JSON.stringify(hsk30.APP_OLD_COUNTS)));
 check('HSK 3.0: đủ khóa i18n cảnh báo ở 5 tiếng',

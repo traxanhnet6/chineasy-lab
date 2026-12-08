@@ -1,16 +1,17 @@
 // Bộ thẻ theo cấp HSK — logic thuần JS, kiểm thử offline được.
 // Kiểu Laoshi: từ vựng gắn cấp HSK để học đúng lộ trình thi. Bảng cấp dưới đây
 // tự đối chiếu theo danh sách từ HSK 2.0 thông dụng (sự kiện tham chiếu công khai),
-// áp cho 693 từ của ứng dụng (v1.20: đủ HSK 1–3 theo danh sách HSK 2.0 chính thức
-// 150+150+300, từ vượt HSK 3 gom về cấp 4–5 trong ứng dụng).
+// áp cho 5.327 từ của ứng dụng (v1.20: đủ HSK 1–3 theo danh sách HSK 2.0 chính thức
+// 150+150+300, từ vượt HSK 3 gom về cấp 4–5 trong ứng dụng; bổ sung 337 từ
+// HSK 3.0 cấp 1–3 theo đề cương thi 2025 ngày 08/12/2026).
 // Vài từ ngoài danh sách HSK 2.0 (tên riêng 越南, từ ghép 飞机票) hoặc thuộc HSK 6
 // (瀑布, 订单, 牙医) được gom về cấp gần nhất trong ứng dụng (1–5).
 // Từ chưa có trong bảng mặc định cấp 3.
 
 import { makeQuestion, shuffleWords } from './quiz';
 
-// Cấp HSK theo id từ (1 = cơ bản nhất). Đủ 693 từ:
-// HSK 1: 150 · HSK 2: 150 · HSK 3: 300 · HSK 4: 74 · HSK 5: 19.
+// Cấp HSK theo id từ (1 = cơ bản nhất). Đủ 5.327 từ:
+// HSK 1: 228 · HSK 2: 223 · HSK 3: 485 · HSK 4: 583 · HSK 5: 1.308 · HSK 6: 2.500.
 export const HSK_LEVELS = {
   // HSK 5 + HSK 6 bổ sung đủ theo danh sách HSK 2.0 (v1.25)
   'ai2': 5,
@@ -4433,6 +4434,68 @@ export const HSK_LEVELS = {
   'ke-ting': 5, 'wo-shi': 5, 'jing-dian': 5, 'ji-nian-pin': 5, 'sha-tan': 5, 'pu-bu': 6,
   'ding-dan': 5, 'tan-pan': 5, 'ti-jian': 5, 'ya-yi': 5, 'ruan-jian': 5, 'cheng-xu': 5,
   'shu-ju': 5,
+  // Bổ sung HSK 3.0 cấp 1–3 (đề cương thi 2025, 08/12/2026): 337 từ
+  // HSK 1 (+78 từ)
+  'bai-tian': 1, 'bian3': 1, 'bing2': 1, 'bu-yao': 1, 'chang4': 1, 'da-xue': 1,
+  'da-xue-sheng': 1, 'di5': 1, 'dian-ying-yuan': 1, 'dian3': 1, 'du-shu': 1, 'fan2': 1,
+  'ge6': 1, 'guo3': 1, 'han-zi': 1, 'hao-kan': 1, 'hao-ting': 1, 'hao-wanr': 1,
+  'hou3': 1, 'jia-ren': 1, 'jian7': 1, 'jin-nian': 1, 'kai-che': 1, 'kan-bing': 1,
+  'mei-shi': 1, 'men2': 1, 'mian-tiaor': 1, 'ming-nian': 1, 'na-ge': 1, 'na-li': 1,
+  'na-xie': 1, 'na-bian': 1, 'nar2': 1, 'na-ge2': 1, 'na-li2': 1, 'na-xie2': 1,
+  'nan-peng-you': 1, 'ni-men': 1, 'nv-peng-you': 1, 'qian4': 1, 'qing-wen': 1, 'shang-ke': 1,
+  'shang-xue': 1, 'shi4': 1, 'shu-dian': 1, 'shui3': 1, 'ta-men': 1, 'ta-men2': 1,
+  'ta-men3': 1, 'tian3': 1, 'ting-jian': 1, 'wai-bian': 1, 'wan4': 1, 'wan-fan': 1,
+  'wu-fan': 1, 'xia-ban': 1, 'xia-ke': 1, 'xiao-peng-you': 1, 'xiao-xue': 1, 'xiao-xue-sheng': 1,
+  'xing-qi-ri': 1, 'xing-qi-tian': 1, 'xue2': 1, 'yi-ban2': 1, 'yi-xie': 1, 'you-de': 1,
+  'you-dianr': 1, 'you-xie': 1, 'zao': 1, 'zao-fan2': 1, 'zhe-bian': 1, 'zher': 1,
+  'zhe-ge': 1, 'zhe-li': 1, 'zhe-xie': 1, 'zhong-xue': 1, 'zhong-xue-sheng': 1, 'zuo-fan': 1,
+  // HSK 2 (+73 từ)
+  'bang3': 2, 'ben-zi': 2, 'bu-cuo': 2, 'che-zhan': 2, 'chu-guo': 2, 'chu-lai': 2,
+  'chu-men': 2, 'chu-qu': 2, 'ci3': 2, 'cong-xiao': 2, 'da3': 2, 'da-che': 2,
+  'da-kai': 2, 'dan2': 2, 'dong5': 2, 'fan-guan': 2, 'fei3': 2, 'gao-zhong': 2,
+  'gong-jiao-che': 2, 'guo-lai': 2, 'guo-nian': 2, 'hong-cha': 2, 'hui-lai': 2, 'hui-qu': 2,
+  'ji-piao': 2, 'jian8': 2, 'jin-lai2': 2, 'jin-qu': 2, 'kai-xue': 2, 'kao': 2,
+  'kuai-yao': 2, 'lan-qiu': 2, 'li-mian': 2, 'lu-shang': 2, 'lv-cha': 2, 'mei-yi-si': 2,
+  'men-kou': 2, 'mian': 2, 'ming': 2, 'na-me': 2, 'na-yang': 2, 'nai-cha': 2,
+  'nan-hair': 2, 'nv-hair': 2, 'qiu2': 2, 'shang-chang': 2, 'shang-lai': 2, 'shang-mian': 2,
+  'shang-qu': 2, 'shi5': 2, 'shu-bao': 2, 'ti3': 2, 'wai-guo': 2, 'wai-mian': 2,
+  'wang-shang': 2, 'wang2': 2, 'xia-lai': 2, 'xia-mian': 2, 'xia-qu': 2, 'xiao-hair': 2,
+  'xiao-shi-hou': 2, 'xing-ming2': 2, 'yao-dian2': 2, 'you3': 2, 'you-shi2': 2, 'you-yi-si': 2,
+  'you4': 2, 'zhe-me': 2, 'zhe-yang': 2, 'zhou3': 2, 'zou-lu': 2, 'zu-qiu': 2,
+  'zuo3': 2,
+  // HSK 3 (+186 từ)
+  'ai-ren': 3, 'ban-ji': 3, 'ban-jia': 3, 'ban2': 3, 'ban-tian': 3, 'bei4': 3,
+  'bi-ji': 3, 'bian4': 3, 'bian-cheng': 3, 'bie-de': 3, 'bing3': 3, 'bing-ji-ling': 3,
+  'bing-ren': 3, 'bu-jian': 3, 'bu-jiu2': 3, 'bu-tong': 3, 'bu-xing': 3, 'bu-yong': 3,
+  'cao-di': 3, 'cha4': 3, 'chang5': 3, 'chang-chang': 3, 'chang-jian': 3, 'chang-yong': 3,
+  'chu-yuan': 3, 'chu-zhong': 3, 'chun-tian': 3, 'da-ren': 3, 'da-xiao': 3, 'da-xiong-mao': 3,
+  'da-yi2': 3, 'de-dao': 3, 'de-fen': 3, 'de-hua': 3, 'dian4': 3, 'dian-zi-shu': 3,
+  'dong-bei': 3, 'dong-fang': 3, 'dong-nan': 3, 'dong-tian': 3, 'dong-de': 3, 'dong-wu-yuan': 3,
+  'duan-ku': 3, 'er-ji': 3, 'fang-bian-mian': 3, 'fang-zi': 3, 'fang-jia': 3, 'fang-xue': 3,
+  'fen-kai': 3, 'feng3': 3, 'fu-qi3': 3, 'fu-wu': 3, 'gai': 3, 'gan-dao': 3,
+  'gang-gang': 3, 'gao-tie': 3, 'gong-zuo-ri': 3, 'gua2': 3, 'guan-ji': 3, 'guan-zhu': 3,
+  'guo-jie': 3, 'hai3': 3, 'hao-duo': 3, 'hao-jiu': 3, 'he3': 3, 'hong-lv-deng': 3,
+  'hou-nian': 3, 'hou-tian': 3, 'hua-yuan': 3, 'huo2': 3, 'ji3': 3, 'ji4': 3,
+  'ji5': 3, 'ji6': 3, 'jia5': 3, 'jia-qi': 3, 'jian-piao': 3, 'jie4': 3,
+  'jie-mei': 3, 'jin3': 3, 'jiu3': 3, 'ju2': 3, 'ka': 3, 'kai-hua': 3,
+  'kai-hui': 3, 'kai-ji': 3, 'ke6': 3, 'ke-ben': 3, 'ke-wen': 3, 'lao-ren': 3,
+  'lian3': 3, 'liao': 3, 'liao-tianr': 3, 'liu-xue-sheng': 3, 'lou-ti': 3, 'lu-bian': 3,
+  'lu-kou': 3, 'ma-lu': 3, 'mian-qian': 3, 'ming-dan': 3, 'ming-ren': 3, 'nan-ren': 3,
+  'nan-sheng': 3, 'nan-fang': 3, 'nan-ti': 3, 'nan-ting': 3, 'nv-ren': 3, 'nv-sheng': 3,
+  'pa2': 3, 'pa3': 3, 'pai-zhao': 3, 'qi2': 3, 'qi-che': 3, 'qian-nian': 3,
+  'qian-tian': 3, 'qing-ke': 3, 'qiu-tian': 3, 'qiu-chang': 3, 'ren-de': 3, 'sao': 3,
+  'shang-yi': 3, 'shen-bian': 3, 'shen-gao': 3, 'sheng5': 3, 'shi6': 3, 'shi7': 3,
+  'shou-dao2': 3, 'shou3': 3, 'shua2': 3, 'si-ji2': 3, 'ti-yu-guan': 3, 'tiao2': 3,
+  'ting-shuo': 3, 'wai-di': 3, 'wai-mai': 3, 'wai-yu': 3, 'wan-dian': 3, 'wan-hui2': 3,
+  'xi-bei': 3, 'xi-fang': 3, 'xi-nan': 3, 'xi-yi-ji': 3, 'xi-ai': 3, 'xia-tian': 3,
+  'xiang-zi': 3, 'xiao-qu': 3, 'xiao-yuan': 3, 'xin-li2': 3, 'xin-nian2': 3, 'xin2': 3,
+  'xing-qu': 3, 'xiu-jia': 3, 'xuan': 3, 'ya2': 3, 'ya-shua': 3, 'yang2': 3,
+  'yang3': 3, 'yi-kuair': 3, 'yi-hou': 3, 'yi-shang2': 3, 'yi-wai2': 3, 'yi-xia2': 3,
+  'yin-hang-ka': 3, 'you-xiang': 3, 'you-ke': 3, 'you-guan': 3, 'you-yong2': 3, 'yu-yi2': 3,
+  'yu-jian': 3, 'yuan2': 3, 'yuan3': 3, 'yun-dong-hui': 3, 'yun-dong-yuan': 3, 'zen-me-ban': 3,
+  'zen-yang': 3, 'zhao-xiang': 3, 'zhi-dao3': 3, 'zhi-neng3': 3, 'zhi-shi4': 3, 'zhi6': 3,
+  'zhong4': 3, 'zhu-yuan': 3, 'zi3': 3, 'zi-dian': 3, 'zong': 3, 'zuo-ke': 3,
+
 };
 
 export const HSK_LEVEL_LIST = [1, 2, 3, 4, 5, 6];
