@@ -3,7 +3,7 @@
 // tự gõ luôn dùng giọng hệ thống (không thu sẵn được).
 // v1.29: nạp lười trong từng hàm — không import tĩnh ở đường khởi động,
 // thiết bị thiếu module/giọng zh-CN thì bỏ qua lặng lẽ.
-import { playCachedAudio, stopCachedAudio } from './data/audio-cache';
+import { playCachedAudio, playCachedAudioWithDone, stopCachedAudio } from './data/audio-cache';
 
 function loadSpeech() {
   try {
@@ -19,6 +19,41 @@ function stopSystemSpeech() {
     const Speech = loadSpeech();
     if (Speech) Speech.stop();
   } catch (e) {}
+}
+
+// Dừng mọi giọng đang phát (file thu sẵn + giọng hệ thống) — dùng khi bấm
+// Dừng/Chuyển câu trong màn Đàm thoại bằng video.
+export async function stopSpeaking() {
+  try { stopSystemSpeech(); } catch (e) {}
+  try { await stopCachedAudio(); } catch (e) {}
+}
+
+// Đọc một câu rồi báo xong qua onDone(true) khi đọc hết — để màn Đàm thoại
+// bằng video chuyển câu đúng nhịp. Ưu tiên file thu sẵn (phát ở tốc độ 1,
+// nghe chậm thì 0.5); chưa có file thì giọng hệ thống (0.85 / 0.5).
+// onDone(false) khi không đọc được. Trả về true khi đã bắt đầu đọc.
+export async function speakHanziWithDone(hanzi, onDone, slow) {
+  const done = (ok) => { if (onDone) onDone(ok); };
+  try {
+    stopSystemSpeech();
+    if (await playCachedAudioWithDone(hanzi, undefined, slow ? 0.5 : 1, done)) return true;
+  } catch (e) {}
+  try {
+    const Speech = loadSpeech();
+    if (!Speech) { done(false); return false; }
+    await stopCachedAudio();
+    Speech.stop();
+    Speech.speak(hanzi, {
+      language: 'zh-CN',
+      rate: slow ? 0.5 : 0.85,
+      onDone: () => done(true),
+      onError: () => done(false),
+    });
+    return true;
+  } catch (e) {
+    done(false);
+    return false;
+  }
 }
 
 export async function speakHanzi(hanzi) {

@@ -1,5 +1,11 @@
 # Chineasy Lab — tiến độ
 
+## 2026-12-08 — bản 1.37.0: Đàm thoại bằng video (335 test PASS)
+
+- **Nâng phiên bản 1.36.0 → 1.37.0** (package.json, app.json, src/version.js nhất quán; runtimeVersion theo policy appVersion nên đổi theo).
+- **Đàm thoại bằng video** (`src/screens/VideoConversationScreen.js` + `src/data/videoconv.js`, mở từ tab Hội thoại): sân khấu hoạt hình trong app, 2 nhân vật + khung cảnh bằng icon SVG tự vẽ; 4 bài hội thoại phân loại theo chức năng (chào hỏi / thương lượng / ước lượng / khác), đủ 20/20 câu có giọng thu sẵn Edge TTS (19 file mp3 mới, manifest `tools/audio-manifest-dialog.json`); phát theo nhịp đúng thứ tự câu + đúng vai; chế độ đóng vai (câu vai mình chờ người học nói, câu vai kia vẫn phát). Khóa i18n đàm thoại video đủ 5 tiếng.
+- Test offline 335 PASS / 0 FAIL (324 cũ + 11 cho Đàm thoại bằng video). Chưa kiểm chứng giao diện + phát lại trên máy thật — chờ Bui cài thử APK 1.37.0 (vẫn chờ token Expo).
+
 ## 2026-12-08 — bản 1.36.0: giọng đọc thu sẵn cấp 1–3 + Mạng từ (324 test PASS)
 
 - **Nâng phiên bản 1.35.0 → 1.36.0** (package.json, app.json, src/version.js nhất quán; runtimeVersion theo policy appVersion nên đổi theo).

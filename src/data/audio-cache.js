@@ -118,6 +118,9 @@ export function hasCachedAudio(text, voice) {
 
 // --- Phát lại qua expo-av (nạp lười, giống src/sound.js) ---
 let currentSound = null;
+// Mỗi lần dừng/phát mới tăng token — callback xong của lần phát cũ bị vô hiệu,
+// tránh chuyển câu nhầm khi người học bấm dừng/giữa chừng.
+let playToken = 0;
 
 function loadAudio() {
   try {
@@ -129,6 +132,7 @@ function loadAudio() {
 }
 
 export async function stopCachedAudio() {
+  playToken += 1;
   try {
     if (currentSound) {
       const s = currentSound;
@@ -153,6 +157,37 @@ export async function playCachedAudio(text, voice, rate) {
     if (rate && rate !== 1) {
       try { await sound.setRateAsync(rate, true); } catch (e) {}
     }
+    await sound.playAsync();
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+// Như playCachedAudio nhưng báo xong qua onDone(true) khi phát hết file —
+// để màn Đàm thoại bằng video chuyển câu đúng nhịp. onDone không bắn nếu
+// lần phát đã bị dừng/phát mới đè lên (token cũ vô hiệu). Trả về false khi
+// không có file (bên gọi rơi về giọng hệ thống, cũng với onDone).
+export async function playCachedAudioWithDone(text, voice, rate, onDone) {
+  const file = audioFileForText(text, voice);
+  if (!file) return false;
+  try {
+    const Audio = loadAudio();
+    if (!Audio) return false;
+    await stopCachedAudio();
+    const { sound } = await Audio.Sound.createAsync(file);
+    currentSound = sound;
+    const token = ++playToken;
+    if (rate && rate !== 1) {
+      try { await sound.setRateAsync(rate, true); } catch (e) {}
+    }
+    sound.setOnPlaybackStatusUpdate((st) => {
+      if (token !== playToken) return;
+      if (st && st.didJustFinish) {
+        if (onDone) onDone(true);
+        stopCachedAudio();
+      }
+    });
     await sound.playAsync();
     return true;
   } catch (e) {

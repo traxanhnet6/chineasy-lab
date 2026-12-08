@@ -1,0 +1,159 @@
+{
+  "level": "dialog",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "generatedAt": "2026-12-08T01:59:30.550Z",
+  "items": [
+    {
+      "hash": "a48ecd65dd35dd9a757a6840326deab3d14fbe4a5fc81d516196ad9dba744c14",
+      "text": "你好！你叫什么名字？",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "dialog",
+      "dialogId": "chao-hoi",
+      "role": "B"
+    },
+    {
+      "hash": "9421e18d83900f6bd0c7cc3c840c5d669bc1af91ee56e606e5eaf8f1c630189a",
+      "text": "我叫小明，我是越南人。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "dialog",
+      "dialogId": "chao-hoi",
+      "role": "A"
+    },
+    {
+      "hash": "765033648e8b5fac0e88f4d1073ca077a097a861192b8f649c8d15f7e2607151",
+      "text": "很高兴认识你！",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "dialog",
+      "dialogId": "chao-hoi",
+      "role": "B"
+    },
+    {
+      "hash": "f8a6b1f90f9a54a454d9566bd97b1d2a00d14d742f7d49b1672275d8fab6868c",
+      "text": "我也很高兴。再见！",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "dialog",
+      "dialogId": "chao-hoi",
+      "role": "A"
+    },
+    {
+      "hash": "d7f1682d117ea875e4ddbe843ce0169a9296851d3a127dd743e51589c9883d1a",
+      "text": "请问，学校在哪儿？",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "dialog",
+      "dialogId": "hoi-duong",
+      "role": "A"
+    },
+    {
+      "hash": "b74e9235dc4ef7b6e0135a12213fe1f0b1523c11ac8cd279e8ab098ee3331c3a",
+      "text": "学校在商店旁边。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "dialog",
+      "dialogId": "hoi-duong",
+      "role": "B"
+    },
+    {
+      "hash": "2993f1dfc144124609873b6742aab4a7fee07f87a6a35f8dcf8dc8348a11d1fc",
+      "text": "远不远？",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "dialog",
+      "dialogId": "hoi-duong",
+      "role": "A"
+    },
+    {
+      "hash": "b52600e6e6d624063bbc494e98b6ca11d9126c4960f5d1a22939f13732e5c52b",
+      "text": "不远，走路五分钟。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "dialog",
+      "dialogId": "hoi-duong",
+      "role": "B"
+    },
+    {
+      "hash": "1b3c6f730c5ca1f229242657ab5d5d2769e71b6d95de5cc94904e68478217339",
+      "text": "谢谢你！",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "dialog",
+      "dialogId": "hoi-duong",
+      "role": "A"
+    },
+    {
+      "hash": "f4f526f8ffbf3f99021b41f491856ed24bcd129f9ebba491b280c55ebbb9108c",
+      "text": "你好，我要一碗米饭。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "dialog",
+      "dialogId": "goi-mon",
+      "role": "A"
+    },
+    {
+      "hash": "ef4e4d9fdb8cfdfd6072fbe8dd13f256538bf8930b97c141029a403ea7d6904a",
+      "text": "你要喝什么？",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "dialog",
+      "dialogId": "goi-mon",
+      "role": "B"
+    },
+    {
+      "hash": "9479dffb10aa0da61b10b373b6b5f166e29d43b7d2c1f659c9421d821c55be89",
+      "text": "我要一杯茶。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "dialog",
+      "dialogId": "goi-mon",
+      "role": "A"
+    },
+    {
+      "hash": "5cdcbf61040fab442ca44ded86cee71014d50d496b4426c1a8ad3024337b9cbf",
+      "text": "好的，请等一下。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "dialog",
+      "dialogId": "goi-mon",
+      "role": "B"
+    },
+    {
+      "hash": "ca7c9f7ca08758ccb34db9a0606b8b2f642a336e38b6587d8cb68f84895ad222",
+      "text": "谢谢！多少钱？",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "dialog",
+      "dialogId": "goi-mon",
+      "role": "A"
+    },
+    {
+      "hash": "bbf8bda0566cf4d6579a483f028ea82e00a03b09e359bac82e1ba17f46c98b32",
+      "text": "这件衣服多少钱？",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "dialog",
+      "dialogId": "mua-sam",
+      "role": "A"
+    },
+    {
+      "hash": "dede47668961e1cf7306d9c4bc2f3a0593fc3582486892f30ad0eef8102f3570",
+      "text": "一百块。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "dialog",
+      "dialogId": "mua-sam",
+      "role": "B"
+    },
+    {
+      "hash": "c1c8ce083a81ecb87e1c214c35a1d5665c000a363a05e51bd752c531bafa281b",
+      "text": "太贵了，便宜一点儿吧。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "dialog",
+      "dialogId": "mua-sam",
+      "role": "A"
+    },
+    {
+      "hash": "b69a1acb79069cc506e6824c537b854b6fe39655eb1ced1f1c7f1587bd5d65e7",
+      "text": "八十块，怎么样？",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "dialog",
+      "dialogId": "mua-sam",
+      "role": "B"
+    },
+    {
+      "hash": "7c0f13673dae3fdcdf90c1740a27e53d0e7cf1c2473f805bcbcb0486697d2c3c",
+      "text": "好，我买了。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "kind": "dialog",
+      "dialogId": "mua-sam",
+      "role": "A"
+    }
+  ]
+}

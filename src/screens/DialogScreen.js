@@ -5,6 +5,7 @@ import { COLORS } from '../theme';
 import { speakHanzi } from '../speech';
 import { t } from '../i18n';
 import { displayHanzi } from '../data/script';
+import VideoConversationScreen from './VideoConversationScreen';
 
 // Hội thoại mẫu theo tình huống (tự soạn): đọc từng câu, nghe phát âm,
 // cuối hội thoại có câu hỏi điền câu thoại còn thiếu.
@@ -12,6 +13,11 @@ export default function DialogScreen({ lang, script, onSession, onScheduleWords,
   const [dialog, setDialog] = useState(null);
   const [picked, setPicked] = useState(null);
   const [sessionRecorded, setSessionRecorded] = useState(false);
+  const [showVideo, setShowVideo] = useState(false);
+
+  if (showVideo) {
+    return <VideoConversationScreen lang={lang} script={script} onBack={() => setShowVideo(false)} />;
+  }
 
   if (!dialog) {
     return (
@@ -22,6 +28,10 @@ export default function DialogScreen({ lang, script, onSession, onScheduleWords,
           </TouchableOpacity>
           <Text style={styles.title}>{t(lang, 'dialogTitle')}</Text>
         </View>
+        <TouchableOpacity style={[styles.card, styles.videoCard]} onPress={() => setShowVideo(true)}>
+          <Text style={styles.cardName}>{t(lang, 'videoConvOpen')}</Text>
+          <Text style={styles.cardMeta}>{t(lang, 'videoConvTitle')}</Text>
+        </TouchableOpacity>
         {DIALOGS.map((d) => (
           <TouchableOpacity
             key={d.id}
@@ -116,6 +126,7 @@ const styles = StyleSheet.create({
   backText: { fontSize: 16, color: COLORS.brown, fontWeight: 'bold' },
   title: { fontSize: 24, color: COLORS.brownDark, fontWeight: 'bold' },
   card: { backgroundColor: COLORS.card, borderRadius: 18, borderWidth: 1, borderColor: COLORS.border, padding: 16, marginBottom: 12 },
+  videoCard: { backgroundColor: COLORS.accentSoft, borderColor: COLORS.accent },
   cardName: { fontSize: 18, color: COLORS.brownDark, fontWeight: 'bold' },
   cardMeta: { fontSize: 14, color: COLORS.muted, marginTop: 4 },
   lineRow: { flexDirection: 'row', marginBottom: 10 },

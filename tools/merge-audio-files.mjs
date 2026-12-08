@@ -11,7 +11,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const voice = 'zh-CN-XiaoxiaoNeural';
 
 const manifests = readdirSync(join(root, 'tools'))
-  .filter((f) => /^audio-manifest-hsk\d+\.json$/.test(f))
+  .filter((f) => /^audio-manifest-(hsk\d+|dialog)\.json$/.test(f))
   .sort();
 const files = new Map(); // hash16 -> file
 for (const m of manifests) {

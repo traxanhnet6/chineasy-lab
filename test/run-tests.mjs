@@ -2220,7 +2220,17 @@ const audioAllItems = {};
 for (const lv of Object.keys(audioManifests)) {
   for (const [h, m] of Object.entries(audioManifests[lv].items)) audioAllItems[h] = m;
 }
-check('audio: 100% file cấp 1–3 có trên đĩa, đúng dung lượng, có tiếng thật (thời lượng > 0, đỉnh > -30 dB)',
+// Manifest hội thoại (19 câu, giọng Xiaoxiao) — gộp chung để kiểm "không có mp3 mồ côi".
+const dialogManifest = JSON.parse(readFileSync(join(root, 'tools', 'audio-manifest-dialog.json'), 'utf8'));
+const dialogList = JSON.parse(readFileSync(join(root, 'tools', 'audio-list-dialog.json'), 'utf8'));
+check('audio: manifest hội thoại đủ 19 mục, hash trong app khớp hash đã sinh',
+  dialogManifest.totalFiles === 19 && dialogList.items.length === 19
+    && Object.keys(dialogManifest.items).length === 19
+    && dialogList.items.every((it) => dialogManifest.items[it.hash]
+      && audioCache.audioHash(it.voice, it.text) === it.hash
+      && dialogManifest.items[it.hash].file === `${it.hash.slice(0, 16)}.mp3`));
+for (const [h, m] of Object.entries(dialogManifest.items)) audioAllItems[h] = m;
+check('audio: 100% file cấp 1–3 + hội thoại có trên đĩa, đúng dung lượng, có tiếng thật (thời lượng > 0, đỉnh > -30 dB)',
   Object.entries(audioAllItems).every(([h, m]) => {
     const p = join(root, 'assets', 'audio', m.file);
     return readFileSync(p).length === m.bytes && m.bytes > 0
@@ -2233,7 +2243,7 @@ check('audio: audio-files.js có đủ require tĩnh cho Metro đóng gói',
     const n = (src.match(/require\('\.\.\/\.\.\/assets\/audio\//g) || []).length;
     return n === Object.keys(audioAllItems).length && src.includes('export const AUDIO_FILES');
   })());
-check('audio: không có file mp3 mồ côi trong assets/audio (ngoài manifest cấp 1–3)',
+check('audio: không có file mp3 mồ côi trong assets/audio (ngoài manifest cấp 1–3 + hội thoại)',
   (() => {
     const listed = new Set(Object.values(audioAllItems).map((m) => m.file));
     return readdirSync(join(root, 'assets', 'audio'))
@@ -2244,6 +2254,80 @@ check('audio: môi trường test không có file đóng gói thì rơi về gi�
   audioCache.audioFileForText('你好') === null
     && audioCache.hasCachedAudio('你好') === false
     && (await audioCache.playCachedAudio('你好')) === false);
+
+// --- Đàm thoại bằng video ---
+// dialogsMod đã nạp ở trên (dòng ~695).
+const videoconv = await loadAsEsm('src/data/videoconv.js', 'videoconv.mjs', [
+  ["from './dialogs'", "from './dialogs.mjs'"],
+]);
+const speechMod = await loadAsEsm('src/speech.js', 'speech.mjs', [
+  ["from './data/audio-cache'", "from './audio-cache.mjs'"],
+]);
+check('videoconv: 4 bài hội thoại, mỗi bài đúng 1 chức năng, tổng đủ 4 bài',
+  dialogsMod.DIALOGS.length === 4
+    && videoconv.videoConvCategories().reduce((n, c) => n + c.dialogs.length, 0) === 4
+    && dialogsMod.DIALOGS.every((d) => !!videoconv.dialogFunction(d.id)));
+check('videoconv: phân loại đúng — chào hỏi / thương lượng / ước lượng / khác',
+  videoconv.dialogFunction('chao-hoi') === 'greeting'
+    && videoconv.dialogFunction('hoi-duong') === 'consult'
+    && videoconv.dialogFunction('mua-sam') === 'estimation'
+    && videoconv.dialogFunction('goi-mon') === 'other');
+check('videoconv: nhãn chức năng đủ 5 tiếng, không rỗng; 4 chức năng mẫu chưa có bài',
+  videoconv.VIDEO_CONV_FUNCTIONS.every((f) => ['vi', 'en', 'zh', 'ko', 'ja']
+    .every((l) => videoconv.functionLabel(f, l)))
+    && videoconv.UNCOVERED_SAMPLE_FUNCTIONS.length === 4);
+check('videoconv: trình tự phát đúng thứ tự câu + đúng vai',
+  (() => {
+    const d = dialogsMod.DIALOGS[0];
+    const steps = videoconv.buildPlaySteps(d, null);
+    return steps.length === d.lines.length
+      && steps.every((s, i) => s.lineIndex === i && s.role === d.lines[i].role
+        && s.zh === d.lines[i].zh && s.kind === 'play');
+  })());
+check('videoconv: đóng vai A thì câu vai A chờ người học, câu vai B vẫn phát (và ngược lại)',
+  (() => {
+    const d = dialogsMod.DIALOGS[0];
+    const a = videoconv.buildPlaySteps(d, 'A');
+    const b = videoconv.buildPlaySteps(d, 'B');
+    return a.filter((s) => s.kind === 'user').every((s) => s.role === 'A')
+      && a.filter((s) => s.kind === 'play').every((s) => s.role === 'B')
+      && b.filter((s) => s.kind === 'user').every((s) => s.role === 'B')
+      && b.filter((s) => s.kind === 'play').every((s) => s.role === 'A')
+      && a.some((s) => s.kind === 'user') && b.some((s) => s.kind === 'user');
+  })());
+check('videoconv: sân khấu mỗi bài có đủ 2 nhân vật + khung cảnh, icon là khóa SVG tự vẽ có trong app',
+  (() => {
+    const src = readFileSync(join(root, 'src', 'components', 'Illustration.js'), 'utf8');
+    const icons = new Set([...src.matchAll(/^  ([a-z][a-z-]*): /gm)].map((m) => m[1]));
+    return dialogsMod.DIALOGS.every((d) => {
+      const st = videoconv.dialogStage(d.id);
+      return icons.has(st.charA) && icons.has(st.charB) && icons.has(st.scene) && !!st.bg;
+    });
+  })());
+check('videoconv: mọi câu hội thoại đều có file Edge TTS thu sẵn (đủ 20/20), có tiếng thật',
+  (() => {
+    const all = dialogsMod.DIALOGS.flatMap((d) => d.lines.map((l) => l.zh));
+    return all.length === 20 && all.every((zh) => {
+      const h = audioCache.audioHash('zh-CN-XiaoxiaoNeural', zh);
+      const m = audioAllItems[h];
+      if (!m) return false;
+      const p = join(root, 'assets', 'audio', m.file);
+      return readFileSync(p).length === m.bytes && m.durationSec > 0 && m.peakDb > -30;
+    });
+  })());
+check('videoconv: khóa i18n đàm thoại video đủ 5 tiếng',
+  ['vi', 'en', 'zh', 'ko', 'ja'].every((l) => i18n.t(l, 'videoConvTitle')
+    && i18n.t(l, 'videoConvOpen') && i18n.t(l, 'videoConvPlay')
+    && i18n.t(l, 'videoConvYourTurn') && i18n.t(l, 'videoConvRolePlay')));
+check('videoconv: speech có hàm phát theo nhịp + dừng (speakHanziWithDone/stopSpeaking)',
+  typeof speechMod.speakHanziWithDone === 'function'
+    && typeof speechMod.stopSpeaking === 'function'
+    && typeof audioCache.playCachedAudioWithDone === 'function');
+check('videoconv: màn Đàm thoại bằng video được gắn trong tab Hội thoại (DialogScreen)',
+  readFileSync(join(root, 'src', 'screens', 'DialogScreen.js'), 'utf8')
+    .includes('VideoConversationScreen')
+    && readFileSync(join(root, 'src', 'screens', 'VideoConversationScreen.js'), 'utf8')
+      .includes('videoConvCategories'));
 
 console.log(`\nKết quả: ${pass} PASS / ${fail} FAIL`);
 if (fail > 0) process.exit(1);
